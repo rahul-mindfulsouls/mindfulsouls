@@ -1,0 +1,82 @@
+{% liquid
+  assign items_discounts = cart.items | map: "line_level_discount_allocations" | compact
+  assign product_grouped_titles = ""
+  for item_discount in items_discounts
+    assign title = item_discount.discount_application.title
+    assign title_check = title | prepend: "||" | append: "||"
+    unless product_grouped_titles contains title_check
+      assign product_grouped_titles = product_grouped_titles | append: title_check
+    endunless
+  endfor
+  assign product_grouped_titles_arr = product_grouped_titles | split: "||"
+  
+  assign product_discount_count = 0
+  for title in product_grouped_titles_arr
+    if title != blank
+      assign product_discount_count = product_discount_count | plus: 1
+    endif
+  endfor
+%}
+
+<div id="cart-totals">
+  {%- comment -%} Product Discounts (Grouped) {%- endcomment -%}
+  {% if product_discount_count > 0 %}
+    <div class="product-discounts discounts__summary">
+      <p class="discounts__summary-title">Product Discounts</p>
+      <ul class="discounts list-unstyled" role="list">
+        {%- for title in product_grouped_titles_arr -%}
+            {% if title == blank %}{% continue %}{% endif %}
+            {% assign total_amount = 0 %}
+            {% for item_discount in items_discounts %}
+              {% if item_discount.discount_application.title == title %}
+                {% assign total_amount = total_amount | plus: item_discount.amount %}
+              {% endif %}
+            {% endfor %}
+            <li class="discounts__discount discounts__discount--position">
+              <span class="discounts__discount-label">
+              {%- render 'icon-discount' -%}
+              {{ title }}
+              </span>
+              <span class="discounts__discount-value">
+              -{{ total_amount | money }}
+              </span>
+            </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {% endif %}
+
+  {%- comment -%} Order Discounts (Cart Level) {%- endcomment -%}
+  {% if cart.cart_level_discount_applications.size > 0 %}
+    <div class="order-discounts discounts__summary">
+      <p class="discounts__summary-title">Order Discounts</p>
+      <ul class="discounts list-unstyled" role="list">
+        {%- for cart_discount in cart.cart_level_discount_applications -%}
+            <li class="discounts__discount discounts__discount--position">
+              <span class="discounts__discount-label">
+              {%- render 'icon-discount' -%}
+              {{ cart_discount.title }}
+              </span>
+              <span class="discounts__discount-value">
+              -{{ cart_discount.total_allocated_amount | money }}
+              </span>
+            </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {% endif %}
+
+  {% if cart.total_discount > 0 %}
+    <div class="totals">
+      <h2 class="totals__savings" style="font-weight: 700;">Total Savings</h2>
+      <p class="totals__savings-value"><strong>-{{ cart.total_discount | money }}</strong></p>
+    </div>
+  {% endif %}
+  <div class="totals">
+    <h2 class="totals__subtotal" style="font-weight: 700;">{{ 'sections.cart.subtotal' | t  }}</h2>
+    <p class="totals__subtotal-value">
+      {% if cart.total_discount > 0 %}<s>{{ cart.original_total_price | money }}</s>{% endif %}
+      <strong>{{ cart.total_price | money }}</strong>
+    </p>
+  </div>
+</div>

@@ -1,0 +1,148 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+  info:
+    Renders a header search modal. Should be used with 'header.liquid'
+
+  Params:
+    breakpoint_tablet (inherited)
+    breakpoint_desktop (inherited)
+    block (block): The search block in /sections/universal-header.liquid
+    class (string): Class string
+    input_id: {String} Id for the search input element (required)
+
+  Usage:
+    {% render 'header-search', input_id: 'My-Id'%}
+******************************************
+{% endcomment %}
+
+
+{% style %}
+    #shopify-block-{{ block.id }} summary > span > svg:first-child{
+        width: var(--header-icon-size);
+        height: var(--header-icon-size);
+    }
+
+    @media all and (max-width: {{ breakpoint_tablet }}px){
+        {% case block.settings.on_mobile %}
+            {% when "nil" %}
+                #shopify-block-{{ block.id }}{
+                    display: none;
+                }
+            {% when "left" %}
+                .right_container > #shopify-block-{{ block.id }}{
+                    display: none;
+                }
+            {% when "right" %}
+                .left_container > #shopify-block-{{ block.id }}{
+                    display: none;
+                }
+        {% endcase %}
+    }
+
+    @media all and (min-width: {{ breakpoint_tablet }}px) {
+        {% case block.settings.on_tablet %}
+            {% when "nil" %}
+                #shopify-block-{{ block.id }}{
+                    display: none;
+                }
+            {% when "left" %}
+                .right_container > #shopify-block-{{ block.id }}{
+                    display: none;
+                }
+            {% when "right" %}
+                .left_container > #shopify-block-{{ block.id }}{
+                    display: none;
+                }
+        {% endcase %}
+    }
+
+    @media all and (min-width: {{ breakpoint_desktop }}px) {
+        {% case block.settings.on_desktop %}
+            {% when "nil" %}
+                #shopify-block-{{ block.id }}{
+                    display: none;
+                }
+        {% endcase %}
+    }
+{% endstyle %}
+
+<details-modal id="shopify-block-{{ block.id }}" class="{{ class }} header__search" {{ block.shopify_attributes }}>
+  <details>
+    <summary class="header__icon header__icon--search header__icon--summary link focus-inset modal__toggle" aria-haspopup="dialog" aria-label="{{ 'general.search.search' | t }}">
+      <span>
+        {% render 'header-icons', icon: 'search' %}
+        <svg class="modal__toggle-close icon icon-close" aria-hidden="true" focusable="false" width="20" height="20">
+          <use href="#icon-close">
+        </svg>
+      </span>
+    </summary>
+    <div class="search-modal modal__content gradient" role="dialog" aria-modal="true" aria-label="{{ 'general.search.search' | t }}">
+      <div class="modal-overlay"></div>
+      <div class="search-modal__content{% if settings.inputs_shadow_vertical_offset != 0 and settings.inputs_shadow_vertical_offset < 0 %} search-modal__content-top{% else %} search-modal__content-bottom{% endif %}" tabindex="-1">
+        {%- if settings.predictive_search_enabled -%}
+          <predictive-search class="search-modal__form" data-loading-text="{{ 'accessibility.loading' | t }}">
+        {%- else -%}
+          <search-form class="search-modal__form">
+        {%- endif -%}
+            <form action="{{ routes.search_url }}" method="get" role="search" class="search search-modal__form">
+              <div class="field">
+                <input class="search__input field__input"
+                  id="{{ input_id }}"
+                  type="search"
+                  name="q"
+                  value="{{ search.terms | escape }}"
+                  placeholder="{{ 'general.search.search' | t }}"
+                  {%- if settings.predictive_search_enabled -%}
+                    role="combobox"
+                    aria-expanded="false"
+                    aria-owns="predictive-search-results"
+                    aria-controls="predictive-search-results"
+                    aria-haspopup="listbox"
+                    aria-autocomplete="list"
+                    autocorrect="off"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                  {%- endif -%}
+                >
+                <label class="field__label" for="{{ input_id }}">{{ 'general.search.search' | t }}</label>
+                <input type="hidden" name="options[prefix]" value="last">
+                <button type="reset" class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}" aria-label="{{ 'general.search.reset' | t }}">
+                  <svg class="icon icon-close" aria-hidden="true" focusable="false">
+                    <use xlink:href="#icon-reset">
+                  </svg>
+                </button>
+                <button class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
+                  <svg class="icon icon-search" aria-hidden="true" focusable="false">
+                    <use href="#icon-search">
+                  </svg>
+                </button>
+              </div>
+
+              {%- if settings.predictive_search_enabled -%}
+                <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>
+                  <div class="predictive-search__loading-state">
+                    <svg aria-hidden="true" focusable="false" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                      <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                    </svg>
+                  </div>
+                </div>
+
+                <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+              {%- endif -%}
+            </form>
+          {%- if settings.predictive_search_enabled -%}
+            </predictive-search>
+          {%- else -%}
+            </search-form>
+          {%- endif -%}
+        <button type="button" class="search-modal__close-button modal__close-button link link--text focus-inset" aria-label="{{ 'accessibility.close' | t }}">
+          <svg class="icon icon-close" aria-hidden="true" focusable="false">
+            <use href="#icon-close">
+          </svg>
+        </button>
+      </div>
+    </div>
+  </details>
+</details-modal>

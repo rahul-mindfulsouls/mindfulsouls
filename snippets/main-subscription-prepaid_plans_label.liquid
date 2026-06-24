@@ -1,0 +1,83 @@
+{% doc %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+  ******************************************
+  @description Renders subscription prepaid plans.
+  @param {object} plan - Selling Plan
+  @param {object} block - Block settings
+  @param {number} forloop_index0 - forloop.index0
+  @example
+  {% render 'main-subscription-prepaid-plans-label', plan:plan, block:block, forloop_index0 %}
+{% enddoc %}
+{% liquid
+  assign product_form_id = 'product-form-' | append: section.id
+  assign plan_frequency = plan.options[0].value | times: 1.0
+  assign normal_product_price_by_frequency = product.price | times: plan_frequency
+  assign plan_settings = product.metafields.custom.prepaid_plans.value | where: 'number_of_boxes',plan_frequency | first
+  assign source_template = template.suffix
+  unless plan.options[0].value == "1"
+  assign source_template = template.suffix | append: "-" | append: plan.options[0].value
+  endunless
+%}
+
+
+<input type="radio" name="prepaid-plans" id="pp-{{ plan.id }}" {% if block.settings.pre_selected == forloop_index0 %}checked{% endif %}>
+<label
+  for="pp-{{ plan.id }}" 
+  style="{%- if plan_settings.border_color -%}--border-color-active: {{ plan_settings.border_color }};{%- endif -%}{%- if plan_settings.background_color -%}--background-active: {{ plan_settings.background_color }};{%- endif -%}"
+  class="{% if plan_settings.badge_text != "" and plan_settings.badge_text %}pp__badge-active{% endif %}">
+  {% if plan_settings.badge_text != "" and plan_settings.badge_text %}
+    <p class="pp__badge" style="{%- if plan_settings.color -%}--color: {{ plan_settings.badge_color }};{%- endif -%}{%- if plan_settings.badge_background_color -%}--background-color: {{ plan_settings.badge_background_color }};{%- endif -%}">{{ plan_settings.badge_text }}</p>
+  {% endif %}
+  <input type="hidden" name="properties[_source_template]" value="{{ source_template }}" form="{{product_form_id}}" {% if block.settings.pre_selected != forloop_index0 %}disabled{% endif %}>
+  <input type="hidden" name="id" value="{{ product.variants[0].id }}" form="{{product_form_id}}" {% if block.settings.pre_selected != forloop_index0 %}disabled{% endif %}>
+  <input type="hidden" name="selling_plan" value="{{ plan.id }}" form="{{product_form_id}}" {% if block.settings.pre_selected != forloop_index0 %}disabled{% endif %}>
+  {% if forloop_index0 > 0 %}
+    <input type="hidden" name="properties[_prepaid]" value="{{ plan.options[0].value }}" form="{{product_form_id}}" {% if block.settings.pre_selected != forloop_index0 %}disabled{% endif %}>
+  {% endif %}
+  <div class="pp__selector"></div>
+  <div class="pp__plan-info">
+    <p class="pp__plan-title">{{ plan_settings.title.value}}</p>
+    <p class="pp__plan-description">
+      {{ plan_settings.description.value}}
+    </p>
+  </div>
+  {% liquid
+    assign product_handle = product.handle | replace: '-', '_'
+    assign default_metaobject_handle = template.suffix | handleize | replace: '-', '_' | prepend: '-' | prepend: product_handle
+    assign metaobject_handle = source_template | handleize | replace: '-', '_' | prepend: '-' | prepend: product_handle
+    
+    assign gift_set= shop.metaobjects.gift_set[metaobject_handle] | default: shop.metaobjects.gift_set[default_metaobject_handle]
+    assign free_products= gift_set.free_products.value | reverse | reverse
+  %}
+  {% if gift_set.paid_products.value.size > 0 %}
+    <div class="pp__plan-free_gifts">
+      {% for paid_product in gift_set.paid_products.value %}
+        <input type="hidden" name="items[{{ forloop.index }}][id]" value="{{ free_products[forloop.index0].variants[0].id }}" form="{{product_form_id}}" {% unless block.settings.pre_selected == forloop_index0 %}disabled{% endunless %}>
+        <span>+ <strong>Free </strong>{{ free_products[forloop.index0].metafields.custom.prepaid_plan_free_gift_name | default: paid_product.title }} ({%- unless paid_product.price == 0 -%}{{ paid_product.price | money}}{%- else -%}{{ paid_product.compare_at_price | money}}{%- endunless -%})</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+  <div class="pp__price">
+    {% if plan.price_adjustments[0].value_type == 'fixed_amount' and plan.price_adjustments[0].value == 0 and forloop_index0 == 0 %}
+      <p class="pp__price-curent"><span>{{ product.price | money }}</span>/box</p>
+      {% if product.compare_at_price %}
+        <s class="pp__price-cap">{{ product.compare_at_price | money }}</s>
+      {% endif %}
+    {% else %}
+      <p class="pp__price-curent"><span>{{ plan.price_adjustments[0].value | divided_by: plan_frequency | money }}</span>/box</p>
+      {% if plan.price_adjustments[0].value < normal_product_price_by_frequency %}
+        <s class="pp__price-cap">{{ product.price | money }}</s>
+      {% endif %}
+    {% endif %}
+  </div>
+  {% assign free_gifts_size  = gift_set.paid_products.value | reverse | size %}
+  {% assign icon_size = free_gifts_size | times: 25  | plus: 25 %}
+  {% assign translate_icon_percentage = 0.5 %}
+  {% if gift_set.paid_products.value.size > 0 %}
+    <div class="pp__giftsIcon" style="margin-left: {{ icon_size | times: translate_icon_percentage}}px; --translate-icon-percentage:{{ translate_icon_percentage | times: -100 | append: "%" }}; --margin-top:{{ free_gifts_size | times: 5 | plus: 10 }}px;--margin-bottom:{{ free_gifts_size | times: 5 }}px">
+      {{ plan_settings.gifts_icon | image_url: width: icon_size | image_tag: loading: "async"  }}
+      <div class="pp__giftsIcon-text" style="padding-left: {{ icon_size | times: translate_icon_percentage | plus: 10}}px">{% if free_gifts_size > 1 %} {{ free_gifts_size }} Free Gifts!{% else %}Free Gift!{% endif %}</div>
+    </div>
+  {% endif %}
+</label>

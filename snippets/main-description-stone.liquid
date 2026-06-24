@@ -1,0 +1,18 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+      A template to format a stone block
+
+******************************************
+{% endcomment %}
+
+<div id="shopify-subblock-{{ block.id }}-{{ index }}">
+  <div class="stone-image">
+    <span>{{ stone.name }}</span>
+    {{ stone.image.value | image_url: width: stone.image.value.width | image_tag }}
+  </div>
+  <p class="stone-country"><span>{{ block.settings.country_label }}:</span> {{ stone.country }}</p>
+  <p class="stone-features"><span>{{ block.settings.features_label }}:</span> {{ stone.features.value | join: ', ' }}</p>
+  <p class="stone-signs"><span>{{ block.settings.zodiac_label }}:</span> {{ stone.zodiac.value | join: ', ' }}</p>
+</div>

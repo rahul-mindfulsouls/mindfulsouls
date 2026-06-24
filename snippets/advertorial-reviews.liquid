@@ -1,0 +1,155 @@
+{% comment %}
+******************************************
+    Params:
+        reviews: The reviews block of advertorial section.
+
+        Behaviour:
+            bp: To desktop breakpoint
+            styles: False if the snippet was loaded (no need for styles)
+
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Date created: 2022-07-18
+    Last changes: 2022-07-22
+
+******************************************
+{% endcomment %}
+
+{% if styles %}
+    <style>
+        .{{section.id}}__reviews{
+            margin-top: {{reviews.settings.margin_top}}px;
+            background-color: {{reviews.settings.background_color}};
+            padding: 27px 28px;
+        }
+        .{{section.id}}__reviews>h2{
+            font-style: normal;
+            font-weight: 700;
+            font-size: 24px;
+            line-height: 29px;
+            color: {{reviews.settings.color}};
+            margin: 0 0 25px;
+        }
+        .{{section.id}}__reviews_review:not(.{{section.id}}__reviews_review:nth-of-type(1))::before{
+            content: '';
+            background-color: #fff;
+            height: 1px;
+            width: 100%;
+            display: block;
+            margin: 24px 0;
+        }
+        .{{section.id}}__reviews_review>h3:not(.{{section.id}}__reviews_review-name){
+            margin-bottom: 15px;
+        }
+        .{{section.id}}__reviews_review>h3{
+            margin: 0;
+            font-style: normal;
+            font-weight: 700;
+            font-size: 16px;
+            line-height: 19px;
+        }
+        .{{section.id}}__reviews_review>div{
+            margin: 0;
+            font-style: normal;
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 19px;
+            color: #000000;
+        }
+        {% capture stars %}{% for i in (1..reviews.settings.stars) %}{{"⭐"}}{% endfor %}{% endcapture %}
+        .{{section.id}}__reviews_review-name::after{
+            content: " {{stars}}";
+        }
+        @media screen and (min-width: {{bp}}) {
+            .{{section.id}}__reviews{
+                padding: 33px 38px;
+            }
+            .{{section.id}}__reviews_review:not(.{{section.id}}__reviews_review:nth-of-type(1))::before{
+                margin: 19px 0;
+            }
+        }
+    </style>
+{% endif %}
+
+<div class="{{section.id}}__reviews" {{ reviews.shopify_attributes }}>
+    {% if reviews.settings.title != "" %}<h2>{{reviews.settings.title | replace_first: '*', reviews.settings.stars}}</h2>{% endif %}
+    {% for block in section.blocks %}
+        {% if block.type == 'review' and block.settings.index == reviews.settings.index %}
+            {% if block.settings.picture != nil %}
+                <style>
+                    @media screen and (max-width: {{ bp | replace: 'px', '' | minus: 1 | append: 'px' }}) {
+                        .block-{{block.id}}__reviews_review>h3:not(.block-{{block.id}}__reviews_review-name){
+                            margin-bottom: 25px;
+                            min-height: 75px;
+                            max-width: calc(100% - 140px);
+                            display: flex;
+                            align-items: flex-end;
+                        }
+                    }
+                    .block-{{block.id}}__reviews_review:not(.block-{{block.id}}__reviews_review:nth-of-type(1))::before{
+                        grid-column: span 2;
+                    }
+                    .block-{{block.id}}__reviews_review-name{
+                        position: relative;
+                    }
+                    .block-{{block.id}}__reviews_review>img,
+                    .block-{{block.id}}__reviews_review-name>img{
+                        display: block;
+                        width: 100px; height: 100px;
+                        border-radius: 50%;
+                        border: 3px solid white;
+                        object-fit: cover;
+                        object-position: center;
+                    }
+                    .block-{{block.id}}__reviews_review-name>img{
+                        position: absolute;
+                        right: 2px;
+                        transform: translateY(-100%);
+                    }
+                    .block-{{block.id}}__reviews_review>img{
+                        display: none;
+                    }
+                    {% if block.settings.title == "" %}
+                        .block-{{block.id}}__reviews_review-name{
+                            padding-top: 110px;
+                        }
+                        .block-{{block.id}}__reviews_review-name>img{
+                            right: 50%;
+                            top: 0px;
+                            transform: translateX(50%);
+                        }
+                    {% endif %}
+
+                    @media screen and (min-width: {{bp}}) {
+                        .block-{{block.id}}__reviews_review-name>img{
+                            display: none;
+                        }
+                        .block-{{block.id}}__reviews_review{
+                            display: grid;
+                            grid-template-columns: repeat(2, auto);
+                            column-gap: 28px;
+                        }
+                        .block-{{block.id}}__reviews_review>img{
+                            display: block;
+                            margin-top: 5px;
+                            grid-row: span 3;
+                        }
+                        {% if block.settings.title == "" %}
+                            .block-{{block.id}}__reviews_review-name{
+                                padding-top: unset;
+                            }
+                        {% endif %}
+                    }
+                </style>
+            {% endif %}
+            <div class="{{section.id}}__reviews_review block-{{block.id}}__reviews_review" {{ block.shopify_attributes }}>
+                {% if block.settings.picture != nil %}{{ block.settings.picture | image_url: width: block.settings.picture.width | image_tag: widths: "300, 250, 200", loading: "lazy" }}{% endif %}
+                {% if block.settings.title != "" %}<h3>{{ block.settings.title }}</h3>{% endif %}
+                <h3 class="{{section.id}}__reviews_review-name block-{{block.id}}__reviews_review-name">
+                    {% if block.settings.picture != nil %}{{ block.settings.picture | image_url: width: block.settings.picture.width | image_tag: widths: "300, 250, 200", loading: "lazy" }}{% endif %}
+                    {{ block.settings.name }}
+                </h3>
+                <div>{{ block.settings.review }}</div>
+            </div>
+        {% endif %}
+    {% endfor %}
+</div>

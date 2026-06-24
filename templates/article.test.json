@@ -1,0 +1,107 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "blog_show_date": true,
+            "blog_show_author": false
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        },
+        "content": {
+          "type": "content",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "share",
+        "content"
+      ],
+      "settings": {}
+    },
+    "2ef951f9-86e1-4bfc-a35d-2ab8479c535d": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<script>\ndocument.querySelector(\".article-template .article-template__content\").innerHTML = document.querySelector(\".article-template .article-template__content\").innerHTML.replaceAll(\"MS-DIVIDER\",'<img src=\"https://cdn.shopify.com/s/files/1/2987/3832/files/unnamed_01d288fd-a74b-40ee-aa5b-ebe8573074ca_480x480.jpg\" alt=\"Mindful Souls\" style=\"float: none;float: none;border: none;width: max-content;margin-left: auto;margin-right: auto;display: block;\">')\n</script>\n<style>\n .article-template {\n    --h1-fs: 29px;\n    --h2-fs: 24px;\n    --li-pb: 15px;\n    --date-fs: 13px;\n    --main-fw: 400;\n    --head-fw: 700;\n    --head-tp: 0;\n    --head-bp: 10px;\n    --head-lh: 1.25;\n    --main-fs: 16px;\n    --main-lh: 20px;\n    --blog-link-col: #000000;\n    --flex-direction-mix: column;\n    --pd-atc-block-bckgr: #E9F4EB;\n    --blog-atc-btn-bckgr: #769E8B; \n    --blog-atc-btn-col: #ffffff; \n    --blog-atc-btn-col-tp: 0;\n    --flex-full-half: 50%;\n    --flex-wrap-mix: wrap;  \n    --img-title-price-btn-pd: 0 30px 30px;\n  }\n    \n/*   Responsive  */\n    \n  @media all and (min-width: 768px){\n    .article-template {\n      --flex-direction-mix: row;\n      --blog-atc-btn-col-tp: 62px;\n      --flex-full-half: 1;\n      --flex-wrap-mix: nowrap;\n      --img-title-price-btn-pd: 0 30px; }\n  } \n  \n  :is(.article-template) *:not(i) { font-family: 'Lato', sans-serif!important; }\n\n  :is(.article-template) a { cursor: pointer; }\n    \n  :is(.article-template) .article__bottom a:not(.blog-atc-button),\n  :is(.article-template) .article__bottom a:not(.blog-atc-button) span { \n    font-style: italic; \n    opacity: .9;\n    color: var(--blog-link-col)!important;\n    transition: 0.3s ease-in-out; }\n    \n  :is(.article-template) .article__bottom a:not(.blog-atc-button, .shop-item-link):hover,\n  :is(.article-template) .article__bottom a:not(.blog-atc-button, .shop-item-link):hover span{ \n    opacity: 1; \n    color: #18444A!important }\n    \n  :is(.article-template) h1 { font-size: var(--h1-fs)!important; }\n  :is(.article-template) h2 { font-size: var(--h2-fs)!important; }\n  \n  :is(.article-template) h1, \n  :is(.article-template) h2 { \n    font-weight: var(--head-fw)!important;\n    padding-top: var(--head-tp)!important;\n    padding-bottom: var(--head-bp)!important;\n    line-height: var(--head-lh)!important; } \n    \n  :is(.article-template) .article__bottom img { padding: 15px 0!important; }\n  :is(.article-template) .article__excerpt div img { padding: 15px 0!important; }\n\n  :is(.article-template) .img-text-hor img { padding: 0!important }\n \n  :is(.article-template) .article__title { text-align: center; } \n    \n  :is(.article-template) p, \n  :is(.article-template) p span,\n  :is(.article-template) ul li, \n  :is(.article-template) ol li { \n    font-size: var(--main-fs)!important;\n    line-height: var(--main-lh)!important; }\n   \n  :is(.article-template) .article__bottom ul li,\n  :is(.article-template) .article__bottom ol li { padding-bottom: var(--li-pb)!important; }\n    \n  :is(.article-template) .sidebar__content li { font-size: 1rem!important; }\n    \n  :is(.article-template) .custom-blog-post-info { \n    justify-content: center;\n    gap: 30px; }\n    \n  :is(.article-template) .custom-blog-post-info .article__date--list,\n  :is(.article-template)  .custom-share  { \n    font-size: var(--date-fs);\n    text-transform: uppercase;\n    position: relative; }\n    \n  :is(.article-template) .custom-share span { \n    position: relative;\n    top: 2px; }\n  \n  :is(.article-template) .custom-share:before {\n    display: block;\n    position: absolute;\n    content: \"\";\n    height: 15px;\n    width: 1px;\n    left: -17px;\n    top:10px;\n    background-color: #000; }\n    \n  :is(.article-template) .article__image-wrapper,\n  :is(.article-template) .article__bottom,\n  :is(.article-template) .article__title { \n    max-width: 650px;\n    margin: 0 auto; }\n\n  :is(.article-template) .two-img-hor { \n    display: flex;\n    gap: 20px; }\n    \n  :is(.article-template) .two-img-hor > section { flex: 1 }\n  :is(.article-template) .two-img-hor > section img { width: 100% }\n    \n  :is(.article-template) .img-text-hor { \n    display: flex;\n    gap: 20px; }\n    \n  :is(.article-template) .img-text-hor,\n  :is(.article-template) .img-text-hor > section { \n    flex: 1;\n    flex-direction: var(--flex-direction-mix); }\n    \n  :is(.article-template) .img-text-hor > section img { \n    width: 100%; \n    object-fit: contain;\n    padding: 0; }\n    \n  :is(.article-template) .img-title-price-btn { \n    display: flex;\n    flex-direction: var(--flex-direction-mix);\n    text-align: center;\n    background-color: var(--pd-atc-block-bckgr); }\n    \n  :is(.article-template) .img-title-price-btn > section { \n    flex: 1;\n    padding: 22px 30px;\n    display: flex;\n    flex-direction: column;\n    gap: 20px; }\n         \n  :is(.article-template) .img-title-price-btn > section:nth-of-type(2) { \n    padding: var(--img-title-price-btn-pd);\n    display: flex;\n    flex-direction: column;\n    justify-content: center;\n    gap: 0; }\n    \n  :is(.article-template) .img-title-price-btn h3 { \n    margin-top: 0;\n    font-size: 18px;\n    font-weight: 600; }\n    \n    :is(.article-template) .img-title-price-btn p { margin-top: 15px; }\n    \n  :is(.article-template) .img-title-price-btn .blog-atc-button { margin-top: 15px } \n    \n  :is(.article-template) .img-title-price-btn > section img { \n    object-fit: contain;\n    width: 100%; } \n    \n  :is(.article-template) .img-title-price-btn .blog-atc-button { \n    display: block;\n    color: var(--blog-atc-btn-col);\n    text-decoration: none;\n    /*background-color: var(--blog-atc-btn-bckgr);*/\n    background-color: var(--bkg_btn_s1);\n    padding: 6px 40px;\n    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);\n    transition: 0.3s ease-in-out; }\n    \n  :is(.article-template) .img-title-price-btn .blog-atc-button:hover { box-shadow: none; }\n    \n  :is(.article-template) .table-responsive>.table>tbody>tr>td { \n    white-space: normal;\n  }\n    \n  :is(.article-template) .shop-four-items {\n    text-align: center;\n    padding: 22px 30px;\n    background-color: var(--pd-atc-block-bckgr); }\n    \n  :is(.article-template) .shop-four-items h2 { margin-top: 0; }\n  :is(.article-template) .shop-four-items h3 { margin-bottom: 0; }\n\n  :is(.article-template) .shop-four-items a { text-decoration: none; }\n  :is(.article-template) .shop-four-items a:hover { text-decoration: underline; }\n    \n  :is(.article-template) .shop-four-items article {\n    display: flex;\n    flex-wrap: var(--flex-wrap-mix);\n    gap: 20px;\n  }\n    \n  :is(.article-template) .shop-four-items .shop-item-title { \n    margin-top: 12px;\n    font-size: var(--main-fs);\n    font-weight: var(--main-fw); }\n    \n  :is(.article-template) .shop-four-items section {\n    flex: var(--flex-full-half);\n    max-width: calc(50% - 10px);\n  }\n    \n  :is(.article-template) .did-you-know {\n    border-width: 10px;\n    border-style: solid;  \n    padding: 0 20px 15px 20px;\n  }\n    \n  :is(.article-template) .did-you-know article div {\n    display: flex; \n  }\n    \n  :is(.article-template) .did-you-know article div:not(:last-of-type){\n    margin-bottom: 20px;  \n  }\n    \n  :is(.article-template) .did-you-know article img {\n    width: 100%;\n    max-width: 50px;\n    object-fit: contain;\n    margin-right: 20px;\n    object-position: top;\n    margin-top: -5px;\n  }\n</style>",
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 0,
+        "padding_right_tablet": 0,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": ""
+      }
+    },
+    "170236798902671eb1": {
+      "type": "apps",
+      "blocks": {
+        "4c09bc37-fda1-4bcf-a006-917320b36c3b": {
+          "type": "shopify://apps/quiz-kit-product-quiz-maker/blocks/quiz/0b04f315-849a-4507-8339-7be41cc01813",
+          "settings": {
+            "key": "{{ article.title }}"
+          }
+        },
+        "1ef9a70b-c5c9-432a-8f6e-52ae8e1d1506": {
+          "type": "shopify://apps/quiz-kit-product-quiz-maker/blocks/button/0b04f315-849a-4507-8339-7be41cc01813",
+          "settings": {
+            "key": "{{ article.title }}",
+            "button_label": "Start Quiz",
+            "button_style": "solid",
+            "button_alignment": "center",
+            "button_width": "auto",
+            "color_button": "#000000",
+            "color_label_button": "#ffffff",
+            "button_font_size": 16,
+            "button_border_radius": 0,
+            "button_border_width": 1
+          }
+        }
+      },
+      "block_order": [
+        "4c09bc37-fda1-4bcf-a006-917320b36c3b",
+        "1ef9a70b-c5c9-432a-8f6e-52ae8e1d1506"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "2ef951f9-86e1-4bfc-a35d-2ab8479c535d",
+    "170236798902671eb1"
+  ]
+}

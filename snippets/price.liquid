@@ -1,0 +1,520 @@
+{% comment %}
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+
+  Info:
+    Renders a list of product's price (regular, sale)
+
+  Accepts:
+  - product: {Object} Product Liquid object (optional)
+  - use_variant: {Boolean} Renders selected or first variant price instead of overall product pricing (optional)
+  - price_class: {String} Adds a price class to the price element (optional)
+  - render_style: {Boolean} Renders the style tag (optional)
+  - snippet_settings : {object} parent block/section settings
+
+  Usage:
+  * {% render 'price', product: product, snippet_settings: block.settings %}
+{% endcomment %}
+
+{% if render_style %}
+  {% style %}
+    #shopify-section-{{section.id}} .price_{
+      --font-size: {{snippet_settings.font_size_price_mobile}}px;
+      --line-height: {{snippet_settings.line_height_price_mobile}}%;
+      --price-color: {{snippet_settings.color_price_mobile}};
+      --sale-color: {{snippet_settings.color_sale_price_mobile}};
+      --margin-bottom: {{snippet_settings.margin_bottom_price_mobile | default: 0}}px;
+      --justify-content: {{snippet_settings.position_price}};
+  
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: var(--price-color);
+      margin-bottom: var(--margin-bottom);
+      justify-content:  var(--justify-content);
+      font-weight:600;    
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    #shopify-section-{{section.id}} .price_ .price-item{
+      --margin-right: {{snippet_settings.gap_price_mobile | default: 0}}px;
+  
+      margin-right: var(--margin-right);
+    }
+    #shopify-section-{{section.id}} .price_.price__sale .price-item--regular{
+      color: var(--sale-color);
+      text-decoration: line-through;
+      font-weight:600;
+    }
+    #shopify-section-{{section.id}} .price_ .price__percent{
+      --background: {{snippet_settings.background_color_tooltip_mobile}};
+      --color: {{snippet_settings.color_tooltip_mobile}};
+      --border-color: {{snippet_settings.border_color_tooltip_mobile}};
+      --font-size: {{snippet_settings.font_size_tooltip_mobile}}px;
+      --line-height: {{snippet_settings.line_height_tooltip_mobile}}%;
+  
+      margin-left: 7px;
+      position: relative;
+      padding: 2px 5px;
+      background: var(--background);
+      color: var(--color);
+      border: 1px solid var(--border-color);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+    }
+    #shopify-section-{{section.id}} .price_ .price__percent:before{
+      content: "";
+      position: absolute;
+      top: calc(50% - 3px);
+      height: 6px;
+      width: 6px;
+      border: 1px solid transparent;
+      transform: rotate(-45deg);
+      z-index: 1;
+      left: -4px;
+      border-top: 1px solid var(--border-color);
+      border-left: 1px solid var(--border-color);
+      background: var(--background);
+    }
+    @media(min-width:{{breakpoint_tablet}}px){
+      #shopify-section-{{section.id}} .price_{
+        --font-size: {{snippet_settings.font_size_price_tablet}}px;
+        --line-height: {{snippet_settings.line_height_price_tablet}}%;
+        --price-color: {{snippet_settings.color_price_tablet}};
+        --sale-color: {{snippet_settings.color_sale_price_tablet}};
+        --margin-bottom: {{snippet_settings.margin_bottom_price_tablet | default: 0}}px;
+      }
+      #shopify-section-{{section.id}} .price_ .price-item{
+        --margin-right: {{snippet_settings.gap_price_tablet | default: 0}}px;
+      }
+      #shopify-section-{{section.id}} .price_ .price__percent{
+        --background: {{snippet_settings.background_color_tooltip_tablet}};
+        --color: {{snippet_settings.color_tooltip_tablet}};
+        --border-color: {{snippet_settings.border_color_tooltip_tablet}};
+        --font-size: {{snippet_settings.font_size_tooltip_tablet}}px;
+        --line-height: {{snippet_settings.line_height_tooltip_tablet}}%;
+      }
+    }
+    @media(min-width:{{breakpoint_desktop}}px){
+      #shopify-section-{{section.id}} .price_ .price-item{
+        --margin-right: {{snippet_settings.gap_price_desktop | default: 0}}px;
+      }
+      #shopify-section-{{section.id}} .price_{
+        --font-size: {{snippet_settings.font_size_price_desktop}}px;
+        --line-height: {{snippet_settings.line_height_price_desktop}}%;
+        --price-color: {{snippet_settings.color_price_desktop}};
+        --sale-color: {{snippet_settings.color_sale_price_desktop}};
+        --margin-bottom: {{snippet_settings.margin_bottom_price_desktop | default: 0}}px;
+      }
+      #shopify-section-{{section.id}} .price_ .price__percent{
+        --background: {{snippet_settings.background_color_tooltip_desktop}};
+        --color: {{snippet_settings.color_tooltip_desktop}};
+        --border-color: {{snippet_settings.border_color_tooltip_desktop}};
+        --font-size: {{snippet_settings.font_size_tooltip_desktop}}px;
+        --line-height: {{snippet_settings.line_height_tooltip_desktop}}%;
+      }
+    }
+  
+  {% endstyle %}
+{% endif %}
+
+{%- liquid
+  assign target_product = product
+  if use_variant
+    assign target_product = product.selected_or_first_available_variant
+  endif
+
+  assign compare_at_price = target_product.compare_at_price
+  assign price = target_product.price | default: 1999
+  assign available = target_product.available | default: false
+  assign money_price = price | money
+  assign compare_at_price_money = compare_at_price | money
+  if snippet_settings.currency_code_enabled
+    assign money_price = price | money_with_currency
+    assign compare_at_price_money = compare_at_price | money_with_currency
+  endif
+
+  if target_product == product and product.price_varies
+    assign money_price = snippet_settings.from_price_text | replace: '[price]', money_price
+  endif
+-%}
+
+<div class="price_{%- if compare_at_price > price %} price__sale {% endif %}{%- if price_class %} {{ price_class }}{% endif -%}">
+  {% if compare_at_price > price %}
+    {% #  Rendered when there are no variants on sale %}
+    <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.sale_price' | t }}</span>
+    <span class="price-item price-item--sale">{{ money_price }}</span>
+    {%- unless product.price_varies == false and product.compare_at_price_varies %}
+      <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+      <span class="price-item price-item--regular">{{ compare_at_price_money }}</span>
+    {% endunless %}
+    {% if snippet_settings.show_discount_percent_tooltip %}
+      <span class="price__percent">-{{ compare_at_price | minus: price | times: 100.00 | divided_by: compare_at_price | floor }}%</span>
+    {% endif %}
+  {% else %}
+    {% #  Rendered when a variant is a sale %}
+    <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+    <span class="price-item price-item--regular">
+      {{ money_price }}
+    </span>
+  {% endif %}
+</div>
+
+{% comment %}
+  {
+    "type": "header",
+    "content": "Price Settings"
+  },
+  {
+    "type": "text",
+    "id": "from_price_text",
+    "label": "From price text",
+    "default": "From [price]",
+    "info": "use [price] to render product price"
+  },
+  {
+    "type": "checkbox",
+    "id": "currency_code_enabled",
+    "label": "Enable currency code",
+    "default": false
+  },
+  {
+    "type": "paragraph",
+    "content": "Gap between sale price and regular price and discount tooltip"
+  },
+  {
+    "type": "range",
+    "id": "gap_price_mobile",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Gap mobile",
+    "default": 5
+  },
+  {
+    "type": "range",
+    "id": "gap_price_tablet",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Gap tablet",
+    "default": 5
+  },
+  {
+    "type": "range",
+    "id": "gap_price_desktop",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Gap desktop",
+    "default": 5
+  },
+  {
+    "type": "select",
+    "id": "position_price",
+    "label": "Price Position",
+    "options": [
+      {
+        "value": "flex-start",
+        "label": "left"
+      },
+      {
+        "value": "center",
+        "label": "center"
+      },
+      {
+        "value": "flex-end",
+        "label": "right"
+      }
+    ],
+    "default": "flex-start"
+  },
+  {
+    "type": "paragraph",
+    "content": "Font size & Line height Mobile"
+  },
+  {
+    "type": "range",
+    "id": "font_size_price_mobile",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Font size",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "line_height_price_mobile",
+    "min": 90,
+    "max": 190,
+    "step": 1,
+    "unit": "%",
+    "label": "Line height",
+    "default": 150
+  },
+  {
+    "type": "paragraph",
+    "content": "Font size & Line height Tablet"
+  },
+  {
+    "type": "range",
+    "id": "font_size_price_tablet",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Font size",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "line_height_price_tablet",
+    "min": 90,
+    "max": 190,
+    "step": 1,
+    "unit": "%",
+    "label": "Line height",
+    "default": 150
+  },
+  {
+    "type": "paragraph",
+    "content": "Font size & Line height Desktop"
+  },
+  {
+    "type": "range",
+    "id": "font_size_price_desktop",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Font size",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "line_height_price_desktop",
+    "min": 90,
+    "max": 190,
+    "step": 1,
+    "unit": "%",
+    "label": "Line height",
+    "default": 150
+  },
+  {
+    "type": "paragraph",
+    "content": "Price Color"
+  },
+  {
+    "type": "color",
+    "id": "color_price_mobile",
+    "label": "Color Mobile"
+  },
+  {
+    "type": "color",
+    "id": "color_price_tablet",
+    "label": "Color Tablet"
+  },
+  {
+    "type": "color",
+    "id": "color_price_desktop",
+    "label": "Color Desktop"
+  },
+  {
+    "type": "paragraph",
+    "content": "Sale Price Color"
+  },
+  {
+    "type": "color",
+    "id": "color_sale_price_mobile",
+    "label": "Color Mobile"
+  },
+  {
+    "type": "color",
+    "id": "color_sale_price_tablet",
+    "label": "Color Tablet"
+  },
+  {
+    "type": "color",
+    "id": "color_sale_price_desktop",
+    "label": "Color Desktop"
+  },
+  {
+    "type": "paragraph",
+    "content": "Spacing"
+  },
+  {
+    "type": "range",
+    "id": "margin_bottom_price_mobile",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Margin Bottom Mobile",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "margin_bottom_price_tablet",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Margin Bottom Tablet",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "margin_bottom_price_desktop",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Margin Bottom Desktop",
+    "default": 0
+  },
+  {
+    "type": "paragraph",
+    "content": "% Discount ToolTip Settings"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_discount_percent_tooltip",
+    "label": "Enable Discount Tooltip",
+    "default": true
+  },
+  {
+    "type": "paragraph",
+    "content": "Font size & Line height Mobile"
+  },
+  {
+    "type": "range",
+    "id": "font_size_tooltip_mobile",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Font size",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "line_height_tooltip_mobile",
+    "min": 90,
+    "max": 190,
+    "step": 1,
+    "unit": "%",
+    "label": "Line height",
+    "default": 150
+  },
+  {
+    "type": "paragraph",
+    "content": "Font size & Line height Tablet"
+  },
+  {
+    "type": "range",
+    "id": "font_size_tooltip_tablet",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Font size",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "line_height_tooltip_tablet",
+    "min": 90,
+    "max": 190,
+    "step": 1,
+    "unit": "%",
+    "label": "Line height",
+    "default": 150
+  },
+  {
+    "type": "paragraph",
+    "content": "Font size & Line height Desktop"
+  },
+  {
+    "type": "range",
+    "id": "font_size_tooltip_desktop",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Font size",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "line_height_tooltip_desktop",
+    "min": 90,
+    "max": 190,
+    "step": 1,
+    "unit": "%",
+    "label": "Line height",
+    "default": 150
+  },
+  {
+    "type": "paragraph",
+    "content": "Tooltip text Color"
+  },
+  {
+    "type": "color",
+    "id": "color_tooltip_mobile",
+    "label": "Color Mobile"
+  },
+  {
+    "type": "color",
+    "id": "color_tooltip_tablet",
+    "label": "Color Tablet"
+  },
+  {
+    "type": "color",
+    "id": "color_tooltip_desktop",
+    "label": "Color Desktop"
+  },
+  {
+    "type": "paragraph",
+    "content": "Tooltip Background Color"
+  },
+  {
+    "type": "color",
+    "id": "background_color_tooltip_mobile",
+    "label": "Background Color Mobile"
+  },
+  {
+    "type": "color",
+    "id": "background_color_tooltip_tablet",
+    "label": "Background Color Tablet"
+  },
+  {
+    "type": "color",
+    "id": "background_color_tooltip_desktop",
+    "label": "Background Color Desktop"
+  },
+  {
+    "type": "paragraph",
+    "content": "Tooltip border Color"
+  },
+  {
+    "type": "color",
+    "id": "border_color_tooltip_mobile",
+    "label": "Color Mobile"
+  },
+  {
+    "type": "color",
+    "id": "border_color_tooltip_tablet",
+    "label": "Color Tablet"
+  },
+  {
+    "type": "color",
+    "id": "border_color_tooltip_desktop",
+    "label": "Color Desktop"
+  }
+{% endcomment %}

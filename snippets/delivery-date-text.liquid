@@ -1,0 +1,20 @@
+{% liquid
+
+    assign date_rules= "jan|mar|may|jul|aug|oct|dec@31-apr|jun|sep|nov@30-feb@28" | split: '-'
+    assign least= 'now' | date: '%d' | plus: shipping_time_metaobject.least
+    assign most= 'now' | date: '%d' | plus: shipping_time_metaobject.most
+    assign current_month= 'now' | date: '%b' | downcase
+
+    for date_rule in date_rules
+        if date_rule contains current_month
+            assign days = date_rule | split: '@' | last | plus: 0
+            if most > days
+                echo block.settings.shipping_range_format_text | replace: '[least]', shipping_time_metaobject.least | replace: '[most]', shipping_time_metaobject.most | replace: '[month]', ''
+            else
+                assign month= 'now' | date: '%B'
+                echo block.settings.shipping_appended_format_text | replace: '[least]', least | replace: '[most]', most | replace: '[month]', month
+                endif
+            break
+        endif
+    endfor
+%}

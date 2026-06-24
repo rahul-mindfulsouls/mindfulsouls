@@ -1,0 +1,317 @@
+{% comment %}
+  ******************************************
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+      Info:
+        Customises the tracktor app page.
+  ******************************************
+{% endcomment %}
+
+{% assign allowed_path = section.settings.path | default: '/app/tracktor/track' %}
+{% if request.path == allowed_path %}
+  {% style %}
+    {% # Correction %}
+    #tracktorOrderForm .field::before,
+    #tracktorOrderForm .field::after,
+    button#tracktorTrack::before{
+      content: unset !important;
+    }
+    button#tracktorTrack span,
+    #tracktorOrderForm h1 span{
+      display: none !important;
+    }
+
+    {% # Casting setting for this page %}
+    {{ section.settings.font | font_face }}
+    #tracktor{
+      --title: '{{ section.settings.heading | default: "Track Your Order" }}';
+      --track: '{{ section.settings.track | default: 'Track' }}';
+      --font-family: {{ section.settings.font.family | default: section.settings.font.fallback_families }};
+      --font-style: {{ section.settings.font.style | default: 'inherit' }};
+      --font-weight: {{ section.settings.font.weight }};
+      --font-size: {{ section.settings.font_size }}px;
+      --line-height: {{ section.settings.line_height }}%;
+      --secondary-font-size: {{ section.settings.secondary_font_size }}px;
+      --color: {{ section.settings.color }};
+      --margin: {{ section.settings.margin_top }}px auto {{ section.settings.margin_bottom }}px;
+      --button-color: {{ section.settings.button_color }};
+      --button-background: {{ section.settings.button_background_color }};
+      --button-hover-background: {{ section.settings.button_hover_background_color }};
+      --field-width: {{ section.settings.field_width }}%;
+      --field-width-bp: {{ section.settings.field_width_bp }}px;
+      --button-padding: {{ section.settings.button_padding }}px;
+    }
+    @media all and (min-width: 991px){
+      #tracktor{
+        --font-size: {{ section.settings.font_size_bp }}px;
+        --line-height: {{ section.settings.line_height_bp }}%;
+        --secondary-font-size: {{ section.settings.secondary_font_size_bp }}px;
+        --margin: {{ section.settings.margin_top_bp }}px auto {{ section.settings.margin_bottom_bp }}px;
+      }
+    }
+
+    {% # Changes %}
+    #tracktor,
+    #tracktorOrderForm{
+      padding-top: unset !important;
+    }
+    #tracktorOrderForm{
+      margin: var(--margin);
+    }
+    #tracktorOrderForm h1{
+      margin: 0 auto !important;
+    }
+    #tracktorOrderForm h1::after{
+      content: var(--title);
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: var(--color);
+
+      width: 100%;
+      height: 100%;
+      left: 0;
+      top: 0;
+    }
+    button#tracktorTrack{
+      border: unset !important;
+      background: unset !important;
+      color: var(--button-color) !important;
+      background: var(--button-background) !important;
+      text-align: center !important;
+      padding: var(--button-padding) 0 !important;
+      height: auto !important;
+    }
+    button#tracktorTrack:hover{
+      background: var(--button-hover-background) !important;
+    }
+    button#tracktorTrack::after{
+      box-shadow: unset;
+      content: var(--track);
+      position: relative;
+      font-weight: 800;
+      text-align: center;
+    }
+    button#tracktorTrack,
+    #tracktorOrderForm .field input{
+      width: var(--field-width) !important;
+      max-width: var(--field-width-bp) !important;
+      border-radius: 10px !important;
+    }
+    button#tracktorTrack,
+    #tracktorOrderForm .field label{
+      font-size: var(--secondary-font-size) !important;
+    }
+  {% endstyle %}
+{% endif %}
+
+{% schema %}
+{
+  "name": "Tracktor",
+  "tag": "section",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["custom.apps"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Title",
+      "placeholder": "Track Your Order"
+    },
+    {
+      "type": "text",
+      "id": "track",
+      "label": "Button Text",
+      "placeholder": "Track"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "font",
+      "label": "Font",
+      "default": "sans-serif"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size (Mobile)",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "font_size_bp",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size (Desktop)",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "line_height",
+      "min": 50,
+      "max": 150,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height (Mobile)",
+      "default": 136
+    },
+    {
+      "type": "range",
+      "id": "line_height_bp",
+      "min": 50,
+      "max": 150,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height (Desktop)",
+      "default": 136
+    },
+    {
+      "type": "range",
+      "id": "secondary_font_size",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Secondary Font size (Mobile)",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "secondary_font_size_bp",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Secondary Font size (Desktop)",
+      "default": 22
+    },
+    {
+      "type": "header",
+      "content": "Design"
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "Title Color"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button Color"
+    },
+    {
+      "type": "color_background",
+      "id": "button_background_color",
+      "label": "Button Background Color"
+    },
+    {
+      "type": "color_background",
+      "id": "button_hover_background_color",
+      "label": "Button Hover Background Color"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "field_width",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": " %",
+      "label": "Fields width (Mobile)",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "field_width_bp",
+      "min": 0,
+      "max": 500,
+      "step": 5,
+      "unit": "px",
+      "label": "Fields width (Desktop)",
+      "default": 300,
+      "info": "Will serve as a max width for mobile until reaching Desktop breakpoint as well."
+    },
+    {
+      "type": "range",
+      "id": "button_padding",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Button padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing top (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bp",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing top (Desktop)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing bottom (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_bp",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing bottom (Desktop)",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Additional"
+    },
+    {
+      "type": "text",
+      "id": "path",
+      "label": "Path",
+      "default": "/app/tracktor/track",
+      "placeholder": "/app/tracktor/track"
+    }
+  ],
+  "presets": [{"name": "VGL Tracktor"}]
+}
+{% endschema %}

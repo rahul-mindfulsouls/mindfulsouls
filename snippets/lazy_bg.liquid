@@ -1,0 +1,64 @@
+{% doc %}
+  Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+  @description This script is designed to implement lazy loading for background images on a webpage.
+  @description It specifically targets images that are either assigned the class '.vgl-lazy-bg' or are contained within sections identified by the selector 'section[id*='shopify-section-template']
+  @description To qualify for lazy loading, the targeted images must also have the '--vgl-lazy-load' variable set in their CSS.
+  @example 
+  {% render 'lazy-bg' %}
+{% enddoc %}
+ 
+<script >
+  (function(){
+    document.addEventListener("DOMContentLoaded", function() {
+      lazyLoadBG()
+    })
+    {% if request.design_mode  %}
+      document.addEventListener("shopify:section:load", function(event){
+        lazyLoadBG()
+      })
+    {% endif %}
+    document.addEventListener("posthog_initiated", function(){
+      lazyLoadBG()
+    })
+    
+    function hasBackgroundImage (el){
+      var computedStyle = window.getComputedStyle(el);
+      var computedStyleAfter = window.getComputedStyle(el,"::after");
+      var computedStyleBefore = window.getComputedStyle(el,"::before");
+      if(computedStyle.getPropertyValue('--vgl-lazy-bg')){
+        return true
+      }
+      if(computedStyleBefore.getPropertyValue('--vgl-lazy-bg')){
+        return true
+      }
+      
+      if(computedStyleAfter.getPropertyValue('--vgl-lazy-bg')){
+        return true
+      }
+        return false 
+    }
+    function lazyLoadBG(){
+      var lazyBackgrounds = [].slice.call(document.querySelectorAll(".vgl-lazy-bg"))
+      .concat([].slice.call(document.querySelectorAll("section[id*='shopify-section-template']"))).filter(function(el){ return hasBackgroundImage(el)})
+      .concat([].slice.call(document.querySelectorAll(".vgl_image_custom:not([style*='--background'])"))).filter(function(el){ return hasBackgroundImage(el)});
+      if ("IntersectionObserver" in window){
+        let lazyBackgroundObserver = new IntersectionObserver(function(entries, observer) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.style=`--background:var(--vgl-lazy-bg)`
+              lazyBackgroundObserver.unobserve(entry.target);
+            }
+          });
+        },{ rootMargin: "100px" });
+        lazyBackgrounds.forEach(function(lazyBackground) {
+          lazyBackgroundObserver.observe(lazyBackground);
+        });
+      }else{
+        lazyBackgrounds.forEach(function(lazyBackground) {
+          lazyBackground.style=`--background:var(--vgl-lazy-bg)`
+        });
+      } 
+    }
+  })()
+  
+  </script>

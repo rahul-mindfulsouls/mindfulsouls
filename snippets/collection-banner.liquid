@@ -1,0 +1,184 @@
+{% comment %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+      Info:
+        Renders collection banner snippet
+    Accepts:
+    - block: {object} the block object.
+    - section: {object} section object.
+    - block_index : the forloop index where found the current collection-banner block
+    - breakpoint_desktop: breakpoint_desktop,
+    - breakpoint_tablet: breakpoint_tablet
+    Usage:
+    {% render 'collection-banner', 
+      block: block,
+      section: section,
+      block_index: forloop.index,
+      breakpoint_desktop: breakpoint_desktop,
+      breakpoint_tablet: breakpoint_tablet
+    %}
+  ******************************************
+{% endcomment %}
+
+{% style %}
+  #shopify-block-{{ block.id }} {
+    {%- capture rgb -%}{{ block.settings.background_color_mobile | color_to_rgb }}{%- endcapture -%}
+    --background-color: {{rgb}};
+    {%- assign tail = 0.84 | prepend: ', ' | append: ')' -%}
+    --background-color_alpha_84: {{ rgb | replace: 'rgb', 'rgba' | replace: ')', tail }};
+    {%- assign tail = 0.4 | prepend: ', ' | append: ')' -%}
+    --background-color_alpha_40: {{ rgb | replace: 'rgb', 'rgba' | replace: ')', tail }};
+    --margin-top: {{block.settings.margin_top_mobile}}px;
+    --margin-bottom: {{block.settings.margin_bottom_mobile}}px;
+    --padding-top: {{block.settings.padding_top_mobile}}px;
+    --padding-bottom: {{block.settings.padding_bottom_mobile}}px;
+    --padding-right: {{block.settings.padding_right_mobile}}px;
+    --padding-left: {{block.settings.padding_left_mobile}}px;
+
+    width: 100%;
+    position:relative;
+    overflow:hidden;
+    margin-top: var(--margin-top);
+    margin-bottom: var(--margin-bottom) ;
+  }
+  #shopify-block-{{ block.id }} img {
+    max-width: 100%;
+    min-width: 0;
+  }
+  #shopify-block-{{ block.id }} .banner_blocks {
+    --background:  linear-gradient(180deg, var(--background-color_alpha_84) 0%, transparent 38%, transparent 51%, rgba(255,255,255,0.8813900560224089) 100%);
+    --width: 100%;
+
+    position: absolute;
+    top:0;
+    right: 0;
+    left: 0;
+    margin: 0 auto;
+    height:100%;
+    width: var(--width);
+    display: grid;
+    justify-content: center;
+    align-items:center;
+    background: var(--background);
+    padding-top: var(--padding-top);
+    padding-bottom: var(--padding-bottom);
+    padding-right: var(--padding-right);
+    padding-left: var(--padding-left);
+  }
+  .image_mobile,.image_tablet_left,.image_tablet_right,.image_desktop_right,.image_desktop_left {
+    display: none;
+  }
+  .image_mobile {
+    display:block;
+  }
+  .image_tablet_left,.image_desktop_left {
+    margin-right: auto;
+  }
+  .image_tablet_right,.image_desktop_right {
+    margin-left: auto;
+  }
+
+  /* this is max-width be careful */
+  @media all and (max-width:{{breakpoint_tablet}}px) {
+    .image_mobile,.image_tablet_left,.image_tablet_right,.image_desktop_right,.image_desktop_left{
+      width: 100%;
+      height: auto;
+    }
+    #shopify-block-{{ block.id }} .banner_blocks {
+      grid-template-rows: 1fr max-content max-content;
+      align-items: flex-start;
+    }
+  }
+  @media all and (min-width:{{breakpoint_tablet}}px) {
+    
+    #shopify-block-{{ block.id }} {
+      {%- capture rgb -%}{{ block.settings.background_color_tablet | color_to_rgb }}{%- endcapture -%}
+      --background-color: {{rgb}};
+      {%- assign tail = 0.84 | prepend: ', ' | append: ')' -%}
+      --background-color_alpha_84: {{ rgb | replace: 'rgb', 'rgba' | replace: ')', tail }};
+      {%- assign tail = 0.4 | prepend: ', ' | append: ')' -%}
+      --background-color_alpha_40: {{ rgb | replace: 'rgb', 'rgba' | replace: ')', tail }};
+      --margin-top: {{block.settings.margin_top_tablet}}px;
+      --margin-bottom: {{block.settings.margin_bottom_tablet}}px;
+      --padding-top: {{block.settings.padding_top_tablet}}px;
+      --padding-bottom: {{block.settings.padding_bottom_tablet}}px;
+      --padding-right: {{block.settings.padding_right_tablet}}px;
+      --padding-left: {{block.settings.padding_left_tablet}}px;
+
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    #shopify-block-{{ block.id }} .banner_blocks {
+      --background:  linear-gradient(90deg, transparent 0%, var(--background-color_alpha_84) 11.24%, var(--background-color) 18.6%, var(--background-color) 51.28%, var(--background-color) 87.34%, var(--background-color_alpha_40) 96.76%, transparent 100%);
+      --width: max(calc(100% - 400px), 650px);
+    }
+    .image_mobile {
+      display: none;
+    }
+    .image_tablet_left,.image_tablet_right {
+      display: block;
+    }
+  }
+  @media all and (min-width:{{breakpoint_desktop}}px) {
+    #shopify-block-{{ block.id }}{
+      {%- capture rgb -%}{{ block.settings.background_color_desktop | color_to_rgb }}{%- endcapture -%}
+      --background-color: {{rgb}};
+      {%- assign tail = 0.84 | prepend: ', ' | append: ')' -%}
+      --background-color_alpha_84: {{ rgb | replace: 'rgb', 'rgba' | replace: ')', tail }};
+      {%- assign tail = 0.4 | prepend: ', ' | append: ')' -%}
+      --background-color_alpha_40: {{ rgb | replace: 'rgb', 'rgba' | replace: ')', tail }};
+      --margin-top: {{block.settings.margin_top_desktop}}px;
+      --margin-bottom: {{block.settings.margin_bottom_desktop}}px;
+      --padding-top: {{block.settings.padding_top_desktop}}px;
+      --padding-bottom: {{block.settings.padding_bottom_desktop}}px;
+      --padding-right: {{block.settings.padding_right_desktop}}px;
+      --padding-left: {{block.settings.padding_left_desktop}}px;
+    }
+    .image_tablet_left,.image_tablet_right {
+      display: none;
+    }
+    .image_desktop_right,.image_desktop_left {
+      display: block;
+    }
+  }
+{% endstyle %}
+<div id="shopify-block-{{ block.id }}">
+  {% if block.settings.background_image_mobile  %}
+  {{ block.settings.background_image_mobile | image_url: width: block.settings.background_image_mobile.width | image_tag: widths: "450,700,1200", loading:"lazy", class:"image_mobile" }}
+  {% endif %}
+  {% if block.settings.background_image_left_tablet  %}
+    {{ block.settings.background_image_left_tablet | image_url: width: block.settings.background_image_left_tablet.width | image_tag: widths: "450,700,1200", loading:"lazy", class:"image_tablet_left" }}
+  {% endif %}
+  {% if block.settings.background_image_right_tablet  %}
+    {{ block.settings.background_image_right_tablet | image_url: width: block.settings.background_image_right_tablet.width | image_tag: widths: "450,700,1200", loading:"lazy", class:"image_tablet_right" }}
+  {% endif %}
+  {% if block.settings.background_image_left_desktop  %}
+    {{ block.settings.background_image_left_desktop | image_url: width: block.settings.background_image_left_desktop.width | image_tag: widths: "450,700,1200", loading:"lazy", class:"image_desktop_left" }}
+  {% endif %}
+  {% if block.settings.background_image_right_desktop  %}
+    {{ block.settings.background_image_right_desktop | image_url: width: block.settings.background_image_right_desktop.width | image_tag: widths: "450,700,1200", loading:"lazy", class:"image_desktop_right" }}
+  {% endif %}
+
+  <div class="banner_blocks">
+    {% for block in section.blocks %}
+      {% if forloop.index > block_index %}
+        {% case block.type %}
+          {% when "collection-banner" %}
+            {% break %}
+          {% when "text" %}
+            {% render "text-custom", 
+              block: block, 
+              breakpoint_desktop: breakpoint_desktop,
+              breakpoint_tablet: breakpoint_tablet 
+            %}
+          {% when "button" %}
+            {% render "button-custom", 
+              block: block, 
+              breakpoint_desktop: breakpoint_desktop,
+              breakpoint_tablet: breakpoint_tablet 
+            %}
+        {% endcase %}
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>

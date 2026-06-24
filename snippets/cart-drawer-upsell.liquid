@@ -1,0 +1,212 @@
+{% liquid
+  assign title = block.settings.heading | default: 'You may also like'
+  assign button_text = block.settings.button_text | default: 'Add'
+  assign products_in_cart_handles = cart.items | map: 'product' | map: 'handle'
+  assign selected_products = ''
+  assign collection_products = ''
+
+  if empty_cart
+    if block.settings.hide_out_of_stock
+      assign selected_products = block.settings.empty_cart_products | where: 'available' | map: 'handle' | join: ','
+      assign collection_products = block.settings.empty_cart_collection.products | where: 'available' | map: 'handle' | join: ','
+    else
+      assign selected_products = block.settings.empty_cart_products | map: 'handle' | join: ','
+      assign collection_products = block.settings.empty_cart_collection.products | map: 'handle' | join: ','
+    endif
+  elsif subscriptions_in_cart.size > 0
+    if block.settings.hide_out_of_stock
+      assign selected_products = block.settings.products_1 | where: 'available' | map: 'handle' | join: ','
+      assign collection_products = block.settings.collection_1.products | where: 'available' | map: 'handle' | join: ','
+    else
+      assign selected_products = block.settings.products_1 | map: 'handle' | join: ','
+      assign collection_products = block.settings.collection_1.products | map: 'handle' | join: ','
+    endif
+  else
+    if block.settings.hide_out_of_stock
+      assign selected_products = block.settings.products_2 | where: 'available' | map: 'handle' | join: ','
+      assign collection_products = block.settings.collection_2.products | where: 'available' | map: 'handle' | join: ','
+    else
+      assign selected_products = block.settings.products_2 | map: 'handle' | join: ','
+      assign collection_products = block.settings.collection_2.products | map: 'handle' | join: ','
+    endif
+  endif
+
+  if selected_products != blank and collection_products != blank
+    assign upsell_product_handles = selected_products | append: ',' | append: collection_products | split: ',' | uniq
+  elsif selected_products != blank
+    assign upsell_product_handles = selected_products | split: ',' | uniq
+  elsif collection_products != blank
+    assign upsell_product_handles = collection_products | split: ',' | uniq
+  elsif block.settings.product != blank
+    assign fallback_product_handle = block.settings.product.handle | split: ' '
+    assign upsell_product_handles = fallback_product_handle
+  else
+    assign upsell_product_handles = '' | split: ''
+  endif
+
+  assign rendered_products = 0
+  assign products_limit = block.settings.products_limit | default: 1
+%}
+
+{% if upsell_product_handles.size > 0 %}
+  {% style %}
+    #shopify-block-{{ block.id }} {
+      --cart-drawer-upsell-background: {{ block.settings.background_color | default: '#f4f4f4' }};
+      --cart-drawer-upsell-button-background: {{ block.settings.button_background_color | default: settings.colors_accent_1 | default: '#18444a' }};
+      --cart-drawer-upsell-button-text: {{ block.settings.button_text_color | default: '#ffffff' }};
+      --cart-drawer-upsell-button-border-color: {{ block.settings.button_border_color | default: block.settings.button_background_color | default: settings.colors_accent_1 | default: '#18444a' }};
+      --cart-drawer-upsell-button-border-width: {{ block.settings.button_border_width | default: 1 }}px;
+      --cart-drawer-upsell-button-border-radius: {{ block.settings.button_border_radius | default: 4 }}px;
+      --cart-drawer-upsell-button-font-size: {{ block.settings.button_font_size_mobile | default: 12 }}px;
+      --cart-drawer-upsell-heading-color: {{ block.settings.heading_color | default: 'rgb(var(--color-foreground))' }};
+      --cart-drawer-upsell-heading-font-size: {{ block.settings.heading_font_size_mobile | default: 14 }}px;
+      --cart-drawer-upsell-heading-line-height: {{ block.settings.heading_line_height_mobile | default: 130 }}%;
+      --cart-drawer-upsell-heading-font-weight: {{ block.settings.heading_font_weight | default: 700 }};
+    }
+
+    @media all and (min-width: {{ breakpoint_tablet }}px) {
+      #shopify-block-{{ block.id }} {
+        --cart-drawer-upsell-heading-font-size: {{ block.settings.heading_font_size_tablet | default: block.settings.heading_font_size_mobile | default: 14 }}px;
+        --cart-drawer-upsell-heading-line-height: {{ block.settings.heading_line_height_tablet | default: block.settings.heading_line_height_mobile | default: 130 }}%;
+        --cart-drawer-upsell-button-font-size: {{ block.settings.button_font_size_tablet | default: block.settings.button_font_size_mobile | default: 12 }}px;
+      }
+    }
+
+    @media all and (min-width: {{ breakpoint_desktop }}px) {
+      #shopify-block-{{ block.id }} {
+        --cart-drawer-upsell-heading-font-size: {{ block.settings.heading_font_size_desktop | default: block.settings.heading_font_size_tablet | default: block.settings.heading_font_size_mobile | default: 14 }}px;
+        --cart-drawer-upsell-heading-line-height: {{ block.settings.heading_line_height_desktop | default: block.settings.heading_line_height_tablet | default: block.settings.heading_line_height_mobile | default: 130 }}%;
+        --cart-drawer-upsell-button-font-size: {{ block.settings.button_font_size_desktop | default: block.settings.button_font_size_tablet | default: block.settings.button_font_size_mobile | default: 12 }}px;
+      }
+    }
+  {% endstyle %}
+
+  <div id="shopify-block-{{ block.id }}" class="cart-drawer__upsell" {{ block.shopify_attributes }}>
+    {% if title != blank %}
+      <h3 class="cart-drawer__upsell-heading">{{ title }}</h3>
+    {% endif %}
+
+    <div class="cart-drawer__upsell-carousel" data-cart-drawer-upsell-carousel>
+      <button type="button" class="cart-drawer__upsell-nav cart-drawer__upsell-nav--prev" data-cart-drawer-upsell-prev aria-label="Previous product">
+        {% render 'icon-caret' %}
+      </button>
+
+      <div class="cart-drawer__upsell-list" data-cart-drawer-upsell-track>
+      {% for product_handle in upsell_product_handles %}
+        {% liquid
+          assign upsell_product = all_products[product_handle]
+          assign upsell_variant = upsell_product.selected_or_first_available_variant
+
+          if upsell_product == blank or upsell_variant == blank
+            continue
+          endif
+
+          if block.settings.hide_products_in_cart and products_in_cart_handles contains upsell_product.handle
+            continue
+          endif
+
+          if block.settings.hide_out_of_stock and upsell_product.available == false
+            continue
+          endif
+
+          assign rendered_products = rendered_products | plus: 1
+        %}
+
+        <div class="cart-drawer__upsell-card" data-cart-drawer-upsell-slide>
+          <div class="cart-drawer__upsell-media">
+            {% if upsell_product.featured_image %}
+              <a href="{{ upsell_product.url }}" class="cart-drawer__upsell-image-link" tabindex="-1" aria-hidden="true"></a>
+              <img
+                src="{{ upsell_product.featured_image | image_url: width: 300 }}"
+                alt="{{ upsell_product.featured_image.alt | default: upsell_product.title | escape }}"
+                loading="lazy"
+                width="150"
+                height="{{ 150 | divided_by: upsell_product.featured_image.aspect_ratio | ceil }}"
+              >
+            {% endif %}
+          </div>
+
+          <div class="cart-drawer__upsell-content">
+            <a href="{{ upsell_product.url }}" class="cart-drawer__upsell-title">
+              {{ upsell_product.title | escape }}
+            </a>
+
+            <div class="cart-drawer__upsell-rating">
+              {% if upsell_product.metafields.loox.avg_rating.value != blank %}
+                {% assign rating_value = upsell_product.metafields.loox.avg_rating.value | round %}
+                <span class="cart-drawer__upsell-stars" aria-label="{{ upsell_product.metafields.loox.avg_rating.value }} out of 5 stars">
+                  {% for star_index in (1..5) %}
+                    <span class="cart-drawer__upsell-star{% if star_index <= rating_value %} is-filled{% endif %}">&#9733;</span>
+                  {% endfor %}
+                </span>
+                {% if upsell_product.metafields.loox.num_reviews != blank %}
+                  <span>({{ upsell_product.metafields.loox.num_reviews }} reviews)</span>
+                {% endif %}
+              {% elsif upsell_product.metafields.reviews.rating.value != blank %}
+                {% assign rating_scale = upsell_product.metafields.reviews.rating.value.scale_max | default: 5 | times: 1.0 %}
+                {% assign rating_value = upsell_product.metafields.reviews.rating.value.rating | times: 5.0 | divided_by: rating_scale | round %}
+                <span class="cart-drawer__upsell-stars" aria-label="{{ upsell_product.metafields.reviews.rating.value.rating }} out of {{ upsell_product.metafields.reviews.rating.value.scale_max }} stars">
+                  {% for star_index in (1..5) %}
+                    <span class="cart-drawer__upsell-star{% if star_index <= rating_value %} is-filled{% endif %}">&#9733;</span>
+                  {% endfor %}
+                </span>
+                {% if upsell_product.metafields.reviews.rating_count != blank %}
+                  <span>({{ upsell_product.metafields.reviews.rating_count }} reviews)</span>
+                {% endif %}
+              {% endif %}
+            </div>
+
+            <div class="cart-drawer__upsell-price">
+              {% if upsell_variant.compare_at_price > upsell_variant.price %}
+                <s>{{ upsell_variant.compare_at_price | money }}</s>
+              {% endif %}
+              <span>{{ upsell_variant.price | money }}</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="cart-drawer__upsell-button"
+            data-cart-drawer-upsell-add
+            data-variant-id="{{ upsell_variant.id }}"
+            {% unless upsell_variant.available %}disabled{% endunless %}
+          >
+            {% if upsell_variant.available %}
+              {% render 'icon-plus' %}
+              <span>{{ button_text }}</span>
+            {% else %}
+              <span>{{ 'products.product.sold_out' | t }}</span>
+            {% endif %}
+          </button>
+        </div>
+
+        {% if rendered_products >= products_limit %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+      </div>
+
+      <button type="button" class="cart-drawer__upsell-nav cart-drawer__upsell-nav--next" data-cart-drawer-upsell-next aria-label="Next product">
+        {% render 'icon-caret' %}
+      </button>
+    </div>
+
+    {% if rendered_products > 1 %}
+      <div class="cart-drawer__upsell-dots" data-cart-drawer-upsell-dots>
+        {% for index in (1..rendered_products) %}
+          <button
+            type="button"
+            class="cart-drawer__upsell-dot{% if forloop.first %} is-active{% endif %}"
+            data-cart-drawer-upsell-dot
+            data-slide-index="{{ forloop.index0 }}"
+            aria-label="Show product {{ forloop.index }}"
+          ></button>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if rendered_products > 0 %}
+      <p class="cart-drawer__upsell-error" data-cart-drawer-upsell-error role="alert"></p>
+    {% endif %}
+  </div>
+{% endif %}

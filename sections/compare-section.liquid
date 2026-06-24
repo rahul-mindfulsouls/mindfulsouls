@@ -1,0 +1,2159 @@
+{% comment %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+      Info:
+        Renders compare section
+  ******************************************
+{% endcomment %}
+
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+%}
+
+{% style %}
+  #shopify-section-{{ section.id }}{
+    --margin-top: {{ section.settings.margin_top_mobile | default: 0 }}px;
+    --margin-bottom: {{ section.settings.margin_bottom_mobile | default: 0 }}px;
+    --padding-top: {{ section.settings.padding_top_mobile | default: 0 }}px;
+    --padding-bottom: {{ section.settings.padding_bottom_mobile | default: 0 }}px;
+    --padding-left: {{ section.settings.padding_left_mobile | default: 0 }}px;
+    --padding-right: {{ section.settings.padding_right_mobile | default: 0 }}px;
+    --background: {% if section.settings.background_image_mobile %}url({{ section.settings.background_image_mobile | image_url: width: section.settings.background_image_mobile.width }}) center/cover {% endif %}{{ section.settings.background_color_mobile }};
+    --min-height: {{ section.settings.min_height_mobile | default: 0 }}px;
+    
+    margin: var(--margin-top) auto var(--margin-bottom);
+    padding: var(--padding-top) var(--padding-right) var(--padding-bottom) var(--padding-left);
+    background: var(--background);
+    min-height: var(--min-height);
+    isolation: isolate;
+  }
+  #shopify-subsection-{{ section.id }} {
+  }
+  
+
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-section-{{ section.id }}{
+      --margin-top: {{ section.settings.margin_top_tablet | default: 0 }}px;
+      --margin-bottom: {{ section.settings.margin_bottom_tablet | default: 0 }}px;
+      --padding-top: {{ section.settings.padding_top_tablet | default: 0 }}px;
+      --padding-bottom: {{ section.settings.padding_bottom_tablet | default: 0 }}px;
+      --padding-left: {{ section.settings.padding_left_tablet | default: 0 }}px;
+      --padding-right: {{ section.settings.padding_right_tablet | default: 0 }}px;
+      --background: {% if section.settings.background_image_tablet %}url({{ section.settings.background_image_tablet | image_url: width: section.settings.background_image_tablet.width }}) center/cover {% endif %}{{ section.settings.background_color_tablet }};
+      --min-height: {{ section.settings.min_height_tablet | default: 0 }}px;
+    }
+    #shopify-subsection-{{ section.id }}{
+    }
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-section-{{ section.id }}{
+      --margin-top: {{ section.settings.margin_top_desktop | default: 0 }}px;
+      --margin-bottom: {{ section.settings.margin_bottom_desktop | default: 0 }}px;
+      --padding-top: {{ section.settings.padding_top_desktop | default: 0 }}px;
+      --padding-bottom: {{ section.settings.padding_bottom_desktop | default: 0 }}px;
+      --padding-left: {{ section.settings.padding_left_desktop | default: 0 }}px;
+      --padding-right: {{ section.settings.padding_right_desktop | default: 0 }}px;
+      --background: {% if section.settings.background_image_desktop %}url({{ section.settings.background_image_desktop | image_url: width: section.settings.background_image_desktop.width }}) center/cover {% endif %}{{ section.settings.background_color_desktop }};
+      --min-height: {{ section.settings.min_height_desktop | default: 0 }}px;
+    }
+
+    #shopify-subsection-{{ section.id }}{ 
+    }
+  }
+{% endstyle %}
+
+<div id="shopify-subsection-{{ section.id }}">
+  {% for block in section.blocks %}
+    {% case block.type %}
+      {% when "text" %}
+        {% render "text-custom", 
+          block:block,
+          breakpoint_desktop: breakpoint_desktop,
+          breakpoint_tablet: breakpoint_tablet
+        %}
+      {% when "compare" %}
+        {% render "compare-block" 
+          block: block,
+          breakpoint_desktop: breakpoint_desktop,
+          breakpoint_tablet: breakpoint_tablet
+        %}
+    {% endcase %}
+  {% endfor %}
+</div>
+
+{% comment %} Check any utility blocks to include {% endcomment %}
+{% render 'utility-section-fonts'%}
+{% render 'utility-section-width'%}
+{% render 'utility-css' %}
+
+{% schema %}
+{
+  "name": "compare_section",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer", "custom.apps"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Section created by Ahmed Ben Mahmoud. Please request developer from the manager for efficient & fast modifications."
+    },
+    {
+      "type": "checkbox",
+      "id": "above_fold",
+      "label": "Is Section Above the fold ?",
+      "info": "This is important for performance of the website ( please ask a developer if you don't know)",
+      "default": false,
+    },
+    {
+      "type": "header",
+      "content": "Additional"
+    },
+    {
+      "type": "header",
+      "content": "Margin Mobile"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Margin Tablet"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Margin Desktop"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Padding Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Left",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_right_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Right",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Padding Tablet"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_left_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Left",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_right_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Right",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Padding Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_left_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Left",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_right_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Right",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color",
+      "id": "background_color_mobile",
+      "label": "Background Color Mobile"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mobile",
+      "label": "Background Image Mobile"
+    },
+    {
+      "type": "color",
+      "id": "background_color_tablet",
+      "label": "Background Color Tablet"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_tablet",
+      "label": "Background Image Tablet"
+    },
+    {
+      "type": "color",
+      "id": "background_color_desktop",
+      "label": "Background Color Desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_desktop",
+      "label": "Background Image Desktop"
+    },
+    {
+      "type": "header",
+      "content": "Breakpoints"
+    },
+    {
+      "type": "number",
+      "id": "breakpoint_desktop",
+      "label": "Desktop Breakpoint (px)"
+    },
+    {
+      "type": "number",
+      "id": "breakpoint_tablet",
+      "label": "Tablet Breakpoint (px)"
+    },
+    {
+      "type": "header",
+      "content": "Min Height"
+    },
+    {
+      "type": "number",
+      "id": "min_height_mobile",
+      "label": "Min Height Mobile (px)"
+    },
+    {
+      "type": "number",
+      "id": "min_height_tablet",
+      "label": "Min Height Tablet (px)"
+    },
+    {
+      "type": "number",
+      "id": "min_height_desktop",
+      "label": "Min Height Desktop (px)"
+    },
+    {
+      "type": "header",
+      "content": "Max Width"
+    },
+    {
+      "type": "text",
+      "id": "section_max_widths",
+      "label": "Section Max Widths",
+      "placeholder": "1200|1000|800|600|400"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "compare",
+      "name": "Compare Container",
+      "limit": 1,
+      "settings": [ 
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "richtext",
+          "id": "compare-text",
+          "label": "Compare Text",
+          "info": "the content of this input will be added between the 2 compared cards. we can use for example 'VS'",
+          "default":"<p>VS</p>"
+        },        
+        {
+          "type": "header",
+          "content": "Max Width"
+        },
+        {
+          "type": "number",
+          "id": "max_width_mobile",
+          "label": "Max Width Mobile (px)"
+        },
+        {
+          "type": "number",
+          "id": "max_width_tablet",
+          "label": "Max Width Tablet (px)"
+        },
+        {
+          "type": "number",
+          "id": "max_width_desktop",
+          "label": "Max Width Desktop (px)"
+        },
+        {
+          "type": "header",
+          "content": "Spacing Mobile"
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_mobile",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Bottom",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Spacing Tablet"
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_tablet",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Bottom",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Spacing Desktop"
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_desktop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Bottom",
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "name": "Compare card",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },        
+        {
+          "type": "image_picker",
+          "id": "product_image",
+          "label": "Product Image"
+        },       
+        {
+          "type": "header",
+          "content": "General"
+        },
+        {
+          "type": "header",
+          "content": "Typography"
+        },
+        {
+          "type": "font_picker",
+          "id": "font_face",
+          "label": "Font",
+          "default": "sans-serif"
+        },
+        {
+          "type": "text",
+          "id": "google_font_face",
+          "label": "Google font",
+          "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)"
+        },
+        {
+          "type": "header",
+          "content": "Product Image Settings"
+        },
+        {
+          "type": "header",
+          "content": "Max Width Image"
+        },
+        {
+          "type": "number",
+          "id": "image_max_width_mobile",
+          "label": "Products per page Mobile"
+        },
+        {
+          "type": "number",
+          "id": "image_max_width_tablet",
+          "label": "Products per page Tablet"
+        },
+        {
+          "type": "number",
+          "id": "image_max_width_desktop",
+          "label": "Products per page Desktop"
+        },
+        {
+          "type": "header",
+          "content": "Product Title Settings"
+        },
+        {
+          "type": "richtext",
+          "id": "title",
+          "label": "Title"
+        },       
+        {
+          "type": "header",
+          "content": "Font size & Line height Mobile"
+        },
+        {
+          "type": "range",
+          "id": "title_font_size_mobile",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "title_line_height_mobile",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150
+        },
+        {
+          "type": "header",
+          "content": "Font size & Line height Tablet"
+        },
+        {
+          "type": "range",
+          "id": "title_font_size_tablet",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "title_line_height_tablet",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150
+        },
+        {
+          "type": "header",
+          "content": "Font size & Line height Desktop"
+        },
+        {
+          "type": "range",
+          "id": "title_font_size_desktop",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "title_line_height_desktop",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150
+        },
+        {
+          "type": "header",
+          "content": "Color"
+        },
+        {
+            "type": "color",
+            "id": "title_color_mobile",
+            "label": "Title Color Mobile",
+            "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "title_color_tablet",
+          "label": "Title Color Tablet",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "title_color_desktop",
+          "label": "Title Color Desktop",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Spacing Mobile"
+        },
+        {
+          "type": "range",
+          "id": "title_margin_bottom_mobile",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Bottom",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Spacing Tablet"
+        },
+        {
+          "type": "range",
+          "id": "title_margin_bottom_tablet",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Bottom",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Spacing Desktop"
+        },
+        {
+          "type": "range",
+          "id": "title_margin_bottom_desktop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Bottom",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Product Price Settings"
+        },
+        {
+          "type": "richtext",
+          "id": "price",
+          "label": "Product Price",
+          "info": "add [price] for the price. for the frequency you can add [price]/Month."
+        }, 
+        {
+          "type": "header",
+          "content": "Font size & Line height Mobile"
+        },
+        {
+          "type": "range",
+          "id": "price_font_size_mobile",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "price_line_height_mobile",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150
+        },
+        {
+          "type": "header",
+          "content": "Font size & Line height Tablet"
+        },
+        {
+          "type": "range",
+          "id": "price_font_size_tablet",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "price_line_height_tablet",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150
+        },
+        {
+          "type": "header",
+          "content": "Font size & Line height Desktop"
+        },
+        {
+          "type": "range",
+          "id": "price_font_size_desktop",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "price_line_height_desktop",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150
+        },
+        {
+          "type": "header",
+          "content": "Color"
+        },
+        {
+            "type": "color",
+            "id": "price_color_mobile",
+            "label": "Price Color Mobile",
+            "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "price_color_tablet",
+          "label": "Price Color Tablet",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "price_color_desktop",
+          "label": "Price Color Desktop",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Spacing Mobile"
+        },
+        {
+          "type": "range",
+          "id": "price_margin_bottom_mobile",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Bottom",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Spacing Tablet"
+        },
+        {
+          "type": "range",
+          "id": "price_margin_bottom_tablet",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Bottom",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Spacing Desktop"
+        },
+        {
+          "type": "range",
+          "id": "price_margin_bottom_desktop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Bottom",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Product Price Settings"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description"
+        }, 
+        {
+          "type": "header",
+          "content": "Font size & Line height Mobile"
+        },
+        {
+          "type": "range",
+          "id": "description_font_size_mobile",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "description_line_height_mobile",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150
+        },
+        {
+          "type": "header",
+          "content": "Font size & Line height Tablet"
+        },
+        {
+          "type": "range",
+          "id": "description_font_size_tablet",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "description_line_height_tablet",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150
+        },
+        {
+          "type": "header",
+          "content": "Font size & Line height Desktop"
+        },
+        {
+          "type": "range",
+          "id": "description_font_size_desktop",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "description_line_height_desktop",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150
+        },
+        {
+          "type": "header",
+          "content": "Color"
+        },
+        {
+            "type": "color",
+            "id": "description_color_mobile",
+            "label": "Description Color Mobile",
+            "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "description_color_tablet",
+          "label": "Description Color Tablet",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "description_color_desktop",
+          "label": "Description Color Desktop",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Background Color"
+        },
+        {
+            "type": "color",
+            "id": "description_bg_color_mobile",
+            "label": "Description Background Color Mobile",
+            "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "description_bg_color_tablet",
+          "label": "Description Background Color Tablet",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "description_bg_color_desktop",
+          "label": "Description Background Color Desktop",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Padding Mobile"
+        },
+        {
+          "type": "range",
+          "id": "description_padding_vertical_mobile",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Vertical Padding",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Padding Tablet"
+        },
+        {
+          "type": "range",
+          "id": "description_padding_vertical_tablet",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Vertical Padding",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Padding Desktop"
+        },
+        {
+          "type": "range",
+          "id": "description_padding_vertical_desktop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Vertical Padding",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "card Settings"
+        },
+        {
+          "type": "paragraph",
+          "content": "Background Color"
+        },
+        {
+          "type": "color",
+          "id": "card_bg_color_mobile",
+          "label": "Card Background Color Mobile"
+        },
+        {
+          "type": "color",
+          "id": "card_bg_color_tablet",
+          "label": "Card Background Color Tablet"
+        },
+        {
+          "type": "color",
+          "id": "card_bg_color_Desktop",
+          "label": "Card Background Color Desktop"
+        }, 
+        {
+          "type": "header",
+          "content": "Card Border settings"
+        },
+        {
+          "type": "paragraph",
+          "content": "Border width"
+        },
+        {
+          "type": "range",
+          "id": "card_border_width_mobile",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Card Border width Mobile",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "card_border_width_tablet",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Card Border width Tablet",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "card_border_width_desktop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Card Border width Desktop",
+          "default": 0
+        },
+        {
+          "type": "paragraph",
+          "content": "Border radius"
+        },
+        {
+          "type": "range",
+          "id": "card_border_radius_mobile",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Card Border Radius Mobile",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "card_border_radius_tablet",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Card Border Radius Tablet",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "card_border_radius_desktop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Card Border Radius Desktop",
+          "default": 0
+        },
+        {
+          "type": "paragraph",
+          "content": "Border style"
+        },
+        {
+          "type": "select",
+          "id": "card_border_style_mobile",
+          "label": "Card Border Style Mobile",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "solid",
+              "label": "Solid"
+            },
+            {
+              "value": "dotted",
+              "label": "Dotted"
+            },
+            {
+              "value": "dashed",
+              "label": "Dashed"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "select",
+          "id": "card_border_style_tablet",
+          "label": "Card Border Style Tablet",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "solid",
+              "label": "Solid"
+            },
+            {
+              "value": "dotted",
+              "label": "Dotted"
+            },
+            {
+              "value": "dashed",
+              "label": "Dashed"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "select",
+          "id": "card_border_style_desktop",
+          "label": "Card Border Style Desktop",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "solid",
+              "label": "Solid"
+            },
+            {
+              "value": "dotted",
+              "label": "Dotted"
+            },
+            {
+              "value": "dashed",
+              "label": "Dashed"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "paragraph",
+          "content": "Border Color"
+        },
+        {
+          "type": "color",
+          "id": "card_border_color_mobile",
+          "label": "Card Border Color Mobile"
+        },
+        {
+          "type": "color",
+          "id": "card_border_color_tablet",
+          "label": "Card Border Color Tablet"
+        },
+        {
+          "type": "color",
+          "id": "card_border_color_Desktop",
+          "label": "Card Border Color Desktop"
+        }
+      ]
+    },
+    {
+      "type": "css",
+      "name": "Custom CSS",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Custom CSS",
+          "info": "Block made for developers for fast and unique implementations."
+        },
+        {
+          "type": "paragraph",
+          "content": "Please hide the block and do not delete."
+        },
+        {
+          "type": "textarea",
+          "id": "css",
+          "label": "CSS"
+        },
+        {
+          "type": "paragraph",
+          "content": "Type 'section_id'for the actual section id."
+        },
+        {
+          "type": "paragraph",
+          "content": "Type 'block_id'for the block id placed after this block."
+        },
+        {
+          "type": "paragraph",
+          "content": "Type 'breakpoint_desktop' for the desktop breakpoint."
+        },
+        {
+          "type": "paragraph",
+          "content": "Type 'breakpoint_tablet' for the tablet breakpoint."
+        },
+        {
+          "type": "paragraph",
+          "content": "All the values are replaced literally, thus more flexibility and control. Check the snippet utility-css for more info."
+        }
+      ]
+    },
+    {
+      "type":"text",
+      "name": "Text",
+      "settings":[
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "header",
+          "content": "General"
+        },
+        {
+          "type": "header",
+          "content": "Typography"
+        },
+        {
+          "type": "font_picker",
+          "id": "font_face",
+          "label": "Font",
+          "default": "lato_n4"
+        },
+        {
+          "type": "text",
+          "id": "google_font",
+          "label": "Google font",
+          "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)"
+        },
+        {
+          "type": "header",
+          "content": "Font Settings"
+        },
+        {
+          "type": "header",
+          "content": "Font size & Line height Mobile"
+        },
+        {
+          "type": "range",
+          "id": "font_size_mobile",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "line_height_mobile",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150
+        },
+        {
+          "type": "header",
+          "content": "Font size & Line height Tablet"
+        },
+        {
+          "type": "range",
+          "id": "font_size_tablet",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "line_height_tablet",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150
+        },
+        {
+          "type": "header",
+          "content": "Font size & Line height Desktop"
+        },
+        {
+          "type": "range",
+          "id": "font_size_desktop",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "line_height_desktop",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150
+        },
+        {
+          "type": "header",
+          "content": "Text Align"
+        },
+        {
+          "type": "select",
+          "id": "text_alignment_mobile",
+          "label": "Text Alignment Mobile",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "select",
+          "id": "text_alignment_tablet",
+          "label": "Text Alignment Tablet",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "select",
+          "id": "text_alignment_desktop",
+          "label": "Text Alignment Desktop",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "header",
+          "content": "Design"
+        },
+        {
+          "type": "color",
+          "id": "text_color_mobile",
+          "label": "Text Color Mobile",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "text_color_tablet",
+          "label": "Text Color Tablet",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "text_color_desktop",
+          "label": "Text Color Desktop",
+          "default": "#000000"
+        },
+        {
+          "type": "paragraph",
+          "content": "Links"
+        },
+        {
+          "type": "color",
+          "id": "link_color",
+          "label": "Link Color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "link_color_hover",
+          "label": "Link Color Hover",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "link_color_visited",
+          "label": "Link Color Visited",
+          "default": "#000000"
+        },
+        {
+          "type": "select",
+          "id": "link_underline",
+          "label": "Link Underline",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "underline",
+              "label": "Underline"
+            },
+            {
+              "value": "overline",
+              "label": "Overline"
+            },
+            {
+              "value": "line-through",
+              "label": "Line Through"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "paragraph",
+          "content": "Border"
+        },
+        {
+          "type": "checkbox",
+          "id": "border_enable",
+          "label": "Enable Border",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "border_color",
+          "label": "Border Color"
+        },
+        {
+          "type": "color_background",
+          "id": "background",
+          "label": "Background Color"
+        },
+        {
+          "type": "select",
+          "id": "border_style",
+          "label": "Border Style",
+          "options": [
+            {
+              "value": "solid",
+              "label": "Solid"
+            },
+            {
+              "value": "dashed",
+              "label": "Dashed"
+            },
+            {
+              "value": "dotted",
+              "label": "Dotted"
+            },
+            {
+              "value": "double",
+              "label": "Double"
+            },
+            {
+              "value": "groove",
+              "label": "Groove"
+            },
+            {
+              "value": "ridge",
+              "label": "Ridge"
+            },
+            {
+              "value": "inset",
+              "label": "Inset"
+            },
+            {
+              "value": "outset",
+              "label": "Outset"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "range",
+          "id": "border_width",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "unit": "px",
+          "label": "Border Width",
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "border_radius",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "%",
+          "label": "Border Radius",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Max Width"
+        },
+        {
+          "type": "number",
+          "id": "max_width_mobile",
+          "label": "Max Width Mobile (px)"
+        },
+        {
+          "type": "number",
+          "id": "max_width_tablet",
+          "label": "Max Width Tablet (px)"
+        },
+        {
+          "type": "number",
+          "id": "max_width_desktop",
+          "label": "Max Width Desktop (px)"
+        },
+        {
+          "type": "header",
+          "content": "Spacing Desktop"
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_desktop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Bottom",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_left_desktop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Left",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_right_desktop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Right",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Spacing Tablet"
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_tablet",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Bottom",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_left_tablet",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Left",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_right_tablet",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Right",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Spacing Mobile"
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_mobile",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Bottom",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_left_mobile",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Left",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_right_mobile",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Right",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Layout Settings"
+        },
+        {
+          "type": "header",
+          "content": "block alignment"
+        },
+        {
+          "type": "select",
+          "id": "block_alignment_mobile",
+          "label": "Block Alignment Mobile",
+          "options": [
+            {
+              "value": "flex-start",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "flex-end",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "select",
+          "id": "block_alignment_tablet",
+          "label": "Block Alignment Tablet",
+          "options": [
+            {
+              "value": "flex-start",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "flex-end",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "select",
+          "id": "block_alignment_desktop",
+          "label": "Block Alignment Desktop",
+          "options": [
+            {
+              "value": "flex-start",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "flex-end",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "header",
+          "content": "List Settings",
+          "info":"those settings will only be applied if we have a list in the richtext"
+        },
+        {
+          "type": "header",
+          "content": "List Gap"
+        },
+        {
+          "type": "range",
+          "id": "list_gap_mobile",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "List Gap Mobile",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "list_gap_tablet",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "List Gap Tablet",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "list_gap_desktop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "List Gap Desktop",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "List Icon"
+        },
+        {
+          "type": "image_picker",
+          "id": "list_icon",
+          "label": "List Icon"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Compare section",
+      "settings": {},
+      "blocks": []
+    },
+    {
+      "name": "PR-MS_US Compare section",
+      "settings": {
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 10,
+        "padding_bottom_mobile": 10,
+        "padding_left_mobile": 10,
+        "padding_right_mobile": 10,
+        "padding_top_tablet": 10,
+        "padding_bottom_tablet": 10,
+        "padding_left_tablet": 10,
+        "padding_right_tablet": 10,
+        "padding_top_desktop": 10,
+        "padding_bottom_desktop": 10,
+        "padding_left_desktop": 10,
+        "padding_right_desktop": 10,
+        "background_color_mobile": "#e9f4eb",
+        "background_color_tablet": "#e9f4eb",
+        "background_color_desktop": "#e9f4eb",
+        "section_max_widths": ""
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "settings": {
+            "text": "<h2><strong>COMPARISON<\/strong><\/h2>",
+            "font_face": "lato_n4",
+            "google_font": "",
+            "font_size_mobile": 24,
+            "line_height_mobile": 150,
+            "font_size_tablet": 36,
+            "line_height_tablet": 150,
+            "font_size_desktop": 36,
+            "line_height_desktop": 150,
+            "text_alignment_mobile": "center",
+            "text_alignment_tablet": "center",
+            "text_alignment_desktop": "center",
+            "text_color_mobile": "#18444a",
+            "text_color_tablet": "#18444a",
+            "text_color_desktop": "#18444a",
+            "link_color": "#000000",
+            "link_color_hover": "#000000",
+            "link_color_visited": "#000000",
+            "link_underline": "none",
+            "border_enable": false,
+            "border_color": "",
+            "background": "",
+            "border_style": "none",
+            "border_width": 1,
+            "border_radius": 0,
+            "margin_bottom_desktop": 24,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "margin_bottom_tablet": 24,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "margin_bottom_mobile": 24,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "block_alignment_mobile": "center",
+            "block_alignment_tablet": "center",
+            "block_alignment_desktop": "center",
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0
+          }
+        },
+        {
+          "type": "compare",
+          "settings": {
+            "max_width_tablet": 760,
+            "max_width_desktop": 1180,
+            "margin_bottom_mobile": 30,
+            "margin_bottom_tablet": 40,
+            "margin_bottom_desktop": 40
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "product": "mindful-subscription-box",
+            "product_image": "shopify:\/\/shop_images\/standard_box_no_bckgr_1.webp",
+            "font_face": "lato_n4",
+            "google_font_face": "",
+            "image_max_width_mobile": 250,
+            "image_max_width_tablet": 200,
+            "image_max_width_desktop": 400,
+            "title": "<p><strong>MINDFUL BOX<\/strong><\/p>",
+            "title_font_size_mobile": 14,
+            "title_line_height_mobile": 150,
+            "title_font_size_tablet": 24,
+            "title_line_height_tablet": 150,
+            "title_font_size_desktop": 24,
+            "title_line_height_desktop": 150,
+            "title_color_mobile": "#18444a",
+            "title_color_tablet": "#18444a",
+            "title_color_desktop": "#18444a",
+            "title_margin_bottom_mobile": 16,
+            "title_margin_bottom_tablet": 16,
+            "title_margin_bottom_desktop": 16,
+            "price": "<p><strong>[price]\/Month<\/strong><\/p>",
+            "price_font_size_mobile": 14,
+            "price_line_height_mobile": 150,
+            "price_font_size_tablet": 24,
+            "price_line_height_tablet": 150,
+            "price_font_size_desktop": 24,
+            "price_line_height_desktop": 150,
+            "price_color_mobile": "#000000",
+            "price_color_tablet": "#000000",
+            "price_color_desktop": "#000000",
+            "price_margin_bottom_mobile": 16,
+            "price_margin_bottom_tablet": 16,
+            "price_margin_bottom_desktop": 16,
+            "description": "<p>6-8 items worth $100<\/p>",
+            "description_font_size_mobile": 11,
+            "description_line_height_mobile": 150,
+            "description_font_size_tablet": 18,
+            "description_line_height_tablet": 150,
+            "description_font_size_desktop": 24,
+            "description_line_height_desktop": 150,
+            "description_color_mobile": "#ffffff",
+            "description_color_tablet": "#ffffff",
+            "description_color_desktop": "#ffffff",
+            "description_bg_color_mobile": "#769e8b",
+            "description_bg_color_tablet": "#769e8b",
+            "description_bg_color_desktop": "#769e8b",
+            "description_padding_vertical_mobile": 5,
+            "description_padding_vertical_tablet": 5,
+            "description_padding_vertical_desktop": 5,
+            "card_bg_color_mobile": "#ffffff",
+            "card_bg_color_tablet": "#ffffff",
+            "card_bg_color_Desktop": "#ffffff",
+            "card_border_width_mobile": 0,
+            "card_border_width_tablet": 0,
+            "card_border_width_desktop": 0,
+            "card_border_radius_mobile": 10,
+            "card_border_radius_tablet": 10,
+            "card_border_radius_desktop": 10,
+            "card_border_style_mobile": "none",
+            "card_border_style_tablet": "none",
+            "card_border_style_desktop": "none",
+            "card_border_color_mobile": "",
+            "card_border_color_tablet": "",
+            "card_border_color_Desktop": ""
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "product": "mindful-divine-box",
+            "product_image": "shopify:\/\/shop_images\/divine_box_no_bck_1.webp",
+            "font_face": "lato_n4",
+            "google_font_face": "",
+            "image_max_width_mobile": 250,
+            "image_max_width_tablet": 200,
+            "image_max_width_desktop": 400,
+            "title": "<p><strong>DIVINE BOX<\/strong><\/p>",
+            "title_font_size_mobile": 14,
+            "title_line_height_mobile": 150,
+            "title_font_size_tablet": 24,
+            "title_line_height_tablet": 150,
+            "title_font_size_desktop": 24,
+            "title_line_height_desktop": 150,
+            "title_color_mobile": "#18444a",
+            "title_color_tablet": "#18444a",
+            "title_color_desktop": "#18444a",
+            "title_margin_bottom_mobile": 16,
+            "title_margin_bottom_tablet": 16,
+            "title_margin_bottom_desktop": 16,
+            "price": "<p><strong>[price]\/Month<\/strong><\/p>",
+            "price_font_size_mobile": 14,
+            "price_line_height_mobile": 150,
+            "price_font_size_tablet": 24,
+            "price_line_height_tablet": 150,
+            "price_font_size_desktop": 24,
+            "price_line_height_desktop": 150,
+            "price_color_mobile": "#000000",
+            "price_color_tablet": "#000000",
+            "price_color_desktop": "#000000",
+            "price_margin_bottom_mobile": 16,
+            "price_margin_bottom_tablet": 16,
+            "price_margin_bottom_desktop": 16,
+            "description": "<p>9-11 items worth $150 <\/p>",
+            "description_font_size_mobile": 11,
+            "description_line_height_mobile": 150,
+            "description_font_size_tablet": 18,
+            "description_line_height_tablet": 150,
+            "description_font_size_desktop": 24,
+            "description_line_height_desktop": 150,
+            "description_color_mobile": "#ffffff",
+            "description_color_tablet": "#ffffff",
+            "description_color_desktop": "#ffffff",
+            "description_bg_color_mobile": "#df8d8f",
+            "description_bg_color_tablet": "#df8d8f",
+            "description_bg_color_desktop": "#df8d8f",
+            "description_padding_vertical_mobile": 5,
+            "description_padding_vertical_tablet": 5,
+            "description_padding_vertical_desktop": 5,
+            "card_bg_color_mobile": "#fff7f5",
+            "card_bg_color_tablet": "#fff7f5",
+            "card_bg_color_Desktop": "#fff7f5",
+            "card_border_width_mobile": 0,
+            "card_border_width_tablet": 0,
+            "card_border_width_desktop": 0,
+            "card_border_radius_mobile": 10,
+            "card_border_radius_tablet": 10,
+            "card_border_radius_desktop": 10,
+            "card_border_style_mobile": "none",
+            "card_border_style_tablet": "none",
+            "card_border_style_desktop": "none",
+            "card_border_color_mobile": "",
+            "card_border_color_tablet": "",
+            "card_border_color_Desktop": ""
+          }
+        },
+        {
+          "type": "text",
+          "settings": {
+            "text": "<p>In Mindful Divine Box you get all the items from standard Mindful Box, plus: <\/p>",
+            "font_face": "lato_n4",
+            "google_font": "",
+            "font_size_mobile": 16,
+            "line_height_mobile": 150,
+            "font_size_tablet": 18,
+            "line_height_tablet": 150,
+            "font_size_desktop": 18,
+            "line_height_desktop": 150,
+            "text_alignment_mobile": "left",
+            "text_alignment_tablet": "center",
+            "text_alignment_desktop": "center",
+            "text_color_mobile": "#000000",
+            "text_color_tablet": "#000000",
+            "text_color_desktop": "#000000",
+            "link_color": "#000000",
+            "link_color_hover": "#000000",
+            "link_color_visited": "#000000",
+            "link_underline": "none",
+            "border_enable": false,
+            "border_color": "",
+            "background": "",
+            "border_style": "none",
+            "border_width": 1,
+            "border_radius": 0,
+            "margin_bottom_desktop": 10,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "margin_bottom_tablet": 10,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "margin_bottom_mobile": 10,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "block_alignment_mobile": "center",
+            "block_alignment_tablet": "center",
+            "block_alignment_desktop": "center",
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0
+          }
+        },
+        {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li><strong>Mindful Book<\/strong><\/li><li>Additional <strong>Jewelry Piece<\/strong><\/li><li>Additional <strong>Raw Crystal<\/strong><\/li><\/ul>",
+            "font_face": "lato_n4",
+            "google_font": "",
+            "font_size_mobile": 16,
+            "line_height_mobile": 150,
+            "font_size_tablet": 18,
+            "line_height_tablet": 150,
+            "font_size_desktop": 18,
+            "line_height_desktop": 150,
+            "text_alignment_mobile": "left",
+            "text_alignment_tablet": "left",
+            "text_alignment_desktop": "center",
+            "text_color_mobile": "#000000",
+            "text_color_tablet": "#000000",
+            "text_color_desktop": "#000000",
+            "link_color": "#000000",
+            "link_color_hover": "#000000",
+            "link_color_visited": "#000000",
+            "link_underline": "none",
+            "border_enable": false,
+            "border_color": "",
+            "background": "",
+            "border_style": "none",
+            "border_width": 1,
+            "border_radius": 0,
+            "margin_bottom_desktop": 10,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "margin_bottom_tablet": 10,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "margin_bottom_mobile": 10,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "block_alignment_mobile": "flex-start",
+            "block_alignment_tablet": "center",
+            "block_alignment_desktop": "center",
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0,
+            "list_icon": "shopify:\/\/shop_images\/white_check_mark.png"
+          }
+        },
+        {
+          "type": "text",
+          "settings": {
+            "text": "<p><a href=\"\/products\/mindful-subscription-box\" title=\"Mindful Subscription Box\">Learn more about standard Mindful Box &gt;&gt;&gt;<\/a><\/p>",
+            "font_face": "lato_n4",
+            "google_font": "",
+            "font_size_mobile": 16,
+            "line_height_mobile": 150,
+            "font_size_tablet": 18,
+            "line_height_tablet": 150,
+            "font_size_desktop": 18,
+            "line_height_desktop": 150,
+            "text_alignment_mobile": "left",
+            "text_alignment_tablet": "center",
+            "text_alignment_desktop": "center",
+            "text_color_mobile": "#000000",
+            "text_color_tablet": "#000000",
+            "text_color_desktop": "#000000",
+            "link_color": "#18444a",
+            "link_color_hover": "#18444a",
+            "link_color_visited": "#18444a",
+            "link_underline": "underline",
+            "border_enable": false,
+            "border_color": "",
+            "background": "",
+            "border_style": "none",
+            "border_width": 1,
+            "border_radius": 0,
+            "margin_bottom_desktop": 10,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "margin_bottom_tablet": 10,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "margin_bottom_mobile": 10,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "block_alignment_mobile": "flex-start",
+            "block_alignment_tablet": "center",
+            "block_alignment_desktop": "center",
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

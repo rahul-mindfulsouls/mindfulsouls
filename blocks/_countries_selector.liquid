@@ -1,0 +1,77 @@
+{% doc %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+  ******************************************
+  @param {number} breakpoint_desktop - The minimum width in pixels at which the desktop view should be activated.
+  @param {number} breakpoint_tablet - The minimum width in pixels at which the tablet view should be activated.
+{% enddoc %}
+
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+%}
+
+{% style %}
+  #shopify-block-{{ block.id }}{
+    margin: 0;
+    margin-bottom: 28px;
+  }
+  #shopify-block-{{ block.id }} select{
+    width: 70%;
+    box-shadow: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    text-align: left;
+    font-weight: 500;
+    padding-top: 10px;
+    padding-left: 18px;
+    padding-bottom: 10px;
+    background-position: right center;
+    background-image: url(//cdn.shopify.com/s/files/1/0017/7307/6529/files/cozy-select-down-arrow.svg?141);
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    line-height: 1.2;
+    padding-right: 28px;
+    text-indent: .01px;
+    text-overflow: '';
+    cursor: pointer;
+    margin: auto;
+    border-bottom: solid 2px #95979c;
+    display: block;
+  }
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    
+
+  }
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    
+  }
+{% endstyle %}
+
+<div id="shopify-block-{{ block.id }}" class="countries_selector" {{ block.shopify_attributes }}>
+  <select>
+    {% for redirection in section.settings.country_redirections %}
+      <option value="{{ redirection.redirection_url.value.url }}">{{ redirection.redirection_store_name.value }}</option>
+    {% endfor %}
+  </select>
+</div>
+
+{% schema %}
+  {
+    "name": "Countries List",
+    "tag": null,
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "This block only works with country redirection section (Zeno)"
+      }
+    ],
+    "presets": [
+      { "name": "Countries List" }
+    ]
+  }
+{% endschema %}

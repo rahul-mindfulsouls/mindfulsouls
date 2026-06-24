@@ -1,0 +1,165 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+      Change the way background iammges and colors work for a specific section.
+      Should be rendered twice to surround a subsection's content.
+
+      Or once for specific reasons
+
+    Params:
+      before (bool): if true, the section will be render the code before the content
+      after (bool): if true, the section will be render the code after the content
+
+    Usage:
+      Introduce the background_layout setting to the section schema,
+      find example at the end of the document,
+      and please keep it updated.
+
+******************************************
+{% endcomment %}
+
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+%}
+
+{% if before %}
+  {% case section.settings.background_layout %}
+    {% when 'bended_in_middle' %}
+      {% style %}
+        #shopify-section-{{ section.id }}{background: none; padding: unset; isolation: isolate;}
+        #shopify-subsection-{{ section.id }}-container{
+          --background: {{ section.settings.background_color_mobile }};
+          --left-background: url({{ section.settings.background_image_mobile | image_url: crop: 'left', width: 1, height: section.settings.background_image_mobile.height }}), {{ section.settings.background_color_mobile | default: 'transparent' }};
+          --right-background: url({{ section.settings.background_image_mobile | image_url: crop: 'right', width: 1, height: section.settings.background_image_mobile.height }}), {{ section.settings.background_color_mobile | default: 'transparent' }};
+
+          position: relative;
+          overflow: hidden;
+          min-height: var(--min-height);
+          display: grid;
+          place-items: center;
+        }
+        #shopify-subsection-{{ section.id }}-container-content{
+          padding: var(--padding-top) var(--padding-right) var(--padding-bottom) var(--padding-left);
+        }
+        #shopify-subsection-{{ section.id }}-container > picture{
+          background: var(--background);
+          position: absolute;
+          z-index: -1;
+          top: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 100vw;
+          display: flex;
+          justify-content: center;
+        }
+
+        #shopify-subsection-{{ section.id }}-container > picture > img{
+          width: auto;
+          height: auto;
+          min-height:var(--min-height);
+          object-fit: cover;
+          object-position: center;
+        }
+
+        @media all and (max-width: {{ breakpoint_tablet }}px){
+          #shopify-subsection-{{ section.id }}-container > picture > img{
+            width: 100%;
+          }
+        }
+
+        #shopify-subsection-{{ section.id }}-container > picture::before{
+          content: '';
+          position: absolute;
+          width: calc(calc(100vw - {{ section.settings.background_image_desktop.width }}px) / 2);
+          left: 0;
+          top: 0;
+          height: 100%;
+          z-index: -2;
+          background: var(--left-background);
+        }
+
+        #shopify-subsection-{{ section.id }}-container > picture::after{
+          content: '';
+          position: absolute;
+          width: calc(calc(100vw - {{ section.settings.background_image_desktop.width }}px) / 2);
+          height: 100%;
+          top: 0;
+          z-index: -2;
+          right: 0;
+          background: var(--right-background);
+        }
+
+        @media all and (min-width: {{ breakpoint_tablet }}px){
+          #shopify-subsection-{{ section.id }}-container{
+            --background: {{ section.settings.background_color_tablet }};
+            --left-background: url({{ section.settings.background_image_tablet | image_url: crop: 'left', width: 1, height: section.settings.background_image_tablet.height }}), {{ section.settings.background_color_tablet | default: 'transparent' }};
+            --right-background: url({{ section.settings.background_image_tablet | image_url: crop: 'right', width: 1, height: section.settings.background_image_tablet.height }}), {{ section.settings.background_color_tablet | default: 'transparent' }};
+          }
+        }
+
+        @media all and (min-width: {{ breakpoint_desktop }}px){
+          #shopify-subsection-{{ section.id }}-container{
+            --background: {{ section.settings.background_color_desktop }};
+            --left-background: url({{ section.settings.background_image_desktop | image_url: crop: 'left', width: 1, height: section.settings.background_image_desktop.height }}), {{ section.settings.background_color_desktop | default: 'transparent' }};
+            --right-background: url({{ section.settings.background_image_desktop | image_url: crop: 'right', width: 1, height: section.settings.background_image_desktop.height }}), {{ section.settings.background_color_desktop | default: 'transparent' }};
+          }
+        }
+      {% endstyle %}
+
+      <div id="shopify-subsection-{{ section.id }}-container">
+        <picture>
+          {% if section.settings.background_image_mobile %}
+          <source media="(max-width: {{ breakpoint_tablet }}px)" srcset="{{ section.settings.background_image_mobile | image_url: width: section.settings.background_image_mobile.width }}">
+          {% endif %}
+          {% if section.settings.background_image_tablet %}
+          <source media="(min-width: {{ breakpoint_tablet | minus: 1 }}px) and (max-width: {{ breakpoint_desktop | plus: 1 }}px)" srcset="{{ section.settings.background_image_tablet | image_url: width: section.settings.background_image_tablet.width }}">
+          {% endif %}
+          {% if section.settings.background_image_desktop %}
+          <source media="(min-width: {{ breakpoint_desktop }}px)" srcset="{{ section.settings.background_image_desktop | image_url: width: section.settings.background_image_desktop.width }}">
+          {% endif %}
+          {% if section.settings.background_image_mobile %}
+          {{ section.settings.background_image_mobile | image_url: width: section.settings.background_image_mobile.width | image_tag: loading: 'lazy' }}
+          {% endif %}
+        </picture>
+
+        <div id="shopify-subsection-{{ section.id }}-container-content">
+  {% endcase %}
+{% endif %}
+
+{% if after %}
+  {% case section.settings.background_layout %}
+    {% when 'bended_in_middle' %}
+        </div>
+      </div>
+  {% endcase %}
+{% endif %}
+
+
+{% comment %} 
+? Section settings
+
+    .
+    .
+    {
+      "type": "select",
+      "id": "background_layout",
+      "label": "Custom layout",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "group": "Mindfulsouls",
+          "value": "bended_in_middle",
+          "label": "Bended in middle"
+        }
+      ],
+      "default": "none",
+      "info": "Predefined presets for background"
+    },
+    .
+    .
+{% endcomment %}

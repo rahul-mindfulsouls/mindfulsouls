@@ -1,0 +1,95 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "fece2c6e-bdd2-4943-89fe-87876e9a15fe": {
+      "type": "app-rush-container-grid",
+      "settings": {
+        "visibility": "all_the_time",
+        "columns_mobile": 1,
+        "columns_tablet": 1,
+        "columns_desktop": 1,
+        "columns_large": 1,
+        "columns_xlarge": 1,
+        "columns_2xlarge": 1,
+        "cssStyle": "#rush-search-bar-main {\n    min-height: calc(100vh - 395px - 110px - 80px);\n    align-content: center;\n}\nbody {\n    min-height: inherit;\n}"
+      }
+    },
+    "710d10c4-ca25-4919-bfa2-b1f88fee95e4": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div id=\"talkable-offer\"></div>",
+        "margin_top_mobile": 20,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 20,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 20,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 0,
+        "padding_right_tablet": 0,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": ""
+      }
+    },
+    "e7d68ce2-83c5-4434-9300-330151e89e65": {
+      "type": "app-rush-container-grid",
+      "settings": {
+        "visibility": "all_the_time",
+        "columns_mobile": 1,
+        "columns_tablet": 2,
+        "columns_desktop": 2,
+        "columns_large": 2,
+        "columns_xlarge": 2,
+        "columns_2xlarge": 2,
+        "cssStyle": ""
+      }
+    },
+    "d97610f2-b03c-4e29-a873-6bac9e819f16": {
+      "type": "app-rush-container-grid",
+      "disabled": true,
+      "settings": {
+        "visibility": "all_the_time",
+        "columns_mobile": 1,
+        "columns_tablet": 1,
+        "columns_desktop": 1,
+        "columns_large": 1,
+        "columns_xlarge": 1,
+        "columns_2xlarge": 1,
+        "cssStyle": ""
+      }
+    },
+    "fb2f75d3-0111-4154-9085-b56242c154b4": {
+      "type": "app-rush-container-empty-space",
+      "settings": {
+        "desktop_height": 40,
+        "mobile_height": 28
+      }
+    }
+  },
+  "order": [
+    "fece2c6e-bdd2-4943-89fe-87876e9a15fe",
+    "710d10c4-ca25-4919-bfa2-b1f88fee95e4",
+    "e7d68ce2-83c5-4434-9300-330151e89e65",
+    "d97610f2-b03c-4e29-a873-6bac9e819f16",
+    "fb2f75d3-0111-4154-9085-b56242c154b4"
+  ]
+}

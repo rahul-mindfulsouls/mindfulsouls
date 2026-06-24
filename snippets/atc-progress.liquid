@@ -1,0 +1,133 @@
+{% liquid
+    assign total_price = cart.total_price
+    assign cart_goal = block.settings.free_shipping_price | times: 100
+    assign reward_text = block.settings.reward_text
+    assign incentive_text = block.settings.incentive_text
+
+    for progress_dot in progress_dots
+      assign progress_dot_prize = progress_dot.settings.prize_price | times: 100
+      if progress_dot_prize > total_price
+        assign monetary_difference = progress_dot_prize | minus: total_price | money
+        assign incentive_text = incentive_text | replace:'[price]',monetary_difference | replace: '[placeholder]', progress_dot.settings.prize_text 
+      endif
+      assign text_to_add = progress_dot.settings.prize_text
+      unless forloop.last
+        assign text_to_add = text_to_add | append:' & [placeholder] '
+      endunless
+      assign reward_text = reward_text | replace:'[placeholder]',text_to_add
+    endfor
+
+%}
+
+
+{% style %}
+    #shopify-block-{{ block.id }}{
+      --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+      --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.font_face.weight }};
+      --font-size: {{ block.settings.font_size_mobile }}px;
+      --line-height: {{ block.settings.line_height_mobile }}%;
+      --text-color: {{ block.settings.text_color_mobile }};
+      --margin-bottom: {{ block.settings.margin_bottom_mobile }}px;
+      --total-font-color: {{ block.settings.total_text_color_mobile }};
+      --rewards-incentive-font-color: {{ block.settings.reward_incentive_text_color_mobile }};
+      --reward-font-size: {{ block.settings.reward_incentive_font_size_mobile }}px;
+      --reward-line-height: {{ block.settings.reward_incentive_line_height_mobile }}%;
+      --total-font-size: {{ block.settings.total_font_size_mobile }}px;
+      --total-line-height: {{ block.settings.total_line_height_mobile }}%;
+  
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: var(--text-color);
+      margin-bottom: var(--margin-bottom);
+      width:100%;
+      --max-width: 500px !important;
+      max-width: var(--max-width);
+    }
+    #shopify-block-{{ block.id }} * {
+      color: inherit;
+      font-family: inherit;
+      font-style: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      text-align: inherit;
+    }
+
+    #shopify-block-{{ block.id }} .atc-progress--container {
+        display:flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%
+    }
+
+    #shopify-block-{{ block.id }} .atc-progress--text {
+        display: flex;
+        justify-content: center;
+    }
+
+    #shopify-block-{{ block.id }} .atc-progress--current-total {
+        color: var(--total-font-color);
+        font-size: var(--total-font-size);
+        line-height: var(--total-line-height);
+        position: absolute;
+        left: 0;
+        bottom: 24px;
+    }
+
+    #shopify-block-{{ block.id }} .atc-progress--reward {
+        color: var(--rewards-incentive-font-color);
+        font-size: var(--reward-font-size);
+        line-height: var(--reward-line-height);
+        font-weight: 600;
+    }
+  
+    @media all and (min-width: {{ breakpoint_tablet }}px){
+      #shopify-block-{{ block.id }}{
+        --font-size: {{ block.settings.font_size_tablet }}px;
+        --line-height: {{ block.settings.line_height_tablet }}%;
+        --text-color: {{ block.settings.text_color_tablet }};
+        --margin-bottom: {{ block.settings.margin_bottom_tablet }}px;
+        --total-font-color: {{ block.settings.total_text_color_tablet }};
+        --rewards-incentive-font-color: {{ block.settings.reward_incentive_text_color_tablet }};
+        --reward-font-size: {{ block.settings.reward_incentive_font_size_tablet }}px;
+        --reward-line-height: {{ block.settings.reward_incentive_line_height_tablet }}%;
+        --total-font-size: {{ block.settings.total_font_size_tablet }}px;
+        --total-line-height: {{ block.settings.total_line_height_tablet }}%;
+      }
+        
+    }
+  
+    @media all and (min-width: {{ breakpoint_desktop }}px){
+      #shopify-block-{{ block.id }}{
+        --font-size: {{ block.settings.font_size_desktop }}px;
+        --line-height: {{ block.settings.line_height_desktop }}%;
+        --text-color: {{ block.settings.text_color_desktop }};
+        --max-width: {{ block.settings.progress_max_width_desktop }}px;
+        --margin-bottom: {{ block.settings.margin_bottom_desktop }}px;
+        --total-font-color: {{ block.settings.total_text_color_desktop }};
+        --rewards-incentive-font-color: {{ block.settings.reward_incentive_text_color_desktop }};
+        --reward-font-size: {{ block.settings.reward_incentive_font_size_desktop }}px;
+        --reward-line-height: {{ block.settings.reward_incentive_line_height_desktop }}%;
+        --total-font-size: {{ block.settings.total_font_size_desktop }}px;
+        --total-line-height: {{ block.settings.total_line_height_desktop }}%;
+      }
+    }
+  {% endstyle %}
+  
+  <div id="shopify-block-{{ block.id }}" {{ block.shopify_attributes }}>
+    <div class="atc-progress--container">
+        {% render 'progress-bar', block: block, progress_dots: progress_dots, amount_collected: total_price , breakpoint_desktop: breakpoint_desktop, breakpoint_tablet: breakpoint_tablet %}
+        <div class="atc-progress--text">
+            <span class="atc-progress--reward">
+                {% if incentive_text contains '[placeholder]' %}
+                    {{ reward_text }}
+                {% else %}
+                    {{ incentive_text }}
+                {% endif %}
+            </span>
+        </div>
+    </div>
+  </div>

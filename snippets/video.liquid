@@ -1,0 +1,44 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+      Creates an optimized video tag with different versions
+      taking to the xxl version as a fallback for the rest of the version.
+      Provides the ability to autoplay when in viewport.
+
+    Params:
+      play_pause           (bool):  Adds the play button even if it's an autoplay
+      mute_unmute          (bool):  Adds the mute button even if it's not an autoplay
+      visible_play         (bool):  Auto play when visible
+      auto_play            (bool):  Plays when first viewed
+      xxl                  (video): 1400 width video (default version need to be set)
+      xl                   (video): 1200 width video
+      lg                   (video): 992 width video
+      md                   (video): 768 width video
+      sm                   (video): 576 width video
+      full_viewport        (bool):  Allocate all of the available screen to the video
+      before_fold          (photo): Custom poster
+
+    Dependencies: video-responser.js
+******************************************
+{% endcomment %}
+{% if sm != nil %}
+  {% assign poster_url = sm.preview_image.src | image_url: width: 720 %}
+  {% if before_fold %}
+    {{ poster_url | preload_tag: as: 'image', fetchpriority:"high" }}
+  {% endif %}
+
+  <video-responser {% if visible_play %} visible-play {% endif %} {% if auto_play %} auto-play {% endif %}>
+    <video src="{{ sm.sources | last | map: 'url' }}" poster="{{ poster_url }}" {% if play_pause %} controls controlslist="nofullscreen nodownload" {% endif %} playsinline="playsinline" preload="none" muted="true" loop="true" width="100%" height="{{ sm.preview_image.height }}">
+      {% if md != nil %} <source data-src="{{ md.sources | last | map: 'url' }}" type="{{ md.sources | last | map: 'mime_type' }}" data-mw="768" data-poster="{{ md.preview_image.src | image_url: width: 1080 }}"> {% endif %}
+      {% if lg != nil %} <source data-src="{{ lg.sources | last | map: 'url' }}" type="{{ lg.sources | last | map: 'mime_type' }}" data-mw="992" data-poster="{{ lg.preview_image.src | image_url: width: 1200 }}"> {% endif %}
+      {% if xl != nil %} <source data-src="{{ xl.sources | last | map: 'url' }}" type="{{ xl.sources | last | map: 'mime_type' }}" data-mw="1200" data-poster="{{ xl.preview_image.src | image_url: width: 1400 }}"> {% endif %}
+      {% if xxl != nil %} <source data-src="{{ xxl.sources | last | map: 'url' }}" type="{{ xxl.sources | last | map: 'mime_type' }}" data-mw="1400" data-poster="{{ xxl.preview_image.src | image_url: width: 1920 }}"> {% endif %}
+    </video>
+  </video-responser>
+  {% if before_fold %}
+    <script>{% render 'video-responser' %}</script>
+  {% else %}
+    <script src="{{ 'video-responser.js' | asset_url }}" async="async"></script>
+  {% endif %}
+{% endif %}

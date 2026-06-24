@@ -1,0 +1,44 @@
+{% comment %}
+******************************************
+    Info:
+      imitation: The imitation block of advertorial section.
+    Params:
+        bp: To desktop breakpoint
+
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Date created: 2022-09-21
+
+******************************************
+{% endcomment %}
+
+
+<div class="block-{{ imitation.id }}__imitation" {{ imitation.shopify_attributes }}>{{ imitation.settings.content }}</div>
+
+<style>
+    .block-{{ imitation.id }}__imitation{
+      margin-top: {{ imitation.settings.margin_top }}px;
+      padding: {{ imitation.settings.padding }}px 5px;
+      border: 1px dashed {{ imitation.settings.border_color }};
+      color: {{ imitation.settings.text_color }};
+      font-size: {{ imitation.settings.text_size }}px;
+      width: 100%;
+      font-family: var(--font-family);
+      font-style: normal;
+      font-weight: 400;
+      line-height: 160%;
+      text-align: center;
+    }
+    .block-{{ imitation.id }}__imitation>p{
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    @media screen and (min-width: {{bp}}) {
+      .block-{{ imitation.id }}__imitation{
+        margin-top: {{ imitation.settings.margin_top_bp }}px;
+        padding: {{ imitation.settings.padding_bp }}px 5px;
+        font-size: {{ imitation.settings.text_size_bp }}px;
+        line-height: 120%;
+      }
+    }
+</style>

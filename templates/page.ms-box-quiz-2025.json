@@ -1,0 +1,80 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "theme_content_only",
+  "sections": {
+    "main_page_fMB9zd": {
+      "type": "main-page",
+      "custom_css": [
+        ".text-block:first-of-type {text-transform: uppercase;}"
+      ],
+      "name": "VGL main_page",
+      "settings": {
+        "above_fold": false,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 15,
+        "padding_right_mobile": 15,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 15,
+        "padding_right_tablet": 15,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 15,
+        "padding_right_desktop": 15,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": ""
+      }
+    },
+    "custom_liquid_dV4DtE": {
+      "type": "custom-liquid",
+      "name": "VGL Liquid",
+      "settings": {
+        "above_fold": false,
+        "custom_liquid": "<style>\n  #quiz-kit-content[data-type='contact'] #quiz-kit-container {\n    box-sizing: border-box;\n    max-width: 414px;\n    padding: 0 10px 10px 10px !important;\n    margin: 0;\n    margin-top: 10px !important;\n    display: flex;\n    flex-direction: column;\n    background-color: transparent;\n    position: unset;\n  }\n  #quiz-kit-content[data-type='contact']{\n    background-color: transparent;\n  }\n  #quiz-kit-content[data-type='contact'] [id^=\"quiz-kit-question\"]{\n    background-color: transparent;\n    position: unset;\n  }\n  #quiz-kit-content[data-type='contact'] [id^=\"quiz-kit-question-wrapper\"]{\n    width: 100% !important;\n    min-width: unset !important;\n    justify-content: flex-start !important;\n    margin-bottom: 314px;\n  }\n  #quiz-kit-content[data-type='contact'] [id^=\"quiz-kit-question-content-image\"]{\n    width: 100% !important;\n    display: none;\n  }\n  #quiz-kit-content[data-type='contact'] #quiz-kit-question-navigation{\n    display: none;\n  }\n  #quiz-kit-content[data-type='contact'] #quiz-kit-container [id^=\"quiz-kit-question-grid\"]{\n      background-color: #f5ebfc;\n      padding: 32px 16px 0 16px;\n    }\n  @media all and (max-width: 768px){\n    #quiz-kit-content[data-type='contact'] #quiz-kit-container [id^=\"quiz-kit-question-grid\"]{\n      margin-right: auto !important;\n      margin-left: auto !important;\n      background-color: #f5ebfc;\n      padding: 32px 16px 0 16px;\n      position: fixed;\n      bottom: 0;\n      left: 0;\n      right: 0;\n    }\n  }\n  #quiz-kit-content[data-type='contact'] #quiz-kit-form button{\n    margin-top: 16px;\n    font-family: \"Lato\", sans-serif;\n    font-size: 20px;\n    line-height: 1.4;\n    font-weight: 700;\n    width: 100%;\n    max-width: unset;\n    border-radius: 360px !important;\n    background-color: #0f6e12 !important;\n    opacity: 1;\n    border: unset !important;\n    padding: 16px 0;\n  }\n  #quiz-kit-content[data-type='contact'] #quiz-kit-container [id^=\"quiz-kit-question-grid\"] #quiz-kit-form:after{\n    content: \"\";\n    background: url(https://cdn.shopify.com/s/files/1/2987/3832/files/Frame_19539.png);\n    display: block;\n    background-size: contain;\n    height: 84px;\n    width: 100%;\n    background-repeat: no-repeat;\n    margin-top: 24px;\n  }\n  #quiz-kit-content[data-type='contact'] #quiz-kit-container h1[id^=\"quiz-kit-question-title\"] {\n    text-align: center;\n    margin-bottom: 20px !important;\n    font-size: 36px !important;\n  }\n  #quiz-kit-content[data-type='contact'] #quiz-kit-container [id^=\"quiz-kit-question-description\"] {\n    margin: 0 !important;\n  }\n  #quiz-kit-content[data-type='contact'] p {\n    --font-size: 16px;\n\n    margin: 0;\n    margin-bottom: 24px;\n    font-family: \"Lato\", sans-serif;\n    font-size: var(--font-size);\n    font-weight: 400;\n    line-height: 1.5;\n    letter-spacing: 0;\n    color: #2E2E30;\n    text-align: center;\n  }\n  #quiz-kit-content[data-type='contact']  ul {\n    list-style: none;\n    padding: 0;\n    margin: 0;\n    text-align: left;\n    padding: 0 21px;\n  }\n  #quiz-kit-content[data-type='contact']  ul li {\n    margin: 0;\n    margin-bottom: 2px;\n    font-family: \"Lato\", sans-serif;\n    font-size: 16px;\n    font-weight: 500;\n    line-height: 1.3;\n    letter-spacing: 0;\n    color: #2E2E30;\n    padding-left: 32px;\n    padding-top: 6px;\n    padding-bottom: 6px;\n    background-image: url('https://cdn.shopify.com/s/files/1/2987/3832/files/checkmark_ec8049cc-76ee-4f5f-abb4-c32c57d0fa9f.svg');\n    background-size: 24px !important;\n    background-repeat: no-repeat;\n    background-size: contain;\n    background-position: 0 center;\n  }\n  #quiz-kit-content[data-type='contact']  ul li:last-of-type {\n    margin-bottom: 0;\n  }\n  #quiz-kit-content[data-type='contact'] #quiz-kit-progress-bar {\n  display: none !important;\n  }\n  #quiz-kit-content[data-type='multi-choice'] [id^=\"quiz-kit-question-multiple-choice\"] button.active-class span,\n  #quiz-kit-content[data-type='multi-choice'] [id^=\"quiz-kit-question-multiple-choice\"] button:hover span{\n    background: rgb(50, 50, 50) !important;\n    color: white !important;\n  }\n  \n  @media all and (min-width: 768px) {\n    #quiz-kit-content[data-type='contact'] #quiz-kit-container {\n      max-width: 100%;\n      padding: 0 !important;\n      margin: auto !important;\n    }\n    #quiz-kit-content {\n      height: 100vh !important;\n    }\n    #quiz-kit-content[data-type='contact'] [id^=\"quiz-kit-question-wrapper\"]{\n      width: 50% !important;\n      min-width: unset !important;\n    }\n    #quiz-kit-content[data-type='contact'] #quiz-kit-container [id^=\"quiz-kit-question-description\"] {\n      max-width: 560px;\n      margin-left: auto !important;\n      margin-right: auto !important;\n    }\n    #quiz-kit-content[data-type='contact'] #quiz-kit-question-image{\n      max-width: 560px;\n      height: auto;\n      margin-left: auto !important;\n      margin-right: auto !important;\n      margin-top: auto !important;\n      margin-bottom: auto !important;\n    }\n    #quiz-kit-content[data-type='contact']  ul li {\n      font-size: 18px;\n      margin-bottom: 10px;\n    }\n    #quiz-kit-content[data-type='contact'] #quiz-kit-container h1[id^=\"quiz-kit-question-title\"] {\n      font-size: 48px !important;\n      text-align: center;\n    }\n    #quiz-kit-content[data-type='contact'] [id^=\"quiz-kit-question-content-image\"]{\n      width: 50% !important;\n      display: flex;\n    }\n    #quiz-kit-content[data-type='contact'] p{\n      text-align: left;\n    }\n  }\n</style>\n<script>\n(()=>{\n  document.addEventListener('quizKitQuestionLoaded', function (e) {\n    document.querySelector('#quiz-kit-content').setAttribute(\"data-type\",e.detail.type)\n    if(!window.quizKitQuestion) {\n      return\n    }\n    window.quizKitQuestion = e.detail  \n  }, false);\n  const targetElement = document.querySelector('[data-quiz-kit-key]');\n  const config = {\n    childList: true,\n    subtree: true\n  };\n  const callback = (mutationsList,obs) => {\n  mutationsList.forEach((mutation) => {\n    if (mutation.type === 'childList') {\n      const checkbox = document.querySelector(\"#quiz-kit-form input[type='checkbox']\");\n      if (checkbox) {\n        checkbox.checked = true\n        obs.disconnect();\n        let previousState = checkbox.checked;\n        const interval = setInterval(() => {\n        // Get the current state\n        const currentState = checkbox.checked;\n        // Check if the state has changed\n        if (currentState === false) {\n          checkbox.click()\n          checkbox.checked = true\n          clearInterval(interval)\n        }\n      }, 100);\n      }\n    }\n  });\n};\nconst observer = new MutationObserver(callback);\nobserver.observe(targetElement, config);\n})()\n</script>",
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 0,
+        "padding_right_tablet": 0,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": ""
+      }
+    }
+  },
+  "order": [
+    "main_page_fMB9zd",
+    "custom_liquid_dV4DtE"
+  ]
+}

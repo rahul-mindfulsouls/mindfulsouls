@@ -1,0 +1,528 @@
+{% comment %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+      Info:
+        Integrating PostHog A/B test code
+  ******************************************
+{% endcomment %}
+<script>
+  {% unless request.design_mode == false and theme.role == 'main' %}
+    console.debug('PostHog: In development mode.\nAdd the param ph_feature_flag=<FLAG_ID> to the URL to preview feature flags.');
+  {% endunless %}
+  {% if settings.vgl_ph_api != ""  and settings.vgl_ph_proxy != "" %}
+    (async function(vps){
+      if(!vps){
+        return console.debug('window.vgl_ph_split does not exist')
+      }
+      /**
+      * PostHog configuration.
+      * @memberof window.vps
+      * @property {string} api_key - Public PostHog API key (starts with 'phc_').
+      */
+      vps.posthog = {api_key: {{ settings.vgl_ph_api | json }}}
+      /**
+      * Local Storage keys used by the library.
+      * @memberof vgl_ph_split
+      * @property {string} posthog - Local Storage key for storing the PostHog distinct ID.
+      */
+      vps.localStorageKeys.posthog = `ph_${vps.posthog.api_key}_posthog`
+      /**
+      * Utility functions provided by the library.
+      * @namespace utils
+      * @memberof vgl_ph_split
+      * @property {Function} uuidv7 - Generates a UUID version 7 string.
+      * @property {Function} resolveDistinctId - Resolves or generates a PostHog distinct ID.
+      * @property {Function} addCartAttributes - Adds custom attributes to the Shopify cart using the `/cart/update.js` endpoint.
+      * @property {Function} resolveRedirection - Resolves pending redirection flags from Local Storage and appends them to cart attributes if applicable..
+      */
+      vps.utils = {
+        /**
+        * Generate a UUIDv7-like unique identifier.
+        * @returns {string}
+        */
+        uuidv7: () =>{
+          /**
+          * Generate a random hexadecimal string.
+          * @param {number} length
+          * @returns {string}
+          */
+          function randomHex(length) {
+            let hex = '';
+            for (let i = 0; i < length; i++) {
+              hex += Math.floor(Math.random() * 16).toString(16);
+            }
+            return hex;
+          }
+          const timestamp = Date.now().toString(16).padStart(12, '0'); 
+          return `${timestamp.slice(0, 8)}-${timestamp.slice(8, 12)}-7${randomHex(3)}-${randomHex(4)}-${randomHex(12)}`;
+        },
+        /**
+        * Resolve or generate a distinct_id for PostHog tracking.
+        * @returns {string}
+        */
+        resolveDistinctId: () => {
+          /**
+          * Get persisted PostHog data from localStorage.
+          * @returns {string|null}
+          */
+          function getPostHogLocalStorage() { 
+            const webPostHogPersistedString = localStorage.getItem(vps.localStorageKeys.posthog);
+            return webPostHogPersistedString
+          }
+          const webPostHogPersistedString = getPostHogLocalStorage()
+          const webPostHogPersisted = (()=>{
+            if(webPostHogPersistedString) return JSON.parse(webPostHogPersistedString)
+            return null
+          })()
+      
+          if (webPostHogPersisted?.distinct_id) {
+            return webPostHogPersisted?.distinct_id;
+          }
+      
+          const distinct_id = vps.utils.uuidv7();
+          localStorage.setItem(vps.localStorageKeys.posthog, JSON.stringify({ distinct_id }));
+          return distinct_id;
+        },
+        /**
+        * Adds custom attributes to the Shopify cart using the `/cart/update.js` endpoint.
+        * @param {Array<{key: string, value: string}>} [params=[]] - Array of key-value pairs to be added as cart attributes.
+        */
+        addCartAttributes: (params = []) => {
+          if(params.length === 0) return
+          const attributes = Object.fromEntries(
+            params.map(param => [param.key, param.value])
+          );
+          fetch(window.location.origin + "/cart/update.js",{
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ attributes })
+          }).then(response => {
+            if (!response.ok) {
+              throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+          }).catch((error) => {
+            console.error('Error:', error);
+            throw error;
+          });
+        },
+        /**
+        * Resolves pending redirection flags from Local Storage and appends them to cart attributes if applicable.
+        *
+        * If a redirection flag exists in Local Storage (stored under `vps.localStorageKeys.redirect`),
+        * this method extracts the first key-value pair and pushes it into the provided `params` array
+        * formatted for Shopify cart attributes. The flag is then removed from Local Storage.
+        * @param {Array<{key: string, value: string}>} [params=[]] - Existing parameters to be modified if redirection is found.
+        * @returns {Array<{key: string, value: string}>} Updated parameters array with redirection info if applicable.
+        */
+        resolveRedirection : (params = []) => {
+          if(params.length == 0) return params
+          if(window.localStorage.getItem(vps.localStorageKeys.redirect)){
+            const redirect = JSON.parse(window.localStorage.getItem(vps.localStorageKeys.redirect))
+            if(Object.keys(redirect).length > 0){
+              const [key,value] = Object.entries(redirect)[0]
+              params.push({key:`flag-key__${key}`,value:value})
+              window.localStorage.removeItem(vps.localStorageKeys.redirect)
+            }
+          }
+          return params
+        }
+      }
+      {% if product.metafields.custom.subscription.value.posthog_sections %}
+        {% comment %} ? A/B testing {% endcomment %}
+        {% liquid
+          if product.metafields.custom.subscription.value.posthog_sections
+            assign posthog_sections = product.metafields.custom.subscription.value.posthog_sections.value
+            assign filtered_posthog_sections_replace = '' | split: ''
+            assign filtered_posthog_sections_add = '' | split: ''
+            assign filtered_posthog_sections = '' | split: ''
+            for posthog_section in posthog_sections
+              if posthog_section.templates.value
+                for eligable_template in posthog_section.templates.value
+                  if eligable_template == template.suffix
+                    assign filtered_posthog_sections = posthog_section | concat: filtered_posthog_sections
+                    case posthog_section.action
+                      when 'replace'
+                        assign filtered_posthog_sections_replace = posthog_section | concat: filtered_posthog_sections_replace
+                      when 'add'
+                        assign filtered_posthog_sections_add = posthog_section | concat: filtered_posthog_sections_add
+                    endcase
+                    
+                  endif
+                endfor
+              elsif product.template_suffix == template.suffix
+                assign filtered_posthog_sections = posthog_section | concat: filtered_posthog_sections
+                case posthog_section.action
+                  when 'replace'
+                    assign filtered_posthog_sections_replace = posthog_section | concat: filtered_posthog_sections_replace
+                  when 'add'
+                    assign filtered_posthog_sections_add = posthog_section | concat: filtered_posthog_sections_add
+                endcase
+              endif
+            endfor
+            assign posthog_sections = filtered_posthog_sections
+          endif
+        %}
+        {% if posthog_sections.size > 0 %}
+          {% if filtered_posthog_sections_replace.size > 0 %}
+            vps.sections.replace = {{ filtered_posthog_sections_replace | json  }};
+          {% endif %}
+          {% if filtered_posthog_sections_add.size > 0 %}
+            vps.sections.add = {{ filtered_posthog_sections_add | json  }};
+          {% endif %}
+          /** @type {PosthogSection[]} */
+          const posthogSections = {{ posthog_sections | json }};
+          let redirects = vps.sections.redirect || []
+          if(redirects.length > 0) return
+          vps.sections.replace = vps.sections.replace || []
+          vps.sections.add = vps.sections.add || []
+          const distinct_id = vps.utils.resolveDistinctId()
+          /**
+          * Proxy URL used for reverse proxying requests (e.g., to PostHog).
+          * @memberof vgl_ph_split
+          * @type {string}
+          */
+          vps.proxy = {{ settings.vgl_ph_proxy | json }}
+          let decideResponse = fetch(vps.proxy + '/flags/?v=3',{
+            method: 'POST',
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              token: vps.posthog.api_key,
+              distinct_id: distinct_id,
+              person_properties:{
+                distinct_id: distinct_id
+              }
+            })
+          }).then(function(response){ return response.json()})
+
+          /**
+          * Checks if a string represents a non-negative whole number.
+          *
+          * @param {string} value - The string to check.
+          * @returns {boolean} True if the string is numeric (e.g., "0", "123"), false otherwise.
+          */
+          vps.utils.isNumericString = (value) => /^\d+$/.test(value);
+          /**
+          * Normalizes a Shopify section identifier.
+          *
+          * @param {string} value - The section identifier, either an index, a section ID.
+          * @returns {string} The normalized section ID or index as a string.
+          */
+          vps.utils.normalizeSectionId  = (value) => value.replace(/^shopify-section-/, '');
+          /**
+          * Converts a string to an HTMLElement based on the section_id.
+          *
+          * @param {string} string - The string containing the HTML content.
+          * @param {string} section_id - The ID of the section to retrieve.
+          * @returns {HTMLElement | null} Returns the HTMLElement corresponding to the section_id or null if not found.
+          */
+          vps.utils.convertStringToElement = (string,section_id) => {
+            const parser = new DOMParser();
+            const sectionDocument = parser.parseFromString(string, "text/html");
+            const sectionContent = sectionDocument.getElementById('shopify-section-' + vps.utils.normalizeSectionId(section_id));
+            if (!sectionContent) {
+              console.error(`Section with id ${section_id} not found in response.`);
+              return null
+            }
+            return sectionContent
+          }
+
+          /**
+          * Re-executes all <script> tags within a given HTML container.
+          *
+          * When a DOM element is inserted using innerHTML, cloneNode, or similar methods,
+          * any embedded <script> elements will not automatically execute. This function
+          * finds those scripts and replaces them with new <script> elements that do run.
+          *
+          * @param {HTMLElement} element - The HTML element we replaced/added that may contain <script> tags that need to be re-executed.
+          */
+          vps.utils.reExecuteScripts = (element) => {
+            const scripts = element.querySelectorAll('script');        
+            scripts.forEach(originalScript => {
+              const executableScript = document.createElement('script');
+              for (const { name, value } of originalScript.attributes) {
+                executableScript.setAttribute(name, value);
+              }
+              executableScript.textContent = originalScript.textContent;
+              originalScript.replaceWith(executableScript);
+            });
+          }
+
+          /**
+          * Tools functions provided by the library.
+          * @namespace tools
+          * @memberof vgl_ph_split
+          * @property {Function} hideSections - Hides the specified sections within the main element based on section indexes.
+          * @property {Function} requestSections - Fetches sections HTML based on provided IDs.
+          * @property {Function} replaceSections - Replaces sections in the DOM.
+          * @property {Function} addSections - Adds sections to the DOM at specified indexes.
+          */
+          vps.tools = {
+            /**
+            * Hides the specified sections within the main element based on the section indexes.
+            *
+            * @param {Array<{}>} sectionsToHide - The sections to hide, each containing a section_indexes array.
+            * @param {HTMLElement} mainElement - The main element containing the sections.
+            * @param {HTMLElement} currentBody - The body element to which sections will be inserted.
+            * @param {number} originalNumberOfChildren - The original number of children in the main element.
+            */
+            hideSections: (sectionsToHide,mainElement,currentBody,originalNumberOfChildren) => {
+              // unique  elements + flat + no falsy values
+              /** @type {HTMLElement[]} */
+              const hideSectionsElements = [...new Set(sectionsToHide.flatMap(function(section){ return  (section.section_indexes.map(function(section_index){   
+                if(vps.utils.isNumericString(section_index)){
+                  if(section_index > originalNumberOfChildren ){
+                    return null
+                  }
+                  return mainElement.children[section_index]
+                }
+                return currentBody.querySelector(`#${section_index}`)  
+              })).filter(Boolean)}))]
+              hideSectionsElements.forEach(function(element){element.style.display = 'none'})
+              document.addEventListener("posthog_inserted_sections",function(){
+                // now we can remove the hidden sections.
+                if(hideSectionsElements.length){
+                  hideSectionsElements.forEach(function(element){element.remove()})
+                }
+              })
+            },
+            /**
+            * Requests sections based on the specified sectionsToReplace and sectionsToAdd.
+            *
+            * @param {Array<{}>} sectionsToReplace - The sections to replace, each containing a section_id.
+            * @param {Array<{}>} sectionsToAdd - The sections to add, each containing a section_id.
+            * @returns {Promise<Object>} Returns a promise that resolves to an object containing the requested sections.
+            */
+            requestSections: async (sectionsToReplace,sectionsToAdd) => {
+              // concat sectionsToReplace and sectionsToAdd
+              const allSections = [...sectionsToReplace, ...sectionsToAdd].map(section =>  { 
+                if(!section.section_id) return null; 
+                return {
+                  id: vps.utils.normalizeSectionId(section.section_id),
+                  template: section.test_template || ''
+                }
+              });
+
+              const groupedByTemplate = allSections.reduce((acc, section) => {
+                if (!acc[section.template]) {
+                  acc[section.template] = new Set();
+                }
+                acc[section.template].add(section.id);
+                return acc;
+              }, {});
+              const batchSize = 5;
+              const chunk = (arr, size) => {
+                return Array.from({ length: Math.ceil(arr.length / size) }, (_, i) =>
+                  arr.slice(i * size, i * size + size)
+                );
+              }
+              const urls = Object.entries(groupedByTemplate).flatMap(([template, idsSet]) => {
+                const sectionChunks = chunk([...idsSet], batchSize);
+                return sectionChunks.map(batch => {
+                  const basePath = `{{- request.path -}}`;
+                  const viewParam = template ? `view=${template}&` : '';
+                  return `${basePath}?${viewParam}sections=${batch.join(',')}`;
+                });
+              });
+              const responses = await Promise.all(urls.map(function(url){return fetch(url).then(function(response){ return response.json();})})) 
+              return responses.reduce(function(acc, curr){return { ...acc, ...curr };}, {});
+            },
+            /**
+            * Replaces sections within the main element based on the specified section indexes.
+            *
+            * @param {Array<{}>} sectionsToReplace - The sections to replace, each containing a section_id and section_indexes.
+            * @param {Object} RepInsSectionsElements - The object containing sectionElementString values keyed by section_id.
+            * @param {HTMLElement} mainElement - The main element containing the sections.
+            * @param {HTMLElement} currentBody - The body element to which sections will be inserted.
+            * @param {number} originalNumberOfChildren - The original number of children in the main element.
+            */
+            replaceSections: (sectionsToReplace,RepInsSectionsElements,mainElement,currentBody,originalNumberOfChildren) => {
+              sectionsToReplace.forEach(function(section){
+                const sectionElementString = RepInsSectionsElements[vps.utils.normalizeSectionId(section.section_id)]
+                const sectionElement = vps.utils.convertStringToElement(sectionElementString,section.section_id)
+                if(sectionElement){
+                  section.section_indexes.forEach(function(section_index){
+                    if(vps.utils.isNumericString(section_index)){
+                      if(section_index > originalNumberOfChildren) return
+                      mainElement.replaceChild(sectionElement.cloneNode(true), mainElement.children[section_index])
+                      vps.utils.reExecuteScripts(document.getElementById(sectionElement.id))
+                    } else{
+                      const target = currentBody.querySelector("#"+section_index)
+                      if (target && target.parentNode) {
+                        target.parentNode.replaceChild(sectionElement.cloneNode(true), target);
+                        vps.utils.reExecuteScripts(document.getElementById(sectionElement.id))
+                      }
+                    }
+                    
+                  })
+                  
+                }
+              })
+            },
+            /**
+            * Add sections at specified indexes within the main element.
+            *
+            * @param {Array<{}>} sectionsToAdd - The sections to add, each containing a section_id and section_indexes.
+            * @param {Object} RepInsSectionsElements - The object containing sectionElementString values keyed by section_id.
+            * @param {HTMLElement} mainElement - The main element to which sections will be inserted.
+            * @param {HTMLElement} currentBody - The body element to which sections will be inserted.
+            * @param {number} originalNumberOfChildren - The original number of children in the main element.
+            */
+            addSections: (sectionsToAdd,RepInsSectionsElements,mainElement,currentBody,originalNumberOfChildren) => {
+              // section ids by their original index
+              const sectionsIdsByIndex = {}
+              sectionsToAdd.forEach(function(section){ 
+                section.section_indexes.forEach(function(section_index){
+                  if(!vps.utils.isNumericString(section_index)) return
+                  sectionsIdsByIndex[section_index] = ( function(){
+                    if(section_index >= originalNumberOfChildren) return mainElement.children[originalNumberOfChildren - 1].id
+                    return mainElement.children[section_index].id
+                  })()
+                })
+              })
+              sectionsToAdd.forEach(function(section){
+                const sectionElementString = RepInsSectionsElements[vps.utils.normalizeSectionId(section.section_id)]
+                const sectionElement = vps.utils.convertStringToElement(sectionElementString,section.section_id)
+                if(sectionElement){
+                  section.section_indexes.forEach(function(section_index){
+                    if(vps.utils.isNumericString(section_index)){
+                      if(section_index >= originalNumberOfChildren){
+                        mainElement.append(sectionElement.cloneNode(true))
+                        vps.utils.reExecuteScripts(document.getElementById(sectionElement.id))
+                        return
+                      }
+                      mainElement.insertBefore(sectionElement.cloneNode(true), mainElement.querySelector("#"+sectionsIdsByIndex[section_index]))
+                      vps.utils.reExecuteScripts(document.getElementById(sectionElement.id))
+                    }else{
+                      const target = currentBody.querySelector("#"+section_index)
+                      if (target && target.parentNode) {
+                        target.parentNode.insertBefore(sectionElement.cloneNode(true), target);
+                        vps.utils.reExecuteScripts(document.getElementById(sectionElement.id))
+                      }
+                    }
+                  })
+                }
+              })
+              document.dispatchEvent(new CustomEvent('posthog_inserted_sections'));
+            }
+          }
+          //request all sections to be "replaced" and/or "added"
+          let RepInsSectionsElements = vps.tools.requestSections(vps.sections.replace,vps.sections.add)
+
+          window.addEventListener("DOMContentLoaded", async function(){
+            /**
+            * @typedef {Object} PosthogSection
+            * @property {string} action
+            * @property {string} flag_key
+            * @property {string} section_id
+            * @property {number[]} section_indexes
+            * @property {string[]} templates
+            */
+            
+            if (!window.posthog ) {
+              console.debug("PostHog not initialized correctly.");
+              return;
+            }
+            
+            /** @type {PosthogSection[]} */
+            if(!posthogSections.length) {console.debug("posthog_sections is empty");return};
+            //update cart attributes
+            const flags_keys = [... new Set(posthogSections.map(function(section){ return section.flag_key}).filter(Boolean))]
+            decideResponse = await decideResponse
+            const featureFlags = decideResponse?.flags
+            if(flags_keys.length && Object.keys(featureFlags).length > 0){
+              const params = flags_keys.map(function(flag){ return {key:`flag-key__${flag.key}`,value:featureFlags[flag].variant} })
+              params.push({key:"distinct_id",value:vps.utils.resolveDistinctId()})
+              console.debug(params)
+              vps.utils.addCartAttributes(params)
+            }
+
+            /** @type {HTMLElement|null} */
+            const mainElement = document.querySelector('main');
+            if (!mainElement) {console.error("Main element not found");return;}
+            const currentBody = document.body
+            const originalNumberOfChildren = mainElement.children.length
+
+            const sectionsToHide = []
+            const sectionsToReplace = []
+            const sectionsToAdd = []
+            for(let section of posthogSections){
+              if(featureFlags[section.flag_key].variant !== 'test') continue
+              switch(section.action.toLowerCase()){
+                case "hide":
+                  sectionsToHide.push(section)
+                  break;
+                case "replace":
+                  sectionsToReplace.push(section)
+                  break;
+                case "add":
+                  sectionsToAdd.push(section)
+                  break
+              }
+            }
+            // first we hide sections ( but we don't remove them from DOM )
+            if(sectionsToHide.length){
+              vps.tools.hideSections(sectionsToHide,mainElement,currentBody,originalNumberOfChildren)
+            }
+            if(sectionsToReplace.length || sectionsToAdd.length) {
+              RepInsSectionsElements = await RepInsSectionsElements
+            }
+            // "add" sections
+            if(sectionsToAdd.length){
+              vps.tools.addSections(sectionsToAdd,RepInsSectionsElements,mainElement,currentBody,originalNumberOfChildren)
+            }
+            //"replace" sections
+            if(sectionsToReplace.length){
+              vps.tools.replaceSections(sectionsToReplace,RepInsSectionsElements,mainElement,currentBody,originalNumberOfChildren)
+            }
+            
+            // reinitiate Sliders 
+            document.querySelectorAll("slick-component").forEach(function(slider){if(!slider.slick) slider.initSlider()})
+            document.dispatchEvent(new CustomEvent('posthog_initiated'));
+          })
+        {% else %}
+          const params = vps.utils.resolveRedirection([{key:"distinct_id",value:vps.utils.resolveDistinctId()}])
+          vps.utils.addCartAttributes(params)
+        {% endif %}
+      {% else %}
+        const params = vps.utils.resolveRedirection([{key:"distinct_id",value:vps.utils.resolveDistinctId()}])
+        vps.utils.addCartAttributes(params)
+      {% endif %}
+    })(window.vgl_ph_split)
+  {% endif %}
+</script>
+
+{% schema %}
+{
+  "name": "Post Hog",
+  "tag": "section",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["custom.apps"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content",
+      "info":"This section is used to integrate PostHog A/B test code."
+    },
+    {
+      "type": "header",
+      "content": "Developers",
+      "info": "Developers settings, please be advised before changing any."
+    },
+    {
+      "type": "header",
+      "content": "Developers",
+      "info": "Proxy and api key need to be configured in global settings"
+    },
+  ],
+  "presets": [
+    {"name": "VGL PostHog"}
+  ]
+}
+{% endschema %}

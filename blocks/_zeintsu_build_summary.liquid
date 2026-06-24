@@ -1,0 +1,113 @@
+{% doc %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+  ******************************************
+  @param {number} breakpoint_desktop - The minimum width in pixels at which the desktop view should be activated.
+  @param {number} breakpoint_tablet - The minimum width in pixels at which the tablet view should be activated.
+{% enddoc %}
+
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+%}
+
+{% style %}
+  #shopify-block-{{ block.id }} p {
+    margin: 0;
+  }
+ 
+  #shopify-block-{{ block.id }} .build-summary__step {
+    display: grid;
+    grid-template-columns: max-content 1fr max-content;
+    margin-bottom: 28px;
+    border-bottom: 1px solid #D8CEF2;
+    padding-bottom: 13px;
+    gap: 25px;
+    align-items: center;
+  }
+  #shopify-block-{{ block.id }} .build-summary__step:last-of-type{
+    border-bottom: unset;
+    margin-bottom: 37px;
+  }
+  #shopify-block-{{ block.id }} .build-summary__step span {
+    --font-size: 20px;
+    --font-family: "Lato";
+    --line-height: 1.1;
+    --font-weight: 700;
+    --color: #2E2E30;
+
+    font-size: var(--font-size);
+    font-family: var(--font-family);
+    line-height: var(--line-height);
+    font-weight: var(--font-weight);
+    color: var(--color);
+  }
+  #shopify-block-{{ block.id }} .build-summary__step span.build-summary__price {
+    --font-weight: 400;
+    --font-size: 16px;
+  }
+  #shopify-block-{{ block.id }} .build-summary__step span.build-summary__price.is-free {
+    --color: #0F6E12;
+    --font-weight: 700;
+  }
+  #shopify-block-{{ block.id }} .build-summary__step span.build-summary__price.is-free s {
+    color: #2E2E30;
+    font-weight: 400;
+  }
+  #shopify-block-{{ block.id }} .build-summary__step span.build-summary__index {
+    --font-weight: 800;
+    --color: #9A8CBE;
+  }
+
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-block-{{ block.id }} {
+      --background: {% if block.settings.bg_i_t %}url({{ block.settings.bg_i_t | image_url: width: block.settings.bg_i_t.width }}) center/cover {% endif %}{{ block.settings.bg_c_t | default:"white" }};
+      --background-color: {{ block.settings.bg_c_t | default:"transparent" }};
+      --flex-direction: {{ block.settings.dir_t }};
+    }
+    #shopify-block-{{ block.id }} .build-summary__step span {
+      --font-size: 24px;
+    }
+     #shopify-block-{{ block.id }} .build-summary__step span.build-summary__price {
+      --font-size: 20px;
+    }
+
+  }
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+     #shopify-block-{{ block.id }} {
+      --background: {% if block.settings.bg_i_d %}url({{ block.settings.bg_i_d | image_url: width: block.settings.bg_i_d.width }}) center/cover {% endif %}{{ block.settings.bg_c_d | default:"white" }};
+      --background-color: {{ block.settings.bg_c_d | default:"transparent" }};
+      --flex-direction: {{ block.settings.dir_d }};
+    }
+  }
+{% endstyle %}
+
+<div id="shopify-block-{{ block.id }}" data-title="{{ block.settings.title }}" class="zeintsu__build-summary" {{ block.shopify_attributes }}>
+  <div class="build-summary__step">
+    <span class="build-summary__index" >2</span>
+    <span class="build-summary__title">{{ block.settings.title }}</span>
+    <span class="build-summary__price"></span>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "zeintsu build summary",
+    "tag": null,
+    "blocks": [],
+    "settings": [
+      {
+        "type": "header",
+        "content": "Settings"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "title",
+        "label": "Title"
+      },
+    ],
+    "presets": [
+      { "name": "Zeintsu build summary" }
+    ]
+  }
+{% endschema %}

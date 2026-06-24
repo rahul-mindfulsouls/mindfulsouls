@@ -1,0 +1,240 @@
+{% comment %}
+  ******************************************
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+      Info:
+        Integrate the VWO app.
+  ******************************************
+{% endcomment %}
+
+{% if request.design_mode == false and section.settings.id != empty and theme.role == 'main' %}
+  <script type='text/javascript'>
+    window._vwo_code = window._vwo_code || (function () {
+      var account_id = {{ section.settings.id }},
+        settings_tolerance = 2500,
+        library_tolerance = 3000,
+        use_existing_jquery = ('jQuery' in window),
+        is_spa = 1,
+        f = false,
+        d = document,
+        code = {
+          use_existing_jquery: function () {
+            return use_existing_jquery;
+          },
+          library_tolerance: function () {
+            return library_tolerance;
+          },
+          finish: function () {
+            if (!f) {
+              f = true;
+              var a = d.getElementById('_vis_opt_path_hides');
+              if (a) a.parentNode.removeChild(a);
+            }
+          },
+          finished: function () {
+            return f;
+          },
+          load: function (a) {
+            var b = d.createElement('script');
+            b.src = a;
+            b.type = 'text/javascript';
+            b.defer = true;
+            b.innerText;
+            b.onerror = function () {
+              _vwo_code.finish();
+            };
+            d.getElementsByTagName('head')[0].appendChild(b);
+          },
+          init: function () {
+            window.settings_timer = setTimeout('_vwo_code.finish()', settings_tolerance);
+            this.load('https://dev.visualwebsiteoptimizer.com/j.php?a=' + account_id + '&u=' + encodeURIComponent(d.URL) + '&f=' + (+ is_spa) + '&r=' + Math.random());
+            return settings_timer;
+          }
+        };
+      window._vwo_settings_timer = code.init();
+      return code;
+    }());
+  </script>
+
+  {% if product.metafields.custom.subscription.value.vwo_sections %}
+    {%- liquid 
+      assign vwo_sections = product.metafields.custom.subscription.value.vwo_sections.value
+      assign filtered_vwo_sections = '' | split: ''
+      for vwo_section in vwo_sections
+        if vwo_section.templates.value
+          for eligable_template in vwo_section.templates.value
+            if eligable_template == template.suffix
+              assign filtered_vwo_sections = vwo_section | concat: filtered_vwo_sections
+              break
+            endif
+          endfor
+        elsif product.template_suffix == template.suffix
+          assign filtered_vwo_sections = vwo_section | concat: filtered_vwo_sections
+        endif
+      endfor
+      assign vwo_sections = filtered_vwo_sections
+    -%}
+
+    {% if vwo_sections.size > 0 %}
+      <script>
+        window._vwo_initiate = (async function (){
+          const VWOSections= {{ vwo_sections | json }};
+          if(!VWOSections.length) return;
+
+          const controlSections = VWOSections.filter(section => section.control);
+          if(controlSections.length) {
+            const controlSectionsIds = controlSections.map(section => section.section_id);
+            const controlSectionsElements = controlSectionsIds.map(id => document.querySelector(`#shopify-section-${id}`));
+            controlSectionsElements.forEach(element => element.style.display = 'none');
+          }
+
+          const variationSections = VWOSections.filter(section => !section.control);
+          if(variationSections.length) {
+            const variationSectionsIds = variationSections.map(section => section.section_id)
+            const sectionsUrls = [];
+            for (let i = 0; i < variationSectionsIds.length; i += 5) sectionsUrls.push(`{{- request.path -}}?sections=${variationSectionsIds.slice(i, i + 5).join(',')}`);
+            const variationSectionsElements = (await Promise.all(sectionsUrls.map(url => fetch(url).then((response) => response.json())))).reduce((acc, curr) => {return { ...acc, ...curr };}, {});
+            const parser = new DOMParser();
+            const mainElement = window.document.querySelector('main');
+            for (let i = 0; i < variationSections.length; i++) {
+              const section = variationSections[i];
+              if (!variationSectionsElements[section.section_id]) {
+                console.error(`Section with id ${section.section_id} not found.`);
+                continue;
+              }
+
+              const sectionDocument = parser.parseFromString(variationSectionsElements[section.section_id], 'text/html');
+              const sectionContent = sectionDocument.querySelector(`#shopify-section-${section.section_id}`);
+              if (!sectionContent) {
+                console.error(`Section with id ${section.section_id} not found in response.`);
+                continue;
+              }
+
+              if (section.section_index && section.section_index.length) {
+                for (let j = 0; j < section.section_index.length; j++) {
+                  if (section.section_index[j] >= 0 && section.section_index[j] < mainElement.children.length) {
+                    const childElement = mainElement.children[section.section_index[j]];
+                    mainElement.insertBefore(sectionContent.cloneNode(true), childElement);
+                  } else {
+                    mainElement.appendChild(sectionContent.cloneNode(true));
+                  }
+                }
+              } else {
+                mainElement.appendChild(sectionContent.cloneNode(true));
+              }
+            }
+
+            document.querySelectorAll("slick-component").forEach(slider=> {if(!slider.slick) slider.initSlider()})
+            document.dispatchEvent(new CustomEvent('vwo_initiated'));
+          }
+        })
+
+        document.dispatchEvent(new CustomEvent('vwo_ready_to_initiate'));
+      </script>
+    {% endif %}
+  {% endif %}
+
+  {% if section.settings.UA != empty %}
+    <script>
+      (function(nonVWOScriptsToExecute, VWO_HARD_TIMEOUT) {
+        window._vwo_evq = window._vwo_evq || [];
+        var queue = window._vwo_evq;
+        for (var i = 0; i < queue.length; i++) {
+          if (queue[i][0] === 'rD') {
+            window.willRedirectionOccur = true;
+            break;
+          }
+        }
+        var _vwoOldPush = window._vwo_evq.push;
+        window._vwo_evq.push = function() {
+          var eventData = arguments[0],
+            willRedirectionOccur;
+          if (eventData[0] === 'rD') {
+            willRedirectionOccur = eventData[1];
+            window.willRedirectionOccurByVWO = willRedirectionOccur;
+          }
+          _vwoOldPush.apply(window._vwo_evq, [].slice.call(arguments));
+        };
+        var hardLimitTimedout = false;
+
+        function tryNonVWOTracking(nonVWOScriptsToExecute) {
+          if ((window._vwo_code && (window._vwo_code.finished() || window._vwo_code.libExecuted)) || hardLimitTimedout) {
+            if (!window.willRedirectionOccurByVWO) {
+              clearTimeout(hardLimitTimer);
+              for (var i = 0; i < nonVWOScriptsToExecute.length; i++) {
+                try {
+                  nonVWOScriptsToExecute[i]();
+                } catch (e) {}
+              }
+              return;
+            }
+          }
+          setTimeout(function() {
+            tryNonVWOTracking(nonVWOScriptsToExecute)
+          }, 500)
+        }
+
+        var hardLimitTimer = setTimeout(function() {
+          hardLimitTimedout = true;
+        }, VWO_HARD_TIMEOUT);
+        tryNonVWOTracking(nonVWOScriptsToExecute);
+      })([function() {
+        (function(i, s, o, g, r, a, m) {
+          i['GoogleAnalyticsObject'] = r;
+          i[r] = i[r] || function() {(i[r].q = i[r].q || []).push(arguments)}, i[r].l = 1 * new Date();
+          a = s.createElement(o), m = s.getElementsByTagName(o)[0];
+          a.defer = true;
+          a.src = g;
+          m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');
+        ga('create', '{{ section.settings.UA }}', 'auto');
+        ga('send', 'pageview');
+      }], 5000);
+    </script>
+  {% else %}
+    <script>
+      console.debug('VWO: UA not set.');
+    </script>
+  {% endif %}
+{% else %}
+  <script>
+    console.debug('VWO: ID not set or in development mode.');
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "VWO",
+  "tag": "section",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["custom.apps"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content",
+      "info":"This section is used to integrate the VWO app."
+    },
+    {
+      "type": "header",
+      "content": "Developers",
+      "info": "Developers settings, please be advised before changing any."
+    },
+    {
+      "type": "text",
+      "id": "id",
+      "label": "VWO ID"
+    },
+    {
+      "type": "text",
+      "id": "UA",
+      "label": "Google Analytics UA",
+      "info": "This is used to track VWO events in Google Analytics.",
+      "placeholder": "UA-XXXXX-Y"
+    }
+  ],
+  "presets": [
+    {"name": "VGL VWO"}
+  ]
+}
+{% endschema %}

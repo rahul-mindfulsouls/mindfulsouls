@@ -1,0 +1,110 @@
+{% comment %}
+    Accepts:
+    card_product: {Product}, The product to be rendered
+{% endcomment %}
+
+
+<div class="bundle-upsell--product">
+    {% if card_product.images.size > 0 %}
+      {% assign selected_or_first_variant_id = card_product.selected_or_first_available_variant.id %}
+      <div class="bundle-upsell--images">
+        {% for variant in card_product.variants %}
+          <style>
+            .bundle-upsell--product:has(option[value='{{ variant.id }}']:checked) #bundle_upsell--variant-{{variant.id}} {
+              width: fit-content;
+              visibility: visible;
+              display: flex;
+            }
+          </style>
+          <a id="bundle_upsell--variant-{{variant.id}}" title="View {{ variant.title }}" aria-label="View {{ variant.title }}" rel="nofollow" href="{{ variant.url }}" data-variant-id="{{ variant.id }}" class="bundle-upsell--product-image">
+          {% if card_product.variants.size > 1 and variant.featured_image %}
+            {{
+              variant.featured_image
+              | image_url: width: variant.featured_image.width
+              | image_tag:
+                  widths: '80,160, 220, 360',
+                  sizes: sizes,
+                  class: 'product-card__image1',
+                  loading: loading
+              }}
+          {% else %}
+          {{
+            card_product.media[0]
+            | image_url: width: card_product.media[0].width
+            | image_tag:
+                widths: '80,160, 220, 360',
+                sizes: sizes,
+                class: 'product-card__image1',
+                loading: loading
+            }}
+          {% endif %}
+          {% if block.settings.show_checkmark %}
+              <div class="bundle_upsell--checkmark">
+                {% render "icons-all", icon:"green_checkmark" %}
+              </div>
+          {% endif %}
+           
+              </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+    <div class="bundle-upsell--product-content">
+        <div class="bundle-upsell--product-misc">
+          <a href="{{ card_product.url }}" rel="nofollow" title="View {{ card_product.title }}" aria-label="View {{ card_product.title }}" class="bundle-upsell--product-title">{{ card_product.title }}</a>
+          {%- if block.settings.show_rating and card_product.metafields.reviews.rating.value != blank -%}
+              {% liquid
+                assign rating_decimal = 0
+                assign decimal = card_product.metafields.reviews.rating.value.rating | modulo: 1
+                if decimal >= 0.3 and decimal <= 0.7
+                  assign rating_decimal = 0.5
+                elsif decimal > 0.7
+                  assign rating_decimal = 1
+                endif
+              %}
+              <div
+                class="rating"
+                role="img"
+                aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: card_product.metafields.reviews.rating.value, rating_max: card_product.metafields.reviews.rating.value.scale_max }}"
+              >
+                <span
+                  aria-hidden="true"
+                  class="rating-star color-icon-{{ snippet_settings.accent_icons }}"
+                  style="--rating: {{ card_product.metafields.reviews.rating.value.rating | floor }}; --rating-max: {{ card_product.metafields.reviews.rating.value.scale_max }}; --rating-decimal: {{ rating_decimal }};"
+                ></span>
+              </div>
+              <p class="rating-text caption">
+                <span aria-hidden="true">
+                  {{- card_product.metafields.reviews.rating.value }} /
+                  {{ card_product.metafields.reviews.rating.value.scale_max -}}
+                </span>
+              </p>
+              <p class="rating-count caption">
+                <span aria-hidden="true">({{ card_product.metafields.reviews.rating_count }})</span>
+                <span class="visually-hidden">
+                  {{- card_product.metafields.reviews.rating_count }}
+                  {{ 'accessibility.total_reviews' | t -}}
+                </span>
+              </p>
+          {%- endif -%}
+          {% if block.settings.show_rating and card_product.metafields.loox.avg_rating.value != blank %}
+                <div
+                  class="loox-rating"
+                  data-id="{{ card_product.id }}"
+                  data-rating="{{ card_product.metafields.loox.avg_rating }}"
+                  data-raters="{{ card_product.metafields.loox.num_reviews }}"
+                ></div>
+          {% endif %}
+        </div>
+        <div class="bundle-upsell--product-variant">
+          <select name="items[]id" {% if card_product.variants.size <= 1 %}style="display:none"{% endif %} id="#bundle_upsell-selector-{{ forloop.index0 }}" {% if card_product.variants.size == 1 %}data-disabled{% endif %}>
+              {% for variant in card_product.variants %}
+                <option value="{{ variant.id }}"{% if selected_or_first_variant_id == variant.id and variant.available %} selected {% endif %} {% unless variant.available %} disabled {% endunless %}>{{ variant.title | replace: 'Default Title','One Size' }}</option>
+              {% endfor %}
+            </select>
+            <input type="hidden" name="items[]properties[_source_bundle_upsell]" value="bundle-upsell-rules-{{ bundle_object.number}}">
+          <div class="bundle-upsell--product-price">
+            <span class="price">{{ card_product.price | money }}</span>
+          </div> 
+        </div>
+    </div>
+</div>

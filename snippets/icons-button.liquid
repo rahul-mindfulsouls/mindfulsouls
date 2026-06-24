@@ -1,0 +1,62 @@
+{% comment %}
+******************************************
+  Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27 & Brahim Benzarti https://github.com/Brahim-Benzarti
+
+    Info:
+      This template to add an icon to a button, any new icon should be added manully here and appropriate select settings to be changed.
+
+    Params:
+      css (boolean): if true, will output the css background-image for the icon
+      class (string): class to be added to the svg
+      color (string): color of the icon, defaulted to currentColor (ONLY FOR CSS)
+
+    Note:
+      Please describe the icon in the case statement to be easily identified in the select settings.
+******************************************
+{% endcomment %}
+{% capture svg %}
+  {% case icon %}
+    {% when 'cart' %}
+      {% # simple cart icon %}
+      <svg class="{{ class }}" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M3 2C2.44772 2 2 2.44772 2 3C2 3.55228 2.44772 4 3 4H7.16739L10.3657 21.3623C10.5405 22.3112 11.3678 23 12.3326 23H26C26.5523 23 27 22.5523 27 22C27 21.4477 26.5523 21 26 21L12.3326 21L11.9189 18.7542L21.6402 17.4838C26.4228 16.8588 30 12.7837 30 7.96043C30 7.43 29.57 7 29.0396 7H10.0286H9.75367L8.98345 2.81884L8.83261 2H8H3ZM10.3683 9L11.6876 16.7674L21.3811 15.5007C24.8186 15.0514 27.4696 12.3511 27.9292 9H10.3683ZM14 27C14 27.5523 13.5523 28 13 28C12.4477 28 12 27.5523 12 27C12 26.4477 12.4477 26 13 26C13.5523 26 14 26.4477 14 27ZM16 27C16 28.6569 14.6569 30 13 30C11.3431 30 10 28.6569 10 27C10 25.3431 11.3431 24 13 24C14.6569 24 16 25.3431 16 27ZM25 27C25 27.5523 24.5523 28 24 28C23.4477 28 23 27.5523 23 27C23 26.4477 23.4477 26 24 26C24.5523 26 25 26.4477 25 27ZM27 27C27 28.6569 25.6569 30 24 30C22.3431 30 21 28.6569 21 27C21 25.3431 22.3431 24 24 24C25.6569 24 27 25.3431 27 27Z" fill="currentColor"/>
+      </svg>
+    {% when 'sold-out' %}
+      {% # simple cart icon with X on top of it %}
+      <svg class="{{ class }}" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M2 3C2 2.44772 2.44772 2 3 2H8H8.83261L8.98345 2.81884L9.75367 7H10.0286H13.1716L14.9793 8.80769L14.787 9H10.3683L11.6876 16.7674L21.3811 15.5007C24.8186 15.0514 27.4696 12.3511 27.9292 9H20.8284L20.6361 8.80769L22.4438 7H29.0396C29.57 7 30 7.43 30 7.96043C30 12.7837 26.4228 16.8588 21.6402 17.4838L11.9189 18.7542L12.3326 21H26C26.5523 21 27 21.4477 27 22C27 22.5523 26.5523 23 26 23H12.3326C11.3678 23 10.5405 22.3112 10.3657 21.3623L7.16739 4H3C2.44772 4 2 3.55228 2 3ZM13 28C13.5523 28 14 27.5523 14 27C14 26.4477 13.5523 26 13 26C12.4477 26 12 26.4477 12 27C12 27.5523 12.4477 28 13 28ZM13 30C14.6569 30 16 28.6569 16 27C16 25.3431 14.6569 24 13 24C11.3431 24 10 25.3431 10 27C10 28.6569 11.3431 30 13 30ZM24 28C24.5523 28 25 27.5523 25 27C25 26.4477 24.5523 26 24 26C23.4477 26 23 26.4477 23 27C23 27.5523 23.4477 28 24 28ZM24 30C25.6569 30 27 28.6569 27 27C27 25.3431 25.6569 24 24 24C22.3431 24 21 25.3431 21 27C21 28.6569 22.3431 30 24 30Z" fill="currentColor"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M14.7071 4.29289C14.3166 3.90237 13.6834 3.90237 13.2929 4.29289C12.9024 4.68342 12.9024 5.31658 13.2929 5.70711L16.3935 8.80769L13.2929 11.9083C12.9024 12.2988 12.9024 12.932 13.2929 13.3225C13.6834 13.713 14.3166 13.713 14.7071 13.3225L17.8077 10.2219L20.9083 13.3225C21.2988 13.713 21.932 13.713 22.3225 13.3225C22.713 12.932 22.713 12.2988 22.3225 11.9083L19.2219 8.80769L22.3225 5.70711C22.713 5.31658 22.713 4.68342 22.3225 4.29289C21.932 3.90237 21.2988 3.90237 20.9083 4.29289L17.8077 7.39348L14.7071 4.29289Z" fill="currentColor"/>
+      </svg>    
+  {% endcase %}
+{% endcapture %}
+
+{% if svg %}
+  {% if css %}
+    {% assign color = color | url_encode %}
+    url("{{ svg | url_escape | replace: 'currentColor', color | prepend: 'data:image/svg+xml,' }}")
+  {% else %}
+    {{ svg }}
+  {% endif %}
+{% endif %}
+
+{% comment %}
+
+  {
+    "type": "select",
+    "id": "",
+    "label": "Button Icon",
+    "options": [
+      {
+        "value": "cart",
+        "label": "cart"
+      },
+      {
+        "value": "sold-out",
+        "label": "Sold out"
+      }
+    ],
+    "default": "cart",
+    "info": "Reachout for developers to add more icons"
+  }
+
+{% endcomment %}

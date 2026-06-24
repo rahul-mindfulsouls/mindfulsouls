@@ -1,0 +1,57 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+      
+
+    Params:
+      gift: Reference block
+      trigger: The trigger product
+      included_gift: The gifted lineitem
+      action: add, remove, update or remove_event
+      gift_index: The index of gift to add
+
+******************************************
+{% endcomment %}
+
+
+{% capture add %}
+fetch('{{ routes.cart_add_url }}', {
+  method: 'POST',
+  credentials: 'same-origin',
+  headers: {'Content-Type': 'application/json'},
+  body: JSON.stringify({items:[{% for id in product_ids %}{id: {{ id }}}{% unless forloop.last %},{% endunless %}{% endfor %}]})
+})
+{% endcapture %}
+
+{% capture remove %}
+fetch('{{ routes.cart_update_url }}?{% for id in product_ids %}updates[{{ id }}]=0&{% endfor %}')
+{% endcapture %}
+
+{% capture update %}
+fetch('{{ routes.cart_update_url }}?updates[{{ product_id }}]=1')
+{% endcapture %}
+
+{% capture correct %}
+fetch('{{ routes.cart_update_url }}?{% for id in product_ids %}updates[{{ id }}]=1&{% endfor %}')
+{% endcapture %}
+
+{% capture clear %}
+fetch('{{ routes.cart_clear_url }}')
+{% endcapture %}
+
+{% liquid 
+  assign se_function= "<script data-reason='product-scripts'>(function () { $.then((response) => response.text()).then((response)=> {document.querySelector('cart-items').onCartUpdate(response)})})();</script>"
+  case action
+    when 'add'
+      echo se_function | replace: '$', add
+    when 'remove'
+      echo se_function | replace: '$', remove
+    when 'update'
+      echo se_function | replace: '$', update
+    when 'correct'
+      echo se_function | replace: '$', correct
+    when 'clear'
+      echo se_function | replace: '$', clear
+  endcase
+%}

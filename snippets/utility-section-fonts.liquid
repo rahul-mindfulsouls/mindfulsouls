@@ -1,0 +1,74 @@
+{% comment %}
+******************************************
+
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+  Updated by : Ahmed Ben Mahmoud https://github.com/ahmedbm27
+    Info:
+      Import all the fonts required by the section.
+      For this to properly work the settings ids must contain the following:
+        - font_face:          For shopify fonts
+        - google_font_face    For google fonts
+
+******************************************
+{% endcomment %}
+
+{%- liquid
+  assign font_display = font_display | default: 'swap'
+  assign loaded_fonts_string = ''
+
+  comment
+    On layouts that render theme_fonts (e.g. theme.liquid), global body/header fonts
+    are already declared. Skip them here to avoid duplicate @font-face blocks.
+    On lightweight layouts (theme_content_only) they are not pre-loaded, so we
+    must NOT pre-register them — sections will emit their own @font-face as needed.
+    The browser fetches each woff2 only once regardless of duplicate declarations.
+  endcomment
+  if layout.name == 'theme'
+    if settings.type_body_font != blank
+      assign body_font_url = settings.type_body_font | font_url
+      assign loaded_fonts_string = loaded_fonts_string | append: body_font_url | append: '|'
+    endif
+    if settings.type_header_font != blank
+      assign header_font_url = settings.type_header_font | font_url
+      unless loaded_fonts_string contains header_font_url
+        assign loaded_fonts_string = loaded_fonts_string | append: header_font_url | append: '|'
+      endunless
+    endif
+  endif
+  capture font_css
+    for setting in section.settings
+      assign setting_value = section.settings[setting]
+      if setting_value != blank and setting contains 'font_face'
+        unless setting contains 'google'
+          assign font_url = setting_value | font_url
+          unless loaded_fonts_string contains font_url
+            assign loaded_fonts_string = loaded_fonts_string | append: font_url | append: '|'
+            echo setting_value | font_face: font_display: font_display
+          endunless
+        endunless
+      endif
+    endfor
+    for block in section.blocks
+      for setting in block.settings
+        assign setting_value = block.settings[setting]
+        if setting_value != blank and setting contains 'font_face'
+          unless setting contains 'google'
+            assign font_url = setting_value | font_url
+            unless loaded_fonts_string contains font_url
+              assign loaded_fonts_string = loaded_fonts_string | append: font_url | append: '|'
+              echo setting_value | font_face: font_display: font_display
+            endunless
+          endunless
+        endif
+      endfor
+    endfor
+  endcapture
+-%}
+
+{%- comment -%} Output all font styles in a single block for better performance {%- endcomment -%}
+{%- if font_css != blank -%}
+  {%- style -%}
+    {{ font_css }}
+  {%- endstyle -%}
+{%- endif -%}
+

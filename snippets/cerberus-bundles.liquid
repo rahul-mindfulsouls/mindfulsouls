@@ -1,0 +1,468 @@
+{% liquid
+  assign bundles = section.blocks | where: "type", "bundle"
+ 
+ %}
+ 
+ {% style %}
+   #shopify-block-{{ block.id }}{
+     --max-width: {% if block.settings.mw_m != "" and block.settings.mw_m %}{{ block.settings.mw_m }}px {% else %}unset{% endif %};
+     --margin-bottom: {{ block.settings.mb_m }}px;
+     --gap: {{ block.settings.gap_m }}px;
+     --flex-direction: column;
+     --bundles-per-row: 1;
+     
+     max-width: var(--max-width);
+     margin-bottom: var(--margin-bottom);
+     gap: var(--gap);
+     margin-left: auto;
+     margin-right: auto;
+     width: 100%;
+     display: flex;
+     flex-direction: var(--flex-direction);
+   }
+   #shopify-block-{{ block.id }} > div {
+     width: calc( 100% / var(--bundles-per-row));
+ 
+   }
+   #shopify-block-{{ block.id }} .cerberus--card__content{
+     --background-color: {{ block.settings.bg_c }};
+     --border-radius: {{ block.settings.br }}px;
+     --vertical-padding: {{ block.settings.vp_m }}px;
+     --horizontal-padding: {{ block.settings.hp_m }}px;
+ 
+     background-color: var(--background-color);
+     border-radius: var(--border-radius);
+     padding: var(--vertical-padding) var(--horizontal-padding);
+   }
+   #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__title{
+     --font-family: {{ block.settings.t_google_font_face | default: block.settings.t_font_face.family | default: block.settings.t_font_face.fallback_families | split: ":wght" | first}};
+     --font-style: {{ block.settings.t_font_face.style | default: 'inherit' }};
+     --font-weight: {{ block.settings.t_font_face.weight | default: 'inherit' }};
+     --font-size: {{ block.settings.t_fs_m }}px;
+     --line-height: {{ block.settings.t_lh_m }}%;
+     --color: {{ block.settings.t_tc_m }};
+     --text-align: {{ block.settings.t_ta_m }};
+     --margin-bottom: {{ block.settings.t_mb_m }}px;
+ 
+     font-family: var(--font-family);
+     font-style: var(--font-style);
+     font-size: var(--font-size);
+     font-weight: var(--font-weight);
+     line-height: var(--line-height);
+     color: var(--color);
+     margin-bottom: var(--margin-bottom);
+     text-align: var(--text-align);
+   }
+   #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__title *{
+     font-family: inherit;
+     font-style: inherit;
+     font-size: inherit;
+     line-height: inherit;
+     text-align: inherit;
+     color: inherit;
+     margin: 0;
+   }
+   #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__subtitle{
+     --font-family: {{ block.settings.st_google_font_face | default: block.settings.st_font_face.family | default: block.settings.st_font_face.fallback_families | split: ":wght" | first}};
+     --font-style: {{ block.settings.st_font_face.style | default: 'inherit' }};
+     --font-weight: {{ block.settings.st_font_face.weight | default: 'inherit' }};
+     --font-size: {{ block.settings.st_fs_m }}px;
+     --line-height: {{ block.settings.st_lh_m }}%;
+     --color: {{ block.settings.st_tc_m }};
+     --text-align: {{ block.settings.st_ta_m }};
+     --margin-bottom: {{ block.settings.st_mb_m }}px;
+ 
+     font-family: var(--font-family);
+     font-style: var(--font-style);
+     font-size: var(--font-size);
+     font-weight: var(--font-weight);
+     line-height: var(--line-height);
+     color: var(--color);
+     margin-bottom: var(--margin-bottom);
+     text-align: var(--text-align);
+   }
+   #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__subtitle *{
+     font-family: inherit;
+     font-style: inherit;
+     font-size: inherit;
+     line-height: inherit;
+     text-align: inherit;
+     color: inherit;
+     margin: 0;
+   }
+   #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__image{
+     --max-width: {% if block.settings.img_mw_m != "" and block.settings.img_mw_m %}{{ block.settings.img_mw_m }}px {% else %}unset{% endif %};
+     --margin-top: {{ block.settings.img_mt_m }}px;
+     --margin-bottom: {{ block.settings.img_mb_m }}px;
+ 
+     max-width: var(--max-width);
+     margin-top: var(--margin-top);
+     margin-bottom: var(--margin-bottom);
+     margin-left: auto;
+     margin-right: auto;
+     width: 100%;
+   }
+   #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__image img{
+     width: 100%;
+     height: auto;
+   }
+   #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__cta{
+     --font-family: {{ block.settings.cta_google_font_face | default: block.settings.cta_font_face.family | default: block.settings.cta_font_face.fallback_families | split: ":wght" | first}};
+     --font-style: {{ block.settings.cta_font_face.style | default: 'inherit' }};
+     --font-weight: {{ block.settings.cta_font_face.weight | default: 'inherit' }};
+     --font-size: {{ block.settings.cta_fs_m }}px;
+     --line-height: {{ block.settings.cta_lh_m }}%;
+     --color: {{ block.settings.cta_t_c }};
+     --background-color: {{ block.settings.cta_bg_c }};
+     --margin-bottom: {{ block.settings.cta_mb_m }}px;
+     --vertical-padding: {{ block.settings.cta_vp_m }}px;
+     --horizontal-padding: {{ block.settings.cta_hp_m }}px;
+     --max-width: {{ block.settings.cta_mw_m }}px;
+     --border-radius: {{ block.settings.cta_br }}px;
+ 
+     font-family: var(--font-family);
+     font-style: var(--font-style);
+     font-size: var(--font-size);
+     font-weight: var(--font-weight);
+     line-height: var(--line-height);
+     color: var(--color);
+     background-color: var(--background-color);
+     margin-bottom: var(--margin-bottom);
+     text-align: center;
+     padding: var(--vertical-padding) var(--vertical-padding);
+     border-radius: var(--border-radius);
+     max-width: var(--max-width);
+     width: 100%;
+     margin-left: auto;
+     margin-right: auto;
+     border: unset;
+     cursor: pointer;
+   }
+   #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__cta *{
+     font-family: inherit;
+     font-style: inherit;
+     font-size: inherit;
+     line-height: inherit;
+     text-align: inherit;
+     color: inherit;
+     margin: 0;
+   }
+   #shopify-block-{{ block.id }} .cerberus--card__content form{
+     display: flex;
+   }
+   #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__details{
+     --font-family: {{ block.settings.dt_google_font_face | default: block.settings.dt_font_face.family | default: block.settings.dt_font_face.fallback_families | split: ":wght" | first}};
+     --font-style: {{ block.settings.dt_font_face.style | default: 'inherit' }};
+     --font-weight: {{ block.settings.dt_font_face.weight | default: 'inherit' }};
+     --font-size: {{ block.settings.dt_fs_m }}px;
+     --line-height: {{ block.settings.dt_lh_m }}%;
+     --color: {{ block.settings.dt_t_c }};
+     --list-gap: {{ block.settings.li_gap_m }}px;
+     --list-icon: url({{ block.settings.dt_li_icon | image_url: width: 10 }});
+ 
+ 
+     font-family: var(--font-family);
+     font-style: var(--font-style);
+     font-size: var(--font-size);
+     font-weight: var(--font-weight);
+     line-height: var(--line-height);
+     color: var(--color);
+   }
+ 
+   #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__details *{
+     font-family: inherit;
+     font-style: inherit;
+     font-size: inherit;
+     line-height: inherit;
+     text-align: inherit;
+     color: inherit;
+     margin: 0;
+   }
+   #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__details > ul > li:last-child{
+     margin-bottom: 12px;
+   }
+   #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__details > ul > li{
+     margin-bottom: var(--list-gap);
+     list-style: outside var(--list-icon);
+   }
+   
+   #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__details summary{
+     --font-family: {{ block.settings.sm_google_font_face | default: block.settings.sm_font_face.family | default: block.settings.sm_font_face.fallback_families | split: ":wght" | first}};
+     --font-style: {{ block.settings.sm_font_face.style | default: 'inherit' }};
+     --font-weight: {{ block.settings.sm_font_face.weight | default: 'inherit' }};
+     --font-size: {{ block.settings.sm_fs_m }}px;
+     --line-height: {{ block.settings.sm_lh_m }}%;
+     --color: {{ block.settings.sm_t_c }};
+ 
+     font-family: var(--font-family);
+     font-style: var(--font-style);
+     font-size: var(--font-size);
+     font-weight: var(--font-weight);
+     line-height: var(--line-height);
+     color: var(--color);
+     width: max-content;
+     margin-left: auto;
+     margin-right: auto;
+     display: flex;
+     gap: 10px;
+     transition: margin 150ms ease-out;
+   }
+   #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__details[open] summary {
+     margin-bottom: 10px;
+   }
+ 
+   @media all and (min-width: {{ breakpoint_tablet }}px){
+     #shopify-block-{{ block.id }}{
+       --max-width: {% if block.settings.mw_t != "" and block.settings.mw_t %}{{ block.settings.mw_t }}px {% else %}unset{% endif %};
+       --margin-bottom: {{ block.settings.mb_t }}px;
+       --gap: {{ block.settings.gap_t }}px;
+       --flex-direction: row;
+       --bundles-per-row: 2;
+     }
+     #shopify-block-{{ block.id }} .cerberus--card__content{
+       --vertical-padding: {{ block.settings.vp_t }}px;
+       --horizontal-padding: {{ block.settings.hp_t }}px;
+     }
+     #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__title{
+       --font-size: {{ block.settings.t_fs_t }}px;
+       --line-height: {{ block.settings.t_lh_t }}%;
+       --color: {{ block.settings.t_tc_t }};
+       --text-align: {{ block.settings.t_ta_t }};
+       --margin-bottom: {{ block.settings.t_mb_t }}px;
+     }
+     #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__subtitle{
+       --font-size: {{ block.settings.st_fs_t }}px;
+       --line-height: {{ block.settings.st_lh_t }}%;
+       --color: {{ block.settings.st_tc_t }};
+       --text-align: {{ block.settings.st_ta_t }};
+       --margin-bottom: {{ block.settings.st_mb_t }}px;
+     }
+     #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__image{
+       --max-width: {% if block.settings.img_mw_t != "" and block.settings.img_mw_t %}{{ block.settings.img_mw_t }}px {% else %}unset{% endif %};
+       --margin-top: {{ block.settings.img_mt_t}}px;
+       --margin-bottom: {{ block.settings.img_mb_t }}px;
+     }
+     #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__cta{
+       --font-size: {{ block.settings.cta_fs_t }}px;
+       --line-height: {{ block.settings.cta_lh_t }}%;
+       --text-align: {{ block.settings.cta_ta_t }};
+       --margin-bottom: {{ block.settings.cta_mb_t }}px;
+       --vertical-padding: {{ block.settings.cta_vp_t }}px;
+       --horizontal-padding: {{ block.settings.cta_hp_t }}px;
+       --max-width: {{ block.settings.cta_mw_t }}px;
+     }
+     #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__details{
+       --font-size: {{ block.settings.dt_fs_t }}px;
+       --line-height: {{ block.settings.dt_lh_t }}%;
+       --list-gap: {{ block.settings.li_gap_t }}px;
+     }
+     #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__details summary{
+       --font-size: {{ block.settings.sm_fs_t }}px;
+       --line-height: {{ block.settings.sm_lh_t }}%;
+     }
+   }
+ 
+   @media all and (min-width: {{ breakpoint_desktop }}px){
+     #shopify-block-{{ block.id }}{
+       --max-width: {% if block.settings.mw_d != "" and block.settings.mw_d %}{{ block.settings.mw_d }}px {% else %}unset{% endif %};
+       --margin-bottom: {{ block.settings.mb_d }}px;
+       --gap: {{ block.settings.gap_d }}px;
+       --flex-direction: row;
+       --bundles-per-row: 2;
+     }
+     #shopify-block-{{ block.id }} .cerberus--card__content{
+       --vertical-padding: {{ block.settings.vp_d }}px;
+       --horizontal-padding: {{ block.settings.hp_d }}px;
+     }
+     #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__title{
+       --font-size: {{ block.settings.t_fs_d }}px;
+       --line-height: {{ block.settings.t_lh_d }}%;
+       --color: {{ block.settings.t_tc_d }};
+       --text-align: {{ block.settings.t_ta_d }};
+       --margin-bottom: {{ block.settings.t_mb_d }}px;
+     }
+     #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__subtitle{
+       --font-size: {{ block.settings.st_fs_d }}px;
+       --line-height: {{ block.settings.st_lh_d }}%;
+       --color: {{ block.settings.st_tc_d }};
+       --text-align: {{ block.settings.st_ta_d }};
+       --margin-bottom: {{ block.settings.st_mb_d }}px;
+     }
+     #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__image{
+       --max-width: {% if block.settings.img_mw_d != "" and block.settings.img_mw_d %}{{ block.settings.img_mw_d }}px {% else %}unset{% endif %};
+       --margin-top: {{ block.settings.img_mt_d}}px;
+       --margin-bottom: {{ block.settings.img_mb_d }}px;
+     }
+     #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__cta{
+       --font-size: {{ block.settings.cta_fs_d }}px;
+       --line-height: {{ block.settings.cta_lh_d }}%;
+       --text-align: {{ block.settings.cta_ta_d }};
+       --margin-bottom: {{ block.settings.cta_mb_d }}px;
+       --vertical-padding: {{ block.settings.cta_vp_d }}px;
+       --horizontal-padding: {{ block.settings.cta_hp_d }}px;
+       --max-width: {{ block.settings.cta_mw_d }}px;
+     }
+     #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__details summary{
+       --font-size: {{ block.settings.sm_fs_d }}px;
+       --line-height: {{ block.settings.sm_lh_d }}%;
+     }
+     #shopify-block-{{ block.id }} .cerberus--card__content .cerberus--card__details{
+       --font-size: {{ block.settings.dt_fs_d }}px;
+       --line-height: {{ block.settings.dt_lh_d }}%;
+       --list-gap: {{ block.settings.li_gap_d }}px;
+     }
+   }
+ {% endstyle %}
+ <div class="cerberus__plans-container" id="shopify-block-{{ block.id }}" {{ block.shopify_attributes }}>
+   {% for bundle in bundles %}
+     <div id="shopify-block-{{ bundle.id }}" {{ bundle.shopify_attributes }}>
+       {% if bundle.settings.bdg_txt != blank %}
+         {% style %}
+           #shopify-block-{{ bundle.id }} {
+             --badge-height: {{ bundle.settings.bdg_lh_m | divided_by: 100.0 | times: bundle.settings.bdg_fs_m | plus: bundle.settings.bdg_vp_m | plus: bundle.settings.bdg_vp_m }}px;
+ 
+             position: relative;
+             margin-top: var(--badge-height);
+ 
+           }
+           #shopify-block-{{ bundle.id }} .cerberus--card__badge{
+             --font-family: {{ bundle.settings.bdg_google_font_face | default: block.settings.bdg_font_face.family | default: block.settings.bdg_font_face.fallback_families | split: ":wght" | first}};
+             --font-style: {{ bundle.settings.bdg_font_face.style | default: 'inherit' }};
+             --font-weight: {{ bundle.settings.bdg_font_face.weight | default: 'inherit' }};
+             --font-size: {{ bundle.settings.bdg_fs_m }}px;
+             --line-height: {{ bundle.settings.bdg_lh_m }}%;
+             --color: {{ bundle.settings.bdg_t_c }};
+             --background-color: {{ bundle.settings.bdg_bg_c }};
+             --vertical-padding: {{ bundle.settings.bdg_vp_m }}px;
+             --border-radius: {{ block.settings.br }}px;
+ 
+             font-family: var(--font-family);
+             font-style: var(--font-style);
+             font-size: var(--font-size);
+             font-weight: var(--font-weight);
+             line-height: var(--line-height);
+             color: var(--color);
+             background-color: var(--background-color);
+             padding-top: var(--vertical-padding);
+             padding-bottom: var(--vertical-padding);
+             border-radius: var(--border-radius) var(--border-radius) 0 0;
+             top: calc(var(--badge-height) * -1);
+             text-align: center;
+             position: absolute;
+             width: 100%;
+           }
+           #shopify-block-{{ bundle.id }} .cerberus--card__badge::after {
+             display: block;
+             content: '';
+             width: 100%;
+             height: 50px;
+             position: absolute;
+             left: 0;
+             top: 100%;
+             z-index: -1;
+             background-color: var(--background-color);
+           }
+           #shopify-block-{{ bundle.id }} .cerberus--card__badge *{
+             font-family: inherit;
+             font-style: inherit;
+             font-size: inherit;
+             line-height: inherit;
+             text-align: inherit;
+             color: inherit;
+           }
+           #shopify-block-{{ bundle.id }} .cerberus--card__badge > *{
+             margin: 0;
+           }
+           @media all and (min-width: {{ breakpoint_tablet }}px){
+             #shopify-block-{{ bundle.id }} .cerberus--card__badge{
+               --font-size: {{ bundle.settings.bdg_fs_t }}px;
+               --line-height: {{ bundle.settings.bdg_lh_t }}%;
+               --vertical-padding: {{ bundle.settings.bdg_vp_t }}px;
+             }
+           }
+           @media all and (min-width: {{ breakpoint_desktop }}px){
+             #shopify-block-{{ bundle.id }} .cerberus--card__badge{
+               --font-size: {{ bundle.settings.bdg_fs_d }}px;
+               --line-height: {{ bundle.settings.bdg_lh_d }}%;
+               --vertical-padding: {{ bundle.settings.bdg_vp_d }}px;
+             }
+           }
+         {% endstyle %}
+         <div class="cerberus--card__badge">
+             {{ bundle.settings.bdg_txt }}
+         </div>
+       {% endif %}
+       <div class="cerberus--card__content">
+         {% if bundle.settings.title != blank and bundle.settings.title != "" %}
+           <div class="cerberus--card__title">{{ bundle.settings.title }}</div>
+         {% endif %}
+         {% if bundle.settings.stitle != blank and bundle.settings.stitle != "" %}
+           <div class="cerberus--card__subtitle">{{ bundle.settings.stitle }}</div>
+         {% endif %}
+         {% assign variant = bundle.settings.bundle_products.first.first_available_variant %}
+         {% assign index_key = "img_v" |  append: '1' %}
+         {% assign vimage = bundle.settings[index_key] %}       
+         {% if vimage != blank %}
+           <div class="cerberus--card__image variant-{{ variant.id }}">
+             {% assign alt = vimage.alt | default: shop.name | escape %}
+             {{ vimage | image_url: width: vimage.width | image_tag: loading: "lazy", alt: alt }}
+           </div>
+         {% endif %} 
+         {% if bundle.settings.cm_text != blank and bundle.settings.cm_text != "" %}
+           <div class="cerberus--card__comparison-text">{{ bundle.settings.cm_text }}</div>
+         {% endif %}
+         <div class="cerberus--card__details">
+           {{ bundle.settings.dt }}
+         </div>
+         <cereberus-form>
+        <form class="variant-form" id="shopify-block-{{ section.id }}-form-variant-{{ variant.id }}" method="post" action="/cart/add" {% if bundle.settings.clear_cart %}data-clear-cart="true"{% else %}{% endif %}>
+          {% if bundle.settings.cta_behavior == "to_checkout" %}
+              <input type="hidden" name="return_to" value="/checkout">
+          {% endif %}
+         
+
+          {% for one_product in bundle.settings.bundle_products %}
+             {% if bundle.settings.gift_product %}
+               <input type="hidden" name="items[0]id" value="{{ bundle.settings.gift_product.selected_or_first_available_variant.id }}">
+               <input type="hidden" name="items[0]quantity" value="1">
+               {% if bundle.settings.special_attribute != blank %}
+                 <input type="hidden" name="items[0]properties[__gift_id]" value="{{ bundle.settings.special_attribute }}">
+               {% endif %}
+             {% endif %}
+              <input type="hidden" name="items[{{ forloop.index }}]id" value="{{ one_product.selected_or_first_available_variant.id }}">
+              <input type="hidden" name="items[{{ forloop.index }}]quantity" value="1">
+              {% if one_product.first_available_variant.selling_plan_allocations[0] != blank %}
+                  <input type="hidden" name="items[{{ forloop.index }}]selling_plan" value="{{ one_product.selected_or_first_available_variant.selling_plan_allocations[0].selling_plan.id }}">
+                  <input type="hidden" name="items[{{ forloop.index }}]properties[__disable_free_gifts]" value="true">
+
+              {% endif %}
+          {% endfor %}
+          <button class="cerberus--card__cta" type="submit">
+              {{ bundle.settings.cta_txt }}
+          </button>
+      </form>
+         </cereberus-form>
+      
+       </div>
+     </div>
+   {% endfor %}
+   <script>
+    class Cereberus extends HTMLElement {
+      constructor() {
+        super();
+        this.form = this.querySelector('form');
+        this.form.addEventListener('submit', this.handleSubmit.bind(this))
+      }
+      async handleSubmit(event) {
+        event.preventDefault();
+        if (this.form.hasAttribute("data-clear-cart")) {
+          const response = await fetch(`/cart/clear`, {
+          method: "GET"
+        })
+        }
+        this.form.submit()
+      }
+    }
+    customElements.define('cereberus-form', Cereberus);
+   </script>
+ </div>

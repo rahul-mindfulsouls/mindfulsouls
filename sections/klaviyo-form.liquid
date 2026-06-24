@@ -1,0 +1,446 @@
+{% comment %}
+  ******************************************
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    TODO Refactor needed
+  ******************************************
+{% endcomment %}
+
+{% if section.settings.form_id %}
+  {% style %}
+    {{ section.settings.font | font_face }}
+    {% if section.settings.google_font != nil and section.settings.google_font != '' %}
+        @import url('https://fonts.googleapis.com/css2?family={{ section.settings.google_font | strip | url_encode }}&display=swap');
+    {% endif %}
+
+    #section-{{ section.id }}{
+      background: {{ section.settings.background_color }};
+      margin: {{ section.settings.margin_top }}px auto {{ section.settings.margin_bottom }}px;
+      padding: {{ section.settings.padding_top }}px {{ section.settings.padding_inline}}px {{ section.settings.padding_bottom }}px;
+      min-height: {{ section.settings.min_height }}px;
+    }
+    #section-{{ section.id }} p{
+      margin: 0;
+    }
+    #section-{{ section.id }} > h2{
+      font-family: {{ section.settings.google_font | default: section.settings.font.family | default: section.settings.font.fallback_families }};
+      font-style: {{ section.settings.font.style | default: 'inherit' }};
+      font-weight: {{ section.settings.font.weight }};
+      font-size: {{ section.settings.font_size }}px;
+      line-height: {{ section.settings.line_height }}%;
+      color: {{ section.settings.color }};
+      margin: 0px auto {{ section.settings.heading_margin_bottom }}px;
+      width: fit-content;
+      text-align: center;
+    }
+    #section-{{ section.id }} > .klaviyo-form form.needsclick > div:nth-child(1) > div:nth-child(2){
+      display: none !important;
+    }
+    #section-{{ section.id }} > .klaviyo-form form{
+      padding: 0 !important;
+      width: 100% !important;
+      max-width: unset !important;
+    }
+    #section-{{ section.id }} > .klaviyo-form input[id^="email"]{
+      background: {{ section.settings.input_background_color }} !important;
+      color: {{ section.settings.input_color }} !important;
+      border-radius: {{ section.settings.border_radius }}px !important;
+      border: 1px solid {{ section.settings.border_color }} !important;
+      height: {{ section.settings.form_height }}px !important;
+      box-sizing: border-box;
+    }
+    #section-{{ section.id }} > .klaviyo-form button{
+      width: 100% !important;
+      margin: 0 !important;padding: 0 !important;
+      background: {{ section.settings.button_background_color }} !important;
+      color: {{ section.settings.button_color }} !important;
+      border-radius: {{ section.settings.border_radius }}px !important;
+      border: 1px solid {{ section.settings.border_color }} !important;
+      height: {{ section.settings.form_height }}px !important;
+      box-sizing: border-box;
+    }
+    #section-{{ section.id }} > .klaviyo-form form.needsclick > div:nth-child(1) > div:nth-child(1) > *{
+      padding: unset !important;
+    }
+    @media all and (max-width: {{ section.settings.breakpoint | minus: 1 }}px){
+      #section-{{ section.id }} > h2{
+        max-width: {{ section.settings.heading_max_width }}px;
+      }
+      #section-{{ section.id }} > .klaviyo-form form.needsclick > div:nth-child(1) > div:nth-child(1){
+        flex-direction: column !important;
+      }
+      #section-{{ section.id }} > .klaviyo-form form.needsclick > div:nth-child(1) > div:nth-child(1) > *{
+        flex: unset !important;
+      }
+      #section-{{ section.id }} > .klaviyo-form form.needsclick > div:nth-child(1) > div:nth-child(1) > :not(*:first-child){
+        margin-top: 8px !important;
+      }
+    }
+
+    @media all and (min-width: {{ section.settings.breakpoint }}px){
+      #section-{{ section.id }}{
+        padding: {{ section.settings.padding_top_bp }}px {{ section.settings.padding_inline}}px {{ section.settings.padding_bottom_bp }}px;
+        margin: {{ section.settings.margin_top_bp }}px auto {{ section.settings.margin_bottom_bp }}px;
+        min-height: {{ section.settings.min_height_bp }}px;
+      }
+      #section-{{ section.id }} > h2{
+        font-size: {{ section.settings.font_size_bp }}px;
+        line-height: {{ section.settings.line_height_bp }}%;
+        margin-bottom: {{ section.settings.heading_margin_bottom_bp }}px;
+      }
+      #section-{{ section.id }} > .klaviyo-form form.needsclick > div:nth-child(1) > div:nth-child(1) > div:last-child{
+        width: 30% !important;
+      }
+      #section-{{ section.id }} > .klaviyo-form button{
+        border-top-left-radius: 0px !important;
+        border-bottom-left-radius: 0px !important;
+      }
+      #section-{{ section.id }} > .klaviyo-form input[id^="email"]{
+        border-top-right-radius: 0px !important;
+        border-bottom-right-radius: 0px !important;
+      }
+      #section-{{ section.id }} > .klaviyo-form form{
+        padding: 0 !important;
+        width: {{ section.settings.form_width }}px !important;
+      }
+    }
+  {% endstyle %}
+
+  <div id="section-{{ section.id }}">
+    <h2>{{ section.settings.heading }}</h2>
+    <div class="klaviyo-form klaviyo-form-{{ section.settings.form_id }}"></div>
+  </div>
+
+  <script>
+    (() => {
+      window.addEventListener('klaviyoForms', function (e) {
+        if (e.detail.type == 'submit') document.querySelector('.newsletter_title').style = 'display:none';
+      });
+    })();
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Klaviyo form",
+  "settings": [
+    {
+      "type": "header",
+      "content": "General"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "form_submit",
+      "label": "Form submit",
+      "default": "GET IT",
+      "placeholder": "GET IT"
+    },
+    {
+      "type": "text",
+      "id": "form_placeholder",
+      "label": "Form placeholder",
+      "default": "Email",
+      "placeholder": "Email"
+    },
+    {
+      "type": "text",
+      "id": "form_id",
+      "label": "Form ID",
+      "info": "If not provded section will not render."
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "font",
+      "label": "Font",
+      "default": "sans-serif"
+    },
+    {
+      "type": "text",
+      "id": "google_font",
+      "label": "Google font",
+      "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size (Mobile)",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "font_size_bp",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size (Desktop)",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "line_height",
+      "min": 50,
+      "max": 150,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height (Mobile)",
+      "default": 136
+    },
+    {
+      "type": "range",
+      "id": "line_height_bp",
+      "min": 50,
+      "max": 150,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height (Desktop)",
+      "default": 136
+    },
+    {
+      "type": "header",
+      "content": "Design"
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "Color"
+    },
+    {
+      "type": "color_background",
+      "id": "background_color",
+      "label": "Background color"
+    },
+    {
+      "type": "header",
+      "content": "Form styles"
+    },
+    {
+      "type": "range",
+      "id": "form_height",
+      "min": 50,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Elements height",
+      "default": 60,
+      "info": "For all form elements"
+    },
+    {
+      "type": "range",
+      "id": "form_width",
+      "min": 400,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "label": "Width (Desktop)",
+      "default": 590
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button color"
+    },
+    {
+      "type": "color_background",
+      "id": "button_background_color",
+      "label": "Button Background color"
+    },
+    {
+      "type": "color",
+      "id": "input_color",
+      "label": "Input color"
+    },
+    {
+      "type": "color_background",
+      "id": "input_background_color",
+      "label": "Input Background color"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 0,
+      "info": "For all form elements"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "heading_max_width",
+      "min": 100,
+      "max": 600,
+      "step": 5,
+      "unit": "px",
+      "label": "Heading max width (Mobile)",
+      "default": 315
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading margin bottom (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom_bp",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading margin bottom (Desktop)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "min": 0,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "label": "Min height (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "min_height_bp",
+      "min": 0,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "label": "Min height (Desktop)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding top (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_bp",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding top (Desktop)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding bottom (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_bp",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding bottom (Desktop)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_inline",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding inline (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing top (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bp",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing top (Desktop)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing bottom (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_bp",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing bottom (Desktop)",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Additional"
+    },
+    {
+      "type": "range",
+      "id": "breakpoint",
+      "min": 480,
+      "max": 1080,
+      "step": 20,
+      "unit": "px",
+      "label": "Breakpoint",
+      "default": 720
+    }
+  ]
+}
+{% endschema %}

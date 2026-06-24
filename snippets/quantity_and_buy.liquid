@@ -1,0 +1,257 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+       Accepts:
+        block: {Object} passing the block information.
+        product_form_id: {String} product form id.
+        section.id: {String} id of section to which this snippet belongs.
+        show_pickup_availability: {Boolean} for the pickup availability. If true the pickup availability is rendered, false - not rendered (optional).
+
+******************************************
+{% endcomment %}
+
+{% style %}
+  #shopify-block-{{ block.id }}{
+    --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+    --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+    --font-weight: {{ block.settings.font_face.weight }};
+    --font-size: {{ block.settings.font_size_mobile }}px;
+    --line-height: {{ block.settings.line_height_mobile }}%;
+    --text-color: {{ block.settings.text_color_mobile }};
+    --text-color-hover: {{ block.settings.text_color_hover_mobile }};
+    --background-color: {{ block.settings.background_color_mobile }};
+    --background-color-hover: {{ block.settings.background_color_hover_mobile }};
+    --buy-border-color: {{ block.settings.border_color_mobile }};
+    --buy-border-color-hover: {{ block.settings.border_color_hover_mobile }};
+    --buy-border-radius: {{ block.settings.buy_border_radius }}px;
+    --margin-bottom: {{ block.settings.margin_bottom_mobile }}px;
+    --padding: {{ block.settings.padding_vertical_mobile }}px {{ block.settings.padding_horizontal_mobile }}px;
+    --buy-border: {{ block.settings.buy_border_width }}px {{ block.settings.buy_border_style }} var(--buy-border-color);
+    --quantity-border: {{ block.settings.quantity_border_width }}px {{ block.settings.quantity_border_style }} var(--quantity-border-color);
+    --quantity-border-color: black;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 10px;
+    margin: 0px auto var(--margin-bottom);
+  }
+  #shopify-block-{{ block.id }} product-form{
+    flex-grow: 10;
+  }
+  #shopify-block-{{ block.id }} quantity-input{
+    display: flex;
+    border: var(--quantity-border);
+    min-height: unset;
+    height: auto;
+    min-height: 45px;
+    flex-grow: 1;
+  }
+  #shopify-block-{{ block.id }} quantity-input > input{
+    width: 45px;
+  }
+  #shopify-block-{{ block.id }} quantity-input > button{
+    width: 30px;
+  }
+  @media all and (max-width: 350px){
+    quick-add-modal #shopify-block-{{ block.id }} quantity-input{
+      margin-right: 5px;
+      margin-left: 5px;
+      min-height: 45px;
+    }
+  }
+
+  #ProductSubmitButton-{{ section.id }}{
+    {% if block.settings.border_style == 'none' %}border: var(--buy-border);{% endif %}
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    color: var(--text-color);
+    background-color: var(--background-color);
+    padding: var(--padding);
+    border-radius: var(--buy-border-radius);
+    border: var(--buy-border);
+    display: block;
+    width: 100%;
+    flex-grow: 10 !important;
+    cursor: pointer;
+    text-align: center;
+    height: fit-content;
+    text-decoration: none !important;
+    transition: all 0.5s ease-in-out;
+    -o-transition: all 0.5s ease-in-out;
+    -moz-transition: all 0.5s ease-in-out;
+    -webkit-transition: all 0.5s ease-in-out;
+  }
+  #ProductSubmitButton-{{ section.id }}:hover,
+  #ProductSubmitButton-{{ section.id }}:disabled{
+    color: var(--text-color-hover);
+    background-color: var(--background-color-hover);
+    border-color: var(--buy-border-color-hover);
+  }
+  #ProductSubmitButton-{{ section.id }}:disabled{
+    cursor: not-allowed;
+  }
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-block-{{ block.id }}{
+      --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+      --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.font_face.weight }};
+      --font-size: {{ block.settings.font_size_tablet }}px;
+      --line-height: {{ block.settings.line_height_tablet }}%;
+      --text-color: {{ block.settings.text_color_tablet }};
+      --text-color-hover: {{ block.settings.text_color_hover_tablet }};
+      --background-color: {{ block.settings.background_color_tablet }};
+      --background-color-hover: {{ block.settings.background_color_hover_tablet }};
+      --buy-border-color: {{ block.settings.border_color_tablet }};
+      --buy-border-color-hover: {{ block.settings.border_color_hover_tablet }};
+      --margin-bottom: {{ block.settings.margin_bottom_tablet }}px;
+      --padding: {{ block.settings.padding_vertical_tablet }}px {{ block.settings.padding_horizontal_tablet }}px;
+    }
+    #shopify-block-{{ block.id }} quantity-input{
+      flex-grow: unset;
+    }
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-block-{{ block.id }}{
+      --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+      --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.font_face.weight }};
+      --font-size: {{ block.settings.font_size_desktop }}px;
+      --line-height: {{ block.settings.line_height_desktop }}%;
+      --text-color: {{ block.settings.text_color_desktop }};
+      --text-color-hover: {{ block.settings.text_color_hover_desktop }};
+      --background-color: {{ block.settings.background_color_desktop }};
+      --background-color-hover: {{ block.settings.background_color_hover_desktop }};
+      --buy-border-color: {{ block.settings.border_color_desktop }};
+      --buy-border-color-hover: {{ block.settings.border_color_hover_desktop }};
+      --margin-bottom: {{ block.settings.margin_bottom_desktop }}px;
+      --padding: {{ block.settings.padding_vertical_desktop }}px {{ block.settings.padding_horizontal_desktop }}px;
+    }
+  }
+{% endstyle %}
+
+<div id="shopify-block-{{ block.id }}" {{ block.shopify_attributes }}>
+  {%- assign cart_qty = cart | item_count_for_variant: product.selected_or_first_available_variant.id -%}
+  <quantity-input id="Quantity-Form-{{ section.id }}" >
+    <button class="quantity__button no-js-hidden" name="minus" type="button">
+      <span class="visually-hidden">
+        {{- 'products.product.quantity.decrease' | t: product: product.title | escape -}}
+      </span>
+      {% render 'icon-minus' %}
+    </button>
+    <input
+      class="quantity__input"
+      type="number"
+      name="quantity"
+      id="Quantity-{{ section.id }}"
+      data-cart-quantity="{{ cart_qty }}"
+      data-min="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
+      min="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
+      {% if product.selected_or_first_available_variant.quantity_rule.max != null %}
+        data-max="{{ product.selected_or_first_available_variant.quantity_rule.max }}"
+        max="{{ product.selected_or_first_available_variant.quantity_rule.max }}"
+      {% endif %}
+      step="{{ product.selected_or_first_available_variant.quantity_rule.increment }}"
+      value="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
+      form="{{ product_form_id }}"
+    />
+    <button class="quantity__button no-js-hidden" name="plus" type="button">
+      <span class="visually-hidden">
+        {{- 'products.product.quantity.increase' | t: product: product.title | escape -}}
+      </span>
+      {% render 'icon-plus' %}
+    </button>
+  </quantity-input>
+
+  <div class="quantity__rules caption no-js-hidden">
+    {%- if product.selected_or_first_available_variant.quantity_rule.increment > 1 -%}
+      <span class="divider">
+        {{- 'products.product.quantity.multiples_of' | t: quantity: product.selected_or_first_available_variant.quantity_rule.increment -}}
+      </span>
+    {%- endif -%}
+    {%- if product.selected_or_first_available_variant.quantity_rule.min > 1 -%}
+      <span class="divider">
+        {{- 'products.product.quantity.minimum_of' | t: quantity: product.selected_or_first_available_variant.quantity_rule.min -}}
+      </span>
+    {%- endif -%}
+    {%- if product.selected_or_first_available_variant.quantity_rule.max != null -%}
+      <span class="divider">
+        {{- 'products.product.quantity.maximum_of' | t: quantity: product.selected_or_first_available_variant.quantity_rule.max -}}
+      </span>
+    {%- endif -%}
+  </div>
+
+  {%- liquid
+    assign gift_card_recipient_feature_active = false
+    if block.settings.show_gift_card_recipient and product.gift_card?
+      assign gift_card_recipient_feature_active = true
+    endif
+
+    assign show_dynamic_checkout = false
+    if block.settings.show_dynamic_checkout and gift_card_recipient_feature_active == false
+      assign show_dynamic_checkout = true
+    endif
+  -%}
+
+  <product-form class="product-form" data-hide-errors="{{ gift_card_recipient_feature_active }}">
+    <div class="product-form__error-message-wrapper" role="alert" hidden>
+      <svg aria-hidden="true" focusable="false" class="icon icon-error" viewBox="0 0 13 13">
+        <circle cx="6.5" cy="6.50049" r="5.5" stroke="white" stroke-width="2"/>
+        <circle cx="6.5" cy="6.5" r="5.5" fill="#EB001B" stroke="#EB001B" stroke-width="0.7"/>
+        <path d="M5.87413 3.52832L5.97439 7.57216H7.02713L7.12739 3.52832H5.87413ZM6.50076 9.66091C6.88091 9.66091 7.18169 9.37267 7.18169 9.00504C7.18169 8.63742 6.88091 8.34917 6.50076 8.34917C6.12061 8.34917 5.81982 8.63742 5.81982 9.00504C5.81982 9.37267 6.12061 9.66091 6.50076 9.66091Z" fill="white"/>
+        <path d="M5.87413 3.17832H5.51535L5.52424 3.537L5.6245 7.58083L5.63296 7.92216H5.97439H7.02713H7.36856L7.37702 7.58083L7.47728 3.537L7.48617 3.17832H7.12739H5.87413ZM6.50076 10.0109C7.06121 10.0109 7.5317 9.57872 7.5317 9.00504C7.5317 8.43137 7.06121 7.99918 6.50076 7.99918C5.94031 7.99918 5.46982 8.43137 5.46982 9.00504C5.46982 9.57872 5.94031 10.0109 6.50076 10.0109Z" fill="white" stroke="#EB001B" stroke-width="0.7">
+      </svg>
+      <span class="product-form__error-message"></span>
+    </div>
+
+    {%- form 'product', product, id: product_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+
+      {% liquid
+        if product.selling_plan_groups.size > 0
+          assign mapped_selected_or_first_available_variant = product.selected_or_first_available_variant.id
+        else
+          assign variant_id_str = "" | append: product.selected_or_first_available_variant.id 
+          assign mapped_selected_or_first_available_variant = product.metafields.subscriptions.original_to_hidden_variant_map[variant_id_str].discount_variant_id | default: variant_id_str
+        endif
+      %}
+
+      <input class="product-variant-id" type="hidden" name="id" value="{{ mapped_selected_or_first_available_variant }}" disabled>
+      
+      {%- if gift_card_recipient_feature_active -%}
+        {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
+      {%- endif -%}
+
+      {% if product.selling_plan_groups.size > 0 %}
+        <input type="hidden" name="selling_plan" value="{{ product.selected_or_first_available_selling_plan_allocation.selling_plan.id }}">
+      {% elsif product.metafields.subscriptions.has_subscription %}
+        <input type="hidden" name="properties[shipping_interval_frequency]" value="{{ product.metafields.subscriptions.shipping_interval_frequency | default: 1 }}">
+        <input type="hidden" name="properties[shipping_interval_unit_type]" value="{{ product.metafields.subscriptions.shipping_interval_unit_type | default: 'month' }}">
+      {% endif %}
+
+      <div class="product-form__buttons">
+        {%- liquid
+          assign check_against_inventory = true
+          if product.selected_or_first_available_variant.inventory_management != 'shopify' or  product.selected_or_first_available_variant.inventory_policy == 'continue'
+            assign check_against_inventory = false
+          endif
+          if product.selected_or_first_available_variant.quantity_rule.min > product.selected_or_first_available_variant.inventory_quantity and check_against_inventory
+            assign quantity_rule_soldout = true
+          endif
+        -%}
+
+        <button id="ProductSubmitButton-{{ section.id }}" type="submit" name="add" {% if product.selected_or_first_available_variant.available == false or quantity_rule_soldout %} disabled {% endif %} {% if settings.ph_add_to_cart %}data-ph-capture-attribute-product-name="{{ product.title }}" data-ph-capture-attribute-product-price="{{ product.price | divided_by: 100 }}" data-ph-capture-attribute-product-variant-id="{{ mapped_selected_or_first_available_variant }}" {% if product.selling_plan_groups.size > 0 %}data-ph-capture-attribute-selling-plan="{{ product.selected_or_first_available_selling_plan_allocation.selling_plan.id }}"{% elsif product.metafields.subscriptions.has_subscription %}data-ph-capture-attribute-shipping-interval-frequency="{{ product.metafields.subscriptions.shipping_interval_frequency | default: 1 }}" data-ph-capture-attribute-shipping-interval-unit-type="{{ product.metafields.subscriptions.shipping_interval_unit_type | default: 'month' }}"{% endif %} {% endif %}>
+          <span>{%- if product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}{{ block.settings.button_text-sold_out }}{%- else -%}{{ block.settings.button_text-add_to_cart }}{%- endif -%}</span>
+          <div class="loading-overlay__spinner hidden">
+            <svg aria-hidden="true" focusable="false" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+              <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+            </svg>
+          </div>
+        </button>
+      </div>
+    {%- endform -%}
+  </product-form>
+</div>

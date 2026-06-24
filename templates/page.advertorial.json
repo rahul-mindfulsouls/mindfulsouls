@@ -1,0 +1,23 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "theme_content_only",
+  "sections": {
+    "main": {
+      "type": "comment",
+      "settings": {
+        "comment": "<p>Please search for Fox Advertorial to start a new Advertorial page or add an existing one by searching for it's title. Contact developer if one is missing.</p>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

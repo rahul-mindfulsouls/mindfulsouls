@@ -1,0 +1,123 @@
+{% comment %}
+  ******************************************
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+      Info:
+        Integrate the Gorgias app.
+  ******************************************
+{% endcomment %}
+
+
+{% if section.settings.chat_id != empty and section.settings.enable_chat %}
+  <script id="gorgias-chat-shopify-install">!function(_){_.SHOPIFY_PERMANENT_DOMAIN="{{ shop.permanent_domain }}",_.SHOPIFY_CUSTOMER_ID="{{ customer.id }}",_.SHOPIFY_CUSTOMER_EMAIL="{{ customer.email }}"}(window||{});</script>
+  <script>
+    (function() {
+      var loaded = false;
+      function loadGorgias() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.id = 'gorgias-chat-widget-install-v3';
+        s.src = 'https://config.gorgias.chat/bundle-loader/{{ section.settings.chat_id }}?source=shopify1click';
+        document.body.appendChild(s);
+      }
+
+      // Load when browser is idle, with 8s max fallback
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadGorgias, { timeout: 8000 });
+      } else {
+        setTimeout(loadGorgias, 4000);
+      }
+    })();
+  </script>
+{% endif %}
+
+{% assign suffix = section.settings.suffix | default: 'contact' %}
+{% if section.settings.contact_form_id != empty and section.settings.enable_contact_form and template.suffix == suffix and template.name == 'page' %}
+  <style>
+    #ContactForm,#ContactFormContainer{
+      display: none !important;
+    }
+  </style>
+
+  <script>
+    (function(){
+      window.addEventListener("DOMContentLoaded",()=>{
+        const contactForm = document.getElementById("ContactForm");
+        if (contactForm) {
+          const currentElement = contactForm.parentElement;
+          console.debug(currentElement);
+          if (currentElement) {
+            const newDiv = document.createElement("div");
+            newDiv.setAttribute("data-gorgias-contact-form", "container");
+            
+            const parentOfThirdParent = currentElement.parentElement;
+            parentOfThirdParent.insertBefore(newDiv, currentElement);
+            parentOfThirdParent.removeChild(currentElement);
+          } else {
+            console.debug("Unable to find or replace the third parent.");
+          }
+          const script = document.createElement('script');
+          script.src ="https://contact.gorgias.help/api/contact-forms/loader.js?uid={{ section.settings.contact_form_id }}&locale=en-US"
+          script.defer = true;
+          script.setAttribute("data-gorgias-contact-form","script")
+          document.body.appendChild(script);
+        } else {
+          console.debug("Element with id 'ContactForm' not found.");
+        }
+      })
+    })()
+  </script>
+
+{% endif %}
+
+
+{% schema %}
+{
+  "name": "Gorgias",
+  "tag": "section",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["custom.apps"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content",
+      "info": "This section is used to integrate the Gorgias app."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_chat",
+      "label": "Enable Chat",
+      "default": true,
+      "info": "Enable the chat widget."
+    },
+    {
+      "type": "text",
+      "id": "chat_id",
+      "label": "Chat ID"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_contact_form",
+      "label": "Enable Contact Form",
+      "default": true,
+      "info": "Enable the contact form."
+    },
+    {
+      "type": "text",
+      "id": "contact_form_id",
+      "label": "Contact Form ID"
+    },
+    {
+      "type": "text",
+      "id": "suffix",
+      "label": "Page Suffix",
+      "default": "contact"
+    }
+  ],
+  "presets": [
+    {"name": "VGL Gorgias"}
+  ]
+}
+{% endschema %}

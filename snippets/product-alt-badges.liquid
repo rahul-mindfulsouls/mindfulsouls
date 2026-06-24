@@ -1,0 +1,27 @@
+{% comment %}
+  ******************************************
+    Author: Skaidrius Prascienis https://github.com/skaidrius
+      Info:
+        product alternative badges (for Atlas section)
+    Accept:
+
+      - product: {Object} Product object.
+    Usage:
+    {%render 'product-badges', product:product %} 
+
+  todo: add dynamic color and bg color values from metafield itself.
+
+  ******************************************
+{% endcomment %}
+
+{% liquid
+
+  assign container = "<span style='background-color:[bg-color];color:[color]' class='product-alt-badge'>[text]</span>"
+  assign badge_text = product.metafields.custom.alt_badge | metafield_tag
+  assign badge_text_color = product.metafields.custom.alt_badge_color.value 
+  assign badge_bg_color = product.metafields.custom.alt_badge_bg_color.value
+  
+  echo container | replace:"[bg-color]", badge_bg_color | replace:"[color]", badge_text_color | replace:"[text]", badge_text
+
+%}
+

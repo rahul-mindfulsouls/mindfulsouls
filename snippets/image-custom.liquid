@@ -1,0 +1,384 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+
+******************************************
+{% endcomment %}
+{% liquid
+  # is_bg_lcp == ture -> mobile image preload
+  assign bg_img_m_url = block.settings.background_image_mobile | image_url: width: 1600
+  assign img_m_url = block.settings.image_mobile | image_url: height: 1600
+  if block.settings.is_lcp
+    assign bg_img_m_url = block.settings.background_image_mobile | image_url: width: 720
+    assign img_m_url = block.settings.image_mobile | image_url: height: 720
+  endif
+
+  if section.settings.above_fold and block.settings.is_lcp == false
+    assign bg_img_m_url = block.settings.background_image_mobile | image_url: width: 720
+    assign img_m_url = block.settings.image_mobile | image_url: height: 720
+  endif
+
+  if block.settings.is_lcp
+    if block.settings.image_mobile
+      echo img_m_url | preload_tag: as: 'image' , fetchpriority:"high"
+    elsif block.settings.background_image_mobile
+      echo bg_img_m_url | preload_tag: as: 'image' , fetchpriority:"high"
+    endif
+  endif
+%}
+{% style %}
+  #shopify-block-{{ block.id }}{
+    --max-width: {{ block.settings.width_mobile }}px;
+    --min-height: {{ block.settings.height_mobile }}px;
+    {% if block.settings.is_lcp %}
+      --background: var(--vgl-lazy-bg);
+      --vgl-lazy-bg: {% if block.settings.image_mobile  %}url({{ img_m_url }}) {{ block.settings.alignment_mobile }}/{{ block.settings.object_fit | default: "contain"}} no-repeat{% endif %}{% if block.settings.background_image_mobile == nil %} {{ block.settings.background_color_mobile }} {% endif %}
+      {% if block.settings.image_mobile  and block.settings.background_image_mobile  %},{% endif %}
+      {% if block.settings.background_image_mobile %}url({{ bg_img_m_url }}) center/cover no-repeat{% endif %} {{ block.settings.background_color_mobile }};
+    {% else %}
+      --background: {{ block.settings.background_color_mobile }};
+      --vgl-lazy-bg:
+        {% if block.settings.image_mobile %}url({{ img_m_url }}) {{ block.settings.alignment_mobile }}/{{ block.settings.object_fit | default: "contain"}} no-repeat{% endif %}{% if block.settings.background_image_mobile == nil %} {{ block.settings.background_color_mobile }} {% endif %}
+        {% if block.settings.image_mobile  and block.settings.background_image_mobile %},{% endif %}
+        {% if block.settings.background_image_mobile %}url({{ bg_img_m_url }}) center/cover no-repeat{% endif %} {{ block.settings.background_color_mobile }};
+    {% endif %}
+
+    height: {% if block.settings.auto_height %}100%{% else %}var(--min-height){% endif %};
+
+    {% if block.settings.full_width %}
+    width: calc(100vw - var(--scroll-bar-width));
+    margin-inline-start: 50%;
+    transform: translateX(-50%){% if section.blocks.first.id == block.id %} translateY(calc(var(--padding-top) * -1)) {% elsif section.blocks.last.id == block.id %} translateY(var(--padding-bottom)){% endif %};
+    {% else %}
+    width: var(--max-width);
+    {% endif %}
+
+    display: block;
+    background: var(--background);
+  }
+
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    {% if block.settings.position_tablet_and_desktop != "auto" %}
+      #shopify-subsection-{{ section.id }}{
+        display: grid;
+        grid-template-rows: 1fr repeat({{ section.blocks | size | minus: 3 }}, auto) 1fr;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      #shopify-subsection-{{ section.id }} > :not(style):first-child,
+      #shopify-subsection-{{ section.id }} > style:first-child + *{
+        align-self: end;
+      }
+      #shopify-subsection-{{ section.id }} > *:not(#shopify-block-{{ block.id }}){
+        grid-column: {{ block.settings.position_tablet_and_desktop | split: "-" | last | split: "|" | last }};
+      }
+
+      {% if block.settings.full_width %}
+        #shopify-block-{{ block.id }}{
+          margin-inline-start: unset;
+          transform: unset;
+        }
+      {% endif %}
+
+      {% if block.settings.background_image_tablet != nil %}
+        #shopify-subsection-{{ section.id }}{
+          min-height: {% if block.settings.auto_height %}100%{% else %}{{ block.settings.height_tablet }}px{% endif %};
+        }
+        #shopify-block-{{ block.id }}{
+          position: absolute;
+          {{ block.settings.position_tablet_and_desktop | split: "-" | first }}: 0;
+          width: 50%;
+          height: calc(100% - var(--padding-bottom) - var(--padding-top));
+        }
+      {% else %}
+        #shopify-block-{{ block.id }}{
+          width: unset;
+        }
+      {% endif %}
+
+    {% endif %}
+
+    #shopify-block-{{ block.id }}{
+      --max-width: {{ block.settings.width_tablet }}px;
+      --min-height: {{ block.settings.height_tablet }}px;
+      --column: {{ block.settings.position_tablet_and_desktop | split: "-" | last | split: "|" | first }};
+      --background: {{ block.settings.background_color_tablet }};
+      --vgl-lazy-bg:
+        {% if block.settings.image_tablet != nil %}url({{ block.settings.image_tablet | image_url: height: 1600 }}) {{ block.settings.alignment_tablet }}/{{ block.settings.object_fit | default: "contain"}} no-repeat{% endif %}{% if block.settings.background_image_tablet == nil %} {{ block.settings.background_color_tablet }} {% endif %}
+        {% if block.settings.image_tablet != nil and block.settings.background_image_tablet != nil %},{% endif %}
+        {% if block.settings.background_image_tablet != nil %}url({{ block.settings.background_image_tablet | image_url: width: 1600 }}) center/cover no-repeat{% endif %} {{ block.settings.background_color_tablet }};
+
+      align-self: center;
+      grid-row: 1/{{ section.blocks | size }};
+      {% if block.settings.position_tablet_and_desktop != "auto" %}
+        grid-column: var(--column);
+      {% endif %}
+    }
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    {% if block.settings.background_image_desktop != nil %}
+      #shopify-subsection-{{ section.id }}{
+        min-height: {% if block.settings.auto_height %}100%{% else %}{{ block.settings.height_desktop }}px{% endif %};
+      }
+      #shopify-block-{{ block.id }}{
+        position: absolute;
+        {{ block.settings.position_tablet_and_desktop | split: "-" | first }}: 0;
+        width: 50%;
+        height: calc(100% - var(--padding-bottom) - var(--padding-top));
+      }
+    {% endif %}
+
+    #shopify-block-{{ block.id }}{
+      --max-width: {{ block.settings.width_desktop }}px;
+      --min-height: {{ block.settings.height_desktop }}px;
+      --background:{{ block.settings.background_color_desktop }};
+      --vgl-lazy-bg:
+        {% if block.settings.image_desktop != nil %}url({{ block.settings.image_desktop | image_url: height: 1600 }}) {{ block.settings.alignment_desktop }}/{{ block.settings.object_fit | default: "contain"}} no-repeat{% endif %}{% if block.settings.background_image_desktop == nil %} {{ block.settings.background_color_desktop }} {% endif %}
+        {% if block.settings.image_desktop != nil and block.settings.background_image_desktop != nil %},{% endif %}
+        {% if block.settings.background_image_desktop != nil %}url({{ block.settings.background_image_desktop | image_url: width: 1600 }}) center/cover no-repeat{% endif %} {{ block.settings.background_color_desktop }};
+    }
+  }
+{% endstyle %}
+
+<div id="shopify-block-{{ block.id }}" class="vgl_image_custom" {% if block.settings.is_lcp %}style="--background:var(--vgl-lazy-bg)"{% endif %} {{ block.shopify_attributes }}></div>
+
+
+{% comment %} 
+
+  .
+  .
+  {
+    "type": "image",
+    "name": "Image",
+    "limit": 1,
+    "settings": [
+      {
+        "type": "header",
+        "content": "Content"
+      },
+      {
+        "type": "checkbox",
+        "id": "is_lcp",
+        "label": "Is image LCP ?",
+        "info": "This is important for performance of the website ( please ask a developer if you don't know)",
+        "default": false,
+      },
+      {
+        "type": "paragraph",
+        "content": "Image Mobile"
+      },
+      {
+        "type": "image_picker",
+        "id": "image_mobile",
+        "label": "Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "background_image_mobile",
+        "label": "Background_image"
+      },
+      {
+        "type": "color",
+        "id": "background_color_mobile",
+        "label": "Background color"
+      },
+      {
+        "type": "paragraph",
+        "content": "Image Tablet"
+      },
+      {
+        "type": "image_picker",
+        "id": "image_tablet",
+        "label": "Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "background_image_tablet",
+        "label": "Background_image"
+      },
+      {
+        "type": "color",
+        "id": "background_color_tablet",
+        "label": "Background color"
+      },
+      {
+        "type": "paragraph",
+        "content": "Image Desktop"
+      },
+      {
+        "type": "image_picker",
+        "id": "image_desktop",
+        "label": "Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "background_image_desktop",
+        "label": "Background_image"
+      },
+      {
+        "type": "color",
+        "id": "background_color_desktop",
+        "label": "Background color"
+      },
+      {
+        "type": "header",
+        "content": "Size"
+      },
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full Width",
+        "default": true,
+        "info": "If checked, the image will take the full width of the screen"
+      },
+      {
+        "type": "number",
+        "id": "width_mobile",
+        "label": "Width Mobile (px)"
+      },
+      {
+        "type": "number",
+        "id": "width_tablet",
+        "label": "Width Tablet (px)"
+      },
+      {
+        "type": "number",
+        "id": "width_desktop",
+        "label": "Width Desktop (px)"
+      },
+      {
+        "type": "checkbox",
+        "id": "auto_height",
+        "label": "Auto Height",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "height_mobile",
+        "label": "Height Mobile (px)"
+      },
+      {
+        "type": "number",
+        "id": "height_tablet",
+        "label": "Height Tablet (px)"
+      },
+      {
+        "type": "number",
+        "id": "height_desktop",
+        "label": "Height Desktop (px)"
+      },
+      {
+        "type": "header",
+        "content": "Position"
+      },
+      {
+        "type": "select",
+        "id": "alignment_mobile",
+        "label": "Inner alignment mobile",
+        "options": [
+          {
+            "value": "top",
+            "label": "Top"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "bottom",
+            "label": "Bottom"
+          },
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "center"
+      },
+      {
+        "type": "select",
+        "id": "alignment_tablet",
+        "label": "Inner alignment tablet",
+        "options": [
+          {
+            "value": "top",
+            "label": "Top"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "bottom",
+            "label": "Bottom"
+          },
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "center"
+      },
+      {
+        "type": "select",
+        "id": "alignment_desktop",
+        "label": "Inner alignment desktop",
+        "options": [
+          {
+            "value": "top",
+            "label": "Top"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "bottom",
+            "label": "Bottom"
+          },
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "center"
+      },
+      {
+        "type": "select",
+        "id": "position_tablet_and_desktop",
+        "label": "Position (Tablet & Desktop)",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "left-1|2",
+            "label": "Left"
+          },
+          {
+            "value": "right-2|1",
+            "label": "Right"
+          }
+        ],
+        "default": "auto"
+      }
+    ]
+  },
+  .
+  .
+
+{% endcomment %}

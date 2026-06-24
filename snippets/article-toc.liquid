@@ -1,0 +1,100 @@
+{% doc %}
+  Author Ahmed Ben Mahmoud https://github.com/ahmedbm27
+
+  Parses the article content to generate a dynamic Table of Contents (TOC) based on H2 headings.
+  @param {block} block - The block object containing settings for the TOC, such as heading text and responsive typography.
+  @example
+  {% render 'article-toc', block: block %}
+{% enddoc %}
+
+{%- liquid
+    assign content_parts = article.content | split: '<h2'
+    assign s = block.settings
+    assign toc_title = s.heading | default: "In This Article:"
+    if toc_title == blank
+      assign toc_title = "In This Article:"
+    endif
+    
+    assign breakpoint_desktop = section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+    assign breakpoint_tablet = section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+  -%}
+  
+  <style>
+    .article-toc-container {
+      margin-bottom: 3rem;
+    }
+
+    .article-toc-title {
+      font-size: {{ s.heading_fs_m | default: 20 }}px;
+      margin-bottom: {{ s.heading_mb_m | default: 10 }}px;
+      font-weight: 700;
+      font-family: var(--font-heading-family);
+      line-height: normal;
+      color: {{ s.heading_color | default: '#000000' }};
+    }
+    .article-toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .article-toc-list li {
+      margin-bottom: {{ s.link_gap_m | default: 6 }}px;
+    }
+    .article-toc-list a {
+      text-decoration: {{ s.link_decoration | default: 'underline' }};
+      color: {{ s.link_color | default: '#000000' }};
+      font-size: {{ s.link_fs_m | default: 14 }}px;
+      line-height: 1.5;
+    }
+    .article-toc-list a:hover {
+      opacity: 0.8;
+    }
+
+    @media (min-width: {{ breakpoint_tablet }}px) {
+      .article-toc-title {
+        font-size: {{ s.heading_fs_t | default: 22 }}px;
+        margin-bottom: {{ s.heading_mb_t | default: 12 }}px;
+      }
+      .article-toc-list li {
+        margin-bottom: {{ s.link_gap_t | default: 7 }}px;
+      }
+      .article-toc-list a {
+        font-size: {{ s.link_fs_t | default: 15 }}px;
+      }
+    }
+
+    @media (min-width: {{ breakpoint_desktop }}px) {
+      .article-toc-title {
+        font-size: {{ s.heading_fs_d | default: 24 }}px;
+        margin-bottom: {{ s.heading_mb_d | default: 15 }}px;
+      }
+      .article-toc-list li {
+        margin-bottom: {{ s.link_gap_d | default: 8 }}px;
+      }
+      .article-toc-list a {
+        font-size: {{ s.link_fs_d | default: 16 }}px;
+      }
+    }
+  </style>
+
+  <div id="shopify-block-{{ block.id }}" class="article-toc-container page-width page-width--narrow" {{ block.shopify_attributes }}>
+    {%- if toc_title != blank -%}
+      <h3 class="article-toc-title">{{ toc_title }}</h3>
+    {%- endif -%}
+    <ul class="article-toc-list">
+      {%- for part in content_parts -%}
+        {%- unless forloop.first -%}
+          {%- assign h2_end_parts = part | split: '</h2>' -%}
+          {%- assign h2_full_tag_content = h2_end_parts | first -%}
+          {%- assign h2_split_on_gt = h2_full_tag_content | split: '>' -%}
+          {%- assign h2_attrs = h2_split_on_gt | first -%}
+          {%- assign h2_clean_text = h2_full_tag_content | remove_first: h2_attrs | remove_first: '>' | strip_html -%}
+          
+          {%- if h2_clean_text != blank -%}
+             <li><a href="#{{ h2_clean_text | handleize }}">{{ h2_clean_text }}</a></li>
+          {%- endif -%}
+        {%- endunless -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+

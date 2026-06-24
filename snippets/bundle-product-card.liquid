@@ -1,0 +1,178 @@
+{% comment %}
+******************************************
+  Author: Faizan Malik https://github.com/malikfaizan403
+******************************************
+{% endcomment %}
+
+
+{% assign bundles = section.blocks | where: 'type', 'bundle' %}
+
+{% style %}
+  .{{ section.id }}-testimonials{
+    --testimonial-image-size: {{ section.settings.testimonials_image_size_mobile }}px;
+    --testimonial-border-color: {{ section.settings.testimonial_border_color }};
+    --testimonial-border-size: {{ section.settings.testimonial_border_size }}px;
+    --testimonial-background-color: {{ section.settings.testimonial_background_color }};
+    --testimonial-min-height: {{ section.settings.testimonials_min_height_mobile }}px;
+    --testimonial-shadows: {{ section.settings.testimonial_shadows }};
+    --testimonial-image-shadow: 20px;
+
+    display: grid;
+  }
+  .{{ section.id }}-testimonials .slick-track{
+    padding-bottom: var(--padding-bottom);
+  }
+  .{{ section.id }}-testimonials .slick-list{
+    height: auto !important;
+  }
+  .{{ section.id }}-testimonial{
+    border: var(--testimonial-border-size) solid var(--testimonial-border-color);
+    background-color: var(--testimonial-background-color);
+    {% if section.settings.slider_adaptive_height_enable %}
+    min-height: var(--testimonial-min-height) !important;
+    {% endif %}
+    height: 100%;
+  }
+  .{{ section.id }}-testimonial > img,
+  .{{ section.id }}-testimonial > svg{
+    object-fit: cover;
+    width: var(--testimonial-image-size);
+    height: var(--testimonial-image-size);
+  }
+  .{{ section.id }}-testimonial > p{
+    width: fit-content;
+    align-self: end;
+  }
+
+   
+
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    .{{ section.id }}-testimonials{
+      --testimonial-image-size: {{ section.settings.testimonials_image_size_tablet }}px;
+      --testimonial-min-height: {{ section.settings.testimonials_min_height_tablet }}px;
+
+      display: grid;
+      grid-template-columns: repeat(var(--block-slides), 1fr);
+    }
+    .{{ section.id }}-testimonial{
+      margin-left: calc(var(--block-horizontal-gap)/2);
+      margin-right: calc(var(--block-horizontal-gap)/2);
+    }
+    .{{ section.id }}-testimonials > .{{ section.id }}-testimonial:nth-child(n+{{ section.settings.slides_tablet | plus: 2 }}){
+      display: none !important;
+    }
+
+  }
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    .{{ section.id }}-testimonials{
+      --testimonial-image-size: {{ section.settings.testimonials_image_size_desktop }}px;
+      --testimonial-min-height: {{ section.settings.testimonials_min_height_desktop }}px;
+    }
+    .{{ section.id }}-testimonials > .{{ section.id }}-testimonial:nth-child(n+{{ section.settings.slides_desktop | plus: 2 }}){
+      display: none !important;
+    }
+  }
+
+  {% case section.settings.testimonials_preset %}
+    {% when '1' %}
+      .{{ section.id }}-testimonial{
+        margin-top: 20px !important;
+        margin-bottom: 20px !important;
+        margin-left: 20px;
+        margin-right: 20px;
+        display: grid !important;
+        padding: 12px 25px;
+        border-radius: 20px;
+        grid-template-rows: auto min-content 1fr;
+        {% if section.settings.testimonial_shadows %}-webkit-box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);{% endif %}
+      }
+      .{{ section.id }}-testimonial > img,
+      .{{ section.id }}-testimonial > svg{
+        height: auto;
+        min-height: 300px;
+        width: 100%;
+        border-radius: 20px;
+      }
+      .{{ section.id }}-testimonial--title{
+        grid-row: 2;
+      }
+  {% endcase %}
+{% endstyle %}
+
+{% render 'utility-slick-controls' %}
+
+<slick-component
+  class="{{ section.id }}-testimonials"
+  breakpoints = "0-{{ section.settings.structure_mobile }}|{{ breakpoint_tablet }}-{{ section.settings.structure_tablet | split: '-' | first }}|{{ breakpoint_desktop }}-{{ section.settings.structure_desktop | split: '-' | first }}"
+  slick-adaptive_height="{{ section.settings.slider_adaptive_height_enable }}"
+  slick-dots="{{ section.settings.slider_enable_dots }}"
+  slick-arrows="{{ section.settings.slider_enable_arrows }}"
+  slick-slides_to_scroll="1"
+  slick-center_mode="{{ section.settings.slider_center_mode_enable }}"
+  slick-slides_to_show="{{ section.settings.slides_mobile }}|{{ section.settings.slides_tablet }}|{{ section.settings.slides_desktop }}"
+  slick-center-padding="100px"
+  slick-infinite= "false"
+>
+  {% for bundle in bundles %}
+    <div class="{{ section.id }}-testimonial testimonial-block-{{ bundle.id }}" {{ bundle.shopify_attributes }} style="background-color: {{ bundle.settings.bgcolor }};">
+      {% if bundle.settings.image %}
+        {{ bundle.settings.image | image_url: height: bundle.settings.image.height | image_tag: widths: '1440, 1080, 920', loading: 'lazy' }}
+      {% else %}
+        {{ 'image' | placeholder_svg_tag }}
+      {% endif %}
+      <span class="{{ section.id }}-testimonial--description testimonial--stars">{% for star in (1..bundle.settings.stars) %}{% render 'icons-all', icon: 'star', color: "#EFBD3F" %}{% endfor %}</span>
+      <div class="{{ section.id }}-testimonial--description testimonial--description">{{ bundle.settings.content }}</div>
+      <p class="{{ section.id }}-testimonial--title testimonial--title">{{ bundle.settings.heading }}</p>
+      {% if bundle.settings.bundle_price or bundle.settings.compare_price %}
+        <div class="{{ section.id }}-testimonial--bundle">
+            {% if bundle.settings.compare_price != blank %}
+                <span class="bundle-compare-price">{{ bundle.settings.compare_price }}</span>
+                <span class="bundle-price">{{ bundle.settings.bundle_price }}</span>
+            {% else %}
+                <span class="bundle-price">{{ bundle.settings.bundle_price }}</span>
+            {% endif %}
+        </div>
+      {% endif %}
+      {% if bundle.settings.button_url != blank %}
+        <a class="bundle-atc" href="{{ bundle.settings.button_url }}">{{ bundle.settings.button }}</a>
+      {% else %}
+      {%- form 'product', product, class: 'bundle-ccd--form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+        {% assign bundle_products = bundle.settings.bundle_products %}
+
+        {% if bundle.settings.redirect == 'checkout' %}
+            <input type="hidden" name="return_to" value="/checkout"/>
+        {% endif %}
+        {% if product and bundle.settings.add_current_product %}
+          <input class="hidden" name="items[0]id" value="{{product.selected_or_first_available_variant.id}}">
+          <input class="hidden" name="items[0]quantity" value="1">
+        {% endif %}
+        
+        {% for bundle_product in bundle_products %}
+          {% if bundle_product.requires_selling_plan %}
+            {% for selling_plan in bundle_product.selling_plan_groups[0].selling_plans %}
+                <input type="hidden" name="items[{{forloop.index}}]selling_plan" id="{{ selling_plan.id | prepend: 'selling_plan-' }}" value="{{ selling_plan.id }}" checked="true">
+            {% endfor %}
+          {% endif %}
+          <input class="hidden" name="items[{{forloop.index}}]id" value="{{bundle_product.selected_or_first_available_variant.id}}">
+        {% endfor %}
+            <button class="bundle-atc" 
+              {% if bundle.settings.clear_cart == true %}
+                type="button" 
+                onclick="clearCartAndSubmit(this)" 
+              {% else %} 
+                type="submit" 
+              {% endif %}>
+                {{ bundle.settings.button }}
+                <div class="loading-overlay__spinner hidden">
+                    <svg width="66" height="66" aria-hidden="true" focusable="false" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="path" stroke="currentColor" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                    </svg>
+                </div>
+            </button>
+        {%- endform -%}
+      {% endif %}
+    </div>
+  {% endfor %}
+</slick-component>
+
+<script src="{{ 'slider-component.js' | asset_url }}" defer="defer"></script>

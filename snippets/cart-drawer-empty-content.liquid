@@ -1,0 +1,143 @@
+{% liquid
+  assign empty_heading = block.settings.heading
+  if empty_heading == blank
+    assign empty_heading = 'sections.cart.empty' | t
+  endif
+
+  assign button_label = block.settings.button_label
+  if button_label == blank
+    assign button_label = 'general.continue_shopping' | t
+  endif
+
+  assign button_link = block.settings.button_link | default: routes.all_products_collection_url
+  assign show_button = true
+  assign show_login_line = true
+  if block != blank
+    assign show_button = block.settings.show_button
+    assign show_login_line = block.settings.show_login_line
+  endif
+
+  assign login_text = block.settings.login_text | default: '<p>Have an account?</p>'
+  assign login_link_label = block.settings.login_link_label | default: 'Log in to check out faster.'
+%}
+
+{% if block != blank %}
+  {% style %}
+    {% if block.settings.title_google_font_face != blank %}
+      @import url('https://fonts.googleapis.com/css2?family={{ block.settings.title_google_font_face | strip | url_encode }}&display=swap');
+    {% endif %}
+
+    #shopify-block-{{ block.id }} .cart__empty-text {
+      {% if block.settings.title_google_font_face != blank %}
+        font-family: '{{ block.settings.title_google_font_face | strip | escape }}', {{ block.settings.title_font_face.fallback_families | default: 'sans-serif' }};
+      {% else %}
+        font-family: {{ block.settings.title_font_face.family | default: block.settings.title_font_face.fallback_families | default: 'inherit' }};
+      {% endif %}
+      font-style: {{ block.settings.title_font_face.style | default: 'normal' }};
+      font-size: {{ block.settings.title_font_size_mobile | default: 24 }}px;
+      font-weight: {{ block.settings.title_font_weight | default: '700' }};
+    }
+
+    #shopify-block-{{ block.id }} .cart-drawer__empty-button {
+      background-color: {{ block.settings.button_background_color | default: '#18444a' }};
+      color: {{ block.settings.button_text_color | default: '#ffffff' }};
+      font-family: {{ block.settings.button_font_face.family | default: block.settings.button_font_face.fallback_families | default: 'inherit' }};
+      font-style: {{ block.settings.button_font_face.style | default: 'normal' }};
+      font-size: {{ block.settings.button_font_size_mobile | default: 15 }}px;
+      font-weight: {{ block.settings.button_font_weight | default: '400' }};
+      padding: {{ block.settings.button_padding_vertical_mobile | default: 14 }}px {{ block.settings.button_padding_horizontal_mobile | default: 30 }}px;
+      border: {{ block.settings.button_border_width | default: 0 }}px {{ block.settings.button_border_style | default: 'solid' }} {{ block.settings.button_border_color | default: block.settings.button_background_color | default: '#18444a' }};
+      border-radius: {{ block.settings.button_border_radius | default: 100 }}px;
+      transition:
+        background-color var(--duration-short) ease,
+        color var(--duration-short) ease,
+        border-color var(--duration-short) ease,
+        box-shadow var(--duration-short) ease;
+    }
+
+    #shopify-block-{{ block.id }} .cart-drawer__empty-button::before {
+      border-radius: {{ block.settings.button_border_radius | default: 100 }}px;
+    }
+
+    #shopify-block-{{ block.id }} .cart-drawer__empty-button::after {
+      border-radius: {{ block.settings.button_border_radius | default: 100 }}px;
+      box-shadow: none;
+    }
+
+    #shopify-block-{{ block.id }} .cart-drawer__empty-button:hover {
+      background-color: {{ block.settings.button_background_hover_color | default: block.settings.button_background_color | default: '#18444a' }};
+      color: {{ block.settings.button_text_hover_color | default: block.settings.button_text_color | default: '#ffffff' }};
+      border-color: {{ block.settings.button_border_hover_color | default: block.settings.button_border_color | default: block.settings.button_background_hover_color | default: '#18444a' }};
+    }
+
+    #shopify-block-{{ block.id }} .cart-drawer__empty-login-text {
+      color: {{ block.settings.login_text_color | default: 'rgb(var(--color-foreground))' }};
+    }
+
+    #shopify-block-{{ block.id }} .cart-drawer__empty-login-link {
+      color: {{ block.settings.login_link_color | default: 'rgb(var(--color-foreground))' }};
+      {% if block.settings.login_link_underline == 'dotted' %}
+        text-decoration-line: underline;
+        text-decoration-style: dotted;
+      {% else %}
+        text-decoration: {{ block.settings.login_link_underline | default: 'underline' }};
+        text-decoration-style: solid;
+      {% endif %}
+    }
+
+    #shopify-block-{{ block.id }} .cart-drawer__empty-login-link:hover {
+      color: {{ block.settings.login_link_hover_color | default: block.settings.login_link_color | default: 'rgb(var(--color-foreground))' }};
+    }
+
+    @media all and (min-width: {{ breakpoint_tablet }}px) {
+      #shopify-block-{{ block.id }} .cart__empty-text {
+        font-size: {{ block.settings.title_font_size_tablet | default: block.settings.title_font_size_mobile | default: 24 }}px;
+      }
+
+      #shopify-block-{{ block.id }} .cart-drawer__empty-button {
+        font-size: {{ block.settings.button_font_size_tablet | default: block.settings.button_font_size_mobile | default: 15 }}px;
+        padding: {{ block.settings.button_padding_vertical_tablet | default: block.settings.button_padding_vertical_mobile | default: 14 }}px {{ block.settings.button_padding_horizontal_tablet | default: block.settings.button_padding_horizontal_mobile | default: 30 }}px;
+      }
+    }
+
+    @media all and (min-width: {{ breakpoint_desktop }}px) {
+      #shopify-block-{{ block.id }} .cart__empty-text {
+        font-size: {{ block.settings.title_font_size_desktop | default: block.settings.title_font_size_tablet | default: block.settings.title_font_size_mobile | default: 24 }}px;
+      }
+
+      #shopify-block-{{ block.id }} .cart-drawer__empty-button {
+        font-size: {{ block.settings.button_font_size_desktop | default: block.settings.button_font_size_tablet | default: block.settings.button_font_size_mobile | default: 15 }}px;
+        padding: {{ block.settings.button_padding_vertical_desktop | default: block.settings.button_padding_vertical_tablet | default: block.settings.button_padding_vertical_mobile | default: 14 }}px {{ block.settings.button_padding_horizontal_desktop | default: block.settings.button_padding_horizontal_tablet | default: block.settings.button_padding_horizontal_mobile | default: 30 }}px;
+      }
+    }
+  {% endstyle %}
+{% endif %}
+
+<div
+  class="cart-drawer__empty-content"
+  {% if block != blank %}
+    id="shopify-block-{{ block.id }}"
+    {{ block.shopify_attributes }}
+  {% endif %}
+>
+  {% if empty_heading != blank %}
+    <h2 class="cart__empty-text">{{ empty_heading }}</h2>
+  {% endif %}
+
+  {% if show_button and button_label != blank %}
+    <a href="{{ button_link }}" class="button cart-drawer__empty-button">
+      {{ button_label }}
+    </a>
+  {% endif %}
+
+  {% if shop.customer_accounts_enabled and customer == null and show_login_line %}
+    <div class="cart__login-paragraph cart-drawer__empty-login">
+      {% if login_text != blank %}
+        <div class="cart-drawer__empty-login-text">{{ login_text }}</div>
+      {% endif %}
+      {% if login_link_label != blank %}
+        <a class="cart-drawer__empty-login-link" href="{{ routes.account_login_url }}">{{ login_link_label }}</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>

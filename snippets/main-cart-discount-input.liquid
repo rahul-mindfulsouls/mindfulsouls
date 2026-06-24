@@ -1,0 +1,466 @@
+{% liquid
+    assign is_collapsible = block.settings.collapsible
+%}
+{% style %}
+  #shopify-block-{{ block.id }}{
+    --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+    --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+    --font-weight: {{ block.settings.font_face.weight | default: 'inherit' }};
+    --font-size: {{ block.settings.fs_m }}px;
+    --line-height: {{ block.settings.lh_m }}%;
+    --margin: {{ block.settings.mt_m | default: 0 }}px 0px {{ block.settings.mb_m }}px 0px;
+    --gap: {{ block.settings.g_m }}px;
+    --color-error: #D90004;
+    --color-success: green;
+
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    margin: var(--margin);
+    padding: var(--padding);
+  }
+  
+  #shopify-block-{{ block.id }} * {
+    font-family: inherit;
+    font-style: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    text-align: inherit;
+    color: inherit;
+    margin: 0;
+  }
+
+  #shopify-block-{{ block.id }} .discount-input {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--gap);
+    align-items: center; 
+    width: 100%;
+  }
+
+  #shopify-block-{{ block.id }} .discount-input input {
+    --background-color: {{ block.settings.in_bg | default: '#ffffff' }};
+    --text-color: {{ block.settings.in_c | default: '#000000' }};
+    --border-color: {{ block.settings.in_bc | default: '#cccccc' }};
+    --border-width: {{ block.settings.in_bw | default: 1 }}px;
+    --corner-radius: {{ block.settings.in_br | default: 0 }}px;
+    --padding: {{ block.settings.in_pv_m }}px 10px;
+
+    background-color: var(--background-color);
+    color: var(--text-color);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--corner-radius);
+    padding: var(--padding);
+  }
+  
+  #shopify-block-{{ block.id }} .discount-input button {
+    --background-color: {{ block.settings.btn_bg | default: '#000000' }};
+    --text-color: {{ block.settings.btn_c | default: '#ffffff' }};
+    --corner-radius: {{ block.settings.btn_br | default: 0 }}px;
+    --padding: {{ block.settings.pv_m }}px {{ block.settings.ph_m }}px;
+
+    background-color: var(--background-color);
+    color: var(--text-color);
+    border-radius: var(--corner-radius);
+    padding: var(--padding);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.3s ease;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    {% if block.settings.max_w_enabled %}max-width: var(--max-width);{% endif %}
+  }
+  
+  #shopify-block-{{ block.id }} .discount-input button:hover {
+    opacity: 0.8; 
+  }
+
+  /* Feedback Message Styling */
+  #shopify-block-{{ block.id }} .discount-message {
+    margin-top: 1rem;
+    font-size: 0.9em;
+    line-height: 1.2;
+    min-height: 1.2em;
+    margin-bottom: 0.5em;
+  }
+
+  #shopify-block-{{ block.id }} .applied-discounts{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  #shopify-block-{{ block.id }} .applied-discounts__code{
+    padding: 6px;
+    background-color: #EDEDED;
+    border-radius: 3px;
+    color: #2E2E30;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  #shopify-block-{{ block.id }} summary{
+    --color: {{ block.settings.collapse_title_c | default: '#000000' }};
+    --font-size: 1em;
+    --line-height: 1.2;
+
+    color: var(--color);
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    font-weight: 500;
+    padding: 0;
+    margin-bottom: 8px;
+    gap: 6px;
+  }
+  #shopify-block-{{ block.id }} summary svg {
+    --size: calc(var(--font-size) * var(--line-height));
+    width: var(--size);
+    height: var(--size);
+    transform: rotate(-90deg);
+    transition: transform 0.3s ease;
+  }
+  #shopify-block-{{ block.id }} details[open] summary svg {
+    transform: rotate(0deg);
+  }
+  #shopify-block-{{ block.id }} summary span{
+    text-decoration: underline;
+  }
+  #shopify-block-{{ block.id }} details[open] summary span{
+    text-decoration: none;
+  }
+  /* Loader CSS */
+  #shopify-block-{{ block.id }} .btn-loader {
+    width: 18px;
+    height: 18px;
+    border: 2px solid currentColor;
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    display: none;
+    box-sizing: border-box;
+    animation: rotation 1s linear infinite;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    margin: auto;
+  }
+
+  #shopify-block-{{ block.id }} .discount-input button {
+    position: relative;
+  }
+
+  #shopify-block-{{ block.id }} .btn-text {
+    transition: opacity 0.2s;
+  }
+  
+  #shopify-block-{{ block.id }} .applied-discounts__code-remove {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 12px;
+    height: 12px;
+    color: #000000;
+  }
+  
+  #shopify-block-{{ block.id }} .applied-discounts__code-remove .btn-loader {
+    border-width: 1.5px;
+    width: 12px;
+    height: 12px;
+  }
+  
+  @keyframes rotation {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-block-{{ block.id }}{
+      --font-size: {{ block.settings.fs_t }}px;
+      --line-height: {{ block.settings.lh_t }}%;
+      --margin: {{ block.settings.mt_t | default: 0 }}px 0 {{ block.settings.mb_t }}px 0;
+      --gap: {{ block.settings.g_t }}px;
+    }
+    #shopify-block-{{ block.id }} .discount-input button {
+      --padding: {{ block.settings.pv_t }}px {{ block.settings.ph_t }}px;
+    }
+    #shopify-block-{{ block.id }} .discount-input input {
+      --padding: {{ block.settings.in_pv_t }}px 10px;
+    }
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-block-{{ block.id }}{
+      --font-size: {{ block.settings.fs_d }}px;
+      --line-height: {{ block.settings.lh_d }}%;
+      --margin: {{ block.settings.mt_d | default: 0 }}px 0 {{ block.settings.mb_d }}px 0;
+      --gap: {{ block.settings.g_d }}px;
+    }
+    #shopify-block-{{ block.id }} .discount-input button {
+      --padding: {{ block.settings.pv_d }}px {{ block.settings.ph_d }}px;
+    }
+    #shopify-block-{{ block.id }} .discount-input input {
+      --padding: {{ block.settings.in_pv_d }}px 10px;
+    }
+  }
+
+  
+{% endstyle %}
+
+<div id="shopify-block-{{ block.id }}" class="{{ block.settings.class }}" {{ block.shopify_attributes }}>
+  <div id="discount-message-{{ block.id }}" class="discount-message" role="alert" style="color: var(--color-success);">
+    {% if cart.discount_applications.size > 0 %}
+      {{ block.settings.success_message }}
+    {% endif %}
+  </div>
+  <div id="cart-discount-input" data-id="{{ section.id }}">
+    {% if block.settings.collapsible %}
+    <details {% unless cart.discount_applications.size > 0 %} open {% endunless %}>
+      <summary class="discount-summary">
+        {% if cart.discount_applications.size > 0 %}
+        <span>{{ block.settings.collapse_title | default: 'Discount' }}</span>
+        {% render "icons-all", icon:"arrow" %}
+      {% endif %}
+      </summary>
+    {% endif %}
+    
+      <div class="discount-input">
+        <input 
+          type="text" 
+          name="discount" 
+          id="discount-input-{{ block.id }}" 
+          placeholder="{{ block.settings.in_ph | default: 'Discount code' }}"
+          autocapitalize="characters"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+          form="cart"
+        >
+        <button type="button">
+          <span class="btn-text">{{ block.settings.btn_lbl | default: 'Apply' }}</span>
+          <span class="btn-loader"></span>
+        </button>
+      </div>
+      <div class="applied-discounts">
+        {% for discount in cart.discount_applications %}
+          <div class="applied-discounts__code" data-discount-code="{{ discount.title }}">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16.5 5C16.8978 5 17.2794 4.84196 17.5607 4.56066C17.842 4.27936 18 3.89782 18 3.5C18 3.10218 17.842 2.72064 17.5607 2.43934C17.2794 2.15804 16.8978 2 16.5 2C16.1022 2 15.7206 2.15804 15.4393 2.43934C15.158 2.72064 15 3.10218 15 3.5C15 3.89782 15.158 4.27936 15.4393 4.56066C15.7206 4.84196 16.1022 5 16.5 5ZM0.59 9.58L9.59 0.58C9.95 0.22 10.45 0 11 0H18C19.11 0 20 0.89 20 2V9C20 9.55 19.78 10.05 19.41 10.41L10.42 19.41C10.05 19.77 9.55 20 9 20C8.45 20 7.95 19.77 7.59 19.41L0.59 12.41C0.219999 12.05 0 11.55 0 11C0 10.44 0.23 9.94 0.59 9.58Z" fill="#2E2E30"/>
+            </svg>
+            {{ discount.title }}
+            <button type="button" class="applied-discounts__code-remove" data-discount="{{ discount.title }}">
+              <svg class="btn-text" width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 10px; height: 10px; display: block;">
+                <path d="M3.83542 4.65208L0.977083 7.51042C0.870139 7.61736 0.734028 7.67083 0.56875 7.67083C0.403472 7.67083 0.267361 7.61736 0.160416 7.51042C0.053472 7.40347 0 7.26736 0 7.10208C0 6.93681 0.053472 6.80069 0.160416 6.69375L3.01875 3.83542L0.160416 0.977083C0.053472 0.870139 0 0.734028 0 0.56875C0 0.403472 0.053472 0.267361 0.160416 0.160416C0.267361 0.053472 0.403472 0 0.56875 0C0.734028 0 0.870139 0.053472 0.977083 0.160416L3.83542 3.01875L6.69375 0.160416C6.80069 0.053472 6.93681 0 7.10208 0C7.26736 0 7.40347 0.053472 7.51042 0.160416C7.61736 0.267361 7.67083 0.403472 7.67083 0.56875C7.67083 0.734028 7.61736 0.870139 7.51042 0.977083L4.65208 3.83542L7.51042 6.69375C7.61736 6.80069 7.67083 6.93681 7.67083 7.10208C7.67083 7.26736 7.61736 7.40347 7.51042 7.51042C7.40347 7.61736 7.26736 7.67083 7.10208 7.67083C6.93681 7.67083 6.80069 7.61736 6.69375 7.51042L3.83542 4.65208Z" fill="currentColor"/>
+              </svg>
+              <span class="btn-loader"></span>
+            </button>
+          </div>
+          
+        {% endfor %}
+      </div>
+    </div>
+  {% if is_collapsible %}
+  </details>
+  {% endif %}
+</div>
+
+<script data-reason="functional-scripts">
+  (() => {
+    const blockId = '{{ block.id }}';
+    const selectors = {
+      input: `discount-input-${blockId}`,
+      message: `discount-message-${blockId}`,
+      container: `shopify-block-${blockId}`,
+      removeBtns: '.applied-discounts__code-remove'
+    };
+
+    const getElements = () => ({
+      input: document.getElementById(selectors.input),
+      messageContainer: document.getElementById(selectors.message),
+      container: document.getElementById(selectors.container),
+      button: document.querySelector(`#${selectors.container} button[type="button"]`)
+    });
+
+    const setLoading = (isLoading, type = 'global', target = null) => {
+      const { input, button, container } = getElements();
+      
+      if (input) input.disabled = isLoading;
+      
+      const activeBtn = (type === 'apply') ? button : target;
+      
+      if (activeBtn) {
+          activeBtn.disabled = isLoading;
+          const text = activeBtn.querySelector('.btn-text');
+          const loader = activeBtn.querySelector('.btn-loader');
+          
+          if (text) text.style.opacity = isLoading ? '0' : '1';
+          if (loader) loader.style.display = isLoading ? 'block' : 'none';
+          activeBtn.style.cursor = isLoading ? 'wait' : 'pointer';
+      }
+
+      if (container) {
+          container.querySelectorAll(selectors.removeBtns).forEach(btn => {
+             if (btn !== target) {
+                 btn.style.pointerEvents = isLoading ? 'none' : 'auto';
+                 btn.style.opacity = isLoading ? '0.5' : '1';
+             }
+          });
+      }
+      
+      if (button && type !== 'apply') {
+         button.disabled = isLoading;
+      }
+    };
+
+    const updateCartDiscounts = async (newDiscountString) => {
+      try {
+        const response = await fetch('/cart/update.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ discount: newDiscountString })
+        });
+        
+        if (!response.ok) throw new Error('Network response was not ok');
+        
+        const data = await response.json();
+
+        if (typeof publish !== 'undefined' && typeof PUB_SUB_EVENTS !== 'undefined') {
+          publish(PUB_SUB_EVENTS.applyDiscount, { source: 'discount-input' });
+        }
+
+        return data; 
+      } catch (e) {
+        throw e;
+      }
+    };
+
+    const getExistingCodes = async () => {
+      const discountCodes = []
+      const discountCodesElements = document.querySelectorAll(`#shopify-block-{{ block.id }} .applied-discounts__code[data-discount-code]`);
+      for (const element of discountCodesElements) {
+        if (typeof element.dataset.discountCode === 'string') {
+          discountCodes.push(element.dataset.discountCode);
+        }
+      }
+      return discountCodes;
+    };
+
+    const applyDiscount = async () => {
+      const { input } = getElements();
+      const val = input.value.trim();
+
+      if (!val) {
+        messageUpdate('Please enter a discount code.', 'error');
+        return;
+      }
+
+      setLoading(true, 'apply');
+      
+      try {
+        const existingCodes = await getExistingCodes();
+        if(existingCodes.some(code => code.toLowerCase() === val.toLowerCase())) {
+          messageUpdate('{{ block.settings.already_applied_message }}', 'error');
+          setLoading(false, 'apply');
+          return;
+        }
+        
+        const allCodes = [...existingCodes, val];
+        const data = await updateCartDiscounts(allCodes.join(','));
+        
+        const appliedDiscount = data.discount_codes ? data.discount_codes.find(d => d.code.toLowerCase() === val.toLowerCase()) : null;
+
+        if (appliedDiscount && appliedDiscount.applicable) {
+          messageUpdate('{{ block.settings.success_message }}', 'success');
+          const input = document.getElementById(selectors.input)
+          input.value = '';
+        } else {
+          messageUpdate('{{ block.settings.not_applicable_message }}', 'error');
+        }
+
+      } catch(e) {
+          console.error('Discount Error:', e);
+          messageUpdate('{{ block.settings.error_message }}', 'error');
+      } finally {
+        setLoading(false, 'apply');
+      }
+    };
+
+    const removeDiscount = async (event) => {
+      const btn = event.currentTarget;
+      const discountToRemove = btn.dataset.discount;
+      if(!discountToRemove) return;
+
+      setLoading(true, 'remove', btn);
+      
+      try {
+        const existingCodes = await getExistingCodes();
+        const updatedCodes = existingCodes.filter(c => c.toLowerCase() !== discountToRemove.toLowerCase());
+        
+        await updateCartDiscounts(updatedCodes.join(','));
+        messageUpdate(null, 'success');
+      } catch (e) {
+        console.error('Remove Error:', e);
+        messageUpdate('{{ block.settings.error_message }}', 'error');
+      } finally {
+        setLoading(false, 'remove', btn);
+      }
+    };
+
+    const messageUpdate = (message, type) => {
+      if(!message) {
+        const { messageContainer } = getElements();
+        if(!messageContainer) return;
+        messageContainer.innerText = '';
+        return;
+      }
+      const { messageContainer,input } = getElements();
+      messageContainer.innerText = message;
+      messageContainer.style.color = type === 'error' ? 'var(--color-error)' : 'var(--color-success)';
+      input.style.borderColor = type === 'error' ? 'var(--color-error)' : 'var(--color-success)';
+    }
+
+    const init = () => {
+      const { input, button, container } = getElements();
+      if (container) {
+        container.querySelectorAll(selectors.removeBtns).forEach(btn => {
+          btn.addEventListener('click', removeDiscount);
+        });
+      }
+      
+      if (input) {
+        input.addEventListener('keypress', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            applyDiscount();
+          }
+        });
+      }
+      
+      if (button) {
+        button.addEventListener('click', (e) => {
+          e.preventDefault();
+          applyDiscount();
+        });
+      }
+    };
+
+    init();
+  })();
+</script>

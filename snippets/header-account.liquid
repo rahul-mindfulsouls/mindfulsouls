@@ -1,0 +1,230 @@
+{% comment %}
+  ******************************************
+      Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+
+      Params:
+          breakpoint_desktop (inherited)
+          block (block): The account block in /sections/universal-header.liquid
+          class (string): Class string
+
+  ******************************************
+{% endcomment %}
+
+
+{% if shop.customer_accounts_enabled %}
+  {% assign id = block.id | prepend: 'shopify-block-' %}
+
+  {% style %}
+    #{{ id }} > svg{
+      width: var(--header-icon-size);
+      height: var(--header-icon-size);
+    }
+
+    #{{ id }} ~ .account_drawer-body-container .account_drawer-body-main > a{
+      display: block;
+    }
+
+    #{{ id }} ~ .account_drawer-body-container form > *{
+      width: 100%;
+    }
+
+    #{{ id }} ~ .account_drawer-body-container input + label{
+      display: block;
+      position: absolute;
+      margin-left: 5px;
+      pointer-events: none;
+      transform: translateY(calc( calc( 100% + {{ block.settings.input_height }}px) / 2 * -1 ));
+      -o-transform: translateY(calc( calc( 100% + {{ block.settings.input_height }}px) / 2 * -1 ));
+      -ms-transform: translateY(calc( calc( 100% + {{ block.settings.input_height }}px) / 2 * -1 ));
+      -moz-transform: translateY(calc( calc( 100% + {{ block.settings.input_height }}px) / 2 * -1 ));
+      -webkit-transform: translateY(calc( calc( 100% + {{ block.settings.input_height }}px) / 2 * -1 ));
+      transition: transform 0.5s ease;
+      -o-transition: transform 0.5s ease;
+      -moz-transition: transform 0.5s ease;
+      -webkit-transition: transform 0.5s ease;
+    }
+
+    #{{ id }} ~ .account_drawer-body-container input:focus + label,
+    #{{ id }} ~ .account_drawer-body-container input:valid + label{
+      transform: translateY(calc( calc( 100% + {{ block.settings.input_height }}px) * -1 ));
+      -o-transform: translateY(calc( calc( 100% + {{ block.settings.input_height }}px) * -1 ));
+      -ms-transform: translateY(calc( calc( 100% + {{ block.settings.input_height }}px) * -1 ));
+      -moz-transform: translateY(calc( calc( 100% + {{ block.settings.input_height }}px) * -1 ));
+      -webkit-transform: translateY(calc( calc( 100% + {{ block.settings.input_height }}px) * -1 ));
+    }
+
+    #{{ id }} ~ .account_drawer-body-container input{
+      width: 100%;
+      margin-top: 25px;
+      height: {{ block.settings.input_height }}px;
+      color: {{ block.settings.input_text_color }};
+      background: {{ block.settings.input_background_color }};
+      border: {{ block.settings.input_border_size }}px solid {{ block.settings.input_border_color }};
+      border-radius: {{ block.settings.input_border_radius }}px;
+    }
+
+    #{{ id }} ~ .account_drawer-body-container .account_drawer-body-main-submit{
+      margin: 15px auto;
+    }
+
+    #{{ id }} ~ .account_drawer-body-container input[type="submit"]{
+      font-size: {{ block.settings.login_button_font_size }}px;
+      padding: unset;
+      max-width: unset;
+      color: {{ block.settings.login_button_text_color }};
+      background: {{ block.settings.login_button_background_color }};
+      border: {{ block.settings.login_button_border_size }}px solid {{ block.settings.login_button_border_color }};
+      border-radius: {{ block.settings.login_button_border_radius }}px;
+    }
+
+    #{{ id }} ~ .account_drawer-body-container input[type="submit"]:hover{
+      color: {{ block.settings.login_button_hover_color }};
+      background: {{ block.settings.login_button_hover_color_background }};
+      border-color: {{ block.settings.login_button_hover_border_color }};
+    }
+
+    #{{ id }} ~ .account_drawer-body-container .account_item{
+      display: flex;
+      align-items: center;
+      height: {{ block.settings.input_height }}px;
+    }
+
+    #{{ id }} ~ .account_drawer-body-container .account_item::before{
+      content: '';
+      margin-right: 10px;
+      background-position: center;
+      background-size: contain;
+      background-repeat: no-repeat;
+      width: var(--header-icon-size);
+      height: var(--header-icon-size);
+    }
+
+    @media all and (max-width: calc({{ breakpoint_desktop }}px - 1px)) {
+      #{{ id }} .account_drawer-greeting{
+        display: none;
+      }
+    }
+
+    #shopify-section-{{ section.id }} .block.settings.account_item::before{
+      background-image: url({{ block.settings.account_url_icon }});
+    }
+
+    #shopify-section-{{ section.id }} .logout.account_item::before{
+      background-image: url({{ block.settings.log_out_url_icon }});
+    }
+
+    #shopify-section-{{ section.id }} .account_drawer-body-greeting{
+      color: #7A7A7A;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 19px;
+      letter-spacing: 0em;
+      text-align: left;
+      margin-left: 10px;
+    }
+
+    @media all and (min-width: {{ breakpoint_desktop }}px) {
+      #shopify-section-{{ section.id }} .account_drawer{
+        position: relative;
+      }
+
+      #shopify-section-{{ section.id }} #{{ id }} ~ div.account_drawer-body-container{
+        position: absolute;
+        height: auto;
+        width: {% if customer %}max-content{% else %}{{ block.settings.dropdown_width }}px{% endif %};
+        right: {% if customer %}50%{% else %}0{% endif %};
+        top: 100%;
+        overflow: hidden;
+
+        padding: unset;
+        background-color: unset;
+        transform: {% if customer %}translate(50%, 0){% else %}unset{% endif %};
+        transition: unset;
+        -o-transition: unset;
+        -moz-transition: unset;
+        -webkit-transition: unset;
+
+        padding-top: var(--header-dropdown-offset);
+      }
+
+      #shopify-section-{{ section.id }} #{{ id }} ~ div.account_drawer-body-container .account_drawer-body{
+        padding: 10px;
+        background-color: white;
+      }
+
+      #shopify-section-{{ section.id }} .account_drawer-body-greeting{
+        display: none;
+      }
+    }
+  {% endstyle %}
+
+  {% if block.settings.enable_drawer %}
+    <details class="account_drawer" {{ block.shopify_attributes }}>
+      <summary id="{{ id }}" class="{{ class }}" data-breakpoint="{{ breakpoint_desktop }}" data-animation-timeout="{{ section.settings.drawer_animation_speed }}">
+        {% render 'header-icons', icon: 'account' %}
+        {% if customer and block.settings.enable_greeting %}
+          <span class="account_drawer-greeting" >{{ block.settings.greeting_text_header | replace: '[subject]', customer[block.settings.greeting_subject] }}</span>
+        {% endif %}
+        <span class="visually-hidden">
+          {%- liquid
+            if customer
+              echo 'customer.account_fallback' | t
+            else
+              echo 'customer.log_in' | t
+            endif
+          -%}
+        </span>
+      </summary>
+      <div class="account_drawer-body-container">
+        <div class="account_drawer-body">
+          <div class="account_drawer-body-main">
+            {% if customer %}
+              {% if block.settings.enable_greeting %}
+                <p class="account_drawer-body-greeting" >{{ block.settings.greeting_text_drawer | replace: '[subject]', customer[block.settings.greeting_subject] }}</p>
+              {% endif %}
+              {% liquid
+                echo 'My Account' | link_to: routes.account_url, class: 'account_item account'
+                echo 'Log out' | link_to: routes.account_logout_url, class: 'account_item logout'
+              %}
+            {% else %}
+              {% form 'customer_login' %}
+                {{ form.errors | default_errors }}
+                <div class="account_drawer-body-main-email">
+                  <input required type="email" name="customer[email]">
+                  <label for="email">{{ block.settings.email_placeholder_text }}</label>
+                </div>
+                <div class="account_drawer-body-main-password">
+                  <input required type="password" name="customer[password]">
+                  <label for="password"> {{ block.settings.password_placeholder_text }}</label>
+                </div>
+                <input
+                  class="account_drawer-body-main-submit"
+                  type="submit"
+                  value="{{ block.settings.login_button_text }}"
+                >
+              {% endform %}
+              {% if shop.customer_accounts_optional %}
+                {{ block.settings.sign_up_text | link_to: routes.account_register_url }}
+              {% endif %}
+              {% assign account_recover_url = routes.account_login_url | append: '#recover' %}
+              {{ block.settings.forgot_password_text | link_to: account_recover_url }}
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </details>
+  {% else %}
+    <a id="{{ id }}" href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="{{ class }} header__icon header__icon--account link focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}" {{ block.shopify_attributes }}>
+      {% render 'icon-account' %}
+      <span class="visually-hidden">
+        {%- liquid
+          if customer
+            echo 'customer.account_fallback' | t
+          else
+            echo 'customer.log_in' | t
+          endif
+        -%}
+      </span>
+    </a>
+  {% endif %}
+{% endif %}

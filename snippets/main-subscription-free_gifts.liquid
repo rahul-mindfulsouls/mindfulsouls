@@ -1,0 +1,523 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+      Provides an interface for selecting free products and setting the appropriate cookie
+      Please check all settings before making any changes.
+
+      This section should add the selected free product (all free products set through the gifts setting) and set
+      its appropriate cookie (cookies are needed when working with specifc rules and not on universal rule).
+
+    Params:
+      
+
+******************************************
+{% endcomment %}
+
+{% liquid
+  assign default_metaobject_handle = product.handle | replace: '-', '_'
+  if template.suffix != product.template_suffix and template.suffix
+    assign metaobject_handle = template.suffix | handleize | replace: '-', '_' | prepend: '-' | prepend: default_metaobject_handle
+  endif
+
+  assign gift_set= shop.metaobjects.gift_set[metaobject_handle] | default: shop.metaobjects.gift_set[default_metaobject_handle]
+%}
+
+{% if gift_set.free_products.value.count > 0  and gift_set.paid_products.value.count == gift_set.free_products.value.count and gift_set %}
+  {% liquid
+    # Checking if free product already added
+    assign free_product_in_cart= false
+    assign cart_variants= cart.items | map: 'variant_id'
+    for free_product in gift_set.free_products.value
+      if cart_variants contains free_product.first_available_variant.id
+        assign free_product_in_cart= true
+        break
+      endif
+    endfor
+  %}
+
+  {% style %}
+    #shopify-block-{{ block.id }}{
+      --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+      --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.font_face.weight }};
+      --font-size: {{ block.settings.font_size_mobile }}px;
+      --line-height: {{ block.settings.line_height_mobile }}%;
+      --subheading-font-size: {{ block.settings.subheading_font_size_mobile }}px;
+      --subheading-line-height: {{ block.settings.subheading_line_height_mobile }}%;
+      --products-title-font-size: {{ block.settings.products_title_font_size_mobile }}px;
+      --products-title-line-height: {{ block.settings.products_title_line_height_mobile }}%;
+      --products-description-font-size: {{ block.settings.products_description_font_size_mobile }}px;
+      --products-description-line-height: {{ block.settings.products_description_line_height_mobile }}%;
+      --products-price-font-size: {{ block.settings.products_price_font_size_mobile }}px;
+      --products-price-line-height: {{ block.settings.products_price_line_height_mobile }}%;
+
+      --text-color: {{ block.settings.text_color_mobile }};
+      --max-width: {{ block.settings.max_width_mobile }}px;
+      --margin-bottom: {{ block.settings.margin_bottom_mobile }}px;
+      --background: {{ block.settings.background_color }};
+      --border: {{ block.settings.border_width }}px {{ block.settings.border_style }} {{ block.settings.border_color }};
+      --border-radius: {{ block.settings.border_radius }}px;
+      --price-accent-color: {{ block.settings.price_accent_color }};
+
+      --expend-background-color: {{ block.settings.expend_background_color }};
+      --expend-background-color-hover: rgba({{ block.settings.expend_background_color.red }},{{ block.settings.expend_background_color.green }},{{ block.settings.expend_background_color.blue }}, 0.5);;
+
+      --product-image-border: {{ block.settings.product_image_border_width }}px solid var(--accent-color);
+      --product-image-border-radius: {{ block.settings.product_image_border_radius }}px;
+      --product-image-size: {{ block.settings.product_image_size }}px;
+      --expend-text-color: {{ block.settings.expend_text_color }};
+      --product-card-background-selected: {{ block.settings.product_card_background_selected }};
+      --product-card-border-color-selected: {{ block.settings.product_card_border_color_selected }};
+      --additionnal-product-atc-background: {{ block.settings.additional_atc_background }};
+      --additionnal-product-atc-text-color: {{ block.settings.additional_atc_text_color }};
+
+      --cta-font-size: {{ block.settings.cta_font_size_mobile }}px;
+      --cta-line-height: {{ block.settings.cta_line_height_mobile }}%;
+      --cta-background-color: {{ block.settings.cta_background_color }};
+      --cta-text-color: {{ block.settings.cta_text_color }};
+
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: var(--text-color);
+      max-width: var(--max-width);
+      margin-bottom: var(--margin-bottom);
+    }
+    #shopify-block-{{ block.id }} p{
+      margin: 0;
+    }
+
+    @media all and (min-width: {{ breakpoint_tablet }}px){
+      #shopify-block-{{ block.id }}{
+        --font-size: {{ block.settings.font_size_tablet }}px;
+        --line-height: {{ block.settings.line_height_tablet }}%;
+        --subheading-font-size: {{ block.settings.subheading_font_size_tablet }}px;
+        --subheading-line-height: {{ block.settings.subheading_line_height_tablet }}%;
+        --products-title-font-size: {{ block.settings.products_title_font_size_tablet }}px;
+        --products-title-line-height: {{ block.settings.products_title_line_height_tablet }}%;
+        --products-description-font-size: {{ block.settings.products_description_font_size_tablet }}px;
+        --products-description-line-height: {{ block.settings.products_description_line_height_tablet }}%;
+        --products-price-font-size: {{ block.settings.products_price_font_size_tablet }}px;
+        --products-price-line-height: {{ block.settings.products_price_line_height_tablet }}%;
+
+        --text-color: {{ block.settings.text_color_tablet }};
+        --max-width: {{ block.settings.max_width_tablet }}px;
+        --margin-bottom: {{ block.settings.margin_bottom_tablet }}px;
+
+        --cta-font-size: {{ block.settings.cta_font_size_tablet }}px;
+        --cta-line-height: {{ block.settings.cta_line_height_tablet }}%;
+      }
+    }
+
+    @media all and (min-width: {{ breakpoint_desktop }}px){
+      #shopify-block-{{ block.id }}{
+        --font-size: {{ block.settings.font_size_desktop }}px;
+        --line-height: {{ block.settings.line_height_desktop }}%;
+        --subheading-font-size: {{ block.settings.subheading_font_size_desktop }}px;
+        --subheading-line-height: {{ block.settings.subheading_line_height_desktop }}%;
+        --products-title-font-size: {{ block.settings.products_title_font_size_desktop }}px;
+        --products-title-line-height: {{ block.settings.products_title_line_height_desktop }}%;
+        --products-description-font-size: {{ block.settings.products_description_font_size_desktop }}px;
+        --products-description-line-height: {{ block.settings.products_description_line_height_desktop }}%;
+        --products-price-font-size: {{ block.settings.products_price_font_size_desktop }}px;
+        --products-price-line-height: {{ block.settings.products_price_line_height_desktop }}%;
+
+        --text-color: {{ block.settings.text_color_desktop }};
+        --max-width: {{ block.settings.max_width_desktop }}px;
+        --margin-bottom: {{ block.settings.margin_bottom_desktop }}px;
+
+        --cta-font-size: {{ block.settings.cta_font_size_desktop }}px;
+        --cta-line-height: {{ block.settings.cta_line_height_desktop }}%;
+      }
+    }
+  {% endstyle %}
+
+
+  {% if gift_set.free_products.value.count > 1 %}
+    {% style %}
+      #shopify-block-{{ block.id }}{
+        background: var(--background);
+        border: var(--border);
+        border-radius: var(--border-radius);
+      }
+      #shopify-block-{{ block.id }} *{
+        font-family: inherit;
+        font-style: inherit;
+      }
+      #shopify-block-{{ block.id }} > summary{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: var(--font-weight);
+        font-size: var(--font-size);
+        line-height: var(--line-height);
+        color: var(--expend-text-color);
+        background-color: var(--expend-background-color);
+        border: var(--border);
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        padding: 5px 0px 5px 15px;
+
+        transition: background 0.3s ease-in-out;
+        -webkit-transition: background 0.3s ease-in-out;
+      }
+
+      #shopify-block-{{ block.id }} > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      #shopify-block-{{ block.id }} > summary:hover{
+        background-color: var(--expend-background-color-hover);
+      }
+
+      #shopify-block-{{ block.id }} > summary > span{
+        position: relative;
+        width: min(10%, 40px);
+        aspect-ratio: 1;
+      }
+      #shopify-block-{{ block.id }} > summary > span::after,
+      #shopify-block-{{ block.id }} > summary > span::before{
+        content: '';
+        position: absolute;
+        transition: 300ms;
+        background: var(--expend-text-color);
+        border-radius: 2px;
+      }
+      #shopify-block-{{ block.id }} > summary > span::before{
+        top: 25%;
+        bottom: 25%;
+        width: 10%;
+        left: 45%;
+      }
+      #shopify-block-{{ block.id }} > summary > span::after{
+        left: 25%;
+        right: 25%;
+        height: 10%;
+        top: 45%;
+      }
+      #shopify-block-{{ block.id }}[open] > summary > span::after,
+      #shopify-block-{{ block.id }}[open] > summary > span::before{
+        transform: rotate(90deg);
+      }
+      #shopify-block-{{ block.id }}[open] > summary > span::after{
+        left: 50%;
+        right: 50%;
+      }
+
+
+      #shopify-block-{{ block.id }} > div{
+        padding: 25px 14px 33px;
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+        -webkit-transition: opacity 0.3s ease-in-out;
+      }
+
+      #shopify-block-{{ block.id }}[open] > div{
+        opacity: 1;
+      }
+
+      #shopify-block-{{ block.id }} .gifts_selector-subheading{
+        font-size: var(--subheading-font-size);
+        line-height: var(--subheading-line-height);
+        text-align: center;
+      }
+
+      #shopify-block-{{ block.id }} .gifts_selector-gift{
+        display: grid;
+        grid-template: 1fr auto 1fr / 100px auto;
+        column-gap: 16px; 
+        position: relative;
+        min-height: 100px;
+        margin: 20px 0px 0px 0px;
+        text-align: left;
+        cursor: pointer;
+
+        border: var(--border);
+        border-radius: var(--border-radius);
+        border-bottom-right-radius: 0px;
+      }
+
+      #shopify-block-{{ block.id }} .gifts_selector-gift:has(.gifts_selector-gift-choice:checked){
+        border-color: var(--product-card-border-color-selected);
+        background: var(--product-card-background-selected);
+      }
+
+      #shopify-block-{{ block.id }} .gifts_selector-gift > img{
+        border: var(--product-image-border);
+        border-radius: var(--product-image-border-radius);
+        grid-row: span 3;
+        align-self: center;
+        width: var(--product-image-size);
+        height: var(--product-image-size);
+        {% if block.settings.product_image_border_width == 0 %}
+          transform: scale(105%);
+        {% endif %}
+      }
+      #shopify-block-{{ block.id }} .gifts_selector-gift-title{
+        font-size: var(--products-title-font-size);
+        line-height: var(--products-title-line-height);
+        text-transform: uppercase;
+        align-self: end;
+        width: fit-content;
+        text-decoration: none;
+      }
+      #shopify-block-{{ block.id }} a.gifts_selector-gift-title:active,
+      #shopify-block-{{ block.id }} a.gifts_selector-gift-title:visited,
+      #shopify-block-{{ block.id }} a.gifts_selector-gift-title:link{
+        color: var(--text-color);
+      }
+      #shopify-block-{{ block.id }} a.gifts_selector-gift-title:hover{
+        opacity: 50%;
+      }
+      #shopify-block-{{ block.id }} .gifts_selector-gift-description{
+        font-size: var(--products-description-font-size);
+        line-height: var(--products-description-line-height);
+        margin: 3px 0px 0px;
+      }
+
+      #shopify-block-{{ block.id }} .gifts_selector-gift-price{
+        font-size: var(--products-price-font-size);
+        line-height: var(--products-price-line-height);
+        font-weight: 900;
+        align-self: center;
+        color: var(--price-accent-color);
+      }
+
+      #shopify-block-{{ block.id }} .gifts_selector-gift-price > s{
+        text-decoration: line-through;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 17px;
+        color: grey;
+      }
+
+      #shopify-block-{{ block.id }} .gifts_selector-gift-choice{
+        display: none;
+      }
+
+      #shopify-block-{{ block.id }} .gifts_selector-gift-choice ~ span{
+        position: absolute;
+        display: grid;
+        place-items: center;
+        right: 0;
+        bottom: 0;
+        width: 30px;
+        height: 30px;
+        margin: 0;
+        background: #FFF;
+        border: 1px solid {{ block.settings.border_color }};
+      }
+
+      #shopify-block-{{ block.id }} .gifts_selector-gift-choice ~ span > svg{
+        display: none;
+      }
+
+      #shopify-block-{{ block.id }} .gifts_selector-gift-choice:checked ~ span > svg{
+        display: block;
+      }
+
+      #shopify-block-{{ block.id }} button[type="submit"] {
+        border: none;
+        outline: none;
+        text-align: center;
+        background-color: var(--cta-background-color);
+        color: var(--cta-text-color);
+        line-height: var(--cta-line-height);
+        font-size: var(--cta-font-size);
+        padding: 16px;
+        width: 100%;
+        border-radius: 10px;
+        margin-top: 20px;
+        cursor: pointer;
+      }
+    {% endstyle %}
+
+    {% liquid
+      assign free_products= gift_set.free_products.value | reverse | reverse
+      assign paid_products= gift_set.paid_products.value | reverse | reverse
+      assign descriptions= block.settings.gifts_descriptions | strip_html | split: '|'
+      assign default_index= block.settings.default_index | at_least: 1 | at_most: gift_set.free_products.value.count
+    %}
+
+    <details id="shopify-block-{{ block.id }}" class="gifts_selector" {{ block.shopify_attributes }} open>
+      <summary>{{ block.settings.heading }}<span></span></summary>
+      <div>
+        <div class="gifts_selector-subheading">{{ block.settings.subheading }}</div>
+        {% for paid_product in paid_products %}
+          <label class="gifts_selector-gift">
+            {{ paid_product | image_url: width: 320 | image_tag: widths: "450,700,1200", loading: 'lazy' }}
+            {% if block.settings.enable_products_urls %}
+              {{ paid_product.title | link_to: paid_product.url, class: 'gifts_selector-gift-title' }}
+            {% else %}
+              <p class="gifts_selector-gift-title">{{ paid_product.title }}</p>
+            {% endif %}
+            <div class="gifts_selector-gift-description">{{ descriptions[forloop.index0] }}</div>
+            {% assign formatted_price = paid_product.price | money_with_currency | prepend: '<s>' | append: '</s>' %}
+            <p class="gifts_selector-gift-price">{{ block.settings.tag | replace: '[price]', formatted_price }}</p>
+
+            <input
+              {% if forloop.index == default_index %} checked {% endif %}
+              class="gifts_selector-gift-choice"
+              type="radio" 
+            {%- unless free_product_in_cart -%}
+              value="{{ free_products[forloop.index0].first_available_variant.id }}"
+              form="product-form-{{ section.id }}"
+              name="items[1][id]"
+            >
+              {%- else -%}
+              form="#"
+              name="free"
+            >
+            {%- endunless -%}
+            <span>
+              <svg width="18" height="14" viewBox="0 0 18 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 7L7 13L17 1" stroke="#18444A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </label>
+        {% endfor %}
+        {% if block.settings.show_gift_cta %}
+          <button form="product-form-{{ section.id }}" type="submit">
+            {{ block.settings.gift_cta_text }}
+          </button>
+        {% endif %}
+      </div>
+    </details>
+  {% else %}
+    {% liquid
+      assign paid_product = gift_set.paid_products.value | first
+      assign free_product = gift_set.free_products.value | first
+      assign formatted_price = paid_product.price | money_with_currency | prepend: '<s>' | append: '</s>'
+    %}
+
+    {% if free_product.available %}
+      {% style %}
+        {% if block.settings.enable_container %}
+          #shopify-block-{{ block.id }}.gift_selected-outer{
+            padding: 9px;
+            box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.2);
+
+            border-radius: var(--border-radius);
+          }
+
+          #shopify-block-{{ block.id }} .gift_selected{
+            display: grid;
+            grid-template-columns: 100px auto;
+            column-gap: 10px; 
+            width: 100%;
+            text-align: left;
+            margin-top: 0px;
+            max-width: 100%;
+
+            border: var(--border);
+            border-radius: var(--border-radius);
+            background: var(--background);
+          }
+        {% else %}
+          #shopify-block-{{ block.id }}.gift_selected{
+            display: grid;
+            grid-template-columns: 100px auto;
+            column-gap: 10px; 
+            width: 100%;
+            text-align: left;
+
+            border: var(--border);
+            border-radius: var(--border-radius);
+            background: var(--background);
+          }
+        {% endif %}
+
+        #shopify-block-{{ block.id }} a{
+          text-decoration: none;
+        }
+        #shopify-block-{{ block.id }} a:visted{
+          color: var(--text-color);
+        }
+
+        #shopify-block-{{ block.id }} img{
+          align-self: center;
+          object-fit: cover;
+          max-height: 100px;
+          height: 100%;
+          width: 100%;
+
+          border: var(--product-image-border);
+          border-radius: var(--product-image-border-radius);
+        }
+
+        #shopify-block-{{ block.id }} .gift_selected-container{
+          display: flex;
+          flex-flow: column;
+          justify-content: space-between;
+          padding: 12px 6px 12px 0px;
+        }
+
+        #shopify-block-{{ block.id }} .gift_selected-title{
+          width: fit-content;
+          text-decoration: none;
+
+          font-size: var(--products-title-font-size);
+          color: var(--text-color);
+        }
+        #shopify-block-{{ block.id }} .gift_selected-title:active,
+        #shopify-block-{{ block.id }} .gift_selected-title:visited,
+        #shopify-block-{{ block.id }} .gift_selected-title:link{
+          color: var(--text-color);
+        }
+
+        #shopify-block-{{ block.id }} .gift_selected-description{
+
+        }
+
+        #shopify-block-{{ block.id }} .gift_selected-price{
+          font-weight: 900;
+          font-size: 14px;
+          line-height: 17px;
+
+          color: var(--price-accent-color);
+        }
+
+        #shopify-block-{{ block.id }} .gift_selected-price > s{
+          text-decoration: line-through;
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 17px;
+          color: grey;
+        }
+      {% endstyle %}
+
+      {% if block.settings.enable_container %}
+        <div id="shopify-block-{{ block.id }}" class="gift_selected-outer" {{ block.shopify_attributes }}>
+          <div class="gift_selected">
+      {% else %}
+        <div id="shopify-block-{{ block.id }}" class="gift_selected" {{ block.shopify_attributes }}>
+      {% endif %}
+
+        {% unless free_product_in_cart %}
+          <input type="hidden" form="product-form-{{ section.id }}" name="items[1][id]" value="{{ free_product.first_available_variant.id }}">
+        {% endunless %}
+        {{ block.settings.product_cover | default: free_product | image_url: width: 320 | image_tag: loading: 'lazy' }}
+        <div class="gift_selected-container">
+          {% if block.settings.enable_products_urls %}
+            {{ block.settings.heading | link_to: paid_product, class: 'gifts_selector-gift-title' }}
+          {% else %}
+            <div class="gifts_selector-gift-title">{{ block.settings.heading }}</div>
+          {% endif %}
+          <div class="gift_selected-description">{% render 'utility-text-formatter', block: block, duration: block.settings.duration, content: block.settings.subheading %}</div>
+          <p class="gift_selected-price">{{ block.settings.tag | replace: '[price]', formatted_price }}</p>
+        </div>
+
+      {% if block.settings.enable_container %}
+          </div>
+        </div>
+      {% else %}
+        </div>
+      {% endif %}
+
+    {% endif %}
+
+  {% endif %}
+{% endif %}

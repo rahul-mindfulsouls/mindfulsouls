@@ -1,0 +1,489 @@
+{% style %}
+  #shopify-block-{{ block.id }} .cerberus__label-switcher{
+    --background-color: {{ block.settings.bg_c }};
+    --gap: {{ block.settings.gap }}px;
+    --border-radius: {{ block.settings.br }}px;
+    --margin-bottom: {{ block.settings.mb_m }}px;
+    --vertical-padding: {{ block.settings.vp_m }}px;
+    --horizontal-padding: {{ block.settings.hp_m }}px;
+
+    background-color: var(--background-color);
+    gap: var(--gap);
+    border-radius: var(--border-radius);
+    margin-bottom: var(--margin-bottom);
+    padding: var(--vertical-padding) var(--horizontal-padding);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+  #shopify-block-{{ block.id }} .cerberus__label-switcher-title{
+    --font-family: {{ block.settings.t_google_font_face | default: block.settings.t_font_face.family | default: block.settings.t_font_face.fallback_families | split: ":wght" | first}};
+    --font-style: {{ block.settings.t_font_face.style | default: 'inherit' }};
+    --font-weight: {{ block.settings.t_font_face.weight | default: 'inherit' }};
+    --font-size: {{ block.settings.t_fs_m }}px;
+    --line-height: {{ block.settings.t_lh_m }}%;
+    --color: {{ block.settings.t_tc_m }};
+
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    color: var(--color);
+  }
+  #shopify-block-{{ block.id }} .cerberus__label-switcher-toggle{
+    order: 2;
+  }
+  #shopify-block-{{ block.id }} .cerberus__label-switcher-title:nth-of-type(1){
+    order: 1;
+  }
+  #shopify-block-{{ block.id }} .cerberus__label-switcher-title:nth-of-type(2){
+    order: 3;
+  }
+
+  #shopify-section-{{ section.id }} .cerberus__plans-container form.variant-form {
+    display: none;
+  }
+  #shopify-section-{{ section.id }} .cerberus__plans-container .cerberus--card__image {
+    display: none;
+  }
+
+  {% for variant in product.variants limit: 2 %}
+    #shopify-section-{{ section.id }} input.cerberus__toggle-checkbox ~ .cerberus__plans-container #shopify-block-{{ section.id }}-form-variant-{{ variant.id}} {
+      display: {% if forloop.index0 == 0 %}flex{% else %}none{% endif %};
+    }
+    #shopify-section-{{ section.id }} input.cerberus__toggle-checkbox:checked ~ .cerberus__plans-container #shopify-block-{{ section.id }}-form-variant-{{ variant.id}} {
+      display: {% if forloop.index0 == 0 %}none{% else %}flex{% endif %};;
+    }
+    #shopify-section-{{ section.id }} input.cerberus__toggle-checkbox ~ .cerberus__plans-container .cerberus--card__image.variant-{{ variant.id }} {
+      display: {% if forloop.index0 == 0 %}block{% else %}none{% endif %};
+    }
+    #shopify-section-{{ section.id }} input.cerberus__toggle-checkbox:checked ~ .cerberus__plans-container .cerberus--card__image.variant-{{ variant.id }} {
+      display: {% if forloop.index0 == 0 %}none{% else %}block{% endif %};;
+    }
+  {% endfor %}
+  #shopify-section-{{ section.id }} input.cerberus__toggle-checkbox{
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: relative;
+    width: 1px;
+    visibility: hidden;
+    display:none;
+  }
+  .cerberus__label-switcher{
+    position: relative;
+    display: inline-block;
+    width: max-content;
+    margin-right: auto;
+    margin-left: auto;
+    gap: 10px;
+  }
+  .cerberus__label-switcher-toggle {
+    --background-color: {{ block.settings.s_bg_c }};
+    --width: {{ block.settings.s_w }}px;
+    --height: {{ block.settings.s_h }}px;
+    --padding: {{ block.settings.s_p }}px;
+    --border-radius: {{ block.settings.s_br }}px;
+
+
+    background-color: var(--background-color);
+    width: var(--width);
+    height: var(--height);
+    position: relative;
+    cursor: pointer;
+    -webkit-transition: .4s;
+    transition: .4s;
+    display: block;
+    border-radius: var(--border-radius);
+  }
+  .cerberus__label-switcher-toggle:before {
+    --background-color: {{ block.settings.sc_bg_c }};
+    --circle-width: calc(var(--height) - (var(--padding) * 2));
+
+    height: var(--circle-width);
+    width: var(--circle-width);
+    background-color: var(--background-color);
+    position: absolute;
+    content: "";
+    left: var(--padding);
+    bottom: var(--padding);
+    -webkit-transition: .4s;
+    transition: .4s;
+    border-radius: 50%;
+  }
+  #shopify-section-{{ section.id }} input.cerberus__toggle-checkbox:checked + #shopify-block-{{ block.id }} .cerberus__label-switcher-toggle:before {
+    --translateWidth: calc(var(--width) - var(--circle-width) - (var(--padding) * 2));
+    
+    -webkit-transform: translateX(var(--translateWidth));
+    -ms-transform: translateX(var(--translateWidth));
+    transform: translateX(var(--translateWidth));
+  }
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-block-{{ block.id }} .cerberus__label-switcher{
+      --margin-bottom: {{ block.settings.mb_t }}px;
+      --vertical-padding: {{ block.settings.vp_t }}px;
+      --horizontal-padding: {{ block.settings.hp_t }}px;
+    }
+    #shopify-block-{{ block.id }} .cerberus__label-switcher-title{
+      --font-size: {{ block.settings.t_fs_t }}px;
+      --line-height: {{ block.settings.t_lh_t }}%;
+      --color: {{ block.settings.t_tc_t }};
+    }
+  }
+  @media all and (min-width: {{ breakpoint_desktop}}px){
+    #shopify-block-{{ block.id }} .cerberus__label-switcher{
+      --margin-bottom: {{ block.settings.mb_d }}px;
+      --vertical-padding: {{ block.settings.vp_d }}px;
+      --horizontal-padding: {{ block.settings.hp_d }}px;
+    }
+    #shopify-block-{{ block.id }} .cerberus__label-switcher-title{
+      --font-size: {{ block.settings.t_fs_d }}px;
+      --line-height: {{ block.settings.t_lh_d }}%;
+      --color: {{ block.settings.t_tc_d }};
+    }
+  }
+
+{% endstyle %}
+
+
+{% if product.variants.size > 1 %}
+  <input
+    class="cerberus__toggle-checkbox" 
+    name="variant"
+    id="cerberus__toggle-checkbox-{{ block.id }}"
+    type="checkbox"
+  >
+  <div class="cerberus__labels-container" id="shopify-block-{{ block.id }}" {{ block.shopify_attributes }}>
+    <label class="cerberus__label-switcher" for="cerberus__toggle-checkbox-{{ block.id }}">
+      {% for variant in product.variants limit:2 %}
+        <div class="cerberus__label-switcher-title">
+          {{ variant.title }}
+        </div>
+      {% endfor %}
+      <div class="cerberus__label-switcher-toggle">
+      </div>
+    </label>
+  </div>
+{% endif %}
+
+
+{% comment %}
+.
+.
+.
+{
+  "type": "header",
+  "content": "Container Settings"
+},
+{
+  "type": "color_background",
+  "id": "bg_c",
+  "label": "Container Background Color"
+},
+{
+  "type": "header",
+  "content": "Container Gap"
+},
+{
+  "type": "range",
+  "id": "gap",
+  "min": 1,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "label": "Gap",
+  "default": 10
+},
+{
+  "type": "header",
+  "content": "Container Margins"
+},
+{
+  "type": "range",
+  "id": "mb_m",
+  "min": 1,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "label": "Margin Bottom Mobile",
+  "default": 10
+},
+{
+  "type": "range",
+  "id": "mb_t",
+  "min": 1,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "label": "Margin Bottom Tablet",
+  "default": 10
+},
+{
+  "type": "range",
+  "id": "mb_d",
+  "min": 1,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "label": "Margin Bottom Desktop",
+  "default": 10
+},
+{
+  "type": "header",
+  "content": "Container Paddings"
+},
+{
+  "type": "range",
+  "id": "vp_m",
+  "min": 1,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "label": "Vertical Padding Mobile",
+  "default": 10
+},
+{
+  "type": "range",
+  "id": "hp_m",
+  "min": 1,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "label": "Horizontal Padding Mobile",
+  "default": 10
+},
+{
+  "type": "range",
+  "id": "vp_t",
+  "min": 1,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "label": "Vertical Padding Tablet",
+  "default": 10
+},
+{
+  "type": "range",
+  "id": "hp_t",
+  "min": 1,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "label": "Horizontal Padding Tablet",
+  "default": 10
+},
+{
+  "type": "range",
+  "id": "vp_d",
+  "min": 1,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "label": "Vertical Padding Desktop",
+  "default": 10
+},
+{
+  "type": "range",
+  "id": "hp_d",
+  "min": 1,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "label": "Horizontal Padding Desktop",
+  "default": 10
+},
+{
+  "type": "header",
+  "content": "Container Border Radius"
+},
+{
+  "type": "range",
+  "id": "br",
+  "min": 1,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "label": "Border Radius",
+  "default": 10
+},
+{
+  "type": "header",
+  "content": "Variants Title Settings"
+},
+{
+  "type": "header",
+  "content": "Variants Title "
+},
+{
+  "type": "header",
+  "content": "Typography"
+},
+{
+  "type": "font_picker",
+  "id": "t_font_face",
+  "label": "Font",
+  "default": "lato_n4"
+},
+{
+  "type": "text",
+  "id": "t_google_font_face",
+  "label": "Google font",
+  "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)"
+},
+{
+  "type": "header",
+  "content": "Font size & Line height Mobile"
+},
+{
+  "type": "range",
+  "id": "t_fs_m",
+  "min": 1,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "label": "Font size",
+  "default": 10
+},
+{
+  "type": "range",
+  "id": "t_lh_m",
+  "min": 90,
+  "max": 190,
+  "step": 1,
+  "unit": "%",
+  "label": "Line height",
+  "default": 150
+},
+{
+  "type": "header",
+  "content": "Font size & Line height Tablet"
+},
+{
+  "type": "range",
+  "id": "t_fs_t",
+  "min": 1,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "label": "Font size",
+  "default": 10
+},
+{
+  "type": "range",
+  "id": "t_lh_t",
+  "min": 90,
+  "max": 190,
+  "step": 1,
+  "unit": "%",
+  "label": "Line height",
+  "default": 150
+},
+{
+  "type": "header",
+  "content": "Font size & Line height Desktop"
+},
+{
+  "type": "range",
+  "id": "t_fs_d",
+  "min": 1,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "label": "Font size",
+  "default": 10
+},
+{
+  "type": "range",
+  "id": "t_lh_d",
+  "min": 90,
+  "max": 190,
+  "step": 1,
+  "unit": "%",
+  "label": "Line height",
+  "default": 150
+},
+{
+  "type": "header",
+  "content": "Text Color"
+},
+{
+  "type": "color",
+  "id": "t_tc_m",
+  "label": "Text Color Mobile",
+  "default": "#000000"
+},
+{
+  "type": "color",
+  "id": "t_tc_t",
+  "label": "Text Color Tablet",
+  "default": "#000000"
+},
+{
+  "type": "color",
+  "id": "t_tc_d",
+  "label": "Text Color Desktop",
+  "default": "#000000"
+},
+{
+  "type": "header",
+  "content": "Switcher Settings"
+},
+{
+  "type": "header",
+  "content": "Switcher Background-color"
+},
+{
+  "type": "color_background",
+  "id": "s_bg_c",
+  "label": "Background Color"
+},
+{
+  "type": "header",
+  "content": "Switcher Size"
+},
+{
+  "type": "text",
+  "id": "s_w",
+  "label": "Switcher Width (px)",
+  "default": "60"
+},
+{
+  "type": "text",
+  "id": "s_h",
+  "label": "Switcher Height (px)",
+  "default": "34"
+},
+{
+  "type": "text",
+  "id": "s_p",
+  "label": "Switcher Padding (px)",
+  "default": "4"
+},
+{
+  "type": "range",
+  "id": "s_br",
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "unit": "px",
+  "label": "Switcher Border Radius (px)",
+  "default": 15
+},
+{
+  "type": "header",
+  "content": "Switcher Circle Background Color"
+},
+{
+  "type": "color",
+  "id": "sc_bg_c",
+  "label": "Background Color"
+}
+.
+.
+.
+
+{% endcomment %}

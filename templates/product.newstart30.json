@@ -1,0 +1,750 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "70392b4d-49ef-485e-a6c0-d0773a078b24": {
+          "type": "text",
+          "settings": {
+            "text": "<h1><strong>{{ product.title }}</strong></h1>",
+            "font_face": "lato_n8",
+            "google_font_face": "",
+            "font_size_mobile": 17,
+            "line_height_mobile": 130,
+            "font_size_tablet": 18,
+            "line_height_tablet": 140,
+            "font_size_desktop": 20,
+            "line_height_desktop": 140,
+            "block_alignment_mobile": "flex-start",
+            "block_alignment_tablet": "flex-start",
+            "block_alignment_desktop": "flex-start",
+            "text_alignment_mobile": "left",
+            "text_alignment_tablet": "left",
+            "text_alignment_desktop": "left",
+            "text_color_mobile": "#222222",
+            "text_color_tablet": "#222222",
+            "text_color_desktop": "#222222",
+            "link_color": "#000000",
+            "link_color_hover": "#000000",
+            "link_color_visited": "#000000",
+            "link_underline": "none",
+            "border_enable": false,
+            "border_color": "",
+            "background": "",
+            "border_style": "none",
+            "border_width": 1,
+            "border_radius": 0,
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0,
+            "margin_bottom_mobile": 10,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "margin_bottom_tablet": 10,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "padding_top_tablet": 0,
+            "padding_bottom_tablet": 0,
+            "padding_left_tablet": 0,
+            "padding_right_tablet": 0,
+            "margin_bottom_desktop": 10,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "padding_top_desktop": 0,
+            "padding_bottom_desktop": 0,
+            "padding_left_desktop": 0,
+            "padding_right_desktop": 0,
+            "class": ""
+          }
+        },
+        "loox-rating": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-rating/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "contentSize": 16,
+            "pattern": "",
+            "hideText": false,
+            "alignment": "",
+            "layout": "",
+            "textColor": "",
+            "starColor": "",
+            "showAllReviews": false,
+            "looxOpenFloatingWidget": false,
+            "emptyRatingWidget": false
+          }
+        },
+        "45b7c163-d4b7-458d-9779-76a357ae3a28": {
+          "type": "price",
+          "settings": {
+            "currency": "money",
+            "trailing": true,
+            "font_face": "lato_n8",
+            "google_font_face": "",
+            "font_size_mobile": 20,
+            "line_height_mobile": 100,
+            "font_size_tablet": 20,
+            "line_height_tablet": 100,
+            "font_size_desktop": 20,
+            "line_height_desktop": 100,
+            "block_alignment_mobile": "flex-start",
+            "block_alignment_tablet": "flex-start",
+            "block_alignment_desktop": "flex-start",
+            "text_alignment_mobile": "left",
+            "text_alignment_tablet": "left",
+            "text_alignment_desktop": "left",
+            "text_color_mobile": "#000000",
+            "text_color_tablet": "#000000",
+            "text_color_desktop": "#000000",
+            "compare_at_price_color": "#000000",
+            "compare_at_price_underline": "line-through",
+            "border_enable": false,
+            "border_color": "",
+            "background": "",
+            "border_style": "none",
+            "border_width": 1,
+            "border_radius": 0,
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0,
+            "margin_bottom_mobile": 10,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "margin_bottom_tablet": 10,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "padding_top_tablet": 0,
+            "padding_bottom_tablet": 0,
+            "padding_left_tablet": 0,
+            "padding_right_tablet": 0,
+            "margin_bottom_desktop": 10,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "padding_top_desktop": 0,
+            "padding_bottom_desktop": 0,
+            "padding_left_desktop": 0,
+            "padding_right_desktop": 0,
+            "class": ""
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "dropdown_threshold": 20,
+            "font_face": "lato_n4",
+            "google_font_face": "",
+            "font_size_mobile": 12,
+            "line_height_mobile": 150,
+            "font_size_tablet": 12,
+            "line_height_tablet": 150,
+            "font_size_desktop": 12,
+            "line_height_desktop": 150,
+            "border_color": "#000000",
+            "border_color_selected": "#749b89",
+            "border_style": "solid",
+            "border_width": 1,
+            "border_radius": 5,
+            "text_color_mobile": "#000000",
+            "text_color_tablet": "#000000",
+            "text_color_desktop": "#000000",
+            "background_color_mobile": "rgba(0,0,0,0)",
+            "background_color_tablet": "rgba(0,0,0,0)",
+            "background_color_desktop": "rgba(0,0,0,0)",
+            "text_color_selected_mobile": "#f8f8f8",
+            "text_color_selected_tablet": "#f8f8f8",
+            "text_color_selected_desktop": "#f8f8f8",
+            "background_color_selected_mobile": "#749b89",
+            "background_color_selected_tablet": "#749b89",
+            "background_color_selected_desktop": "#749b89",
+            "space_between": 10,
+            "button_padding_vertical": 8,
+            "button_padding_horizontal": 5,
+            "margin_bottom_mobile": 0,
+            "margin_bottom_tablet": 0,
+            "margin_bottom_desktop": 0
+          }
+        },
+        "8e00fed6-02db-4651-b2fc-56b58da25252": {
+          "type": "inventory_and_shipping",
+          "settings": {
+            "inventory_threshold": 20,
+            "inventory_in_stock_text": "<p><strong>In stock.</strong></p>",
+            "inventory_low_stock_text": "<p><strong>Only [count] left in stock.</strong></p>",
+            "inventory_out_of_stock_text": "<p><strong>Temporarily out of stock.</strong></p>",
+            "inventory_out_of_stock_continue_selling_text": "<p><strong>In stock.</strong></p>",
+            "no_shipping_required_text": "<p><strong>Instant access after purchase.</strong></p>",
+            "shipping_range_format_text": "<p><strong>Order now to receive within [least] to [most] days.</strong></p>",
+            "shipping_appended_format_text": "<p><strong>Order now to receive by the [least]th - [most]th of [month].</strong></p>",
+            "font_face": "lato_n4",
+            "google_font_face": "",
+            "font_size_mobile": 14,
+            "line_height_mobile": 120,
+            "font_size_tablet": 14,
+            "line_height_tablet": 120,
+            "font_size_desktop": 14,
+            "line_height_desktop": 120,
+            "inventory_color_mobile": "#769e8b",
+            "inventory_color_tablet": "#769e8b",
+            "inventory_color_desktop": "#769e8b",
+            "no_inventory_color_mobile": "#bc2807",
+            "no_inventory_color_tablet": "#bc2807",
+            "no_inventory_color_desktop": "#bc2807",
+            "shipping_color_mobile": "#000000",
+            "shipping_color_tablet": "#000000",
+            "shipping_color_desktop": "#000000",
+            "margin_bottom_mobile": 10,
+            "margin_bottom_tablet": 10,
+            "margin_bottom_desktop": 10
+          }
+        },
+        "6886329d-9463-426c-92c6-2989013630d6": {
+          "type": "quantity_and_buy",
+          "settings": {
+            "button_text-add_to_cart": "<strong>ADD TO CART</strong>",
+            "button_text-sold_out": "<strong>SOLD OUT</strong>",
+            "show_gift_card_recipient": false,
+            "font_face": "lato_n4",
+            "google_font_face": "",
+            "font_size_mobile": 20,
+            "line_height_mobile": 111,
+            "font_size_tablet": 20,
+            "line_height_tablet": 111,
+            "font_size_desktop": 20,
+            "line_height_desktop": 111,
+            "text_color_mobile": "#ffffff",
+            "background_color_mobile": "#18444a",
+            "border_color_mobile": "#000000",
+            "text_color_tablet": "#ffffff",
+            "background_color_tablet": "#18444a",
+            "border_color_tablet": "#000000",
+            "text_color_desktop": "#ffffff",
+            "background_color_desktop": "#18444a",
+            "border_color_desktop": "#000000",
+            "text_color_hover_mobile": "#18444a",
+            "background_color_hover_mobile": "#b3ded8",
+            "border_color_hover_mobile": "#000000",
+            "text_color_hover_tablet": "#18444a",
+            "background_color_hover_tablet": "#b3ded8",
+            "border_color_hover_tablet": "#000000",
+            "text_color_hover_desktop": "#18444a",
+            "background_color_hover_desktop": "#b3ded8",
+            "border_color_hover_desktop": "#000000",
+            "buy_border_radius": 10,
+            "buy_border_width": 0,
+            "buy_border_style": "none",
+            "quantity_border_width": 2,
+            "quantity_border_style": "solid",
+            "margin_bottom_mobile": 10,
+            "padding_vertical_mobile": 13,
+            "padding_horizontal_mobile": 0,
+            "margin_bottom_tablet": 10,
+            "padding_vertical_tablet": 13,
+            "padding_horizontal_tablet": 0,
+            "margin_bottom_desktop": 10,
+            "padding_vertical_desktop": 13,
+            "padding_horizontal_desktop": 0
+          }
+        },
+        "e0e9413c-4208-4257-9b7e-2d9979d9cb69": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Enjoy 30% OFF everything! 🤩</p><p>Use discount code<strong> NEWSTART30[color:#FFD34D] </strong>at checkout.</p>",
+            "font_face": "lato_n7",
+            "google_font_face": "",
+            "font_size_mobile": 16,
+            "line_height_mobile": 130,
+            "font_size_tablet": 16,
+            "line_height_tablet": 130,
+            "font_size_desktop": 16,
+            "line_height_desktop": 130,
+            "block_alignment_mobile": "flex-start",
+            "block_alignment_tablet": "flex-start",
+            "block_alignment_desktop": "flex-start",
+            "text_alignment_mobile": "left",
+            "text_alignment_tablet": "left",
+            "text_alignment_desktop": "left",
+            "text_color_mobile": "#fff6ec",
+            "text_color_tablet": "#fff6ec",
+            "text_color_desktop": "#fff6ec",
+            "link_color": "#000000",
+            "link_color_hover": "#000000",
+            "link_color_visited": "#000000",
+            "link_underline": "none",
+            "border_enable": true,
+            "border_color": "#b71d1d",
+            "background": "#201D1C",
+            "border_style": "dashed",
+            "border_width": 1,
+            "border_radius": 8,
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0,
+            "margin_bottom_mobile": 4,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "padding_top_mobile": 10,
+            "padding_bottom_mobile": 10,
+            "padding_left_mobile": 10,
+            "padding_right_mobile": 0,
+            "margin_bottom_tablet": 8,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "padding_top_tablet": 10,
+            "padding_bottom_tablet": 10,
+            "padding_left_tablet": 25,
+            "padding_right_tablet": 0,
+            "margin_bottom_desktop": 8,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "padding_top_desktop": 10,
+            "padding_bottom_desktop": 10,
+            "padding_left_desktop": 25,
+            "padding_right_desktop": 0,
+            "class": ""
+          }
+        },
+        "ba086bc2-3b31-43d3-8ae0-d2cedb95705b": {
+          "type": "smile_io_points",
+          "settings": {
+            "content": "<p><strong>Get [points] Mindful Points for this purchase</strong></p>",
+            "link_text": "<strong>LEARN MORE</strong>",
+            "link_url": "shopify://pages/mindful-points-rewards-page",
+            "points_per_money_spent": 1,
+            "font_face": "lato_n4",
+            "google_font_face": "",
+            "font_size_mobile": 14,
+            "line_height_mobile": 140,
+            "font_size_tablet": 16,
+            "line_height_tablet": 125,
+            "font_size_desktop": 16,
+            "line_height_desktop": 125,
+            "border_radius": 10,
+            "text_color_mobile": "#18444a",
+            "text_color_tablet": "#18444a",
+            "text_color_desktop": "#18444a",
+            "background": "#E9F4EB",
+            "border_color": "#000000",
+            "border_style": "solid",
+            "border_width": 1,
+            "margin_bottom_mobile": 10,
+            "margin_bottom_tablet": 10,
+            "margin_bottom_desktop": 10
+          }
+        },
+        "8f579ab1-5fb5-425a-83dd-9ba970203a85": {
+          "type": "quality_badges",
+          "settings": {
+            "mobile_columns": 3,
+            "tablet_columns": 4,
+            "desktop_columns": 5,
+            "mobile_size": 107,
+            "tablet_size": 90,
+            "desktop_size": 90,
+            "row_gap": 32,
+            "font_face": "lato_n4",
+            "google_font_face": "",
+            "font_size_mobile": 13,
+            "line_height_mobile": 150,
+            "font_size_tablet": 13,
+            "line_height_tablet": 150,
+            "font_size_desktop": 13,
+            "line_height_desktop": 150,
+            "text_color_mobile": "#000000",
+            "text_color_tablet": "#000000",
+            "text_color_desktop": "#000000",
+            "margin_bottom_mobile": 0,
+            "margin_bottom_tablet": 0,
+            "margin_bottom_desktop": 0
+          }
+        },
+        "3df5c83d-191f-4fff-916b-598af6c540b4": {
+          "type": "quality_badge",
+          "settings": {
+            "badge": "shopify://shop_images/Shipping_06600ac8-426f-4448-9802-7b21384e0159.png",
+            "description": "<p>Free Shipping <br/>Over $60</p>",
+            "visibility": "all"
+          }
+        },
+        "f2545a1c-65ec-4a8a-b622-11e7e9c83e81": {
+          "type": "quality_badge",
+          "settings": {
+            "badge": "shopify://shop_images/US_large_5dba83de-fa88-4ee6-8c13-dfca66fac386.webp",
+            "description": "<p>Shipping <br/>from US</p>",
+            "visibility": "all"
+          }
+        },
+        "c2274f48-d779-4c9a-9974-38007f1159f0": {
+          "type": "quality_badge",
+          "settings": {
+            "badge": "shopify://shop_images/easy_return_e2fc1727-62f0-4735-b49f-20a0a4edd8fe.png",
+            "description": "<p>Easy and Free <br/>Returns</p>",
+            "visibility": "all"
+          }
+        },
+        "0ade50f3-ee17-42b9-bd7f-00fd75fca9d7": {
+          "type": "quality_badge",
+          "settings": {
+            "badge": "shopify://shop_images/Frame_1_ad066e01-03ce-480c-9690-e62391546a4b.png",
+            "description": "<p>100K+ Happy Customers</p>",
+            "visibility": "all"
+          }
+        },
+        "4a81fccc-90e6-45eb-850b-9b0b64f3bf7d": {
+          "type": "quality_badge",
+          "settings": {
+            "badge": "shopify://shop_images/Frame_b9d80a0b-324b-473c-91aa-e06aaff69724.png",
+            "description": "<p>Secure and Safe Checkout</p>",
+            "visibility": "all"
+          }
+        },
+        "64a46e36-9d15-472e-9edf-312ce04b7a71": {
+          "type": "quality_badge",
+          "settings": {
+            "badge": "shopify://shop_images/Frame_2_e00e5beb-1073-46c6-bf7a-69de0909ee82.png",
+            "description": "<p>Money Back Guarantee</p>",
+            "visibility": "mobile"
+          }
+        }
+      },
+      "block_order": [
+        "70392b4d-49ef-485e-a6c0-d0773a078b24",
+        "loox-rating",
+        "45b7c163-d4b7-458d-9779-76a357ae3a28",
+        "variant_picker",
+        "8e00fed6-02db-4651-b2fc-56b58da25252",
+        "6886329d-9463-426c-92c6-2989013630d6",
+        "e0e9413c-4208-4257-9b7e-2d9979d9cb69",
+        "ba086bc2-3b31-43d3-8ae0-d2cedb95705b",
+        "8f579ab1-5fb5-425a-83dd-9ba970203a85",
+        "3df5c83d-191f-4fff-916b-598af6c540b4",
+        "f2545a1c-65ec-4a8a-b622-11e7e9c83e81",
+        "c2274f48-d779-4c9a-9974-38007f1159f0",
+        "0ade50f3-ee17-42b9-bd7f-00fd75fca9d7",
+        "4a81fccc-90e6-45eb-850b-9b0b64f3bf7d",
+        "64a46e36-9d15-472e-9edf-312ce04b7a71"
+      ],
+      "custom_css": [],
+      "settings": {
+        "enable_sticky_info": true,
+        "media_size": "medium",
+        "constrain_to_viewport": false,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail_slider",
+        "media_position": "left",
+        "image_zoom": "hover",
+        "mobile_thumbnails": "show",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "margin_top_mobile": 10,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 20,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 19,
+        "margin_bottom_desktop": 40,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 15,
+        "padding_right_mobile": 15,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 25,
+        "padding_right_tablet": 25,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": "1200"
+      }
+    },
+    "71348645-5b1c-4bff-8740-e3ce68f6716c": {
+      "type": "section-custom",
+      "blocks": {
+        "8e033196-58d6-421f-82e4-5da0f1b23026": {
+          "type": "css",
+          "settings": {
+            "css": ".rebuy-bundle__image img {\n    box-shadow: 0 0 0 1px #e5e5e5;\n  }\n.rebuy-bundle__actions-price-value{\nmargin: 0 0 0 10px;\n}\nbutton.rebuy-button{\nborder-radius: 10px !important;\ncursor: pointer;\n}\n  .rebuy-widget.widget-type-dynamic-bundle .primary-title {\n    font-family: 'Lato' !important;\n    font-style: normal !important;\n    font-weight: 700 !important;\n    font-size: 24px !important;\n    line-height: 29px !important;\n    text-align: center !important;\n    letter-spacing: 0.03em !important;\n    text-transform: uppercase !important;\n  }\n  .rebuy-widget-content {\n    box-shadow: unset !important;\n  }\n  .rebuy-product-options {\n    border-radius: 5px;\n  }\n  .rebuy-bundle__actions-price {\n    margin-top: -5px !important;\n  }\n  .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle__image-item img {\n    border-radius: 10px !important;\n  }\n  .rebuy-product-review {\n    display: none !important;\n  }\n  .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle__image {\n    padding: 5px;\n    position: relative;\n  }\n  .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle .rebuy-product-block .rebuy-product-info {\n    height: 73px !important;\n    max-height: 73px;\n  }\n  .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle__image::after {\n    content: '+';\n    position: absolute;\n    top: 54%;\n    font-size: 20px;\n    margin-left: 5px;\n    color: #6c6c6c;\n  }\n  .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle__image:nth-child(3):after {\n    display: none;\n  }\n  .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle .rebuy-product-block .rebuy-product-info {\n    justify-content: start !important;\n    gap: 10px;\n  }\n  .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle .rebuy-product-block .rebuy-product-info .rebuy-product-price {\n    margin-top: 0 !important;\n  }\n  .rebuy-widget.widget-type-dynamic-bundle\n    .rebuy-bundle\n    .rebuy-product-block\n    .rebuy-product-info\n    .rebuy-product-price::after {\n    content: '';\n    display: flex;\n    width: 90%;\n    background: #c6c1c1;\n    height: 1px;\n    margin: 10px auto 0 auto;\n  }\n  .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle .rebuy-product-block .rebuy-product-options {\n    margin-top: 0px !important;\n    padding: 0 !important;\n  }\n  .rebuy-bundle__actions-price-value .sale {\n    color: #18444a !important;\n  }\n  button.rebuy-button {\n    background-color: #18444a !important;\n    width: 300px !important;\n  }\n  .rebuy-select {\n    text-align: center;\n    text-align-last: center;\n    -moz-text-align-last: center;\n  }\n  .rebuy-widget {\n    padding-bottom: 0 !important;\n    padding-top: 40px !important;\n  }\n  .main-product-tabs-section {\n    padding-top: 0 !important;\n  }\n  .rebuy-bundle__actions-buttons .rebuy__button {\n    border-color: inherit !important;\n  }\n  .rebuy-bundle__actions-buttons .rebuy__button:hover {\n    background-color: #b3ded8;\n    color: #18444a;\n  }\n\n  @media all and (max-width: breakpoint_tabletpx) {\n    .rebuy-bundle__actions-price {\n      background: #ffefeb !important;\n      padding: 5px 0;\n    }\n    .rebuy-widget .primary-title {\n      margin: 10px 0 !important;\n    }\n    .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle__image::after {\n      top: 50%;\n      margin-left: 0 !important;\n    }\n    button.rebuy-button {\n      margin: auto;\n    }\n    .rebuy-widget-content {\n      border: 1px dashed #000 !important;\n      border-radius: 10px;\n      margin: 0 10px;\n      padding: 10px 0;\n      background: unset !important;\n    }\n    .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle__image {\n      position: relative;\n    }\n    .rebuy-widget.widget-type-dynamic-bundle\n      .rebuy-bundle\n      .rebuy-product-block\n      .rebuy-product-info\n      .rebuy-product-price::after,\n    .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle .rebuy-product-block .rebuy-product-options {\n      width: 90% !important;\n      margin: 10px auto 0 auto !important;\n    }\n    .rebuy-widget.widget-type-dynamic-bundle .primary-title {\n      font-style: normal;\n      font-weight: 700;\n      font-size: 18px !important;\n      line-height: 22px !important;\n      text-align: center;\n      letter-spacing: 0.03em;\n      text-transform: uppercase;\n      padding: 0 10px;\n    }\n    .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle {\n      padding: 10px 0;\n    }\n    .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle__images,\n    .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle__items {\n      padding: 0 10px;\n    }\n    .rebuy-widget.widget-type-dynamic-bundle .primary-title {\n      margin-top: 15px;\n    }\n  }\n\n  @media all and (min-width: breakpoint_tabletpx) and (max-width: breakpoint_desktoppx) {\n    .rebuy-widget-content {\n      border: 1px dashed #000 !important;\n      margin: 0 20px;\n      padding: 20px 0 !important;\n    }\n    .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle__images,\n    .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle__items {\n      justify-content: center !important;\n      gap: 10px;\n    }\n    .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle__actions {\n      margin-top: 20px;\n    }\n    .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle__actions-price {\n      width: 100%;\n    }\n    .rebuy-bundle__actions-price {\n      background: #ffefeb !important;\n      padding: 5px 0;\n    }\n    .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle__images,\n    .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle__items {\n      gap: 20px;\n    }\n    .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle__image::after {\n      margin-left: 10px !important;\n    }\n    .rebuy-widget-content {\n      background-image: unset !important;\n    }\n  }\n\n  @media all and (min-width: breakpoint_desktoppx) {\n    .rebuy-widget-content {\n      border: unset !important;\n      box-shadow: unset !important;\n      background-image: url('https://cdn.shopify.com/s/files/1/2987/3832/files/Frame_12_7_319dd86d-5fbd-49bc-b496-fc493c48f780.png?v=1665391984');\n      background-position: center;\n      background-size: contain;\n      background-repeat: no-repeat;\n    }\n    .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle__image {\n      max-width: 140px !important;\n    }\n    .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle {\n      margin-left: 20px;\n      padding: 0 10px;\n    }\n    .rebuy-widget.widget-type-dynamic-bundle .rebuy-bundle .rebuy-product-block {\n      padding: 5px !important;\n    }\n  }"
+          }
+        }
+      },
+      "block_order": [
+        "8e033196-58d6-421f-82e4-5da0f1b23026"
+      ],
+      "settings": {
+        "liquid_custom": "{%- liquid\n  assign widget_title = 'FREQUENTLY BOUGHT TOGETHER'\n\n  for col in product.collections\n    assign col_title = col.title | downcase\n\n    if col_title == 'crystals' or col_title == 'bracelets & bangles' or col_title == 'necklaces'\n      assign widget_title = 'GET THE BUNDLE WHILE STOCKS LAST'\n    elsif col_title == 'aromatherapy' or col_title == 'buddha' or col_title == 'singing bowls'\n      assign widget_title = 'ENRICH YOUR RITUALS WITH:'\n    elsif col_title == 'incense burners'\n      assign widget_title = 'CUSTOMERS ALSO BOUGHT'\n    elsif col_title == 'larimar jewelry'\n      assign widget_title = 'COMPLETE YOUR SET'\n    endif\n  endfor\n\n  if product.handle == '7-chakra-natural-gemstone-tassel' or product.handle == '7-chakra-bead-bracelet'\n    assign widget_title = 'BALANCE YOUR CHAKRAS WITH:'\n  elsif product.handle == 'larimar-nurturing-bracelet' or product.handle == 'silver-larimar-earrings'\n    assign widget_title = 'COMPLETE YOUR SET'\n  endif\n-%}\n\n<script re>\n  (() => {\n    document.addEventListener('rebuy.ready', function (event) {\n      let options = document.querySelectorAll('.rebuy-product-options');\n      let title = document.querySelector('.primary-title');\n      let titles = document.querySelectorAll('.rebuy-product-title');\n\n      title.innerHTML = '{{ widget_title }}';\n\n      for (let i = 0; i < titles.length; i++) {\n        const el = titles[i];\n        const title = el.innerHTML;\n        if (window.innerWidth > 991) {\n          if (title.length > 35) {\n            const shortTitle = title.slice(0, 35) + '...';\n            el.innerHTML = shortTitle;\n          }\n        } else {\n          if (title.length > 25) {\n            const mobileShortTitle = title.slice(0, 25) + '...';\n            el.innerHTML = mobileShortTitle;\n          }\n        }\n      }\n\n      if (options.length <= 0) {\n        document\n          .getElementsByClassName('rebuy-widget-content')[0]\n          .setAttribute(\n            'style',\n            \"background-image:url('https://cdn.shopify.com/s/files/1/2987/3832/files/Frame_12_6_96d465a6-7445-4eee-95ea-3194b61fdd80.png?v=1665146373')\"\n          );\n      }\n    });\n  })();\n</script>",
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 0,
+        "padding_right_tablet": 0,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": ""
+      }
+    },
+    "ea649105-8d72-4822-bfcf-070a022480eb": {
+      "type": "main-description",
+      "blocks": {
+        "a4fe94dd-0786-4ab5-b352-b74788552ad6": {
+          "type": "css",
+          "settings": {
+            "css": "@import url('https://fonts.googleapis.com/css2?family=Philosopher:wght@700&display=swap');\n#shopify-section-section_id .description h2 {\n  font-family: 'Philosopher';\n  font-style: normal;\n  font-weight: 700;\n  font-size: 36px;\n  line-height: 40px;\n  text-align: center;\n  letter-spacing: 0.02em;\n  text-transform: uppercase;\n  color: #18444A;\n  padding: 20px;\n  border-radius: 20px;\n  margin: 20px auto !important;\n  width: 100%;\n}\n#shopify-section-section_id .description h2:nth-of-type(odd) {\n  background: #ffefeb;\n}\n#shopify-section-section_id .description h2:nth-of-type(even) {\n  background: #e9f4eb;\n}\n#shopify-section-section_id .description p {\n  margin: 20px auto;\n padding: 0;\n}\n@media all and (max-width: breakpoint_tabletpx){\n  #shopify-section-section_id .description h2 {\n    font-weight: 700;\n    font-size: 20px;\n    line-height: 22px;\n    text-align: center;\n    letter-spacing: 0.03em;\n  }\n}"
+          }
+        },
+        "d7b1b0c2-92ed-45eb-8877-d6d6a4e8306c": {
+          "type": "part",
+          "settings": {
+            "title": "DESCRIPTION",
+            "content_page": ""
+          }
+        },
+        "682f7767-5313-44d4-81db-fa45cfdd72e7": {
+          "type": "description",
+          "settings": {
+            "font_face": "lato_n4",
+            "google_font_face": "",
+            "font_size_mobile": 16,
+            "line_height_mobile": 150,
+            "font_size_tablet": 18,
+            "line_height_tablet": 135,
+            "font_size_desktop": 18,
+            "line_height_desktop": 135,
+            "block_alignment_mobile": "center",
+            "block_alignment_tablet": "center",
+            "block_alignment_desktop": "center",
+            "text_alignment_mobile": "center",
+            "text_alignment_tablet": "center",
+            "text_alignment_desktop": "center",
+            "text_color_mobile": "#000000",
+            "text_color_tablet": "#000000",
+            "text_color_desktop": "#000000",
+            "link_color": "#000000",
+            "link_color_hover": "#000000",
+            "link_color_visited": "#000000",
+            "link_underline": "none",
+            "border_enable": false,
+            "border_color": "",
+            "background": "",
+            "border_style": "none",
+            "border_width": 1,
+            "border_radius": 0,
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0,
+            "margin_bottom_mobile": 0,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "margin_bottom_tablet": 0,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "padding_top_tablet": 0,
+            "padding_bottom_tablet": 0,
+            "padding_left_tablet": 0,
+            "padding_right_tablet": 0,
+            "margin_bottom_desktop": 0,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "padding_top_desktop": 0,
+            "padding_bottom_desktop": 0,
+            "padding_left_desktop": 0,
+            "padding_right_desktop": 0,
+            "max_width_tablet": 600,
+            "max_width_desktop": 600,
+            "class": ""
+          }
+        },
+        "35646cf7-b590-4e63-a82b-c4b110e4f347": {
+          "type": "image",
+          "settings": {
+            "image_mobile": "shopify://shop_images/call-2.png",
+            "background_color_mobile": "",
+            "image_tablet": "shopify://shop_images/call-2.png",
+            "background_color_tablet": "",
+            "image_desktop": "shopify://shop_images/call-2.png",
+            "background_color_desktop": "",
+            "full_width": false,
+            "auto_height": false,
+            "height_mobile": 200,
+            "height_tablet": 200,
+            "height_desktop": 197,
+            "alignment_mobile": "center",
+            "alignment_tablet": "center",
+            "alignment_desktop": "center",
+            "position_tablet_and_desktop": "auto"
+          }
+        },
+        "fb919e3a-f67f-45f5-b2c5-ef83f3258b3e": {
+          "type": "css",
+          "settings": {
+            "css": "#shopify-block-block_id {\n      max-width: 600px;\n}"
+          }
+        },
+        "c992b85f-2d07-43f3-9ced-e211390cff51": {
+          "type": "part",
+          "settings": {
+            "title": "SHIPPING & RETURNS",
+            "content_page": "shipping-returns"
+          }
+        },
+        "d9133113-ec8b-4828-8390-b2d390dbe3fe": {
+          "type": "css",
+          "settings": {
+            "css": "@media screen and (max-width: breakpoint_tabletpx) {\n      #shopify-block-block_id {\n            display: none;\n      }\n}"
+          }
+        },
+        "cffaeeb2-6a2c-4206-8c9c-469aeb1bea36": {
+          "type": "part",
+          "settings": {
+            "title": "REVIEWS",
+            "content_page": ""
+          }
+        },
+        "2d4c5bd7-1bf8-44d5-8ade-00076b1f33a7": {
+          "type": "stone",
+          "settings": {
+            "country_label": "<em>Country of origin</em>",
+            "features_label": "<em>Aids with</em>",
+            "zodiac_label": "<em>Zodiac</em>",
+            "font_face": "lato_n4",
+            "google_font_face": "",
+            "font_size_mobile": 18,
+            "line_height_mobile": 111,
+            "font_size_tablet": 18,
+            "line_height_tablet": 111,
+            "font_size_desktop": 18,
+            "line_height_desktop": 109,
+            "label_color_mobile": "#6c6c6c",
+            "label_color_tablet": "#6c6c6c",
+            "label_color_desktop": "#6c6c6c",
+            "text_color_mobile": "#18444a",
+            "text_color_tablet": "#18444a",
+            "text_color_desktop": "#18444a",
+            "image_background_color": "#ffffff",
+            "image_width": 170,
+            "border_color": "#efb9a7",
+            "background_color": "#ffefeb",
+            "border_style": "dashed",
+            "border_width": 1,
+            "border_radius": 10,
+            "max_width_tablet": 600,
+            "max_width_desktop": 600,
+            "inner_gap": 15,
+            "margin_bottom_mobile": 10,
+            "margin_bottom_tablet": 10,
+            "margin_bottom_desktop": 10
+          }
+        }
+      },
+      "block_order": [
+        "a4fe94dd-0786-4ab5-b352-b74788552ad6",
+        "d7b1b0c2-92ed-45eb-8877-d6d6a4e8306c",
+        "682f7767-5313-44d4-81db-fa45cfdd72e7",
+        "35646cf7-b590-4e63-a82b-c4b110e4f347",
+        "fb919e3a-f67f-45f5-b2c5-ef83f3258b3e",
+        "c992b85f-2d07-43f3-9ced-e211390cff51",
+        "d9133113-ec8b-4828-8390-b2d390dbe3fe",
+        "cffaeeb2-6a2c-4206-8c9c-469aeb1bea36",
+        "2d4c5bd7-1bf8-44d5-8ade-00076b1f33a7"
+      ],
+      "settings": {
+        "margin_top_mobile": 10,
+        "margin_bottom_mobile": 42,
+        "margin_top_tablet": 25,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 30,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 15,
+        "padding_right_mobile": 15,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 25,
+        "padding_right_tablet": 25,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": "",
+        "part_font_size_mobile": 13,
+        "part_line_height_mobile": 150,
+        "part_font_size_tablet": 13,
+        "part_line_height_tablet": 150,
+        "part_font_size_desktop": 13,
+        "part_line_height_desktop": 150,
+        "part_text_color_mobile": "#000000",
+        "part_text_color_tablet": "#000000",
+        "part_text_color_desktop": "#000000",
+        "part_active_text_color_mobile": "#18444a",
+        "part_active_text_color_tablet": "#18444a",
+        "part_active_text_color_desktop": "#18444a"
+      }
+    },
+    "loox-product-reviews-app-section": {
+      "type": "apps",
+      "blocks": {
+        "loox-product-reviews": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-dynamic-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "only_photos": false,
+            "aggregated": false,
+            "limit": 20,
+            "hide_thumbnails": false,
+            "maxwidth": 1080
+          }
+        }
+      },
+      "block_order": [
+        "loox-product-reviews"
+      ],
+      "settings": {
+        "include_margins": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "71348645-5b1c-4bff-8740-e3ce68f6716c",
+    "ea649105-8d72-4822-bfcf-070a022480eb",
+    "loox-product-reviews-app-section"
+  ]
+}

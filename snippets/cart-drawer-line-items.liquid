@@ -1,0 +1,479 @@
+{% style %}
+  #shopify-block-{{ block.id }} {
+    --cart-drawer-item-image-width: {{ block.settings.image_size_mobile | default: 60 }}px;
+    --cart-item-shipping_time-color: {{ block.settings.shipping_times_color }};
+    --cart-item-free-gift-price: {{ block.settings.free_gift_tag_color }};
+    --cart-item-free-gift-border-color: {{ block.settings.free_gift_tag_border_color | default: 'transparent' }};
+    --cart-item-free-gift-border-width: {{ block.settings.free_gift_tag_border_width | default: 0 }}px;
+    --cart-item-free-gift-border-radius: {{ block.settings.free_gift_tag_border_radius | default: 0 }}px;
+    --cart-item-free-gift-padding-block: {{ block.settings.free_gift_tag_padding_vertical | default: 2 }}px;
+    --cart-item-free-gift-padding-inline: {{ block.settings.free_gift_tag_padding_horizontal | default: 2 }}px;
+    --cart-item-free-gift-text-color: {{ block.settings.free_gift_tag_text_color | default: 'rgb(var(--color-foreground))' }};
+    --cart-item-title-color: {{ block.settings.title_color | default: 'rgb(var(--color-foreground))' }};
+    --cart-item-title-font-size: {{ block.settings.title_font_size_mobile | default: 14 }}px;
+    --cart-item-title-line-height: {{ block.settings.title_line_height_mobile | default: 130 }}%;
+    --cart-item-title-font-weight: {{ block.settings.title_font_weight | default: 700 }};
+    --cart-item-title-font-style: {{ block.settings.title_font_style | default: 'normal' }};
+    --cart-item-price-color: {{ block.settings.price_color | default: 'rgb(var(--color-foreground))' }};
+    --cart-item-discount-color: {{ block.settings.discount_tag_color | default: 'rgb(var(--color-foreground))' }};
+    --cart-item-discount-font-size: {{ block.settings.discount_tag_font_size_mobile | default: 12 }}px;
+    --cart-drawer-detail-font-size: {{ block.settings.additional_details_font_size_mobile | default: 12 }}px;
+    --cart-drawer-detail-line-height: {{ block.settings.additional_details_line_height_mobile | default: 140 }}%;
+    --cart-drawer-detail-color: {{ block.settings.additional_details_color | default: 'rgb(var(--color-foreground))' }};
+    --cart-drawer-detail-font-weight: {{ block.settings.additional_details_font_weight | default: 400 }};
+  }
+
+  @media all and (min-width: {{ breakpoint_tablet }}px) {
+    #shopify-block-{{ block.id }} {
+      --cart-drawer-item-image-width: {{ block.settings.image_size_tablet | default: 60 }}px;
+      --cart-item-title-font-size: {{ block.settings.title_font_size_tablet | default: block.settings.title_font_size_mobile | default: 14 }}px;
+      --cart-item-title-line-height: {{ block.settings.title_line_height_tablet | default: block.settings.title_line_height_mobile | default: 130 }}%;
+      --cart-item-discount-font-size: {{ block.settings.discount_tag_font_size_tablet | default: block.settings.discount_tag_font_size_mobile | default: 12 }}px;
+      --cart-drawer-detail-font-size: {{ block.settings.additional_details_font_size_tablet | default: 12 }}px;
+      --cart-drawer-detail-line-height: {{ block.settings.additional_details_line_height_tablet | default: 140 }}%;
+    }
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px) {
+    #shopify-block-{{ block.id }} {
+      --cart-drawer-item-image-width: {{ block.settings.image_size_desktop | default: 60 }}px;
+      --cart-item-title-font-size: {{ block.settings.title_font_size_desktop | default: block.settings.title_font_size_tablet | default: block.settings.title_font_size_mobile | default: 14 }}px;
+      --cart-item-title-line-height: {{ block.settings.title_line_height_desktop | default: block.settings.title_line_height_tablet | default: block.settings.title_line_height_mobile | default: 130 }}%;
+      --cart-item-discount-font-size: {{ block.settings.discount_tag_font_size_desktop | default: block.settings.discount_tag_font_size_tablet | default: block.settings.discount_tag_font_size_mobile | default: 12 }}px;
+      --cart-drawer-detail-font-size: {{ block.settings.additional_details_font_size_desktop | default: 12 }}px;
+      --cart-drawer-detail-line-height: {{ block.settings.additional_details_line_height_desktop | default: 140 }}%;
+    }
+  }
+{% endstyle %}
+
+<cart-drawer-items
+  id="shopify-block-{{ block.id }}"
+  {{ block.shopify_attributes }}
+  {% if cart == empty %}
+    class="is-empty"
+  {% endif %}
+>
+  {% liquid
+    assign free_products_ids = ''
+    assign gifts_metaobject = shop.metaobjects.cart_gifts.values
+
+    for offer in gifts_metaobject
+      assign cart_total = cart.items_subtotal_price | money_without_currency | times: 1
+      assign conditional_products = offer.conditional_products.value
+      assign conditional_product_found = true
+      if conditional_products.count > 0
+        assign conditional_product_found = false
+      endif
+
+      assign current_offer_item_price = 0
+      for product in offer.gifted_products.value
+        assign current_offer_item_price = current_offer_item_price | plus: product.price | money_without_currency
+      endfor
+
+      for product in offer.gifted_products.value
+        assign gift_in_cart = false
+        for item in cart.items
+          if product.id == item.product_id
+            assign gift_in_cart = true
+            break
+          endif
+        endfor
+
+        if gift_in_cart
+          assign cart_total = cart_total | minus: current_offer_item_price
+        endif
+      endfor
+
+      if offer.minimum_cart_order_value < cart_total
+        unless conditional_product_found
+          for product in conditional_products
+            for item in cart.items
+              if product.id == item.product_id
+                assign conditional_product_found = true
+              endif
+            endfor
+          endfor
+        endunless
+
+        if conditional_product_found
+          for product in offer.gifted_products.value
+            for item in cart.items
+              if product.id == item.product_id
+                assign free_products_ids = free_products_ids | append: item.product_id
+                break
+              endif
+            endfor
+            unless forloop.last
+              assign free_products_ids = free_products_ids | append: ','
+            endunless
+          endfor
+        endif
+      endif
+    endfor
+  %}
+
+  <form
+    action="{{ routes.cart_url }}"
+    id="CartDrawer-Form"
+    class="cart__contents cart-drawer__form"
+    method="post"
+  >
+    <div id="CartDrawer-CartItems" class="drawer__contents js-contents" data-id="{{ section.id }}">
+      {%- if cart != empty -%}
+        <div class="drawer__cart-items-wrapper">
+          <table class="cart-items" role="table">
+            <caption class="visually-hidden">
+              {{ 'sections.cart.title' | t }}
+            </caption>
+            <thead role="rowgroup" class="visually-hidden">
+              <tr role="row">
+                <th id="CartDrawer-ColumnProductImage" role="columnheader">
+                  <span class="visually-hidden">{{ 'sections.cart.headings.image' | t }}</span>
+                </th>
+                <th id="CartDrawer-ColumnProduct" class="caption-with-letter-spacing" scope="col" role="columnheader">
+                  {{ block.settings.product_column_title | default: 'Product' }}
+                </th>
+                <th id="CartDrawer-ColumnTotal" class="right caption-with-letter-spacing" scope="col" role="columnheader">
+                  {{ block.settings.total_column_title | default: 'Total' }}
+                </th>
+                <th id="CartDrawer-ColumnQuantity" role="columnheader">
+                  <span class="visually-hidden">{{ block.settings.quantity_column_title | default: 'Quantity' }}</span>
+                </th>
+              </tr>
+            </thead>
+
+            <tbody role="rowgroup">
+              {%- assign linked_for_removal = '' | split: '' -%}
+              {%- for item in cart.items -%}
+                {% liquid
+                  assign exit_intent_item_encoded = item.product_id | base64_encode
+                  assign is_exit_intent_gift = false
+                  if item.properties['__exit_intent_gift'] == exit_intent_item_encoded
+                    assign is_exit_intent_gift = true
+                  endif
+
+                  if subscriptions_in_cart.size > 0
+                    assign is_free_product = false
+                    if item.product.template_suffix == 'free-item'
+                      assign is_free_product = true
+                      assign free_product_triggers_count= 0
+
+                      for subscription_referance in subscriptions_in_cart
+                        if subscriptions_via_selling_plan
+                          assign original_product = subscription_referance.product
+                          assign original_product_line_item = subscription_referance
+                        else
+                          assign original_product = all_products[subscription_referance]
+                          assign original_product_line_item = cart.items | where: 'variant_id', original_product.metafields.subscriptions.original_to_hidden_variant_map.first.last.discount_variant_id | first
+                        endif
+
+                        assign default_metaobject_handle = original_product.handle | replace: '-', '_'
+                        if original_product_line_item.properties['_source_template'] != original_product.template_suffix and original_product_line_item.properties['_source_template']
+                          assign metaobject_handle = original_product_line_item.properties['_source_template'] | handleize | replace: '-', '_' | prepend: '-' | prepend: default_metaobject_handle
+                        endif
+
+                        assign gift_set= shop.metaobjects.gift_set[metaobject_handle] | default: shop.metaobjects.gift_set[default_metaobject_handle]
+                        if gift_set
+                          assign paid_products= gift_set.paid_products.value | reverse | reverse
+                          for free_product in gift_set.free_products.value
+                            if free_product.id == item.product_id
+                              assign link_for_removal= original_product.id | append: '-' | append: item.id | split: '|'
+                              assign free_product_triggers_count= free_product_triggers_count | plus: 1
+                              assign paid_product= paid_products[forloop.index0]
+                              break
+                            endif
+                          endfor
+                        endif
+                      endfor
+
+                      if free_product_triggers_count == 1
+                        assign linked_for_removal = linked_for_removal | concat: link_for_removal
+                      endif
+                    endif
+                  endif
+                %}
+
+                {% if free_products_ids contains item.product_id and item.properties['__gift_id'] != blank %}
+                  {% assign is_free_product = false %}
+                {% endif %}
+
+                {% liquid
+                  assign hide_gift_quantity_row = false
+                  if item.quantity == 1
+                    if is_free_product or is_exit_intent_gift
+                      assign hide_gift_quantity_row = true
+                    endif
+                  endif
+                %}
+
+                <tr id="CartDrawer-Item-{{ item.index | plus: 1 }}" class="cart-item {% if is_free_product %}free-gift{% endif %}{% if hide_gift_quantity_row %} cart-item--hide-gift-quantity{% endif %}" role="row">
+                  <td class="cart-item__media" role="cell" headers="CartDrawer-ColumnProductImage">
+                    {% if item.image %}
+                      {% if is_free_product %}
+                        <a href="{{ paid_product.url }}" class="cart-item__link" tabindex="-1" aria-hidden="true"> </a>
+                      {% else %}
+                        <a href="{{ item.url }}" class="cart-item__link" tabindex="-1" aria-hidden="true"> </a>
+                      {% endif %}
+                      <img
+                        class="cart-item__image"
+                        src="{{ item.image | image_url: width: 300 }}"
+                        alt="{{ item.image.alt | escape }}"
+                        loading="lazy"
+                        width="150"
+                        height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
+                      >
+                    {% endif %}
+                  </td>
+
+                  <td class="cart-item__details" role="cell" headers="CartDrawer-ColumnProduct" data-attributes="{% for property in item.properties %}{{ property.first }}{% endfor %}">
+                    {%- if settings.show_vendor -%}
+                      <p class="caption-with-letter-spacing light">{{ item.product.vendor }}</p>
+                    {%- endif -%}
+
+                    {% if is_free_product %}
+                      <a href="{{ paid_product.url }}" class="cart-item__name h4 break">{{ item.product.title | escape }}</a>
+                    {% else %}
+                      {% assign is_prepaid = false %}
+                      {% for property in item.properties %}
+                        {% if property.first == '_prepaid' %}
+                          {% assign is_prepaid = true %}
+                          {% break %}
+                        {% endif %}
+                      {% endfor %}
+
+                      {% if is_prepaid and block.settings.show_subscription_frequency %}
+                        <a href="{{ item.url }}" class="cart-item__name h4 break">{{ item.product.title | append: ' [' | append: item.selling_plan_allocation.selling_plan.options[0].value | append: '-Month Plan]' | escape }}</a>
+                      {% else %}
+                        <a href="{{ item.url }}" class="cart-item__name h4 break">{{ item.product.title | escape }}</a>
+                      {% endif %}
+                    {% endif %}
+
+                    {% liquid
+                      if subscriptions_via_selling_plan
+                        assign cart_additional_details = item.product.metafields.custom.cart_additional_details
+                      else
+                        assign cart_additional_details = all_products[item.product.metafields.subscriptions.original_handle].metafields.custom.cart_additional_details
+                      endif
+                    %}
+
+                    {%- if item.product.has_only_default_variant == false or item.properties.size != 0 or item.selling_plan_allocation != null or cart_additional_details != blank or block.settings.enable_shipping_times -%}
+                      <dl>
+                        {%- if item.product.has_only_default_variant == false -%}
+                          {%- for option in item.options_with_values -%}
+                            <div class="product-option">
+                              <dt>{{ option.name }}:</dt>
+                              <dd>
+                                {{ option.value -}}
+                                {%- unless forloop.last %}, {% endunless %}
+                              </dd>
+                            </div>
+                          {%- endfor -%}
+                        {%- endif -%}
+
+                        {%- if cart_additional_details != blank -%}
+                          <div class="cart-item__additional-details">
+                            {{ cart_additional_details | metafield_tag }}
+                          </div>
+                        {%- endif -%}
+
+                        {%- if block.settings.enable_shipping_times -%}
+                          <div class="product-shipping_time">
+                            {% if item.product.type == 'digital-product' or item.product.type == 'gift-card' %}
+                              <div>{{ block.settings.shipping_times_digital_text }}</div>
+                            {% else %}
+                              {% render 'icons-all', icon: block.settings.icons_cart-shipping %}
+                              {% liquid
+                                assign shipping_time_metaobjects = shop.metaobjects.shipping_time.values
+                                assign found_in_variant = false
+
+                                for shipping_time_metaobject in shipping_time_metaobjects
+                                  if shipping_time_metaobject.product_variants.value != blank
+                                    assign variants_shipping_ids = shipping_time_metaobject.product_variants.value | map: 'id'
+                                    if variants_shipping_ids contains item.variant.id
+                                      assign found_in_variant = true
+                                      assign shipping_time = shipping_time_metaobject
+                                      break
+                                    endif
+                                  endif
+                                endfor
+
+                                if found_in_variant == false
+                                  assign shipping_time_handle = item.product.vendor | prepend: 'shipping-time-'
+                                  assign shipping_time = shop.metaobjects.shipping_time[shipping_time_handle] | default: shop.metaobjects.shipping_time['shipping-time']
+                                endif
+                              %}
+                              <div>{{ block.settings.shipping_times_text | replace: '[least]', shipping_time.least | replace: '[most]', shipping_time.most }}</div>
+                            {% endif %}
+                          </div>
+                        {%- endif -%}
+
+                        {%- if block.settings.enable_properties -%}
+                          {%- for property in item.properties -%}
+                            {%- assign property_first_char = property.first | slice: 0 -%}
+                            {%- if property.last != blank and property_first_char != '_' -%}
+                              <div class="product-option">
+                                <dt>{{ property.first }}:</dt>
+                                <dd>
+                                  {%- if property.last contains '/uploads/' -%}
+                                    <a href="{{ property.last }}" class="link" target="_blank" aria-describedby="a11y-new-window-message">
+                                      {{ property.last | split: '/' | last }}
+                                    </a>
+                                  {%- else -%}
+                                    {{ property.last }}
+                                  {%- endif -%}
+                                </dd>
+                              </div>
+                            {%- endif -%}
+                          {%- endfor -%}
+                        {%- endif -%}
+                      </dl>
+
+                      {%- if item.selling_plan_allocation != null and block.settings.show_subscription_frequency -%}
+                        <p class="product-option cart-item__subscription-frequency">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+                      {%- endif -%}
+                    {%- endif -%}
+                  </td>
+
+                  <td class="cart-item__totals right" role="cell" headers="CartDrawer-ColumnTotal">
+                    <div class="loading-overlay hidden">
+                      <div class="loading-overlay__spinner">
+                        <svg aria-hidden="true" focusable="false" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                          <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                        </svg>
+                      </div>
+                    </div>
+
+                    <div class="cart-item__price-wrapper">
+                      {%- if item.original_price != item.final_price or is_free_product or item.product.compare_at_price > item.original_price -%}
+                        <div class="cart-item__discounted-prices">
+                          <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+                          <s class="cart-item__old-price price price--end">
+                            {% if is_free_product %}
+                              {{ paid_product.price | money }}
+                            {% elsif item.product.compare_at_price > item.original_price %}
+                              {{ item.product.compare_at_price | money }}
+                            {% else %}
+                              {{ item.original_price | money }}
+                            {% endif %}
+                          </s>
+                          <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+                          <span class="price price--end">{{ item.final_price | money }}</span>
+                        </div>
+                      {%- else -%}
+                        <span class="price price--end">{{ item.original_price | money }}</span>
+                      {%- endif -%}
+
+                      {% if is_free_product or is_exit_intent_gift %}
+                        <span class="product-option free_product_tag cart-item__badge">
+                          {%- render 'icon-gift' -%}
+                          {{ block.settings.free_gift_tag | default: 'Free gift' }}
+                        </span>
+                      {% endif %}
+
+                      <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
+                        {%- for discount in item.discounts -%}
+                          <li class="discounts__discount">
+                            {%- render 'icon-discount' -%}
+                            {{ discount.title }}
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    </div>
+                  </td>
+
+                  <td class="cart-item__quantity{% if hide_gift_quantity_row %} hidden{% endif %}" role="cell" headers="CartDrawer-ColumnQuantity">
+                    <div class="cart-item__quantity-wrapper">
+                      {% if is_free_product or is_exit_intent_gift %}
+                        <span>1</span>
+                      {% else %}
+                        <quantity-input class="quantity cart-quantity">
+                          <button class="quantity__button no-js-hidden" name="minus" type="button">
+                            <span class="visually-hidden">
+                              {{- 'products.product.quantity.decrease' | t: product: item.product.title | escape -}}
+                            </span>
+                            {% render 'icon-minus' %}
+                          </button>
+                          <input
+                            class="quantity__input"
+                            type="number"
+                            data-quantity-variant-id="{{ item.variant.id }}"
+                            name="updates[]"
+                            value="{{ item.quantity }}"
+                            data-cart-quantity="{{ cart | item_count_for_variant: item.variant.id }}"
+                            min="{{ item.variant.quantity_rule.min }}"
+                            {% if item.variant.quantity_rule.max != null %}
+                              max="{{ item.variant.quantity_rule.max }}"
+                            {% endif %}
+                            step="{{ item.variant.quantity_rule.increment }}"
+                            aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
+                            id="Drawer-quantity-{{ item.index | plus: 1 }}"
+                            data-index="{{ item.index | plus: 1 }}"
+                          >
+                          <button class="quantity__button no-js-hidden" name="plus" type="button">
+                            <span class="visually-hidden">
+                              {{- 'products.product.quantity.increase' | t: product: item.product.title | escape -}}
+                            </span>
+                            {% render 'icon-plus' %}
+                          </button>
+                        </quantity-input>
+                      {% endif %}
+
+                      {% liquid
+                        assign removes = '' | split: ' '
+                        if linked_for_removal.size > 0
+                          if subscriptions_via_selling_plan
+                            assign original_item_id = item.product.id
+                          else
+                            assign original_item_id = all_products[item.product.metafields.subscriptions.original_handle].id
+                          endif
+
+                          if original_item_id != empty
+                            for link_for_removal in linked_for_removal
+                              assign link_rule = link_for_removal | split: '-'
+                              assign link_item_id = link_rule.first | plus: 0
+                              assign link_rule_gift = link_rule.last | split: ' '
+                              if link_item_id == original_item_id
+                                assign removes = removes | concat: link_rule_gift
+                              endif
+                            endfor
+                          endif
+                        endif
+                      %}
+
+                      {% unless is_free_product or is_exit_intent_gift %}
+                        <cart-remove-button id="CartDrawer-Remove-{{ item.index | plus: 1 }}" data-index="{{ item.index | plus: 1 }}" {% if removes.size > 0 %} data-trigger="{{ item.id }}" data-removes="{{ removes | join:',' }}" {% endif %}>
+                          <button
+                            type="button"
+                            class="button button--tertiary"
+                            aria-label="{{ 'sections.cart.remove_title' | t: title: item.title }}"
+                          >
+                            {% render 'icon-close' %}
+                          </button>
+                        </cart-remove-button>
+                      {% endunless %}
+                    </div>
+
+                    <div id="CartDrawer-LineItemError-{{ item.index | plus: 1 }}" class="cart-item__error" role="alert">
+                      <small class="cart-item__error-text"></small>
+                      <svg aria-hidden="true" focusable="false" class="icon icon-error" viewBox="0 0 13 13">
+                        <circle cx="6.5" cy="6.50049" r="5.5" stroke="white" stroke-width="2"/>
+                        <circle cx="6.5" cy="6.5" r="5.5" fill="#EB001B" stroke="#EB001B" stroke-width="0.7"/>
+                        <path d="M5.87413 3.52832L5.97439 7.57216H7.02713L7.12739 3.52832H5.87413ZM6.50076 9.66091C6.88091 9.66091 7.18169 9.37267 7.18169 9.00504C7.18169 8.63742 6.88091 8.34917 6.50076 8.34917C6.12061 8.34917 5.81982 8.63742 5.81982 9.00504C5.81982 9.37267 6.12061 9.66091 6.50076 9.66091Z" fill="white"/>
+                        <path d="M5.87413 3.17832H5.51535L5.52424 3.537L5.6245 7.58083L5.63296 7.92216H5.97439H7.02713H7.36856L7.37702 7.58083L7.47728 3.537L7.48617 3.17832H7.12739H5.87413ZM6.50076 10.0109C7.06121 10.0109 7.5317 9.57872 7.5317 9.00504C7.5317 8.43137 7.06121 7.99918 6.50076 7.99918C5.94031 7.99918 5.46982 8.43137 5.46982 9.00504C5.46982 9.57872 5.94031 10.0109 6.50076 10.0109Z" fill="white" stroke="#EB001B" stroke-width="0.7">
+                      </svg>
+                    </div>
+                  </td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+      {%- endif -%}
+      <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
+      <p id="CartDrawer-LineItemStatus" class="visually-hidden" aria-hidden="true" role="status">
+        {{ 'accessibility.loading' | t }}
+      </p>
+    </div>
+    <div id="CartDrawer-CartErrors" role="alert"></div>
+  </form>
+</cart-drawer-items>

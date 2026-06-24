@@ -1,0 +1,225 @@
+{% comment %}
+******************************************
+    Params:
+        paragraph: The paragraph block of advertorial section.
+        pictures_click_destination: Destination page for picture clicks.
+        pictures_click_animation: Animation on picture hover.
+
+        Behaviour:
+            bp: To desktop breakpoint
+            styles: False if the snippet was loaded (no need for styles)
+
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Date created: 2022-07-18
+    Last changes: 2022-07-22
+
+******************************************
+{% endcomment %}
+
+{% comment %} One time styles {% endcomment %}
+{% if styles %}
+    <style>
+        .{{section.id}}__paragraph>h2{
+            font-style: normal;
+            font-weight: 900;
+            line-height: 120%;
+            margin: 0 0 16px;
+        }
+        .{{section.id}}__paragraph>p,
+        .{{section.id}}__paragraph>ul{
+            font-style: normal;
+            font-weight: 400;
+            font-size: 16px;
+        }
+        .{{section.id}}__paragraph li{
+            list-style-type: initial;
+        }
+        .{{section.id}}__paragraph li strong {
+            font-weight: 700;
+        }
+        .{{section.id}}__paragraph_picture,
+        .{{section.id}}__paragraph_secondary-picture{
+            transition: all 0.3s ease-in-out;
+            width: 100%;height: unset;
+            object-fit: cover;
+        }
+        .{{section.id}}__paragraph_picture:-moz-loading,
+        .{{section.id}}__paragraph_secondary-picture:-moz-loading{
+            opacity: 0;
+        }
+        .{{section.id}}__paragraph_secondary-picture{
+            margin-top: 10px;
+        }
+        .{{section.id}}__paragraph_subtitle{
+            font-style: italic;
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 19px;
+            color: {{paragraph.settings.accent_color}};
+            margin: 11px 0 21px;
+        }
+        .{{section.id}}__paragraph_secondary-picture--clickable,
+        .{{section.id}}__paragraph_picture--clickable{
+            width: fit-content;height: fit-content;
+            overflow: hidden;
+            display: block;
+        }
+
+
+        @media screen and (min-width: {{bp}}) {
+            .{{section.id}}__paragraph>h2{
+                line-height: 100%;
+                margin: 0 0 33px;
+            }
+            .{{section.id}}__paragraph_subtitle{
+                font-size: 18px;
+                line-height: 22px;
+                margin: 15px 0 34px;
+            }
+            .{{section.id}}__paragraph>p,
+            .{{section.id}}__paragraph>ul{
+                font-size: 18px;
+            }
+            .{{section.id}}__paragraph>video{
+                background-position: center;
+                background-size: cover;
+                background-color: rgba(0,0,0,.4);
+                background-blend-mode: overlay;
+            }
+        }
+    </style>
+{% endif %}
+
+{% comment %} Block Specific styles {% endcomment %}
+<style>
+    .block-{{paragraph.id}}__paragraph{
+        margin-top: var(--para-margin-top-mobile);
+    }
+    .block-{{paragraph.id}}__paragraph>h2{
+        color: {{paragraph.settings.accent_color}};
+        font-size: {{paragraph.settings.title_font_size}}px;
+    }
+    .block-{{paragraph.id}}__paragraph>p,
+    .block-{{paragraph.id}}__paragraph>ul{
+        line-height: {{paragraph.settings.paragraph_line_height}}px;
+        color: {{paragraph.settings.paragraph_color}};
+    }
+    .block-{{paragraph.id}}__paragraph a{
+        color: {{paragraph.settings.link_color}};
+    }
+    .block-{{paragraph.id}}__paragraph_subtitle{
+        color: {{paragraph.settings.accent_color}};
+    }
+    @media screen and (min-width: {{bp}}) {
+        .block-{{paragraph.id}}__paragraph{
+            margin-top: var(--para-margin-top-desktop);
+        }
+        .block-{{paragraph.id}}__paragraph>h2{
+            font-size: {{paragraph.settings.title_font_size_bp}}px;
+        }
+        .block-{{paragraph.id}}__paragraph>p,
+        .block-{{paragraph.id}}__paragraph>ul{
+            line-height: {{paragraph.settings.paragraph_line_height_bp}}px;
+        }
+    }
+</style>
+
+{% if paragraph.settings.animate_picture_click and paragraph.settings.clickable_picture_product_destination != nil %}
+    <style>
+        .{{section.id}}__paragraph_picture--clickable:hover .block-{{paragraph.id}}__paragraph_picture{
+            transform: scale(1.1);
+        }
+    </style>
+{% endif %}
+{% if paragraph.settings.animate_picture_click and paragraph.settings.clickable_secondary_picture_product_destination != nil %}
+    <style>
+        .{{section.id}}__paragraph_secondary-picture--clickable:hover .block-{{paragraph.id}}__paragraph_secondary-picture{
+            transform: scale(1.1);
+        }
+    </style>
+{% endif %}
+{% if paragraph.settings.animate_picture_click and pictures_click_animation and pictures_click_destination != nil %}
+    <style>
+        .{{section.id}}__paragraph_secondary-picture--clickable:hover .block-{{paragraph.id}}__paragraph_secondary-picture,
+        .{{section.id}}__paragraph_picture--clickable:hover .block-{{paragraph.id}}__paragraph_picture{
+            transform: scale(1.1);
+        }
+    </style>
+{% endif %}
+
+{% if paragraph.settings.picture and paragraph.settings.video != nil %}
+    <style>
+        @media screen and (min-width: {{bp}}) {
+            #block-{{ paragraph.id }}__paragraph_video{
+                background-image: url({{ paragraph.settings.picture | image_url: width: 250 }});
+                max-height: {{ paragraph.settings.video_height }}px;
+            }
+        }
+    </style>
+{% endif %}
+{% if paragraph.settings.secondary_picture and paragraph.settings.secondary_video != nil %}
+    <style>
+        @media screen and (min-width: {{bp}}) {
+            #block-{{ paragraph.id }}__paragraph_secondary_video{
+                background-image: url({{ paragraph.settings.secondary_picture | image_url: width: 250 }});
+                max-height: {{ paragraph.settings.secondary_video_height }}px;
+            }
+        }
+    </style>
+{% endif %}
+
+{% assign picture_splited = choosen_picture | split: "@"%}
+{% assign picture_block = section.blocks | where: 'id', picture_splited[1] | first %}
+<div class="{{section.id}}__paragraph block-{{paragraph.id}}__paragraph" style="--para-margin-top-mobile: {{paragraph.settings.margin_top}}px; --para-margin-top-desktop: {{paragraph.settings.margin_top_bp}}px;" {{ paragraph.shopify_attributes }}>
+    {% if paragraph.settings.title != "" %}<h2>{{ paragraph.settings.title }}</h2>{% endif %}
+    {% if paragraph.settings.video != nil %}
+        {% if paragraph.settings[picture_splited[0]].id == paragraph.settings.picture.id and picture_block.id == paragraph.id %}
+            {{ paragraph.settings.picture | image_url: width: 480 | preload_tag: as: 'image' , fetchpriority:"high"  }}
+        {% endif %}
+        <video id="block-{{ paragraph.id }}__paragraph_video" src="{{ paragraph.settings.video }}" poster="{{ paragraph.settings.picture | image_url: width: 480 }}" width="100%" height="auto" playsinline loop muted {% unless paragraph.settings.video_visplay %}controls{% endunless %}></video>
+    {% elsif paragraph.settings.picture %}
+        {% if paragraph.settings.clickable_picture_product_destination != nil or pictures_click_destination != nil %}<a class="{{section.id}}__paragraph_picture--clickable" href="{{paragraph.settings.clickable_picture_product_destination.url | default: pictures_click_destination.url}}{% if section.settings.global_alternative_template != empty or paragraph.settings.clickable_picture_product_alternative_template != empty %}?view={{ paragraph.settings.clickable_picture_product_alternative_template | default: section.settings.global_alternative_template }}{% endif %}">{% endif %}
+        {% assign picture_class = section.id | append: '__paragraph_picture block-' | append: paragraph.id | append: '__paragraph_picture' %}
+        {% if paragraph.settings[picture_splited[0]].id == paragraph.settings.picture.id and picture_block.id == paragraph.id  %}
+            {{ paragraph.settings.picture | image_url: width: 480 | preload_tag: as: 'image' , fetchpriority:"high"  }}
+            {{ paragraph.settings.picture | image_url: width: 480 | image_tag: class: picture_class, loading: "eager"  }}
+        {% else %}
+            {{ paragraph.settings.picture | image_url: width: paragraph.settings.picture.width | image_tag: widths: "576,480,360,280", class: picture_class, loading: "lazy"  }}
+        {% endif %}
+        {% if paragraph.settings.clickable_picture_product_destination != nil or pictures_click_destination != nil %}</a>{% endif %}
+    {% endif %}
+    <div class="{{section.id}}__paragraph_subtitle block-{{paragraph.id}}__paragraph_subtitle">{{paragraph.settings.subtitle}}</div>
+    {% assign listcheck = paragraph.settings.paragraph | split: '*' | size %}
+    {% if listcheck > 2 %}
+        {% assign formatted = paragraph.settings.paragraph | replace_first: '<p>*', '<ul><li>' | replace: '</p><p>*', '</li><li>' %}
+        {% assign paragraph_last_part = formatted | split: '</li><li>' | last %}
+        {% assign formatted_paragraph_last_part = paragraph_last_part | replace_first: '</p>', '</li></ul>' %}
+        {{ formatted | replace: paragraph_last_part, formatted_paragraph_last_part }}
+    {% else %}
+        {{paragraph.settings.paragraph}}
+    {% endif %}
+    {% if paragraph.settings.secondary_video != nil %}
+        {% if paragraph.settings[picture_splited[0]].id == paragraph.settings.secondary_picture.id and picture_block.id == paragraph.id %}
+            {{ paragraph.settings.secondary_picture | image_url: width: 480 | preload_tag: as: 'image' , fetchpriority:"high"  }}
+        {% endif %}
+        <video id="block-{{ paragraph.id }}__paragraph_secondary_video" src="{{ paragraph.settings.secondary_video }}" poster="{{ paragraph.settings.secondary_picture | image_url: width: 480 }}" width="100%" height="auto" playsinline loop muted {% unless paragraph.settings.secondary_video_visplay %}controls{% endunless %}></video>
+    {% elsif paragraph.settings.secondary_picture %}
+        {% if paragraph.settings.clickable_secondary_picture_product_destination != nil or pictures_click_destination != nil %}<a class="{{section.id}}__paragraph_secondary-picture--clickable" href="{{paragraph.settings.clickable_secondary_picture_product_destination.url | default: pictures_click_destination.url}}{% if section.settings.global_alternative_template != empty or paragraph.settings.clickable_secondary_picture_product_alternative_template != empty %}?view={{ paragraph.settings.clickable_secondary_picture_product_alternative_template | default: section.settings.global_alternative_template }}{% endif %}">{% endif %}
+        {% assign secondary_picture_class = section.id | append: '__paragraph_secondary-picture block-' | append: paragraph.id | append: '__paragraph_secondary-picture' %}
+        {% if paragraph.settings[picture_splited[0]].id == paragraph.settings.secondary_picture.id and picture_block.id == paragraph.id %}
+            {{ paragraph.settings.secondary_picture | image_url: width: 480 | preload_tag: as: 'image' , fetchpriority:"high"  }}
+            {{ paragraph.settings.secondary_picture | image_url: width: 480 | image_tag: class: secondary_picture_class, loading: "eager"  }}
+        {% else %}
+            {{ paragraph.settings.secondary_picture | image_url: width: paragraph.settings.secondary_picture.width | image_tag: widths: "576,480,360,280", class: secondary_picture_class, loading: "lazy"  }}
+        {% endif %}
+        {% if paragraph.settings.clickable_secondary_picture_product_destination != nil or pictures_click_destination != nil %}</a>{% endif %}
+    {% endif %}
+</div>
+
+
+{% if paragraph.settings.video_visplay and paragraph.settings.video != nil %}
+    <script>AdvertorialParagraphVideoAutoPlay.observe(document.getElementById("block-{{ paragraph.id }}__paragraph_video"))</script>
+{% endif %}
+{% if paragraph.settings.secondary_video_visplay and paragraph.settings.secondary_video != nil %}
+    <script>AdvertorialParagraphVideoAutoPlay.observe(document.getElementById("block-{{ paragraph.id }}__paragraph_secondary_video"))</script>
+{% endif %}

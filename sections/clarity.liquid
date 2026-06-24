@@ -1,0 +1,69 @@
+{% comment %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+      Info:
+        Integrate Clarity.
+  ******************************************
+{% endcomment %}
+
+{% if section.settings.project_id != empty and request.design_mode == false %}
+    <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.defer = 1; t.src = "https://www.clarity.ms/tag/" + i + "?ref=shopify";
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+
+      c.Shopify.loadFeatures([{ name: "consent-tracking-api", version: "0.1" }], error => {
+        if (error) {
+          console.error("Error loading Shopify features:", error);
+          return;
+        }
+
+        c[a]('consentv2', {
+          ad_Storage: c.Shopify.customerPrivacy.marketingAllowed() ? "granted" : "denied",
+          analytics_Storage: c.Shopify.customerPrivacy.analyticsProcessingAllowed() ? "granted" : "denied",
+          source: 101,
+        });
+      });
+
+      l.addEventListener("visitorConsentCollected", function (e) {
+        c[a]('consentv2', {
+          ad_Storage: e.detail.marketingAllowed ? "granted" : "denied",
+          analytics_Storage: e.detail.analyticsAllowed ? "granted" : "denied",
+          source: 101,
+        });
+      });
+    })(window, document, "clarity", "script", {{section.settings.project_id | json}});
+    </script>
+{% endif %}
+{% schema %}
+{
+  "name": "Clarity",
+  "tag": "section",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["custom.apps"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content",
+      "info": "This section is used to integrate and conofigure Clarity."
+    },
+    {
+      "type": "header",
+      "content": "Developers",
+      "info": "Developers settings, please be advised before changing any."
+    },
+    {
+      "type": "text",
+      "id": "project_id",
+      "label": "Project ID",
+      "info": "This ID is used to integrate Clarity."
+    }
+  ],
+  "presets": [
+    {"name": "VGL Clarity"}
+  ]
+}
+{% endschema %}

@@ -1,0 +1,304 @@
+
+{% comment %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+      Info:
+        Integrating PostHog A/B test redirection 
+  ******************************************
+{% endcomment %}
+{% unless request.design_mode %}
+  {% liquid
+    assign flags = shop.metafields.custom.posthog_a_b_test.value | where: "page_type", request.page_type
+    assign template_suffix = template.suffix | default: ""
+    assign page_suffix = ""
+    case request.page_type
+      when 'page'
+        assign page_suffix = page.template_suffix
+      when 'product'
+        assign page_suffix = product.template_suffix
+      when 'collection'
+        assign page_suffix = collection.template_suffix
+    endcase
+
+    if flags.size > 0
+      assign filtered_flags = '' | split: ''
+      for flag in flags
+        assign match = false
+        assign control_template = flag.control_template | default: flag.control_template.value | default: ""
+        assign test_template = flag.test_template | default: flag.test_template.value
+
+        if control_template == template_suffix and control_template != blank
+          assign match = true
+        elsif control_template == blank and page_suffix == template_suffix
+          assign match = true
+        elsif test_template == template_suffix 
+          assign match = true
+        endif
+
+        if match and request.path == flag.control_page_path
+          assign filtered_flags = flag | concat: filtered_flags
+        endif
+      endfor
+    endif
+  %}
+  {% if filtered_flags.size > 0 and settings.vgl_ph_api != ""  and settings.vgl_ph_proxy != "" %}
+    <style data-vgl="vgl_ph_redirect">
+      html{
+        visibility: hidden !important;
+      }
+      body{
+        visibility: hidden !important;
+        opacity: 0 !important;
+      }
+    </style>
+    <script>
+      
+      window.vgl_ph_split = window.vgl_ph_split || {}
+      try{
+        (async (vps)=>{
+          if(!vps){
+            return console.debug('window.vgl_ph_split does not exist')
+          }
+          /**
+          * Local Storage keys used by vgl_ph_split.
+          * @memberof vgl_ph_split
+          * @property {string} redirect - Key name for storing redirect initialization status.
+          */
+          window.vgl_ph_split.localStorageKeys = {redirect:'vgl:ph_redirect'}
+
+          window.vgl_ph_split.template_suffix = {{ template_suffix | json }};
+
+          vps.redirect = {{filtered_flags | json}};
+          /**
+          * PostHog configuration.
+          * @memberof window.vps
+          * @property {string} api_key - Public PostHog API key (starts with 'phc_').
+          */
+          vps.posthog = {api_key:{{settings.vgl_ph_api | json}}}
+          /**
+          * Proxy URL used for reverse proxying requests (e.g., to PostHog).
+          * @memberof vgl_ph_split
+          * @type {string}
+          */
+          vps.proxy = {{settings.vgl_ph_proxy | json}}
+          /**
+          * Local Storage keys used by the library.
+          * @memberof vgl_ph_split
+          * @property {string} posthog - Local Storage key for storing the PostHog distinct ID.
+          */
+          vps.localStorageKeys.posthog = `ph_${vps.posthog.api_key}_posthog`
+          /**
+          * Utility functions provided by the library.
+          * @memberof vgl_ph_split
+          * @property {function(): string} uuidv7 - Generates a UUID version 7 string.
+          * @property {function(): string} resolveDistinctId - Resolves or generates a PostHog distinct ID.
+          */
+          vps.utils = {
+            /**
+            * Generate a UUIDv7-like unique identifier.
+            * @returns {string}
+            */
+            uuidv7: () =>{
+              /**
+              * Generate a random hexadecimal string.
+              * @param {number} length
+              * @returns {string}
+              */
+              function randomHex(length) {
+                let hex = '';
+                for (let i = 0; i < length; i++) {
+                  hex += Math.floor(Math.random() * 16).toString(16);
+                }
+                return hex;
+              }
+              const timestamp = Date.now().toString(16).padStart(12, '0'); 
+              return `${timestamp.slice(0, 8)}-${timestamp.slice(8, 12)}-7${randomHex(3)}-${randomHex(4)}-${randomHex(12)}`;
+            },
+            /**
+            * Resolve or generate a distinct_id for PostHog tracking.
+            * @returns {string}
+            */
+            resolveDistinctId: () => {
+              /**
+              * Get persisted PostHog data from localStorage.
+              * @returns {string|null}
+              */
+              function getPostHogLocalStorage() { 
+                const webPostHogPersistedString = localStorage.getItem(vps.localStorageKeys.posthog);
+                return webPostHogPersistedString
+              }
+              const webPostHogPersistedString = getPostHogLocalStorage()
+              const webPostHogPersisted = (()=>{
+                if(webPostHogPersistedString) return JSON.parse(webPostHogPersistedString)
+                return null
+              })()
+              if (webPostHogPersisted?.distinct_id) {
+                return webPostHogPersisted?.distinct_id;
+              }
+              const distinct_id = vps.utils.uuidv7();
+              localStorage.setItem(vps.localStorageKeys.posthog, JSON.stringify({ distinct_id }));
+              return distinct_id;
+            },
+            callFeatureFlag: async (distinct_id,feature_flag,feature_flag_response) => {
+              return await fetch(vps.proxy + '/i/v0/e/',{
+                method: 'POST',
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                  api_key: vps.posthog.api_key,
+                  event: "$feature_flag_called",
+                  distinct_id: distinct_id,
+                  properties:{
+                    "$feature_flag": feature_flag,
+                    "$feature_flag_response": feature_flag_response
+                  }
+                })
+              }).then(function(response){ return response.json()})
+            }
+          }
+          try {
+            const distinct_id = vps.utils.resolveDistinctId();
+            let redirects = vps.redirect || [];
+            if (redirects.length == 0) {
+              document.querySelector('[data-vgl="vgl_ph_redirect"]')?.remove();
+              return;
+            }
+
+            // Helper to get stored decision
+            const getStoredDecision = (flagKey) => {
+              try {
+                const stored = JSON.parse(localStorage.getItem(vps.localStorageKeys.redirect) || '{}');
+                return stored[flagKey];
+              } catch (e) { return null; }
+            };
+
+            // Helper to save decision
+            const saveDecision = (flagKey, variant) => {
+              const stored = JSON.parse(localStorage.getItem(vps.localStorageKeys.redirect) || '{}');
+              stored[flagKey] = variant;
+              localStorage.setItem(vps.localStorageKeys.redirect, JSON.stringify(stored));
+            };
+
+            // Helper to redirect to control
+            const redirectToControl = (redirect) => {
+              const url = new URL(window.location.href);
+              const template = redirect.control_template?.value || redirect.control_template || "";
+              
+              // null means default page
+              if(template === "") {
+                url.searchParams.delete('view');
+              } else {
+                url.searchParams.set('view', template);
+              }
+
+              window.location.replace(url.toString());
+            };
+
+            // Helper to redirect to test
+            const redirectToTest = (testTemplate) => {
+              const url = new URL(window.location.href);
+              url.searchParams.set('view', testTemplate);
+              window.location.replace(url.toString());
+            };
+
+            let flagsFetched = null;
+            for (let redirect of redirects) {
+              const flagKey = redirect.flag_key;
+              const testTemplate = redirect.test_template?.value || redirect.test_template;
+              const currentTemplate = window.vgl_ph_split.template_suffix;
+              
+              // Check if we are physically on the test page template
+              const isTestPage = (currentTemplate === testTemplate);
+              let decision = getStoredDecision(flagKey);
+
+              if (decision) {
+                  // --- DECISION ALREADY MADE (KNOWN USER) ---
+                  if (isTestPage) {
+                    if (decision !== 'test') {
+                        // Known user, but should be on control -> Redirect
+                        redirectToControl(redirect, testTemplate);
+                        return;
+                    } else {
+                        // Known user, correctly on test page -> Stay & Track
+                        vps.utils.callFeatureFlag(distinct_id, flagKey, decision);
+                        continue;
+                    }
+                  } else {
+                    // We are on Control (or other) page
+                    if (decision === 'test') {
+                        // Known user, should be on test -> Redirect
+                        redirectToTest(testTemplate);
+                        return;
+                    } else {
+                        // Known user, correctly on control -> Stay & Track
+                        vps.utils.callFeatureFlag(distinct_id, flagKey, decision);
+                        continue;
+                    }
+                  }
+              } else {
+                  // --- NO DECISION (NEW/UNKNOWN USER) ---
+
+                  if (isTestPage) {
+                    // User landed directly on test page without prior decision.
+                    // "if we don't know the user ... then we don't redirect ... and we don't tell posthog"
+                    // Just show the page (remove veil) and exit/continue.
+                    continue;
+                  } else {
+                    // User landed on Control page.
+                    // "if new user we send request to /flags to get decision"
+                    
+                    if (!flagsFetched) {
+                        try {
+                          let decideResponse = await fetch(vps.proxy + '/flags/?v=3', {
+                            method: 'POST',
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                              token: vps.posthog.api_key,
+                              distinct_id: distinct_id,
+                              person_properties: { distinct_id: distinct_id }
+                            })
+                          }).then(r => r.json());
+                          flagsFetched = decideResponse?.flags || {};
+                        } catch (err) {
+                          console.debug("Failed to fetch flags", err);
+                          flagsFetched = {};
+                        }
+                    }
+
+                    const flag = flagsFetched[flagKey];
+                    // Default to control if flag not found or error
+                    const variant = flag ? flag.variant : 'control'; 
+                    
+                    // Save the decision so they become a "Old User" next time
+                    saveDecision(flagKey, variant);
+
+                    if (variant === 'test') {
+                        // Decision is test -> Redirect
+                        redirectToTest(testTemplate);
+                        return;
+                    } else {
+                        // Decision is control -> Stay & Track
+                        if (flag) { 
+                          vps.utils.callFeatureFlag(distinct_id, flagKey, variant);
+                        }
+                        continue; 
+                    }
+                  }
+              }
+            }
+            
+            document.querySelector('[data-vgl="vgl_ph_redirect"]')?.remove();
+
+          } catch(error) {
+            console.debug(error);
+            document.querySelector('[data-vgl="vgl_ph_redirect"]')?.remove();
+          }
+        })(window.vgl_ph_split)
+      }catch(e){
+        document.querySelector('[data-vgl="vgl_ph_redirect"]').remove()
+        console.debug(e)
+      }
+    </script>
+  {% endif %}
+{% endunless %}

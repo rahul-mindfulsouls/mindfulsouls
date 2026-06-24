@@ -1,0 +1,322 @@
+{% comment %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+      Info:
+        Renders a products grid
+    Accepts:
+    - products: {array} Products Liquid object
+    - snippet_settings: {array} Array of settings.
+    - breakpoint_desktop: breakpoint_desktop,
+    - breakpoint_tablet: breakpoint_tablet
+  ******************************************
+{% endcomment %}
+
+{%- if snippet_settings.show_quick_add -%}
+  <link rel="stylesheet" href="{{'quick-add.css' | asset_url}}" media="print" onload="this.media='all'">
+  <noscript>
+    {{ 'quick-add.css' | asset_url | stylesheet_tag }}
+  </noscript>
+  <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{% style %}
+  #shopify-section-{{section.id}} .products-grid{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding:0;
+    margin: 0 auto;
+  }
+  #shopify-section-{{section.id}} .grid__element{
+    --gap: {{snippet_settings.gap_mobile}}px;
+    --width: calc( 100% / {{snippet_settings.number_columns_mobile}} - calc( var(--gap) * {{snippet_settings.number_columns_mobile | minus: 1}} / {{snippet_settings.number_columns_mobile}} ));
+    --margin-top: calc( var(--gap) / 2 );
+    --margin-bottom: calc( var(--gap) / 2 );
+    --margin-right: calc( var(--gap) / 2 );
+    --margin-left: calc( var(--gap) / 2 );
+    margin: var(--margin-top) var(--margin-right) var(--margin-bottom) var(--margin-left);
+    width: var(--width);
+    max-width: var(--width);
+  }
+  #shopify-section-{{section.id}} .grid__element.no-margin-left__mobile{
+    --margin-left: 0;
+  }
+  #shopify-section-{{section.id}} .grid__element.no-margin-right__mobile{
+    --margin-right: 0;
+  }
+  #shopify-section-{{section.id}} #products-grid{
+    position: relative;
+  }
+  #shopify-section-{{section.id}} #products-grid .loading-overlay {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: none;
+    width: 100%;
+    padding: 0 1.5rem;
+    opacity: 0.7;
+    position: absolute;
+    z-index: 1;
+    background: #ffffff;
+    background-attachment: fixed;
+  }
+  #shopify-section-{{section.id}} #products-grid.loading .loading-overlay {
+    display: block;
+  }
+  @media all and (min-width:{{breakpoint_tablet}}px){
+    #shopify-section-{{section.id}} .grid__element{
+      --gap: {{snippet_settings.gap_tablet}}px;
+      --width: calc( 100% / {{snippet_settings.number_columns_tablet}} - calc( var(--gap ) * {{snippet_settings.number_columns_tablet | minus: 1}} / {{snippet_settings.number_columns_tablet}} ));
+      --margin-top: calc( var(--gap) / 2 );
+      --margin-bottom: calc( var(--gap) / 2 );
+      --margin-right: calc( var(--gap) / 2 );
+      --margin-left: calc( var(--gap) / 2 );
+    }
+    #shopify-section-{{section.id}} .grid__element.no-margin-left__mobile{
+      --margin-left: calc( var(--gap) / 2 );
+    }
+    #shopify-section-{{section.id}} .grid__element.no-margin-right__mobile{
+      --margin-right: calc( var(--gap) / 2 );
+    }
+    #shopify-section-{{section.id}} .grid__element.no-margin-left__tablet{
+      --margin-left: 0;
+    }
+    #shopify-section-{{section.id}} .grid__element.no-margin-right__tablet{
+      --margin-right: 0;
+    }
+  }
+  @media all and (min-width:{{breakpoint_desktop}}px){
+    #shopify-section-{{section.id}} .grid__element{
+      --gap: {{snippet_settings.gap_desktop}}px;
+      --width: calc( 100% / {{snippet_settings.number_columns_desktop}} - calc( var(--gap) * {{snippet_settings.number_columns_desktop | minus: 1}} / {{snippet_settings.number_columns_desktop}} ));
+      --margin-top: calc( var(--gap) / 2 );
+      --margin-bottom: calc( var(--gap) / 2 );
+      --margin-right: calc( var(--gap) / 2 );
+      --margin-left: calc( var(--gap) / 2 );
+    }
+    #shopify-section-{{section.id}} .grid__element.no-margin-left__tablet{
+      --margin-left: calc( var(--gap) / 2 );
+    }
+    #shopify-section-{{section.id}} .grid__element.no-margin-right__tablet{
+      --margin-right: calc( var(--gap) / 2 );
+    }
+    #shopify-section-{{section.id}} .grid__element.no-margin-left__desktop{
+      --margin-left: 0;
+    }
+    #shopify-section-{{section.id}} .grid__element.no-margin-right__desktop{
+      --margin-right: 0;
+    }
+  }
+
+{% endstyle %}
+
+<ul id="products-grid" data-id="{{ section.id }}" class="products-grid">
+  <div class="loading-overlay gradient"></div>
+  {% assign render_style = true %}
+  {%- for product in products -%}
+    {% assign lazy_load = false %}
+    {% assign products_forloop_index0 = forloop.index0 %}
+    {% assign products_forloop_index = forloop.index %}
+    {%- if forloop.index > 2 -%}
+      {%- assign lazy_load = true -%}
+    {%- endif -%}
+    {% for block in section.blocks %}
+      {% if block.type == "collection-banner" and products_forloop_index0 == 0 and block.settings.index > products.size %}
+        {% render 'collection-banner', 
+          block: block,
+          block_index: forloop.index,
+          section:section,
+          breakpoint_desktop: breakpoint_desktop,
+          breakpoint_tablet: breakpoint_tablet 
+        %}
+      {% elsif block.type == "collection-banner" and block.settings.index == products_forloop_index0 and products.size > block.settings.index%}
+        {% render 'collection-banner', 
+          block: block,
+          block_index: forloop.index,
+          section:section,
+          breakpoint_desktop: breakpoint_desktop,
+          breakpoint_tablet: breakpoint_tablet 
+        %}
+      {% endif %}
+    {% endfor %}
+    {% liquid
+      assign margin_classes = ""
+      if products_forloop_index == 1
+        assign margin_classes = margin_classes | append: "no-margin-left__mobile no-margin-left__tablet no-margin-left__desktop"
+      else
+        # mobile margins
+        assign margin_check = products_forloop_index | modulo: snippet_settings.number_columns_mobile
+        if margin_check == 0 
+          assign margin_classes =margin_classes | append: " no-margin-right__mobile"
+        elsif margin_check == 1
+          assign margin_classes =margin_classes | append: " no-margin-left__mobile"
+        endif 
+        # tablet
+        assign margin_check = products_forloop_index | modulo: snippet_settings.number_columns_tablet
+        if margin_check == 0 
+          assign margin_classes =margin_classes | append: " no-margin-right__tablet"
+        elsif margin_check == 1
+          assign margin_classes =margin_classes | append: " no-margin-left__tablet"
+        endif
+        assign margin_check = products_forloop_index | modulo: snippet_settings.number_columns_desktop
+        if margin_check == 0 
+          assign margin_classes =margin_classes | append: " no-margin-right__desktop"
+        elsif margin_check == 1
+          assign margin_classes =margin_classes | append: " no-margin-left__desktop"
+        endif
+      endif
+    %}
+
+    <li class="grid__element {{margin_classes}}" data-cascade>
+      {% render 'card-product',
+        card_product: product,
+        lazy_load: lazy_load,
+        breakpoint_tablet: breakpoint_tablet,
+        breakpoint_desktop: breakpoint_desktop,
+        snippet_settings: snippet_settings,
+        render_style: render_style
+      %}
+      {% assign render_style = false %}
+    </li>
+  {%- endfor -%}
+</ul>
+
+{%- comment -%}
+  .
+  .
+  .
+  "settings": [
+    {
+      "type": "header",
+      "content": "Breakpoints Settings"
+    },
+    {
+      "type": "number",
+      "id": "breakpoint_tablet",
+      "label": "Tablet Breakpoint (px)",
+      "info": "if set to 0 -> we use default tablet breakpoint 768px(between 768px and desktop breakpoint)"
+    },
+    {
+      "type": "number",
+      "id": "breakpoint_desktop",
+      "label": "Desktop Breakpoint (px)",
+      "info": "if set to 0 -> we use default desktop breakpoint 990px (more than 990px)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Mobile breakpoint is from 0px to tablet breakpoint"
+    },
+    {
+      "type": "header",
+      "content": "Number of columns"
+    },
+    {
+      "type": "range",
+      "id": "number_columns_mobile",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "unit": ".",
+      "label": "Mobile",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "number_columns_tablet",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "unit": ".",
+      "label": "Tablet",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "number_columns_desktop",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "unit": ".",
+      "label": "Desktop",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "gap Settings"
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "gap_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Tablet",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "gap_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Desktop",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Filtering and sorting"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "Enable filtering",
+      "info": "Customize filters with the Search & Discovery app. Learn more",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "filter_type",
+      "options": [
+        {
+          "value": "horizontal",
+          "label": "Horizontal"
+        },
+        {
+          "value": "vertical",
+          "label": "Vertical"
+        },
+        {
+          "value": "drawer",
+          "label": "Drawer"
+        }
+      ],
+      "label": "Desktop filter layout",
+      "info": "Drawer is the default mobile layout.",
+      "default": "horizontal"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "Enable sorting",
+      "default": true
+    }
+  ]
+  .
+  .
+  .
+{%- endcomment -%}

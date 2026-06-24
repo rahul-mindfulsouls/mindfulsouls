@@ -1,0 +1,265 @@
+{% liquid
+  assign resolved_form_id = form_id | default: 'cart'
+  assign is_drawer = is_drawer | default: false
+  assign button_text = block.settings.button_text | default: 'Checkout'
+  if is_drawer
+    assign button_text = 'SECURE CHECKOUT'
+  endif
+%}
+
+{% style %}
+  #shopify-block-{{ block.id }} button{
+    --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+    --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+    --font-weight: {{ block.settings.font_face.weight }};
+    --font-size: {% if is_drawer %}{{ block.settings.font_size_mobile | default: 16 | at_least: 14 }}{% else %}{{ block.settings.font_size_mobile }}{% endif %}px;
+    --line-height: {% if is_drawer %}{{ block.settings.line_height_mobile | default: 140 }}{% else %}{{ block.settings.line_height_mobile }}{% endif %}%;
+    --text-color: {% if is_drawer %}{{ block.settings.text_color_mobile | default: '#ffffff' }}{% else %}{{ block.settings.text_color_mobile }}{% endif %};
+    --text-color-hover: {% if is_drawer %}{{ block.settings.text_color_hover_mobile | default: block.settings.text_color_mobile | default: '#ffffff' }}{% else %}{{ block.settings.text_color_hover_mobile }}{% endif %};
+    --background-color: {% if is_drawer %}{{ block.settings.background_color_mobile | default: '#18444a' }}{% else %}{{ block.settings.background_color_mobile }}{% endif %};
+    --background-color-hover: {% if is_drawer %}{{ block.settings.background_color_hover_mobile | default: block.settings.background_color_mobile | default: '#18444a' }}{% else %}{{ block.settings.background_color_hover_mobile }}{% endif %};
+    --border-color: {% if is_drawer %}{{ block.settings.border_color_mobile | default: block.settings.background_color_mobile | default: '#18444a' }}{% else %}{{ block.settings.border_color_mobile }}{% endif %};
+    --border-color-hover: {% if is_drawer %}{{ block.settings.border_color_hover_mobile | default: block.settings.border_color_mobile | default: block.settings.background_color_mobile | default: '#18444a' }}{% else %}{{ block.settings.border_color_hover_mobile }}{% endif %};
+    --border-radius: {% if is_drawer and block.settings.border_radius == blank %}4{% else %}{{ block.settings.border_radius }}{% endif %}px;
+    --max-width: {{ block.settings.max_width_mobile }}px;
+    --margin-bottom: {% if is_drawer %}0{% else %}{{ block.settings.margin_bottom_mobile }}{% endif %}px;
+    --padding: {% if is_drawer %}14px 18px{% else %}{{ block.settings.padding_vertical_mobile }}px {{ block.settings.padding_horizontal_mobile }}px{% endif %};
+    --width: {% if is_drawer %}100%{% else %}{{ block.settings.width }}{% endif %};
+    --border: {% if is_drawer and block.settings.border_style == 'none' %}1px solid var(--border-color){% else %}{{ block.settings.border_width }}px {{ block.settings.border_style }} var(--border-color){% endif %};
+
+    {% if block.settings.max_width_enable %}max-width: var(--max-width);{% endif %}
+    {% if block.settings.border_style == 'none' %}border: var(--border);{% endif %}
+
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    color: var(--text-color);
+    background-color: var(--background-color);
+    width: var(--width);
+    margin: 0px auto var(--margin-bottom);
+    padding: var(--padding);
+    border-radius: var(--border-radius);
+    border: var(--border);
+    display: {% if is_drawer %}inline-flex{% else %}block{% endif %};
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    height: fit-content;
+    text-decoration: none !important;
+    transition: all 0.5s ease-in-out;
+    -o-transition: all 0.5s ease-in-out;
+    -moz-transition: all 0.5s ease-in-out;
+    -webkit-transition: all 0.5s ease-in-out;
+  }
+  #shopify-block-{{ block.id }} button:hover{
+    color: var(--text-color-hover);
+    background-color: var(--background-color-hover);
+    border-color: var(--border-color-hover);
+    cursor: pointer;
+  }
+  {% if is_drawer %}
+    #shopify-block-{{ block.id }}.cart__ctas--drawer {
+      margin-bottom: {{ block.settings.margin_bottom_mobile | default: 0 }}px;
+    }
+  {% endif %}
+  #shopify-block-{{ block.id }} button .cart__checkout-button-icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    flex: 0 0 auto;
+  }
+  #shopify-block-{{ block.id }} button .cart__checkout-button-content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    line-height: 1;
+  }
+  #shopify-block-{{ block.id }} .sticky-checkout-wrapper {
+    --transform: translateY(100%);
+    --display: {% if block.settings.show_sticky_m %} block {% else %} none {% endif %};
+    --background-color: {{ block.settings.sticky_bg_c }};
+
+    position: fixed;
+    isolation: isolate;
+    transition: transform 0.5s ease-in-out;
+    -webkit-transition: transform 0.5s ease-in-out;
+    transform: var(--transform);
+    display: var(--display);
+    background-color: var(--background-color);
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    padding: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,.5);
+    z-index: 2;
+  }
+  #shopify-block-{{ block.id }} .sticky-checkout-wrapper button {
+    margin-bottom: 0;
+    max-width: 400px;
+  }
+  #shopify-block-{{ block.id }} .sticky-checkout-wrapper.is-active {
+    --transform: translateY(0%);
+  }
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-block-{{ block.id }} button{
+      --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+      --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.font_face.weight }};
+      --font-size: {{ block.settings.font_size_tablet }}px;
+      --line-height: {{ block.settings.line_height_tablet }}%;
+      --text-color: {{ block.settings.text_color_tablet }};
+      --text-color-hover: {{ block.settings.text_color_hover_tablet }};
+      --background-color: {{ block.settings.background_color_tablet }};
+      --background-color-hover: {{ block.settings.background_color_hover_tablet }};
+      --border-color: {{ block.settings.border_color_tablet }};
+      --border-color-hover: {{ block.settings.border_color_hover_tablet }};
+      --max-width: {{ block.settings.max_width_tablet }}px;
+      --margin-bottom: {% if is_drawer %}0{% else %}{{ block.settings.margin_bottom_tablet }}{% endif %}px;
+      --padding: {{ block.settings.padding_vertical_tablet }}px {{ block.settings.padding_horizontal_tablet }}px;
+    }
+    #shopify-block-{{ block.id }} .sticky-checkout-wrapper {
+      --display: {% if block.settings.show_sticky_t %} block {% else %} none {% endif %};
+    }
+    {% if is_drawer %}
+      #shopify-block-{{ block.id }}.cart__ctas--drawer {
+        margin-bottom: {{ block.settings.margin_bottom_tablet | default: 0 }}px;
+      }
+    {% endif %}
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-block-{{ block.id }} button{
+      --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+      --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.font_face.weight }};
+      --font-size: {{ block.settings.font_size_desktop }}px;
+      --line-height: {{ block.settings.line_height_desktop }}%;
+      --text-color: {{ block.settings.text_color_desktop }};
+      --text-color-hover: {{ block.settings.text_color_hover_desktop }};
+      --background-color: {{ block.settings.background_color_desktop }};
+      --background-color-hover: {{ block.settings.background_color_hover_desktop }};
+      --border-color: {{ block.settings.border_color_desktop }};
+      --border-color-hover: {{ block.settings.border_color_hover_desktop }};
+      --max-width: {{ block.settings.max_width_desktop }}px;
+      --margin-bottom: {% if is_drawer %}0{% else %}{{ block.settings.margin_bottom_desktop }}{% endif %}px;
+      --padding: {{ block.settings.padding_vertical_desktop }}px {{ block.settings.padding_horizontal_desktop }}px;
+    }
+    #shopify-block-{{ block.id }} .sticky-checkout-wrapper {
+      --display: {% if block.settings.show_sticky_d %} block {% else %} none {% endif %};
+    }
+    {% if is_drawer %}
+      #shopify-block-{{ block.id }}.cart__ctas--drawer {
+        margin-bottom: {{ block.settings.margin_bottom_desktop | default: 0 }}px;
+      }
+    {% endif %}
+  }
+{% endstyle %}
+
+<div id="shopify-block-{{ block.id }}" class="cart__ctas{% if is_drawer %} cart__ctas--drawer{% endif %}" {{ block.shopify_attributes }}>
+  {% if is_drawer %}
+    <input type="hidden" name="attributes[__checkout_source]" value="cart_drawer" form="{{ resolved_form_id }}">
+  {% endif %}
+
+  <noscript>
+    <button type="submit" form="{{ resolved_form_id }}">
+      {{ 'sections.cart.update' | t }}
+    </button>
+  </noscript>
+
+  <button type="submit" id="checkout" name="checkout" class="cart__checkout-button{% if is_drawer %} cart-drawer__checkout-button{% endif %}" {% if cart == empty %} disabled {% endif %} form="{{ resolved_form_id }}">
+    <span class="cart__checkout-button-content">
+      {% if is_drawer and block.settings.checkout_icon != blank %}
+        {{ block.settings.checkout_icon | image_url: width: 48 | image_tag: class: 'cart__checkout-button-icon', loading: 'lazy' }}
+      {% endif %}
+      <span>{{ button_text }}</span>
+    </span>
+  </button>
+  {% unless is_drawer %}
+    <div class="sticky-checkout-wrapper">
+      <button type="submit" id="checkout_sticky" name="checkout" class="cart__checkout-button{% if is_drawer %} cart-drawer__checkout-button{% endif %}" {% if cart == empty %} disabled {% endif %} form="{{ resolved_form_id }}">{{ button_text }}</button>
+    </div>
+  {% endunless %}
+
+  {%- if additional_checkout_buttons and block.settings.enable_additional_checkout_buttons -%}
+    <div class="cart__dynamic-checkout-buttons additional-checkout-buttons">
+      {{ content_for_additional_checkout_buttons }}
+    </div>
+  {%- endif -%}
+</div>
+
+<script>
+  (() => {
+    const rootId = 'shopify-block-{{ block.id }}';
+
+    function setupStickyCheckoutVisibility() {
+      const root = document.getElementById(rootId);
+
+      if (!root || root.dataset.stickyCheckoutInitialized === 'true') return;
+
+      const checkoutButton = root.querySelector('#checkout');
+      const stickyButton = root.querySelector('.sticky-checkout-wrapper');
+
+      if (!checkoutButton || !stickyButton) return;
+
+      root.dataset.stickyCheckoutInitialized = 'true';
+
+      let isCheckoutVisible = false;
+
+      const syncStickyState = () => {
+        stickyButton.classList.toggle('is-active', !isCheckoutVisible && !checkoutButton.disabled);
+      };
+
+      const disabledObserver = new MutationObserver(syncStickyState);
+      disabledObserver.observe(checkoutButton, {
+        attributes: true,
+        attributeFilter: ['disabled'],
+      });
+
+      if ('IntersectionObserver' in window) {
+        const visibilityObserver = new IntersectionObserver(
+          ([entry]) => {
+            isCheckoutVisible = entry.isIntersecting && entry.intersectionRatio > 0;
+            syncStickyState();
+          },
+          {
+            threshold: 0,
+          }
+        );
+
+        visibilityObserver.observe(checkoutButton);
+        return;
+      }
+      {% comment %}
+        Fallback for browsers without IntersectionObserver support
+      {% endcomment %}
+      let isTicking = false;
+
+      const updateVisibility = () => {
+        const rect = checkoutButton.getBoundingClientRect();
+        isCheckoutVisible = rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+        syncStickyState();
+        isTicking = false;
+      };
+
+      const requestVisibilityCheck = () => {
+        if (isTicking) return;
+        isTicking = true;
+        window.requestAnimationFrame(updateVisibility);
+      };
+
+      requestVisibilityCheck();
+      window.addEventListener('scroll', requestVisibilityCheck, { passive: true });
+      window.addEventListener('resize', requestVisibilityCheck);
+    }
+
+    setupStickyCheckoutVisibility();
+    {% if request.design_mode %}
+    document.addEventListener('shopify:section:load', setupStickyCheckoutVisibility);
+    {% endif %}
+  })();
+</script>

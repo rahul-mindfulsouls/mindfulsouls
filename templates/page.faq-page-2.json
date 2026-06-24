@@ -1,0 +1,857 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main_page_fMB9zd": {
+      "type": "main-page",
+      "blocks": {
+        "a8019c60-e547-4753-af0f-412f50152faf": {
+          "type": "text",
+          "settings": {
+            "text": "<h1>{{ page.title }}</h1>",
+            "duration": 0,
+            "save_state": false,
+            "font_face": "lato_n4",
+            "google_font_face": "",
+            "font_size_mobile": 24,
+            "line_height_mobile": 150,
+            "font_size_tablet": 36,
+            "line_height_tablet": 150,
+            "font_size_desktop": 36,
+            "line_height_desktop": 150,
+            "block_alignment_mobile": "center",
+            "block_alignment_tablet": "center",
+            "block_alignment_desktop": "center",
+            "text_alignment_mobile": "center",
+            "text_alignment_tablet": "center",
+            "text_alignment_desktop": "center",
+            "text_color_mobile": "#18444a",
+            "text_color_tablet": "#18444a",
+            "text_color_desktop": "#18444a",
+            "link_color": "#000000",
+            "link_color_hover": "#000000",
+            "link_color_visited": "#000000",
+            "link_underline": "none",
+            "border_enable": false,
+            "border_color": "",
+            "background": "",
+            "border_style": "none",
+            "border_width": 1,
+            "border_radius": 0,
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0,
+            "margin_bottom_mobile": 30,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "margin_bottom_tablet": 30,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "padding_top_tablet": 0,
+            "padding_bottom_tablet": 0,
+            "padding_left_tablet": 0,
+            "padding_right_tablet": 0,
+            "margin_bottom_desktop": 30,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "padding_top_desktop": 0,
+            "padding_bottom_desktop": 0,
+            "padding_left_desktop": 0,
+            "padding_right_desktop": 0,
+            "class": "main-page__title"
+          }
+        }
+      },
+      "block_order": [
+        "a8019c60-e547-4753-af0f-412f50152faf"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".text-block:first-of-type {text-transform: uppercase;}"
+      ],
+      "name": "VGL main_page",
+      "settings": {
+        "above_fold": false,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 15,
+        "padding_right_mobile": 15,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 15,
+        "padding_right_tablet": 15,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 15,
+        "padding_right_desktop": 15,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": ""
+      }
+    },
+    "section_custom_YMAFww": {
+      "type": "section-custom",
+      "blocks": {
+        "text_KJf8C4": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Frequently Asked Questions</strong></p>",
+            "font_face": "lato_n4",
+            "google_font_face": "Philosopher",
+            "font_size_mobile": 30,
+            "line_height_mobile": 110,
+            "font_size_tablet": 40,
+            "line_height_tablet": 110,
+            "font_size_desktop": 40,
+            "line_height_desktop": 110,
+            "block_alignment_mobile": "center",
+            "block_alignment_tablet": "center",
+            "block_alignment_desktop": "center",
+            "text_alignment_mobile": "center",
+            "text_alignment_tablet": "center",
+            "text_alignment_desktop": "center",
+            "text_color_mobile": "#2e2e30",
+            "text_color_tablet": "#2e2e30",
+            "text_color_desktop": "#2e2e30",
+            "link_color": "#000000",
+            "link_color_hover": "#000000",
+            "link_color_visited": "#000000",
+            "link_underline": "none",
+            "border_enable": false,
+            "border_color": "",
+            "background": "",
+            "border_style": "none",
+            "border_width": 1,
+            "border_radius": 0,
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0,
+            "margin_bottom_mobile": 16,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "margin_bottom_tablet": 24,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "padding_top_tablet": 0,
+            "padding_bottom_tablet": 0,
+            "padding_left_tablet": 0,
+            "padding_right_tablet": 0,
+            "margin_bottom_desktop": 24,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "padding_top_desktop": 0,
+            "padding_bottom_desktop": 0,
+            "padding_left_desktop": 0,
+            "padding_right_desktop": 0,
+            "class": ""
+          }
+        },
+        "text_NJXP7g": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Need Help? Find answers to your questions below or reach out to our support team.</p>",
+            "font_face": "lato_n4",
+            "google_font_face": "",
+            "font_size_mobile": 16,
+            "line_height_mobile": 140,
+            "font_size_tablet": 20,
+            "line_height_tablet": 140,
+            "font_size_desktop": 20,
+            "line_height_desktop": 140,
+            "block_alignment_mobile": "center",
+            "block_alignment_tablet": "center",
+            "block_alignment_desktop": "center",
+            "text_alignment_mobile": "center",
+            "text_alignment_tablet": "center",
+            "text_alignment_desktop": "center",
+            "text_color_mobile": "#2e2e30",
+            "text_color_tablet": "#2e2e30",
+            "text_color_desktop": "#2e2e30",
+            "link_color": "#000000",
+            "link_color_hover": "#000000",
+            "link_color_visited": "#000000",
+            "link_underline": "none",
+            "border_enable": false,
+            "border_color": "",
+            "background": "",
+            "border_style": "none",
+            "border_width": 1,
+            "border_radius": 0,
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0,
+            "margin_bottom_mobile": 0,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "margin_bottom_tablet": 0,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "padding_top_tablet": 0,
+            "padding_bottom_tablet": 0,
+            "padding_left_tablet": 0,
+            "padding_right_tablet": 0,
+            "margin_bottom_desktop": 0,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "padding_top_desktop": 0,
+            "padding_bottom_desktop": 0,
+            "padding_left_desktop": 0,
+            "padding_right_desktop": 0,
+            "class": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_KJf8C4",
+        "text_NJXP7g"
+      ],
+      "name": "VGL Custom Section",
+      "settings": {
+        "above_fold": false,
+        "liquid_custom": "",
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "padding_top_tablet": 64,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 0,
+        "padding_right_tablet": 0,
+        "padding_top_desktop": 64,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": ""
+      }
+    },
+    "collapsible_content_dXHghD": {
+      "type": "collapsible-content",
+      "blocks": {
+        "custom_liquid_Hawme8": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<style>\n  #shopify-subsection-{{ section.id }} .faq-toc-title {\n    margin: 0 0 16px;\n    font-size: 22px;\n    line-height: 1.2;\n    color: #2e2e30;\n    font-family: \"Philosopher\", serif;\n  }\n\n  #shopify-subsection-{{ section.id }} .faq-toc-list {\n    margin: 0;\n    padding: 0;\n    list-style: none;\n  }\n\n  #shopify-subsection-{{ section.id }} .faq-toc-item + .faq-toc-item {\n    margin-top: 8px;\n  }\n\n  #shopify-subsection-{{ section.id }} .faq-toc-link {\n    display: block;\n    padding: 10px 12px;\n    border-left: 3px solid transparent;\n    text-decoration: none;\n    font-size: 15px;\n    line-height: 1.35;\n    color: #2e2e30;\n    transition: border-color .2s ease, background-color .2s ease, padding-left .2s ease;\n  }\n\n  #shopify-subsection-{{ section.id }} .faq-toc-link:hover,\n  #shopify-subsection-{{ section.id }} .faq-toc-link.is-active {\n    border-left-color: #18444a;\n    background: #f3f7f4;\n    padding-left: 16px;\n  }\n\n  #shopify-subsection-{{ section.id }} .faq-toc-empty {\n    margin: 0;\n    font-size: 14px;\n    line-height: 1.4;\n    color: #646464;\n  }\n\n  @media screen and (min-width: 769px) {\n    #shopify-subsection-{{ section.id }}.faq-with-toc {\n      display: grid;\n      grid-template-columns: 350px minmax(0, 1fr);\n      column-gap: 40px;\n      align-items: start;\n    }\n\n    #shopify-subsection-{{ section.id }}.faq-with-toc {\n      overflow: visible;\n    }\n\n    #shopify-subsection-{{ section.id }}.faq-with-toc > .custom-liquid-block {\n      grid-column: 1;\n      align-self: start;\n      position: sticky;\n      top: calc(var(--header-announcement-overhead, 0px) + 32px);\n      height: fit-content;\n      z-index: 2;\n    }\n\n    #shopify-subsection-{{ section.id }}.faq-with-toc > .custom-liquid-block .faq-toc-nav {\n      display: block;\n      position: relative;\n      background: #ffffff;\n      border: 1px solid #d8dfda;\n      border-radius: 8px;\n      padding: 20px;\n    }\n\n    #shopify-subsection-{{ section.id }}.faq-with-toc > details {\n      grid-column: 2;\n    }\n  }\n\n  @media screen and (max-width: 768px) {\n    #shopify-subsection-{{ section.id }} .faq-toc-nav {\n      display: none;\n    }\n  }\n</style>\n\n<nav class=\"faq-toc-nav\" aria-label=\"Table of Contents\">\n  <h3 class=\"faq-toc-title\">Table of Contents</h3>\n  <ul class=\"faq-toc-list\"></ul>\n</nav>\n\n<script>\n  (function () {\n    function initFaqToc() {\n      var subsection = document.getElementById('shopify-subsection-{{ section.id }}');\n      if (!subsection) return;\n\n      var toc = subsection.querySelector('.faq-toc-nav');\n      var tocList = toc ? toc.querySelector('.faq-toc-list') : null;\n      if (!toc || !tocList) return;\n\n      tocList.innerHTML = '';\n\n      var topLevelDetails = Array.prototype.filter.call(subsection.children, function (node) {\n        return node.tagName === 'DETAILS' && !!node.querySelector('summary .accordion_heading');\n      });\n\n      subsection.classList.add('faq-with-toc');\n\n      var tocBlock = subsection.querySelector('.custom-liquid-block');\n      if (tocBlock) tocBlock.style.gridRow = '1 / span ' + topLevelDetails.length;\n\n      topLevelDetails.forEach(function (detailsEl, index) {\n        var heading = detailsEl.querySelector('summary .accordion_heading');\n        var title = heading ? heading.textContent.trim() : '';\n        if (!title) return;\n\n        var anchorId = 'faq-container-{{ section.id }}-' + (index + 1);\n        detailsEl.id = anchorId;\n\n        var li = document.createElement('li');\n        li.className = 'faq-toc-item';\n\n        var link = document.createElement('a');\n        link.className = 'faq-toc-link';\n        link.href = '#' + anchorId;\n        link.textContent = title;\n\n        link.addEventListener('click', function (event) {\n          event.preventDefault();\n          var y = detailsEl.getBoundingClientRect().top + window.pageYOffset - 96;\n          window.scrollTo({ top: y, behavior: 'smooth' });\n        });\n\n        li.appendChild(link);\n        tocList.appendChild(li);\n      });\n\n      if (!tocList.children.length) {\n        var empty = document.createElement('p');\n        empty.className = 'faq-toc-empty';\n        empty.textContent = 'Contents will appear after FAQ containers are loaded.';\n        tocList.parentNode.appendChild(empty);\n      } else {\n        var existingEmpty = toc.querySelector('.faq-toc-empty');\n        if (existingEmpty) existingEmpty.remove();\n      }\n\n      var links = Array.prototype.slice.call(tocList.querySelectorAll('.faq-toc-link'));\n      if (!links.length) return;\n\n      function setActive(id) {\n        links.forEach(function (link) {\n          link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);\n        });\n      }\n\n      function getScrollOffset() {\n        var announcement = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-announcement-overhead'), 10) || 0;\n        return announcement + 96;\n      }\n\n      function updateActiveByScroll() {\n        var offset = getScrollOffset();\n        var current = topLevelDetails[0];\n\n        topLevelDetails.forEach(function (detailsEl) {\n          var rectTop = detailsEl.getBoundingClientRect().top;\n          if (rectTop - offset <= 1) {\n            current = detailsEl;\n          }\n        });\n\n        if (current && current.id) {\n          setActive(current.id);\n        }\n      }\n\n      links.forEach(function (link) {\n        link.addEventListener('click', function () {\n          var targetId = link.getAttribute('href').replace('#', '');\n          setActive(targetId);\n          window.setTimeout(updateActiveByScroll, 250);\n        });\n      });\n\n      setActive(topLevelDetails[0].id);\n      updateActiveByScroll();\n      window.addEventListener('scroll', updateActiveByScroll, { passive: true });\n      window.addEventListener('resize', updateActiveByScroll);\n    }\n\n    document.addEventListener('DOMContentLoaded', initFaqToc);\n    document.addEventListener('shopify:section:load', initFaqToc);\n\n    function initFaqAccordion() {\n      var subsection = document.getElementById('shopify-subsection-{{ section.id }}');\n      if (!subsection) return;\n      subsection.addEventListener('toggle', function (e) {\n        if (!e.target.open) return;\n        var parent = e.target.parentElement;\n        if (!parent) return;\n        Array.prototype.forEach.call(parent.children, function (el) {\n          if (el !== e.target && el.tagName === 'DETAILS' && el.open) {\n            el.open = false;\n          }\n        });\n      }, true);\n    }\n\n    document.addEventListener('DOMContentLoaded', initFaqAccordion);\n    document.addEventListener('shopify:section:load', initFaqAccordion);\n  })();\n</script>",
+            "class": ""
+          }
+        },
+        "css_EVXtbY": {
+          "type": "css",
+          "settings": {
+            "css": "#shopify-section-section_id .accordion_heading {\nfont-family:\"Philosopher\";\n}\n\n#shopify-subsection-section_id > details {\nborder: none;\n}\n#shopify-subsection-section_id > details >  summary svg {\ndisplay: none;\n}\n#shopify-section-section_id  .accordion_content > details {\nmargin-bottom: 4px;\nborder: none!important;\n}\n#shopify-section-section_id   .inner_accordion_content {\npadding-left: 16px;\n}"
+          }
+        },
+        "rows_container_TnMnfb": {
+          "type": "rows_container",
+          "settings": {
+            "heading": "<strong>General</strong>",
+            "subheading": "",
+            "page": "",
+            "open": true
+          }
+        },
+        "collapsible_row_8mFhAa": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>What is Mindful Souls? </strong>",
+            "row_content": "<p>Mindful Souls is an <strong>e-commerce platform dedicated to spiritual growth, mindful living, and personal discovery.</strong> It all started in 2018 with a small team of dreamers and one powerful vision: to simplify and demystify all things spirituality and crystals! Today, we're a powerful force for good, delivering mindfulness magic to 180,000+ souls across the USA, Europe, and Australia. </p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_aKM3wX": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How does Mindful Souls work? </strong>",
+            "row_content": "<p>Mindful Box is a subscription service that delivers a curated selection of self-care and spiritual tools to your doorstep every month. Each box contains 6-8 genuine, handpicked items, worth over $100, including:</p><ul><li>2 authentic crystals</li><li>2 gem jewelry pieces</li><li>1 aromatherapy item</li><li>mystery items & gifts</li></ul><p><br/>Our subscriptions are entirely risk-free, backed by our happiness guarantee and effortless returns.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_eLned8": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>What is included in the subscription Box? </strong>",
+            "row_content": "<p>There are a few different subscription experiences available, each with its own focus:</p><p><br/></p><p><strong>Mindful Box</strong></p><p>A holistic monthly box of<strong> 6–8 self-care and spiritual tools.</strong> Typical items include authentic crystals, gemstone jewelry, aromatherapy items, mindful decor or ritual tools, affirmation cards, and surprise gifts. <br/><br/><strong>Crystal Box</strong><br/>A monthly crystal-focused experience that delivers <strong>5–6 natural, lab-certified crystals</strong> worth over $100+, along with an educational guide (20+ pages) that explains meanings, uses, and how to work with each stone. <br/><br/><strong>Chakra Subscription Box<br/></strong>An <strong>8-month guided journey</strong> where each box focuses on a specific chakra. In addition to crystals and tools matched to that energy center, you get guided meditation videos, digital content, affirmation cards, a collectible chakra progress poster, and a “Chakra Master Certificate” when the program is complete.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_nGicQr": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Are the crystals authentic and ethically sourced? </strong>",
+            "row_content": "<p>Yes! We take great pride in <strong>ethically sourcing only 100% natural crystals</strong> from their native regions around the world. Each stone in your box is a unique fusion of color, form, mineral content, and perfect imperfections.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_iiY9EH": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Can I customize my subscription Box? </strong>",
+            "row_content": "<p>At this time, <strong>you cannot customize the contents of your box</strong>. The items are pre-selected by the Mindful Souls curation team so that each month’s box is thoughtful, balanced, and a joy to explore. This helps preserve the surprise and carefully crafted experience for every subscriber. </p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_AVfXpW": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>What should I do if an item arrives damaged or broken?</strong>",
+            "row_content": "<p>If something arrives damaged, please take a photo of the item and <strong>email it to support@mindfulsouls.com</strong>. The team will happily assist with a replacement. Your satisfaction is our number one priority. </p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "rows_container_8F8q3g": {
+          "type": "rows_container",
+          "settings": {
+            "heading": "<strong>Subscription Management </strong>",
+            "subheading": "",
+            "page": "",
+            "open": true
+          }
+        },
+        "collapsible_row_4iDRi4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>When will my Mindful Box be shipped? </strong>",
+            "row_content": "<p>Shipping timing differs slightly depending on the box type:<br/><br/><strong>Mindful Box</strong><br/>Your first box is prepared and shipped right after you subscribe and typically arrives within <strong>4–7 business days</strong>. After that, future boxes are sent on the <strong>7th of each month</strong> as part of the regular subscription cycle.<strong> <br/><br/>Crystal Box<br/></strong>Your first box is prepared and shipped right after you subscribe and typically arrives within <strong>4–7 business days</strong>. After that, future boxes are shipped monthly based on your start date as part of that anniversary cycle<br/><br/><strong>Chakra Subscription Box<br/></strong>The Chakra program includes <strong>8 monthly boxes</strong> and is shipped monthly based on your start date as part of that anniversary cycle.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_jKrCbp": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Can I change my delivery frequency?</strong>",
+            "row_content": "<p>Yes! If you’d like more flexibility, you can adjust how often you receive your boxes; for example, moving to bi-monthly, quarterly, or other intervals. You can do this anytime through your online customer portal under ‘<strong>Manage My Subscription’</strong>. </p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_PRH8yb": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Can I pause or cancel my subscription? </strong>",
+            "row_content": "<p>Absolutely, you’re always in control. You can <strong>pause your subscription</strong> if you need a break, or <strong>cancel</strong> it entirely at any time with no hidden fees or hassles.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_KyEciC": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How do I cancel my subscription? </strong>",
+            "row_content": "<p>You can cancel in a few ways:<br/>1. Log into your online customer portal and navigate to ‘<strong>Manage My Subscription’</strong> to cancel directly.<br/>2. Email <strong>support@mindfulsouls.com</strong> to request cancellation.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_78tibx": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>What happens if I resubscribe after cancelling? </strong>",
+            "row_content": "<p>If you decide to resubscribe after cancelling, your subscription will pick up where you left off in the sequence, so you won’t receive the same boxes you already got.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_XUMrBK": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Can I gift a Mindful Box to someone else? </strong>",
+            "row_content": "<p>Absolutely! We offer a dedicated <strong>Mindful Box Gift Subscription</strong>, so you can treat someone special to a monthly moment of calm and care. You can choose a <strong>3, 6, or 9-month gift plan</strong>, and each box arrives as a thoughtful surprise filled with crystals, calming tools, and guided rituals.<br/>Gifting works just like a regular subscription, and you’re still in control; you can pause or cancel anytime.<br/>*<em>When gifting, please make sure the recipient’s shipping details are entered correctly, and let them know to expect deliveries during the subscription period.</em></p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_Ra4eVP": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How do I manage my account details?</strong>",
+            "row_content": "<p>You can update your account information (like shipping address, email, payment details, etc.) by logging into your account on the Mindful Souls website and going to ‘<strong>Manage My Subscription’</strong> or ‘<strong>Account Settings’</strong>. <em>*Please remember to set any new shipping address as the default.</em></p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_4mtmip": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>I’m having trouble accessing my account — my email shows as invalid. What should I do? </strong>",
+            "row_content": "<p>No worries. Simply create a profile using the same email you used to subscribe. This will link your subscription and store accounts. Use these links based on your location:<br/>US: <a href=\"https://mindfulsouls.com/account/register\"><span style=\"text-decoration:underline\">https://mindfulsouls.com/account/register</span><br/></a>EU: <a href=\"https://eu.mindfulsouls.com/account/register\"><span style=\"text-decoration:underline\">https://eu.mindfulsouls.com/account/register</span><br/></a>AU: <a href=\"https://au.mindfulsouls.com/account/register\"><span style=\"text-decoration:underline\">https://au.mindfulsouls.com/account/register</span><br/></a>CA: <a href=\"https://ca.mindfulsouls.com/account/register\"><span style=\"text-decoration:underline\">https://ca.mindfulsouls.com/account/register</span><br/><br/></a>If you still can’t access your account, reach out to <strong>support@mindfulsouls.com</strong> for help recovering or resetting your login.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "rows_container_NA7RxG": {
+          "type": "rows_container",
+          "settings": {
+            "heading": "<strong>Payments & Billing</strong>",
+            "subheading": "",
+            "page": "",
+            "open": true
+          }
+        },
+        "collapsible_row_hPE9eL": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How does the payment process work?</strong>",
+            "row_content": "<p>For subscriptions, your selected payment method is saved and automatically charged on each billing cycle, so you never have to worry about re-entering your details. All payment information is encrypted for security. </p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_UceHiH": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>When will my card be charged? </strong>",
+            "row_content": "<p>The first charge occurs on the date you start your subscription. Your card will then be billed for future boxes on a recurring billing date of your choice.<em>*Discount codes and promotions only apply to the first box.</em></p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_tAWnLV": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>What happens if my payment or credit card is declined? </strong>",
+            "row_content": "<p>If your payment is declined, your subscription will be paused, and we’ll ask you to update your payment details. As soon as that’s done, everything continues as normal.<br/>You can update your card details following these steps:<br/>1. Log onto your customer portalon the Mindful Souls website <br/>2. Navigate to ‘<strong>Manage My Subscription’</strong> or ‘<strong>Account Settings</strong>. <br/>3. Change your card details and save.<br/><strong>Please Note: <br/></strong><em><strong>* </strong></em><em>Mindful Souls is registered in the Netherlands, so some banks may classify charges as international (even though we bill in USD). In some cases, you may need to authorize international payments with your bank to complete your purchase.</em></p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_dWpAmH": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Can I update my billing information?</strong>",
+            "row_content": "<p>Yes! You can update your billing details at any time by logging into your account on the Mindful Souls website and going to ‘<strong>Manage My Subscription’</strong> or ‘<strong>Account Settings</strong>. <br/>If you need any help, our support team is always happy to assist at <strong>support@mindfulsouls.com</strong></p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "rows_container_mnedkq": {
+          "type": "rows_container",
+          "settings": {
+            "heading": "<strong>Shipping & Delivery</strong>",
+            "subheading": "",
+            "page": "",
+            "open": true
+          }
+        },
+        "collapsible_row_a3mJC3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How much does shipping cost? </strong>",
+            "row_content": "<p>Shipping is <strong>Free on all orders over $60</strong> and all subscription boxes across the U.S. mainland. <br/><br/>A flat rate <strong>shipping fee of $12.99</strong> applies to orders shipped outside the U.S. mainland (including Hawaii, Alaska, and U.S. Outlying Islands).</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_pWKc8t": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Do you ship internationally? </strong>",
+            "row_content": "<p>Yes, we do! We currently ship to many European countries, as well as Canada and Australia.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_KfVRWJ": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How can I track my order? </strong>",
+            "row_content": "<p>Once your order ships, you’ll receive a confirmation email with your <strong>tracking link</strong>. You can use this link to follow your package every step of the way. You can also find tracking details in your account under your order history.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_hJzi3Y": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>I’ve moved — how do I change my delivery address? </strong>",
+            "row_content": "<p>No worries, you can update your shipping address anytime by logging into your Mindful Souls account and editing your details. <br/><br/>If you have an active subscription, your orders are managed through <strong>Loop</strong>, so make sure to update your address there, too. You can follow these simple steps to do it:<br/>1.  Go to <a href=\"https://portal.loopcommunications.com\"><span style=\"text-decoration:underline\">https://portal.loopcommunications.com</span></a>.<br/>2. Enter your registered email address and password.If you are a first-time user or have forgotten your password, click the <strong>\"Forgot your password?\"</strong> link to receive a reset link.<br/>3. Once logged in, select your active subscription and click <strong>“Edit”</strong> in the shipping address section.<br/><br/>Remember to make any changes <strong>before your next billing or shipping date</strong> so your box goes to the right place.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_cLEf9L": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>What should I do if my box hasn’t arrived? </strong>",
+            "row_content": "<p>Most orders arrive within <strong>4–7 business days</strong>, but delivery to locations outside the U.S. mainland can take <strong>17–25 business days.</strong> If your box hasn’t arrived within these timeframes, please reach out to us at <a href=\"mailto:support@mindfulsouls.com\"><span style=\"text-decoration:underline\">support@mindfulsouls.com</span></a>, and our team will happily look into it for you.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "rows_container_UDQHJG": {
+          "type": "rows_container",
+          "settings": {
+            "heading": "<strong>Returns & Satisfaction </strong>",
+            "subheading": "",
+            "page": "",
+            "open": true
+          }
+        },
+        "collapsible_row_izJQMk": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Can I get a refund if I’m unhappy with my box? </strong>",
+            "row_content": "<p>Yes, you can! We want you to love your experience with Mindful Souls, so if your box doesn’t meet your expectations, please reach out to us at <a href=\"mailto:support@mindfulsouls.com\"><span style=\"text-decoration:underline\">support@mindfulsouls.com</span></a>. We promise to make things right.<br/><strong>Please Note:<br/></strong><em>* This does not apply to prepaid monthly and annual memberships. These are non-refundable.</em></p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_GDjpnV": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>What is your return or replacement policy? </strong>",
+            "row_content": "<p>We offer easy, free returns and replacements on eligible physical items within <strong>30 days of delivery</strong>. Simply email us at <a href=\"mailto:support@mindfulsouls.com\"><span style=\"text-decoration:underline\">support@mindfulsouls.com</span></a>, and we’ll send you a <strong>free return label</strong> to make the process hassle-free.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "rows_container_7cghcF": {
+          "type": "rows_container",
+          "settings": {
+            "heading": "<strong>Product & Usage </strong>",
+            "subheading": "",
+            "page": "",
+            "open": true
+          }
+        },
+        "collapsible_row_CJLPdx": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How do I use the items included in my Mindful Box?</strong>",
+            "row_content": "<p>Most people use the items for meditation, small daily rituals, relaxation, or as mindful decor around their space. But there’s no right or wrong way to do it. And if you need some guidance, no problem! Each box comes with short, easy tips that show you exactly how to use every item.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_UDazG8": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Will I receive instructions or meaning cards with my crystals? </strong>",
+            "row_content": "<p>Yes! Each box includes <strong>a guide booklet </strong>that explains what each crystal is for, what it supports, and how to work with it. You’ll also receive simple tips and ritual ideas so you can start using your crystals right away.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_a6WjYY": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Are the items in each Mindful Box the same every month? </strong>",
+            "row_content": "<p>Nope. Each box is completely unique! The items are <strong>themed and curated monthly</strong>. This keeps the experience fresh and gives you new tools, crystals, and rituals to explore with each delivery.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_xWyE9a": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Are Mindful Souls products suitable for beginners in mindfulness or crystal healing? </strong>",
+            "row_content": "<p>Absolutely! All our products are designed to be easy to use, even if you’re completely new to mindfulness, spirituality, or crystals. Each product comes with a simple how-to guide so you’ll always know what to do.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_TK8deD": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How are the crystals and products selected for each Mindful Box? </strong>",
+            "row_content": "<p>Every box is carefully curated by the Mindful Souls team around a specific theme or intention. The crystals and tools are handpicked to work together, creating a complete, easy-to-use ritual experience. </p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "rows_container_qCg6YL": {
+          "type": "rows_container",
+          "settings": {
+            "heading": "<strong>Sustainability & Ethics </strong>",
+            "subheading": "",
+            "page": "",
+            "open": true
+          }
+        },
+        "collapsible_row_hApK7f": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Are Mindful Souls crystals ethically sourced?</strong>",
+            "row_content": "<p>Yes! This is a non-negotiable for us. Every single crystal in our shop is ethically sourced from its native region.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_b7Cnq4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How does Mindful Souls ensure quality and authenticity of its products? </strong>",
+            "row_content": "<p>We partner with trusted suppliers and labs so that every stone is hand-selected, quality-checked, and lab-certified for authenticity. This ensures each crystal is genuine, high-quality, and beautifully unique.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_awQdVP": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Does Mindful Souls support ethical or mindful sourcing practices? </strong>",
+            "row_content": "<p>Yes. Ethical and mindful sourcing is a core part of how we curate every box. We focus on working with responsible suppliers, choosing natural materials, and selecting products with intention. Every item you receive is not only beautiful but thoughtfully sourced and aligned with our mindful values.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "rows_container_pWNzaQ": {
+          "type": "rows_container",
+          "settings": {
+            "heading": "<strong>Account & Technical Support</strong>",
+            "subheading": "",
+            "page": "",
+            "open": true
+          }
+        },
+        "collapsible_row_tEHAhW": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>I forgot my password — how can I reset it? </strong>",
+            "row_content": "<p>No worries, it happens to the best of us! Just go to the login page and click <strong>“Forgot your password?”</strong>. You’ll receive an email with a link to reset it in a few quick steps.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_MWPWFe": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Can I change the email address linked to my Mindful Souls account?</strong>",
+            "row_content": "<p>Yes! You can update your email address by doing the following:<br/>1. Log into your customer account <br/>2. Navigate to ‘<strong>Account Settings’.</strong><br/>3. Edit your personal details<br/><br/>If you run into any trouble, reach out to our support team, and we’ll help you update it. </p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_66qxpG": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Why am I not receiving emails or order updates from Mindful Souls?</strong>",
+            "row_content": "<p>First, check your spam or promotions folder; sometimes our emails land there. Make sure the email address on your account is correct and that our emails aren’t blocked by your provider. If everything looks right and you’re still not receiving updates, contact us at <strong>support@mindfulsouls.com,</strong> and we’ll get it sorted for you. </p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_UxkRRM": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How do I update my personal or shipping details in my account? </strong>",
+            "row_content": "<p>You can update your personal or shipping details by logging into your account on the Mindful Souls website and going to ‘<strong>Manage My Subscription’</strong> or ‘<strong>Account Settings’</strong>. <strong>Please Note:<br/></strong><em>*If you have an active subscription, remember to update any shipping address changes in your </em><em><strong>Loop customer portal</strong></em><em>, too.</em></p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "rows_container_miVHHb": {
+          "type": "rows_container",
+          "settings": {
+            "heading": "<strong>Subscription Duplication Policy</strong>",
+            "subheading": "",
+            "page": "",
+            "open": true
+          }
+        },
+        "collapsible_row_ewdTfP": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>What happens if I purchase the same subscription again?</strong>",
+            "row_content": "<p>If you purchase the same subscription more than once, our system will treat it as a <strong>separate subscription</strong>. This means you’ll receive boxes each cycle for each active subscription. If you accidentally purchased the same subscription twice, please reach out to us at <a href=\"mailto:support@mindfulsouls.com\"><span style=\"text-decoration:underline\"><strong>support@mindfulsouls.com</strong></span></a><strong>, </strong>and we’ll help you sort it out.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_yccEyV": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Will I be charged again if I add the same subscription? </strong>",
+            "row_content": "<p>Yes. Each subscription is billed separately. If you add the same subscription twice, you’ll be charged for both subscriptions on each billing cycle.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_gBkpPN": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How can I avoid receiving a duplicate subscription box? </strong>",
+            "row_content": "<p>Before checking out, make sure you’re logged into your account and check your active subscriptions in your customer portal. If you’re unsure whether you already have an active subscription, you can always reach out to our support team, and we’ll happily double-check for you.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_9jcJkh": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Can I cancel or modify my subscription if I accidentally place a duplicate order? </strong>",
+            "row_content": "<p>Yes, if you accidentally place a duplicate subscription order, you can cancel or modify it in your customer portal. If the order hasn’t shipped yet, contact us as soon as possible at <a href=\"mailto:support@mindfulsouls.com\"><span style=\"text-decoration:underline\"><strong>support@mindfulsouls.com</strong></span></a>, and we’ll help you sort it out.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        }
+      },
+      "block_order": [
+        "custom_liquid_Hawme8",
+        "css_EVXtbY",
+        "rows_container_TnMnfb",
+        "collapsible_row_8mFhAa",
+        "collapsible_row_aKM3wX",
+        "collapsible_row_eLned8",
+        "collapsible_row_nGicQr",
+        "collapsible_row_iiY9EH",
+        "collapsible_row_AVfXpW",
+        "rows_container_8F8q3g",
+        "collapsible_row_4iDRi4",
+        "collapsible_row_jKrCbp",
+        "collapsible_row_PRH8yb",
+        "collapsible_row_KyEciC",
+        "collapsible_row_78tibx",
+        "collapsible_row_XUMrBK",
+        "collapsible_row_Ra4eVP",
+        "collapsible_row_4mtmip",
+        "rows_container_NA7RxG",
+        "collapsible_row_hPE9eL",
+        "collapsible_row_UceHiH",
+        "collapsible_row_tAWnLV",
+        "collapsible_row_dWpAmH",
+        "rows_container_mnedkq",
+        "collapsible_row_a3mJC3",
+        "collapsible_row_pWKc8t",
+        "collapsible_row_KfVRWJ",
+        "collapsible_row_hJzi3Y",
+        "collapsible_row_cLEf9L",
+        "rows_container_UDQHJG",
+        "collapsible_row_izJQMk",
+        "collapsible_row_GDjpnV",
+        "rows_container_7cghcF",
+        "collapsible_row_CJLPdx",
+        "collapsible_row_UDazG8",
+        "collapsible_row_a6WjYY",
+        "collapsible_row_xWyE9a",
+        "collapsible_row_TK8deD",
+        "rows_container_qCg6YL",
+        "collapsible_row_hApK7f",
+        "collapsible_row_b7Cnq4",
+        "collapsible_row_awQdVP",
+        "rows_container_pWNzaQ",
+        "collapsible_row_tEHAhW",
+        "collapsible_row_MWPWFe",
+        "collapsible_row_66qxpG",
+        "collapsible_row_UxkRRM",
+        "rows_container_miVHHb",
+        "collapsible_row_ewdTfP",
+        "collapsible_row_yccEyV",
+        "collapsible_row_gBkpPN",
+        "collapsible_row_9jcJkh"
+      ],
+      "name": "FAQ",
+      "settings": {
+        "above_fold": false,
+        "container_font_face": "lato_n4",
+        "container_title_font_size_mobile": 24,
+        "container_title_font_size_tablet": 30,
+        "container_title_font_size_desktop": 30,
+        "container_subtitle_font_size_mobile": 24,
+        "container_subtitle_font_size_tablet": 24,
+        "container_tsubitle_font_size_desktop": 30,
+        "row_title_font_face": "lato_n4",
+        "row_title_font_size_mobile": 16,
+        "row_title_font_size_tablet": 20,
+        "row_title_font_size_desktop": 20,
+        "row_content_font_face": "lato_n4",
+        "row_content_font_size_mobile": 16,
+        "row_content_font_size_tablet": 20,
+        "row_content_font_size_desktop": 20,
+        "container_title_color": "#2e2e30",
+        "container_title_background_color": "",
+        "row_title_color": "#2e2e30",
+        "row_title_background_color": "#e9f4eb",
+        "container_expended_title_color": "#2e2e30",
+        "container_expended_title_background_color": "",
+        "row_expended_title_color": "",
+        "row_expended_title_background_color": "#e9f4eb",
+        "icons-responsive-container_icon": "arrow",
+        "icons-responsive-row_icon": "arrow",
+        "container_drawer_padding_mobile": 0,
+        "container_drawer_padding_tablet": 0,
+        "container_drawer_padding_desktop": 0,
+        "container_padding_inline_mobile": 0,
+        "container_padding_inline_tablet": 0,
+        "container_padding_inline_desktop": 0,
+        "row_drawer_padding_mobile": 10,
+        "row_drawer_padding_tablet": 15,
+        "row_drawer_padding_desktop": 15,
+        "row_padding_inline_mobile": 0,
+        "row_padding_inline_tablet": 0,
+        "row_padding_inline_desktop": 0,
+        "containers_gap_mobile": 0,
+        "containers_gap_tablet": 0,
+        "containers_gap_desktop": 0,
+        "open_first_collapsible_row": false,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 40,
+        "padding_left_mobile": 16,
+        "padding_right_mobile": 16,
+        "padding_top_tablet": 32,
+        "padding_bottom_tablet": 64,
+        "padding_left_tablet": 0,
+        "padding_right_tablet": 0,
+        "padding_top_desktop": 32,
+        "padding_bottom_desktop": 64,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": "1200"
+      }
+    }
+  },
+  "order": [
+    "main_page_fMB9zd",
+    "section_custom_YMAFww",
+    "collapsible_content_dXHghD"
+  ]
+}

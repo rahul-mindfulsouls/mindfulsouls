@@ -1,0 +1,746 @@
+{% comment %}
+******************************************
+  Author: Yassine Boulila
+    Info:
+      
+
+    Params:
+      Block: Contains the block settings
+      Breakpoint_tablet: Contains the tablet breakpoint
+      Breakpoint_desktop: Contains the desktop breakpoint
+
+******************************************
+{% endcomment %}
+
+{% liquid
+  assign bundle_upsell_product = product.metafields.custom.bundle_upsell.value.bundle_product.value
+  assign bundle_upsell_components = product.metafields.custom.bundle_upsell.value.bundle_components.value
+  assign components_ids = bundle_upsell_components | map: "id"
+  assign current_product_variant_id = null
+
+  for variant in product.variants
+    if components_ids contains variant.id
+      assign current_product_variant_id = variant.id
+      break
+    endif
+  endfor
+%}
+
+{% if components_ids.size > 1 and current_product_variant_id and bundle_upsell_product.available %}
+  {% style %}
+    #shopify-block-{{ block.id }}{
+      --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+      --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.font_face.weight }};
+      --font-size: {{ block.settings.font_size_mobile }}px;
+      --line-height: {{ block.settings.line_height_mobile }}%;
+      --text-color: {{ block.settings.text_color_mobile }};
+      --max-width: {{ block.settings.max_width_mobile }}px;
+      --margin-bottom: {{ block.settings.margin_bottom_mobile }}px;
+      --background: {{ block.settings.background }};
+      --border-width: {{ block.settings.border_width }}px;
+      --border-style: {{ block.settings.border_style }};
+      --border-color: {{ block.settings.border_color }};
+      --border-radius: {{ block.settings.border_radius }}px;
+  
+      background: var(--background);
+      border-radius: var(--border-radius);
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: var(--text-color);
+      max-width: var(--max-width);
+      margin-bottom: var(--margin-bottom);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 24px 16px;
+      box-shadow: none;
+      border: 1px solid #D6D6D6;
+      border-radius: 20px;
+      margin-top: 12px;
+    }
+
+    #shopify-block-{{ block.id }} .bundle-upsell--title {
+      --font-family: {{ block.settings.title_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+      --font-style: {{ block.settings.title_font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.title_font_weight_mobile }};
+      --font-size: {{ block.settings.title_font_size_mobile }}px;
+      --line-height: {{ block.settings.title_line_height_mobile }}%;
+      --text-color: {{ block.settings.title_color_mobile }};
+      --max-width: {{ block.settings.max_width_mobile }}px;
+      --margin-bottom: {{ block.settings.title_margin_bottom_mobile }}px;
+
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: var(--text-color);
+      max-width: var(--max-width);
+      margin-bottom: var(--margin-bottom);
+      text-align: center;
+    }
+
+    #shopify-block-{{ block.id }} .bundle-upsell--product-title {
+      --font-family: {{ block.settings.product_title_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+      --font-style: {{ block.settings.product_title_font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.product_title_font_weight_mobile }};
+      --font-size: {{ block.settings.product_title_font_size_mobile }}px;
+      --line-height: {{ block.settings.product_title_line_height_mobile }}%;
+      --text-color: {{ block.settings.product_title_color_mobile }};
+      --max-width: {{ block.settings.max_width_mobile }}px;
+      --margin-bottom: {{ block.settings.margin_bottom_mobile }}px;
+
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: var(--text-color);
+      max-width: var(--max-width);
+      margin-bottom: var(--margin-bottom);
+      text-decoration: none;
+    }
+
+    #shopify-block-{{ block.id }} .bundle-upsell--product-variant select {
+       --font-family: {{ block.settings.product_variant_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+      --font-style: {{ block.settings.product_variant_font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.product_variant_font_weight_mobile}};
+      --font-size: {{ block.settings.product_variant_font_size_mobile }}px;
+      --line-height: {{ block.settings.product_variant_line_height_mobile }}%;
+      --text-color: {{ block.settings.product_variant_color_mobile }};
+      --max-width: {{ block.settings.max_width_mobile }}px;
+      --margin-bottom: {{ block.settings.margin_bottom_mobile }}px;
+
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: var(--text-color);
+      max-width: var(--max-width);
+      margin-bottom: var(--margin-bottom);
+
+    }
+
+    #shopify-block-{{ block.id }} .bundle-upsell--product-price {
+      --font-family: {{ block.settings.product_price_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+      --font-style: {{ block.settings.product_price_font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.product_price_font_weight_tablet }};
+      --font-size: {{ block.settings.product_price_font_size_mobile }}px;
+      --line-height: {{ block.settings.product_price_line_height_mobile }}%;
+      --text-color: {{ block.settings.product_price_color_mobile }};
+      --max-width: {{ block.settings.max_width_mobile }}px;
+      --margin-bottom: {{ block.settings.margin_bottom_mobile }}px;
+
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: var(--text-color);
+      max-width: var(--max-width);
+      margin-bottom: var(--margin-bottom);
+      margin-left: auto;
+    }
+
+    #shopify-block-{{ block.id }} .bundle-upsell--total-price {
+      --font-family: {{ block.settings.total_price_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+      --font-style: {{ block.settings.total_price_font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.total_price_text_font_weight_mobile }};
+      --font-size: {{ block.settings.total_price_font_size_mobile }}px;
+      --line-height: {{ block.settings.total_price_line_height_mobile }}%;
+      --text-color: {{ block.settings.total_price_text_color_mobile }};
+      --max-width: {{ block.settings.max_width_mobile }}px;
+      --margin-bottom: {{ block.settings.margin_bottom_mobile }}px;
+
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: var(--text-color);
+      max-width: var(--max-width);
+      margin-bottom: var(--margin-bottom);
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 8px;
+      margin-top: 8px;
+    }
+
+    #shopify-block-{{ block.id }} .bundle-upsell--total-price .total-price {
+      --text-color: {{ block.settings.total_price_color_mobile }};
+      --font-weight: {{ block.settings.total_price_font_weight_mobile }};
+      color: var(--text-color);
+      font-weight: var(--font-weight)
+    }
+
+    #shopify-block-{{ block.id }} .bundle-upsell--total-price .compare-at-price {
+      --text-color: {{ block.settings.total_price_compare_color_mobile }};
+      --font-weight: {{ block.settings.total_price_compare_font_weight_mobile }};
+      color: var(--text-color);
+      font-weight: var(--font-weight)
+    }
+
+    #shopify-block-{{ block.id }} cart-progress {
+      border: none;
+      padding: 0;
+      --font-family: {{ block.settings.cart_progress_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+      --font-style: {{ block.settings.cart_progress_font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.cart_progress_font_weight_mobile }};
+      --font-size: {{ block.settings.cart_progress_font_size_mobile }}px;
+      --line-height: {{ block.settings.cart_progress_line_height_mobile }}%;
+      --text-color: {{ block.settings.cart_progress_text_color_mobile }};
+      --max-width: {{ block.settings.cart_progress_max_width_mobile }}px;
+      --margin-bottom: {{ block.settings.margin_bottom_mobile }}px;
+      --progress-background-color: {{ block.settings.cart_progress_bar_placeholder_color }};
+      --progress-color: {{ block.settings.cart_progress_bar_color }};
+      --gap: {{ block.settings.cart_progress_gap_mobile }}px;
+      --height: {{ block.settings.cart_progress_height }}px;
+
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: var(--text-color);
+      max-width: var(--max-width);
+      margin-bottom: var(--margin-bottom);
+      display: block;
+    }
+
+    #shopify-block-{{ block.id }} cart-progress > p.cart-progress-message {
+      --margin-bottom: {{ block.settings.cart_progress_title_margin_bottom }}px;
+      margin-bottom: var(--margin-bottom);
+    }
+
+
+    #shopify-block-{{ block.id }} #ProductSubmitButton-{{ block.id }}{
+      --font-family: {{ block.settings.buy_button_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+      --font-style: {{ block.settings.buy_button_font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.buy_button_font_face.weight }};
+      --font-size: {{ block.settings.buy_button_font_size_mobile }}px;
+      --line-height: {{ block.settings.buy_button_line_height_mobile }}%;
+      --text-color: {{ block.settings.buy_button_text_color_mobile }};
+      --text-color-hover: {{ block.settings.buy_button_text_hover_color }};
+      --max-width: {{ block.settings.max_width_mobile }}px;
+      --background-color: {{ block.settings.buy_button_background_color }};
+      --background-color-hover: {{ block.settings.buy_button_background_hover_color }};
+      --buy-border-color-hover: {{ block.settings.buy_border_color_hover }};
+      --margin-bottom: {{ block.settings.margin_bottom_mobile }}px;
+      --buy-border-radius: {{ block.settings.buy_border_radius }}px;
+      --buy-border: {{ block.settings.buy_border }}
+      {% if block.settings.border_style == 'none' %}border: var(--buy-border);{% endif %}
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: var(--text-color);
+      background-color: var(--background-color);
+      padding: var(--padding);
+      border-radius: var(--buy-border-radius);
+      border: var(--buy-border);
+      display: block;
+      width: 100%;
+      flex-grow: 10 !important;
+      cursor: pointer;
+      text-align: center;
+      height: fit-content;
+      text-decoration: none !important;
+      transition: all 0.5s ease-in-out;
+      -o-transition: all 0.5s ease-in-out;
+      -moz-transition: all 0.5s ease-in-out;
+      -webkit-transition: all 0.5s ease-in-out;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 24px;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+    #shopify-block-{{ block.id }} #ProductSubmitButton-{{ block.id }}:hover,
+    #shopify-block-{{ block.id }} #ProductSubmitButton-{{ block.id }}:disabled{
+      color: var(--text-color-hover);
+      background-color: var(--background-color-hover);
+      border-color: var(--buy-border-color-hover);
+    }
+    #shopify-block-{{ block.id }} #ProductSubmitButton-{{ block.id }}:disabled{
+      cursor: not-allowed;
+    }
+      
+
+    #shopify-block-{{ block.id }} * {
+      margin: 0;
+    }
+
+    #shopify-block-{{ block.id }} > a {
+      text-decoration: none;
+      padding: 10px;
+      background-color: white;
+      border: var(--border-width) var(--border-style) var(--border-color);
+      border-radius: var(--border-radius);
+      flex-shrink: 0;
+    }
+    
+    #shopify-block-{{ block.id }} > div {
+      margin-left: 5px;
+      margin-right: 5px;
+    }
+
+    #shopify-block-{{ block.id }} .bundle_upsell--checkmark {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+    }
+
+    #shopify-block-{{ block.id }} .bundle-upsell--images {
+      display: flex;
+      min-width: 80px;
+      width:80px;
+      margin-right:8px;
+    }
+
+    #shopify-block-{{ block.id }} .loox-rating .loox-icon {
+      color: #FFB500;
+    }
+
+    #shopify-block-{{ block.id }} .loox-rating {
+      font-size: 12px
+    }
+
+    #shopify-block-{{ block.id }} .cart-progress-message {
+      --font-family: {{ block.settings.cart_progress_message_font_size_mobile | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+      --font-style: {{ block.settings.cart_progress_message_font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.cart_progress_message_font_weight_mobile }};
+      --font-size: {{ block.settings.cart_progress_message_font_size_mobile }}px;
+      --line-height: {{ block.settings.cart_progress_message_line_height_mobile }}%;
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+    }
+
+  
+    @media all and (min-width: {{ breakpoint_tablet }}px){
+      #shopify-block-{{ block.id }}{
+        --font-size: {{ block.settings.font_size_tablet }}px;
+        --line-height: {{ block.settings.line_height_tablet }}%;
+        --text-color: {{ block.settings.text_color_tablet }};
+        --max-width: {{ block.settings.max_width_tablet }}px;
+        --margin-bottom: {{ block.settings.margin_bottom_tablet }}px;
+      }
+
+      #shopify-block-{{ block.id }} .bundle-upsell--title {
+        --font-family: {{ block.settings.title_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+        --font-style: {{ block.settings.title_font_face.style | default: 'inherit' }};
+        --font-weight: {{ block.settings.title_font_weight_tablet }};
+        --font-size: {{ block.settings.title_font_size_tablet }}px;
+        --line-height: {{ block.settings.title_line_height_tablet }}%;
+        --text-color: {{ block.settings.title_color_tablet }};
+        --max-width: {{ block.settings.max_width_tablet }}px;
+        --margin-bottom: {{ block.settings.title_margin_bottom_tablet }}px;
+      }
+
+      #shopify-block-{{ block.id }} .bundle-upsell--product-title {
+        --font-family: {{ block.settings.product_title_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+        --font-style: {{ block.settings.product_title_font_face.style | default: 'inherit' }};
+        --font-weight: {{ block.settings.product_title_font_weight_tablet }};
+        --font-size: {{ block.settings.product_title_font_size_tablet }}px;
+        --line-height: {{ block.settings.product_title_line_height_tablet }}%;
+        --text-color: {{ block.settings.product_title_color_tablet }};
+        --max-width: {{ block.settings.max_width_tablet }}px;
+        --margin-bottom: {{ block.settings.margin_bottom_tablet }}px;
+      }
+
+      #shopify-block-{{ block.id }} .bundle-upsell--product-variant select {
+        --font-family: {{ block.settings.product_variant_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+        --font-style: {{ block.settings.product_variant_font_face.style | default: 'inherit' }};
+        --font-weight: {{ block.settings.product_variant_font_weight_tablet}};
+        --font-size: {{ block.settings.product_variant_font_size_tablet }}px;
+        --line-height: {{ block.settings.product_variant_line_height_tablet }}%;
+        --text-color: {{ block.settings.product_variant_color_tablet }};
+        --max-width: {{ block.settings.max_width_tablet }}px;
+        --margin-bottom: {{ block.settings.margin_bottom_tablet }}px;
+
+      }
+
+      #shopify-block-{{ block.id }} .bundle-upsell--product-price {
+        --font-family: {{ block.settings.product_price_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+        --font-style: {{ block.settings.product_price_font_face.style | default: 'inherit' }};
+        --font-weight: {{ block.settings.product_price_font_weight_tablet }};
+        --font-size: {{ block.settings.product_price_font_size_tablet }}px;
+        --line-height: {{ block.settings.product_price_line_height_tablet }}%;
+        --text-color: {{ block.settings.product_price_color_tablet }};
+        --max-width: {{ block.settings.max_width_tablet }}px;
+        --margin-bottom: {{ block.settings.margin_bottom_tablet }}px;
+      }
+
+      #shopify-block-{{ block.id }} .bundle-upsell--total-price {
+        --font-family: {{ block.settings.total_price_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+        --font-style: {{ block.settings.total_price_font_face.style | default: 'inherit' }};
+        --font-weight: {{ block.settings.total_price_text_font_weight_tablet }};
+        --font-size: {{ block.settings.total_price_font_size_tablet }}px;
+        --line-height: {{ block.settings.total_price_line_height_tablet }}%;
+        --text-color: {{ block.settings.total_price_text_color_tablet }};
+        --max-width: {{ block.settings.max_width_tablet }}px;
+        --margin-bottom: {{ block.settings.margin_bottom_tablet }}px;
+      }
+
+      #shopify-block-{{ block.id }} .bundle-upsell--total-price .total-price {
+        --text-color: {{ block.settings.total_price_color_tablet }};
+        --font-weight: {{ block.settings.total_price_font_weight_tablet }};
+      }
+
+      #shopify-block-{{ block.id }} .bundle-upsell--total-price .compare-at-price {
+        --text-color: {{ block.settings.total_price_compare_color_tablet }};
+        --font-weight: {{ block.settings.total_price_compare_font_weight_tablet }};
+      }
+
+      #shopify-block-{{ block.id }} cart-progress {
+        --font-family: {{ block.settings.cart_progress_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+        --font-style: {{ block.settings.cart_progress_font_face.style | default: 'inherit' }};
+        --font-weight: {{ block.settings.cart_progress_font_weight_tablet }};
+        --font-size: {{ block.settings.cart_progress_font_size_tablet }}px;
+        --line-height: {{ block.settings.cart_progress_line_height_tablet }}%;
+        --text-color: {{ block.settings.cart_progress_text_color_tablet }};
+        --max-width: {{ block.settings.cart_progress_max_width_tablet }}px;
+        --margin-bottom: {{ block.settings.margin_bottom_tablet }}px;
+        --progress-background-color: {{ block.settings.cart_progress_bar_placeholder_color }};
+        --progress-color: {{ block.settings.cart_progress_bar_color }};
+        --gap: {{ block.settings.cart_progress_gap_tablet }}px;
+        --height: {{ block.settings.cart_progress_height }}px;
+      }
+
+      #shopify-block-{{ block.id }} cart-progress > p.cart-progress-message {
+        --margin-bottom: {{ block.settings.cart_progress_title_margin_bottom }}px;
+      }
+
+
+      #shopify-block-{{ block.id }} #ProductSubmitButton-{{ block.id }}{
+        --font-family: {{ block.settings.buy_button_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+        --font-style: {{ block.settings.buy_button_font_face.style | default: 'inherit' }};
+        --font-weight: {{ block.settings.buy_button_font_face.weight }};
+        --font-size: {{ block.settings.buy_button_font_size_tablet }}px;
+        --line-height: {{ block.settings.buy_button_line_height_tablet }}%;
+        --text-color: {{ block.settings.buy_button_text_color_tablet }};
+        --text-color-hover: {{ block.settings.buy_button_text_hover_color }};
+        --max-width: {{ block.settings.max_width_tablet }}px;
+        --background-color: {{ block.settings.buy_button_background_color }};
+        --background-color-hover: {{ block.settings.buy_button_background_hover_color }};
+        --buy-border-color-hover: {{ block.settings.buy_border_color_hover }};
+        --margin-bottom: {{ block.settings.margin_bottom_tablet }}px;
+        --buy-border-radius: {{ block.settings.buy_border_radius }}px;
+        --buy-border: {{ block.settings.buy_border }}
+      }
+
+      #shopify-block-{{ block.id }} .cart-progress-message {
+        --font-weight: {{ block.settings.cart_progress_message_font_weight_tablet }};
+        --font-size: {{ block.settings.cart_progress_message_font_size_tablet }}px;
+        --line-height: {{ block.settings.cart_progress_message_line_height_tablet }}%;
+      }
+
+
+    }
+  
+    @media all and (min-width: {{ breakpoint_desktop }}px){
+        #shopify-block-{{ block.id }}{
+          --font-size: {{ block.settings.font_size_desktop }}px;
+          --line-height: {{ block.settings.line_height_desktop }}%;
+          --text-color: {{ block.settings.text_color_desktop }};
+          --max-width: {{ block.settings.max_width_desktop }}px;
+          --margin-bottom: {{ block.settings.margin_bottom_desktop }}px;
+        }
+        #shopify-block-{{ block.id }} .bundle-upsell--title {
+        --font-family: {{ block.settings.title_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+        --font-style: {{ block.settings.title_font_face.style | default: 'inherit' }};
+        --font-weight: {{ block.settings.title_font_weight_desktop }};
+        --font-size: {{ block.settings.title_font_size_desktop }}px;
+        --line-height: {{ block.settings.title_line_height_desktop }}%;
+        --text-color: {{ block.settings.title_color_desktop }};
+        --max-width: {{ block.settings.max_width_desktop }}px;
+        --margin-bottom: {{ block.settings.title_margin_bottom_desktop }}px;
+      }
+
+      #shopify-block-{{ block.id }} .bundle-upsell--product-title {
+        --font-family: {{ block.settings.product_title_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+        --font-style: {{ block.settings.product_title_font_face.style | default: 'inherit' }};
+        --font-weight: {{ block.settings.product_title_font_weight_desktop }};
+        --font-size: {{ block.settings.product_title_font_size_desktop }}px;
+        --line-height: {{ block.settings.product_title_line_height_desktop }}%;
+        --text-color: {{ block.settings.product_title_color_desktop }};
+        --max-width: {{ block.settings.max_width_desktop }}px;
+        --margin-bottom: {{ block.settings.margin_bottom_desktop }}px;
+      }
+
+      #shopify-block-{{ block.id }} .bundle-upsell--product-variant select {
+        --font-family: {{ block.settings.product_variant_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+        --font-style: {{ block.settings.product_variant_font_face.style | default: 'inherit' }};
+        --font-weight: {{ block.settings.product_variant_font_weight_desktop}};
+        --font-size: {{ block.settings.product_variant_font_size_desktop }}px;
+        --line-height: {{ block.settings.product_variant_line_height_desktop }}%;
+        --text-color: {{ block.settings.product_variant_color_desktop }};
+        --max-width: {{ block.settings.max_width_desktop }}px;
+        --margin-bottom: {{ block.settings.margin_bottom_desktop }}px;
+
+      }
+
+      #shopify-block-{{ block.id }} .bundle-upsell--product-price {
+        --font-family: {{ block.settings.product_price_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+        --font-style: {{ block.settings.product_price_font_face.style | default: 'inherit' }};
+        --font-weight: {{ block.settings.product_price_font_weight_desktop }};
+        --font-size: {{ block.settings.product_price_font_size_desktop }}px;
+        --line-height: {{ block.settings.product_price_line_height_desktop }}%;
+        --text-color: {{ block.settings.product_price_color_desktop }};
+        --max-width: {{ block.settings.max_width_desktop }}px;
+        --margin-bottom: {{ block.settings.margin_bottom_desktop }}px;
+      }
+
+      #shopify-block-{{ block.id }} .bundle-upsell--total-price {
+        --font-family: {{ block.settings.total_price_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+        --font-style: {{ block.settings.total_price_font_face.style | default: 'inherit' }};
+        --font-weight: {{ block.settings.total_price_text_font_weight_desktop }};
+        --font-size: {{ block.settings.total_price_font_size_desktop }}px;
+        --line-height: {{ block.settings.total_price_line_height_desktop }}%;
+        --text-color: {{ block.settings.total_price_text_color_desktop }};
+        --max-width: {{ block.settings.max_width_desktop }}px;
+        --margin-bottom: {{ block.settings.margin_bottom_desktop }}px;
+      }
+
+      #shopify-block-{{ block.id }} .bundle-upsell--total-price .total-price {
+        --text-color: {{ block.settings.total_price_color_desktop }};
+        --font-weight: {{ block.settings.total_price_font_weight_desktop }};
+      }
+
+      #shopify-block-{{ block.id }} .bundle-upsell--total-price .compare-at-price {
+        --text-color: {{ block.settings.total_price_compare_color_desktop }};
+        --font-weight: {{ block.settings.total_price_compare_font_weight_desktop }};
+      }
+
+      #shopify-block-{{ block.id }} cart-progress {
+        --font-family: {{ block.settings.cart_progress_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+        --font-style: {{ block.settings.cart_progress_font_face.style | default: 'inherit' }};
+        --font-weight: {{ block.settings.cart_progress_font_weight_desktop }};
+        --font-size: {{ block.settings.cart_progress_font_size_desktop }}px;
+        --line-height: {{ block.settings.cart_progress_line_height_desktop }}%;
+        --text-color: {{ block.settings.cart_progress_text_color_desktop }};
+        --max-width: {{ block.settings.cart_progress_max_width_desktop }}px;
+        --margin-bottom: {{ block.settings.margin_bottom_desktop }}px;
+        --progress-background-color: {{ block.settings.cart_progress_bar_placeholder_color }};
+        --progress-color: {{ block.settings.cart_progress_bar_color }};
+        --gap: {{ block.settings.cart_progress_gap_desktop }}px;
+        --height: {{ block.settings.cart_progress_height }}px;
+      }
+
+      #shopify-block-{{ block.id }} cart-progress > p.cart-progress-message {
+        --margin-bottom: {{ block.settings.cart_progress_title_margin_bottom }}px;
+      }
+
+
+      #shopify-block-{{ block.id }} #ProductSubmitButton-{{ block.id }}{
+      --font-family: {{ block.settings.buy_button_google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+      --font-style: {{ block.settings.buy_button_font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.buy_button_font_face.weight }};
+      --font-size: {{ block.settings.buy_button_font_size_desktop }}px;
+      --line-height: {{ block.settings.buy_button_line_height_desktop }}%;
+      --text-color: {{ block.settings.buy_button_text_color_desktop }};
+      --text-color-hover: {{ block.settings.buy_button_text_hover_color }};
+      --max-width: {{ block.settings.max_width_desktop }}px;
+      --background-color: {{ block.settings.buy_button_background_color }};
+      --background-color-hover: {{ block.settings.buy_button_background_hover_color }};
+      --buy-border-color-hover: {{ block.settings.buy_border_color_hover }};
+      --margin-bottom: {{ block.settings.margin_bottom_desktop }}px;
+      --buy-border-radius: {{ block.settings.buy_border_radius }}px;
+      --buy-border: {{ block.settings.buy_border }}
+      }
+
+      #shopify-block-{{ block.id }} .cart-progress-message {
+        --font-weight: {{ block.settings.cart_progress_message_font_weight_desktop }};
+        --font-size: {{ block.settings.cart_progress_message_font_size_desktop }}px;
+        --line-height: {{ block.settings.cart_progress_message_line_height_desktop }}%;
+      }
+    }
+  {% endstyle %}
+
+
+  {% style %}
+
+    /* Action CSS */
+
+      .bundle_upsell {
+        width: 100%
+      }
+
+      .bundle-upsell--product-image {
+        visibility: hidden;
+        position: relative;
+        width: 0px;
+      }
+
+      .bundle-upsell--product-image.currently-selected {
+        display: flex;
+        visibility: visible;
+      }
+      
+      .bundle-upsell--form .bundle-upsell--product-image img {
+        width: 80px;
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: cover;
+      }
+      
+      .bundle-upsell--product {
+        display: flex;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #D9D9D9
+      }
+
+      .bundle-upsell--product-misc {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .bundle-upsell--product-variant {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      
+      .bundle-upsell--form {
+          display: flex;
+          flex-direction: column;
+          gap: 8px
+      }
+
+      .bundle-upsell--form select {
+        background: white;
+        border: #D9D9D9 solid 1px;
+        padding-top: 6px;
+        padding-bottom: 6px;
+        padding-left: 5px;
+      }
+
+      #shopify-block-{{ block.id }} .bundle-upsell--form select[data-disabled] {
+        color:#D9D9D9;
+        appearance: none;
+        pointer-events: none;
+        cursor: not-allowed;
+        
+      }
+
+      .bundle-upsell--product-content {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 4px;
+        padding: 7px 0;
+      }
+
+      .bundle-upsell--product-misc {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+  {% endstyle %}
+
+  {% liquid
+    assign show_bundle = false
+    if bundle_upsell_product.price < bundle_upsell_product.compare_at_price
+      assign show_bundle = true
+    endif
+  %}
+
+  {% assign product_form_id = 'bundle_upsell-' | append:block.id %}
+  {% assign total_price = 0 %}
+  {% assign total_compare_at_price = 0 %}
+  <div id="shopify-block-{{ block.id }}" {% unless show_bundle %}style="display:none;"{% endunless %} {{ block.shopify_attributes }}>
+    <bundle-upsell class="bundle_upsell">
+        <div class="bundle-upsell-container">
+            <div class="bundle-upsell--title">
+                {{ block.settings.bundle_title }}
+            </div>
+            {%- form 'product', bundle_upsell_product, id: product_form_id , class: 'bundle-upsell--form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+              <input type="hidden" name="items[]id"  value= "{{bundle_upsell_product.variants[0].id}}" />
+              {% if product.available %} 
+                {% render 'bundle_upsell_card__simple' card_product: product, bundle_object:bundle_object, block: block, variant_id: current_product_variant_id %}
+              {% endif %}
+                {% for card_variant in bundle_upsell_components %}
+                  {% assign variant_id = card_variant.id %}
+                  {% if current_product_variant_id == variant_id %}
+                    {% continue %}
+                  {% endif %}
+                  {% assign card_product = card_variant.product %}
+                  {% if card_product.available %}
+                    {% render 'bundle_upsell_card__simple' card_product: card_product, bundle_object:bundle_object, block: block, variant_id: variant_id %}
+                  {% endif %}
+                {% endfor %}
+
+                {% liquid
+                  assign compare_at_price = bundle_upsell_product.compare_at_price
+                  assign price = bundle_upsell_product.price
+                  assign currency = currency | default: block.settings.currency | default: section.settings.currency | default: 'money'
+                  case currency
+                    when 'money_with_currency'
+                      assign money_price = price | money_with_currency
+                      assign money_compare_at_price = compare_at_price | money_with_currency
+                    when 'money_without_currency'
+                      assign money_price = price | money_without_currency
+                      assign money_compare_at_price = compare_at_price | money_without_currency
+                    when 'money'
+                      assign money_price = price | money
+                      assign money_compare_at_price = compare_at_price | money
+                  endcase
+                
+                  assign trailing= trailing | default: block.settings.trailing | default: section.settings.trailing
+                  if trailing
+                    assign money_price= money_price | replace: '.00', ''
+                    assign money_compare_at_price = money_compare_at_price | replace: '.00', ''
+                  endif
+                  
+                  assign save_percentage = compare_at_price | minus: price | times: 100 | divided_by: compare_at_price | append:'%'
+                  assign total_price_with_cart = price | plus: cart.total_price
+                %}
+              <div class="bundle-upsell--total-price">
+                  Total: 
+                  <span class="total-price"> {{ money_price }} </span>
+                  {% if bundle_upsell_product.compare_at_price > 0 and bundle_upsell_product.compare_at_price > bundle_upsell_product.price  %}
+                    <s class="compare-at-price">{{ money_compare_at_price }}</s>
+                  {% endif %}
+              </div>
+              {% render 'main-cart-progress-bar', block: block, amount_collected: total_price_with_cart , breakpoint_desktop: breakpoint_desktop, breakpoint_tablet: breakpoint_tablet %}
+              <button id="ProductSubmitButton-{{ block.id }}" type="submit" class="bundle-upsell--submit">
+                  <span>
+                    {{ block.settings.button_text-add_to_cart | replace:'[save]',save_percentage }}
+                  </span>
+              </button>
+            {%- endform -%}
+        </div>
+    </bundle-upsell>    
+  </div>
+  {% if request.design_mode %}
+    <div class="design-mode--container">
+      <div class="body">
+        You can head over to this <a target="_blank" href="{{ shop.secure_url | append:'/admin/content/metaobjects/entries/bundle_upsell_simple' }}">page</a> to modify the ruleset.
+        <br> If the ruleset is applied on this product through a collection, you might need to create a new entry with this specific product.
+      </div>
+    </div>
+  {% endif %}
+{% else %}
+  {% if request.design_mode %}
+    <span class="design_mode--text">
+      This message is only shown on theme editor when the bundle cross sell is active <br>
+      This product is not included in the bundle
+      You can head over to this <a target="_blank" href="{{ shop.secure_url | append:'/admin/content/metaobjects/entries/bundle_upsell_simple' }}">page</a> to modify the bundle metaobject.
+    </span>
+  {% endif %}
+{% endif %}
+

@@ -1,0 +1,453 @@
+{% comment %}
+   ******************************************
+  Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+  Created at : 26/05/2025
+  Purpose: Displays a popup to users visiting the wrong country store based on their IP location.
+    Functionality:
+    - Detects the user's country via IP.
+    - If the user's current store does not match their country, a popup appears suggesting the correct store.
+    - The user can choose to switch to the suggested store or stay on the current one.
+    - Once a choice is made, the popup will not appear again (preference is saved via cookie or localStorage).
+    - If the user chooses to switch stores, they are redirected immediately.
+    - On future visits to a mismatched store (e.g. US store for an EU user), the user is redirected automatically without seeing the popup again.
+    This section is designed for multi-region storefronts to guide customers to their localized store without disrupting their experience.
+  ******************************************
+{% endcomment %}
+
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+%}
+
+{% render 'utility-section-fonts'%}
+
+{% style %}
+  #shopify-section-{{ section.id }}{
+    background-color: rgba(0, 0, 0, 0.8);
+    isolation: isolate;
+    height: 100vh;
+    width: 100vw;
+    position: fixed;
+    z-index: 2147483647;
+    opacity: 1;
+    display: none;
+  }
+  #shopify-section-{{ section.id }}.is-active {
+    display: block;
+  }
+
+  #shopify-subsection-{{ section.id }}{
+    --margin: {{ section.settings.m_m | default: 'auto' }};
+    --padding: {{ section.settings.p_m | default: 0 }};
+    --max-width: {{ section.settings.max_w_m }}px;
+    --background: {% if section.settings.bg_i__m %}url({{ section.settings.bg_i__m | image_url: width: section.settings.bg_i__m.width }}) center/cover {% endif %}{{ section.settings.bg_c_m | default:"white" }};
+    --min-height: {{ section.settings.min_h_m | default: 0 }}px;
+    --background-color: {{ section.settings.bg_c_m | default:"white" }};
+
+    background: var(--background);
+    margin: var(--margin);
+    padding: var(--padding);
+    min-height: var(--min-height);
+    max-width: var(--max-width);
+    z-index: 2147483648;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    height: fit-content;
+    border-radius: 7px;
+    width: 100%;
+  }
+  #shopify-section-{{ section.id }} [aria-label='close'] {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    cursor: pointer;
+    font-size: 25px;
+  }
+  
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-subsection-{{ section.id }}{
+      --margin: {{ section.settings.m_t | default: 'auto' }};
+      --padding: {{ section.settings.p_t | default: 0 }};
+      --max-width: {{ section.settings.max_w_t }}px;
+      --background: {% if section.settings.bg_i__t %}url({{ section.settings.bg_i__t | image_url: width: section.settings.bg_i__t.width }}) center/cover {% endif %}{{ section.settings.bg_c_t | default:"white" }};
+      --min-height: {{ section.settings.min_h_t | default: 0 }}px;
+      --background-color: {{ section.settings.bg_c_t | default:"white" }};
+    }
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-subsection-{{ section.id }}{
+      --margin: {{ section.settings.m_d | default: 'auto' }};
+      --padding: {{ section.settings.p_d | default: 0 }};
+      --max-width: {{ section.settings.max_w_d }}px;
+      --background: {% if section.settings.bg_i__d %}url({{ section.settings.bg_i__d | image_url: width: section.settings.bg_i__d.width }}) center/cover {% endif %}{{ section.settings.bg_c_d | default:"white" }};
+      --min-height: {{ section.settings.min_h_d | default: 0 }}px;
+      --background-color: {{ section.settings.bg_c_d | default:"white" }};
+    }
+  }
+{% endstyle %}
+
+<div id="shopify-subsection-{{ section.id }}">
+  <span aria-label="close">✕</span>
+  {% content_for 'blocks' %}
+</div>
+
+{% render 'utility-css'%}
+
+<script id="all_redirections" type="application/json">
+  {
+    {% assign redirections = section.settings.country_redirections %}
+    {%- for redirection in redirections -%}
+      {% assign countries_1 = redirection.countries_1.value | join: ',' %}
+      {% assign countries_2 = redirection.countries_2.value | join: ','  %}
+      {% assign all_countries = countries_1 | append: ',' | append: countries_2  | split: ','%}
+      "{{ redirection.redirection_store_name }}": {
+        "countries": {
+          {%- for country in all_countries -%}
+            {%- assign country_code = country | split:'|' | first -%}
+            {%- assign country_name = country | split:'|' | last -%}
+            "{{ country_code }}": "{{ country_name }}"{%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        },
+        "redirection_url": "{{  redirection.redirection_url.value.url }}"
+      }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  }
+</script>
+
+<script >
+  (async ()=>{
+    const COUNTRY_REDIRECT_KEY = 'vgl:country_redirect'
+
+    const validateCountryRedirectStatus = (COUNTRY_REDIRECT_KEY) => {
+      try {
+        const raw = window.localStorage.getItem(COUNTRY_REDIRECT_KEY)
+        if (!raw) return true;
+        const parsed = JSON.parse(raw);
+        if(!parsed ) return true
+        if (!parsed || typeof parsed.status !== 'boolean') return true;
+        if( parsed.status == false) return false
+        if( parsed.status == true && {{ section.settings.auto_redirect }} ) {
+          // auto redirect
+          if(!parsed.redirection_url) return false
+          window.location.href = parsed.redirection_url
+          return false
+        }
+      } catch (e) {
+        console.error('Failed to parse country redirect status:', e);
+        return true;
+      }
+    }
+    const replaceWordsAtLeaf = (el, target, replacementHTML) => {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_ELEMENT);
+  
+      while (walker.nextNode()) {
+          const node = walker.currentNode;
+  
+          // Check if the node has only text children (leaf with text)
+          if ([...node.childNodes].every(n => n.nodeType === Node.TEXT_NODE)) {
+              if (node.innerHTML.includes(target)) {
+                  node.innerHTML = node.innerHTML.replaceAll(target, replacementHTML);
+              }
+          }
+      }
+    }
+    
+    if(!validateCountryRedirectStatus(COUNTRY_REDIRECT_KEY)) return
+    const browsingContext = await fetch(window.Shopify.routes.root + 'browsing_context_suggestions.json').then(r => r.json());
+    const currentCountryCode = browsingContext.detected_values.country.handle;
+    const redirections = JSON.parse(document.querySelector("#all_redirections").textContent)
+    const redirectionEntry = Object.entries(redirections).find(([_, config]) => {
+      return Object.keys(config.countries).includes(currentCountryCode);
+    })
+    const redirection = (()=>{
+      if(!redirectionEntry) return null
+      return {[redirectionEntry[0]]: redirectionEntry[1]}
+    })()
+
+    if(!redirection) return
+    const popup = document.querySelector("#shopify-section-{{ section.id }}")
+    if(!popup) return
+
+    const flagUrl = `//cdn.shopify.com/static/images/flags/${currentCountryCode.toLowerCase()}.svg?width=32`
+    const countryName = browsingContext.detected_values.country.name
+    const storeName = Object.keys(redirection)[0]
+    const redirectionUrl = Object.values(redirection)[0].redirection_url
+    const storesName = Object.keys(redirections)
+    popup.classList.add('is-active')
+    if(popup.querySelectorAll("[id^=shopify-block-]")){
+      for(block of popup.querySelectorAll("[id^=shopify-block-]")){
+        if(block.innerHTML.includes("[redirection_country:name]")){
+          replaceWordsAtLeaf(block,'[redirection_country:name]',countryName)
+        }
+        if(block.innerHTML.includes("[redirection_country:code]")){
+          replaceWordsAtLeaf(block,'[redirection_country:code]',currentCountryCode)
+        }
+        if(block.innerHTML.includes("[redirection_country:store]")){
+          replaceWordsAtLeaf(block,'[redirection_country:store]',storeName)
+        }
+        if(block.innerHTML.includes("[redirection_country:url]")){
+          replaceWordsAtLeaf(block,'[redirection_country:url]',`<a href="${redirectionUrl}">redirecturl</a>`)
+        }
+        if(block.innerHTML.includes('[redirection_country:flag]')){
+          replaceWordsAtLeaf(block,'[redirection_country:flag]',`<img width="20px" style="vertical-align: middle;" src=${flagUrl}/>`)
+        }
+      } 
+    }
+     
+
+    document.querySelector("#shopify-section-{{ section.id }} span").addEventListener('click',()=>{popup.classList.remove('is-active')})
+    onPubSubReady(() => {
+      console.log("ssss")
+      const allGroups = document.querySelectorAll("#shopify-subsection-{{ section.id }} > .group")
+      subscribe('redirection_country:stay',()=>{
+        console.debug("redirection_country:stay")
+        window.localStorage.setItem(COUNTRY_REDIRECT_KEY,JSON.stringify({status:false}))
+        document.querySelector('#shopify-section-{{ section.id }}').classList.remove('is-active')
+      })
+      subscribe('redirection_country:userLocation',()=>{
+        console.debug("redirection_country:userLocation")
+        window.localStorage.setItem(COUNTRY_REDIRECT_KEY,`{"status":true,"redirection_url":"${redirectionUrl}"}`)
+        window.location.href = redirectionUrl
+      })
+      subscribe('redirection_country:storeList',()=>{
+        console.debug("redirection_country:storeList")
+        const countries_selector = document.querySelector('#shopify-section-{{ section.id }} .countries_selector select')
+        if(!countries_selector) return
+        window.localStorage.setItem(COUNTRY_REDIRECT_KEY,`{"status":true,"redirection_url":"${countries_selector.value}"}`)
+        window.location.href = countries_selector.value
+
+      })
+      subscribe('redirection_country:switchGroup',(data)=>{
+        console.debug("redirection_country:switchGroup")
+        if(allGroups.length == 0) {
+          console.debug("redirection_country:switchGroup - no group found")
+          return
+        }
+        allGroups.forEach(group => group.classList.toggle('is-active'))
+      })
+    });
+    
+  })()
+</script>
+
+{% schema %}
+{
+  "name": "Zeno",
+  "tag": "section",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Section created by Ahmed Ben Mahmoud. Please request developer from the manager for efficient & fast modifications."
+    },
+    {
+      "type": "metaobject_list",
+      "metaobject_type": "country_redirection",
+      "id": "country_redirections",
+      "label": "List of country redirection"
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_redirect",
+      "label": "Redirect Automatically ?",
+      "info": "If this option is checked and the user chooses to visit their country's store, they will be automatically redirected to that store on future visits.",
+       "visible_if": "{{ section.settings.country_redirections != empty }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "You can use the following tags in any text block. They will be automatically replaced with the visitor's detected country info:",
+      "visible_if": "{{ section.settings.country_redirections != empty }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "[redirection_country:name] — Full country name (e.g. United States)",
+      "visible_if": "{{ section.settings.country_redirections != empty }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "[redirection_country:code] — Country code (e.g. US)",
+      "visible_if": "{{ section.settings.country_redirections != empty }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "[redirection_country:flag] — country flag (e.g. 🇺🇸)",
+      "visible_if": "{{ section.settings.country_redirections != empty }}"
+    },
+    {
+      "type": "header",
+      "content": "Publish Events Available",
+      "info": "Events Available that can be used in blocks like button",
+      "visible_if": "{{ section.settings.country_redirections != empty }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "redirection_country:stay — Keeps the user on the current store."
+    },
+    {
+      "type": "paragraph",
+      "content": "redirection_country:userLocation — Redirects the user to the store of their detected country"
+    },
+    {
+      "type": "paragraph",
+      "content": "redirection_country:storeList — Redirects the user to the store they selected from a manual list."
+    },
+    {
+      "type": "paragraph",
+      "content": "redirection_country:switchGroup — Switch to Next Tab ( to select a store from the list manually )."
+    },
+    {
+      "type": "header",
+      "content": "General Settings"
+    },
+    {
+      "type": "header",
+      "content": "Margin",
+      "info": "Use CSS shorthand for margins - Top Right Bottom Left, ie: 12px 10px 15px 10px"
+    },
+    {
+      "type": "text",
+      "id": "m_m",
+      "label": "Mobile"
+    },
+    {
+      "type": "text",
+      "id": "m_t",
+      "label": "Tablet"
+    },
+    {
+      "type": "text",
+      "id": "m_d",
+      "label": "Desktop"
+    },
+    {
+      "type": "header",
+      "content": "Paddings",
+      "info": "Use CSS shorthand for Paddings - Top Right Bottom Left, ie: 12px 10px 15px 10px"
+    },
+    {
+      "type": "text",
+      "id": "p_m",
+      "label": "Mobile"
+    },
+    {
+      "type": "text",
+      "id": "p_t",
+      "label": "Tablet"
+    },
+    {
+      "type": "text",
+      "id": "p_d",
+      "label": "Desktop"
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color",
+      "id": "bg_c_m",
+      "label": "Background Color Mobile"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_i_m",
+      "label": "Background Image Mobile"
+    },
+    {
+      "type": "color",
+      "id": "bg_c_t",
+      "label": "Background Color Tablet"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_i_t",
+      "label": "Background Image Tablet"
+    },
+    {
+      "type": "color",
+      "id": "bg_c_d",
+      "label": "Background Color Desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_i_d",
+      "label": "Background Image Desktop"
+    },
+    {
+      "type": "header",
+      "content": "Min Height"
+    },
+    {
+      "type": "number",
+      "id": "min_h_m",
+      "label": "Min Height Mobile (px)"
+    },
+    {
+      "type": "number",
+      "id": "min_h_t",
+      "label": "Min Height Tablet (px)"
+    },
+    {
+      "type": "number",
+      "id": "min_h_d",
+      "label": "Min Height Desktop (px)"
+    },
+    {
+      "type": "header",
+      "content": "Max Width (px)"
+    },
+    {
+      "type": "number",
+      "id": "max_w_m",
+      "label": "Section Max Widths Mobile "
+    },
+    {
+      "type": "number",
+      "id": "max_w_t",
+      "label": "Section Max Widths Tablet "
+    },
+    {
+      "type": "number",
+      "id": "max_w_d",
+      "label": "Section Max Widths Desktop "
+    },
+    {
+      "type": "header",
+      "content": "Breakpoints"
+    },
+    {
+      "type": "number",
+      "id": "breakpoint_tablet",
+      "label": "Tablet Breakpoint (px)",
+      "placeholder": "768"
+    },
+    {
+      "type": "number",
+      "id": "breakpoint_desktop",
+      "label": "Desktop Breakpoint (px)",
+      "placeholder": "1280"
+    }
+  ],
+  "blocks": [
+    { "type": "button_custom" },{ "type": "text-custom" },{ "type": "image_custom" }, { "type": "@app" },{ "type": "group" },{ "type": "_countries_selector" }
+  ],
+  "presets": [
+    {
+      "name": "VGL Zeno",
+      "settings": {},
+      "blocks": []
+    },
+    {
+      "name": "Zeno - Country redirect popup",
+      "settings": {},
+      "blocks": []
+    }
+  ]
+}
+{% endschema %}

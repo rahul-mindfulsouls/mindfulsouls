@@ -1,0 +1,130 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Content Only Apps",
+  "type": "custom.content_only_apps",
+  "sections": {
+    "ff8c4c38-8efc-4e57-8f70-489a88a873e7": {
+      "type": "hotjar",
+      "settings": {
+        "id": "1304125",
+        "version": 6
+      }
+    },
+    "48fb0c78-2250-4f84-8526-ac63cdeb0af3": {
+      "type": "optimonk",
+      "settings": {
+        "id": "51555"
+      }
+    },
+    "advertorial_GryKbj": {
+      "type": "advertorial",
+      "blocks": {
+        "paragraph_iMMFL8": {
+          "type": "paragraph",
+          "settings": {
+            "title": "",
+            "video": "",
+            "video_height": 600,
+            "video_visplay": false,
+            "clickable_picture_product_destination": "",
+            "clickable_picture_product_alternative_template": "",
+            "subtitle": "",
+            "paragraph": "",
+            "secondary_video": "",
+            "secondary_video_height": 600,
+            "secondary_video_visplay": false,
+            "clickable_secondary_picture_product_destination": "",
+            "clickable_secondary_picture_product_alternative_template": "",
+            "accent_color": "#18444a",
+            "paragraph_color": "#000000",
+            "link_color": "#1c1c1c",
+            "animate_picture_click": true,
+            "margin_top": 23,
+            "margin_top_bp": 35,
+            "title_font_size": 20,
+            "title_font_size_bp": 29,
+            "paragraph_line_height": 19,
+            "paragraph_line_height_bp": 22
+          }
+        },
+        "paragraph_qDpGCG": {
+          "type": "paragraph",
+          "settings": {
+            "title": "",
+            "video": "",
+            "video_height": 600,
+            "video_visplay": false,
+            "clickable_picture_product_destination": "",
+            "clickable_picture_product_alternative_template": "",
+            "subtitle": "",
+            "paragraph": "",
+            "secondary_video": "",
+            "secondary_video_height": 600,
+            "secondary_video_visplay": false,
+            "clickable_secondary_picture_product_destination": "",
+            "clickable_secondary_picture_product_alternative_template": "",
+            "accent_color": "#18444a",
+            "paragraph_color": "#000000",
+            "link_color": "#1c1c1c",
+            "animate_picture_click": true,
+            "margin_top": 23,
+            "margin_top_bp": 35,
+            "title_font_size": 20,
+            "title_font_size_bp": 29,
+            "paragraph_line_height": 19,
+            "paragraph_line_height_bp": 22
+          }
+        }
+      },
+      "block_order": [
+        "paragraph_iMMFL8",
+        "paragraph_qDpGCG"
+      ],
+      "disabled": true,
+      "custom_css": [
+
+      ],
+      "settings": {
+        "font_face": "lato_n4",
+        "google_font_face": "",
+        "title": "60% OFF: Your Complete Guide To Mastering Mindfulness",
+        "subtitle": "Learn life-changing techniques for less—today ONLY!",
+        "rtc_margin_top": 17,
+        "rtc_margin_top_bp": 15,
+        "title_seperator": true,
+        "title_seperator_margin_top": 17,
+        "rte_seperator": false,
+        "rte_seperator_margin_top": 17,
+        "global_picture_destination": "",
+        "global_alternative_template": "",
+        "global_animate_picture_click": true,
+        "margin_top": 63,
+        "margin_bottom": 80,
+        "bp_margin_top": 25,
+        "bp_margin_bottom": 60,
+        "header_color": "#18444a",
+        "show_policy": false,
+        "policy": "",
+        "enable_seperator": false,
+        "show_links": true,
+        "privacy_policy": "",
+        "terms_of_service": "",
+        "enable_seperator_links": true,
+        "policy_color": "#2e2e309c"
+      }
+    }
+  },
+  "order": [
+    "ff8c4c38-8efc-4e57-8f70-489a88a873e7",
+    "48fb0c78-2250-4f84-8526-ac63cdeb0af3",
+    "advertorial_GryKbj"
+  ]
+}

@@ -1,0 +1,64 @@
+{% comment %}
+  ******************************************
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+      Info:
+        Integrate the weglot app and customize it.
+  ******************************************
+{% endcomment %}
+
+{% if section.settings.api_key %}
+  <script src="https://cdn.weglot.com/weglot.min.js?api_key={{ section.settings.api_key }}" defer></script>
+  {% comment %} <script id="has-script-tags">Weglot.initialize({ api_key:"{{ section.settings.api_key }}" });</script> {% endcomment %}
+  {% comment %} <script id="has-script-tags">
+    Weglot.initialize({ api_key:"{{ section.settings.api_key }}",
+      switchers: [
+        {
+        button_style: {
+            full_name: true,
+            with_name: true,
+            is_dropdown: true,
+            with_flags: true,
+            flag_type: "circle"
+        },
+        location: {
+            target: ".header-nav", // You'll probably have to change it (see the step below in order to find the correct CSS selector)
+            sibling: null
+            }
+        }
+    ]
+    });
+  </script> {% endcomment %}
+{% else %}
+
+{% endif %}
+
+{% schema %}
+{
+  "name": "Weglot",
+  "tag": "section",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["custom.apps"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content",
+      "info":"This section is used to integrate the weglot app."
+    },
+    {
+      "type": "header",
+      "content": "Developers",
+      "info": "Developers settings, please be advised before changing any."
+    },
+    {
+      "type": "text",
+      "id": "api_key",
+      "label": "API Key"
+    }
+  ],
+  "presets": [
+    {"name": "VGL Weglot"}
+  ]
+}
+{% endschema %}

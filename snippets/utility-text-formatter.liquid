@@ -1,0 +1,300 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+  modified by: Skaidrius Prascienis
+
+    Info:
+      This snippet will take, a text input and incorporate it into a:
+        Price           Triggered when [price:VALUE] is found in the text. (VALUE is optional, a static price)
+        Timer           Triggered when [DD], [HH], [MM], or [SS] are found in the text.
+        Colored span    Triggered when [color:VALUE] is found in the text changing the word before it.
+        Loox            Triggered when [loox:avg_rating] or [loox:num_reviews] are found in the text.
+
+    Params:
+      content               (text blob):          The text to be incorporated
+      price
+        object    (object):           The shopify object, having a price. Dominant over the static VALUE
+        currency            (string):           The currency to be used
+        trailing  (boolean):          Whether to remove the trailing .00
+
+      timer
+        duration  (number):           The duration of the timer in seconds
+        save_state(boolean):          Whether to save the timer state in the browser
+        on_finish (string):           The text to be displayed when the timer finishes, if not set will restart the timer.
+        timer_style (string):         'calendar' or 'tile' renders each token as a tile, otherwise the timer stays inline.
+        timer_id (string):            Optional explicit timer id, useful when no block object is available.
+
+      color
+        This will create a span with a class of formatted-color-1, formatted-color-2, etc.
+
+      loox
+        avg_rating:                   The average rating of the product
+        num_reviews:                  The number of reviews of the product
+
+
+    Additional params:
+      block     (object):             A block object, mainly used for fallbacks.
+
+******************************************
+{% endcomment %}
+
+{% liquid
+  assign content = content | default: block.settings.text
+  if content != nil and content != empty
+    # Price logic
+    assign currency = currency | default: block.settings.currency | default: section.settings.currency | default: 'money'
+    if content contains '[price'
+      if content contains '[price]' and object.price
+        case currency
+          when 'money_with_currency'
+            assign price_value = object.price | money_with_currency
+          when 'money_without_currency'
+            assign price_value = object.price | money_without_currency
+          when 'money'
+            assign price_value = object.price | money
+        endcase
+
+        assign content = content | replace: '[price]', price_value
+      endif
+
+      if content contains '[price:'
+        assign price_values = content | split: '[price:'
+        assign iterations = price_values.size | minus: 1
+        for i in (1..iterations)
+          assign content_slice = price_values[i] | split: ']' | first
+          case currency
+            when 'money_with_currency'
+              assign price_value= content_slice | money_with_currency
+            when 'money_without_currency'
+              assign price_value= content_slice | money_without_currency
+            when 'money'
+              assign price_value= content_slice | money
+          endcase
+
+          assign content= content | replace: content_slice, price_value | replace_first: '[price:', '' | replace_first: ']', ''
+        endfor
+      endif
+
+      assign trailing = trailing | default: block.settings.trailing | default: section.settings.trailing
+      if trailing
+        assign content = content | replace: '.00', ''
+      endif
+    endif
+
+    # Timer logic
+    assign duration = duration | default: block.settings.duration | default: section.settings.duration
+    assign timer_source_id = timer_id | default: block.id | default: 'default'
+    assign timer_id = section.id | append: ":" | append: timer_source_id
+    if duration
+      if content contains '[DD]' or content contains '[HH]' or content contains '[MM]' or content contains '[SS]'
+        assign timer = true
+        assign save_state = save_state | default: block.settings.save_state | default: section.settings.save_state
+        assign on_finish = on_finish | default: block.settings.on_finish | default: section.settings.on_finish
+        assign timer_style = timer_style | default: block.settings.timer_style | default: section.settings.timer_style | downcase
+        assign timer_class = ''
+        if timer_style == 'calendar' or timer_style == 'tile'
+          assign timer_class = ' countdown-timer--calendar'
+        endif
+        if timer_style == 'calendar' or timer_style == 'tile'
+          assign content = content | replace: '[DD]', '<span class="countdown-timer-segment countdown-timer-segment--days"><span class="countdown-timer-days">00</span><span class="countdown-timer-label">days</span></span>' | replace: '[HH]', '<span class="countdown-timer-segment countdown-timer-segment--hours"><span class="countdown-timer-hours">00</span><span class="countdown-timer-label">Hrs</span></span>' | replace: '[MM]', '<span class="countdown-timer-segment countdown-timer-segment--minutes"><span class="countdown-timer-minutes">00</span><span class="countdown-timer-label">Mins</span></span>' | replace: '[SS]', '<span class="countdown-timer-segment countdown-timer-segment--seconds"><span class="countdown-timer-seconds">00</span><span class="countdown-timer-label">Secs</span></span>'
+        else
+          assign content = content | replace: '[DD]', '<span class="countdown-timer-days">00</span>' | replace: '[HH]', '<span class="countdown-timer-hours">00</span>' | replace: '[MM]', '<span class="countdown-timer-minutes">00</span>' | replace: '[SS]', '<span class="countdown-timer-seconds">00</span>'
+        endif
+        assign content = '<countdown-timer class="' | append: timer_class | append: '" timer-duration="' | append: duration | append: '" timer-save-state="' | append: save_state | append: '" timer-on-finish="' | append: on_finish | append:'" timer-id="' | append: timer_id | append: '">' | append: content | append: '</countdown-timer>'
+      endif
+    endif
+
+    # Color logic
+    if content contains '[color:'
+      assign content_slices = content | split: '[color:'
+      assign iterations = content_slices.size | minus: 2
+      for i in (0..iterations)
+        assign next = i | plus: 1
+        assign color_value= content_slices[next] | split: ']' | first
+
+        assign color_value_tag = color_value | append: i
+        assign content_slice_tag = content_slices[next] | replace_first: color_value, color_value_tag
+        assign content= content | replace_first: content_slices[next], content_slice_tag
+
+        assign target_word= content_slices[i] | split: ' ' | last
+
+        assign new_content= '<span class="formatted-color-' | append: i | append: '" style="color:' | append: color_value | append: ';">' | append: target_word | append: '</span>'
+        assign content= content | replace_first: '[color:', '' | replace_first: ']', '' | replace_first: color_value_tag, '' | replace_first: target_word, new_content
+      endfor
+    endif
+
+    # Loox logic
+    if content contains '[loox:'
+      assign loox_values = content | split: '[loox:'
+      assign iterations = loox_values.size | minus: 1
+      for i in (1..iterations)
+        assign content_slice = loox_values[i] | split: ']' | first
+        if object.metafields.loox.avg_rating and  content_slice == 'avg_rating'
+          assign content = content | replace_first: '[loox:', '' | replace_first: ']', '' | replace_first: content_slice, object.metafields.loox.avg_rating
+        elsif object.metafields.loox.num_reviews and content_slice == 'num_reviews'
+
+          assign current_locale = shop.locale.iso_code | downcase
+          assign current_market = localization.market.handle | downcase
+          assign current_currency = cart.currency.iso_code | downcase
+
+          assign comma_regions = 'us,uk,au,gb' | split: ','
+          assign comma_currencies = 'usd,gbp,aud' | split: ','
+
+          if comma_regions contains current_locale or comma_regions contains current_market or comma_currencies contains current_currency
+            assign loox_num_reviews = object.metafields.loox.num_reviews | times: 100 | money_without_currency | replace: '.00', ''
+          else
+            assign loox_num_reviews = object.metafields.loox.num_reviews | times: 100 | money_without_currency | replace: '.00', '' | replace: ',00', '' | replace: ',', ' ' | replace: '.', ' '
+          endif
+
+          assign content = content | replace_first: '[loox:', '' | replace_first: ']', '' | replace_first: content_slice, loox_num_reviews
+
+          else
+          assign content = content | replace_first: '[loox:', '' | replace_first: ']', '' | replace_first: content_slice, ''
+        endif
+      endfor
+    endif
+
+    # Article date logic
+    if content contains '[article.' and request.page_type == 'article'
+      assign content = content | replace: '[article.created_at]', article.created_at | date: '%B %d, %Y' | replace: '[article.updated_at]', article.updated_at | date: '%B %d, %Y' | replace: '[article.published_at]', article.published_at | date: '%B %d, %Y'
+    endif
+
+    echo content
+  endif
+%}
+
+{%- if timer -%}
+  {%- if timer_style == 'calendar' or timer_style == 'tile' -%}
+    <style>
+      countdown-timer.countdown-timer--calendar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+        vertical-align: middle;
+      }
+
+      countdown-timer.countdown-timer--calendar .countdown-timer-segment {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-width: 3.1rem;
+        min-height: 3.8rem;
+        padding-top: 0.45rem;
+        padding-right: 0.22rem;
+        padding-bottom: 0.38rem;
+        padding-left: 0.22rem;
+        border-radius: 0.4rem;
+        background: #000000;
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        line-height: 1;
+        box-sizing: border-box;
+      }
+
+      countdown-timer.countdown-timer--calendar .countdown-timer-days,
+      countdown-timer.countdown-timer--calendar .countdown-timer-hours,
+      countdown-timer.countdown-timer--calendar .countdown-timer-minutes,
+      countdown-timer.countdown-timer--calendar .countdown-timer-seconds {
+        font-weight: 700;
+        font-size: 0.82em;
+      }
+
+      countdown-timer.countdown-timer--calendar .countdown-timer-label {
+        margin-top: 0.28rem;
+        font-size: 0.4em;
+        line-height: 1;
+        letter-spacing: 0.08em;
+      }
+    </style>
+  {%- endif -%}
+  <script src = "{{ 'countdown-timer.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{% comment %}
+  ? Needs to be present in the blocks schema.
+
+  .
+  .
+  ? When using the price
+  {
+    "type": "paragraph",
+    "content": "Tip: Add [price], [price:] the text to show have a timer."
+  },
+  {
+    "type": "select",
+    "id": "currency",
+    "label": "Currency",
+    "options": [
+      {
+        "value": "money_with_currency",
+        "label": "Money with currency"
+      },
+      {
+        "value": "money_without_currency",
+        "label": "Money without currency"
+      },
+      {
+        "value": "money",
+        "label": "Money"
+      }
+    ],
+    "default": "money_with_currency"
+  },
+  {
+    "type": "checkbox",
+    "id": "trailing",
+    "label": "Remove trailing .00",
+    "default": true
+  }
+  .
+  .
+  ? When using timer
+  {
+    "type": "paragraph",
+    "content": "Tip: Add [DD], [HH], [MM], or [SS] the text to show have a timer."
+  },
+  {
+    "type": "number",
+    "id": "duration",
+    "label": "Duration (seconds)",
+    "default": 60
+  },
+  {
+    "type": "checkbox",
+    "id": "save_state",
+    "label": "Save state",
+    "default": true
+  },
+  {
+    "type": "text",
+    "id": "on_finish",
+    "label": "On finish"
+  },
+  {
+    "type": "text",
+    "id": "timer_id",
+    "label": "Timer id"
+  },
+  {
+    "type": "select",
+    "id": "timer_style",
+    "label": "Timer style",
+    "options": [
+      {
+        "value": "",
+        "label": "Inline"
+      },
+      {
+        "value": "calendar",
+        "label": "Calendar"
+      }
+    ],
+    "default": ""
+  }
+  .
+  .
+
+{% endcomment %}

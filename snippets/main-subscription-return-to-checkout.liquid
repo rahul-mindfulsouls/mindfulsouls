@@ -1,0 +1,67 @@
+{% comment %}
+******************************************
+  Author: Yassine Boulila https://github.com/yassinebw0
+    Info:
+      This snippet will inject an alternative form that will ovveride the default form of the subscription form.
+      It will work automatically and it's triggerd with a m entry.
+
+      This is an adjusted version of main-subscription-bundle
+
+    Params:
+      bundle_product_form_id: The id of the form that will override the default form.
+
+    Dependencies:
+      mapped_selected_or_first_available_variant
+      source_template
+
+******************************************
+{% endcomment %}
+
+    {%- liquid
+      assign index = 1
+      assign add_bundle_items = routes.cart_add_url | append: '?'
+  
+      # Add the main product to the cart
+      assign add_bundle_items = add_bundle_items | append: 'items[1][id]=' | append: mapped_selected_or_first_available_variant | append: '&items[1][quantity]=1'
+  
+      if product.selling_plan_groups.size > 0
+        assign add_bundle_items = add_bundle_items | append: '&items[1][selling_plan]=' | append: product.selected_or_first_available_selling_plan_allocation.selling_plan.id
+      else
+        assign add_bundle_items = add_bundle_items | append: '&properties[shipping_interval_frequency]=' | append: product.metafields.subscriptions.shipping_interval_frequency | default: 1
+        assign add_bundle_items = add_bundle_items | append: '&properties[shipping_interval_unit_type]=' | append: product.metafields.subscriptions.shipping_interval_unit_type | default: 'month'
+      endif
+  
+      if template.suffix != nil
+        assign add_bundle_items = add_bundle_items | append: '&properties[_source_template]=' | append: source_template
+        assign add_bundle_items = add_bundle_items | append: '&attributes[Source Template]=' | append: template.suffix
+      endif
+  
+      # Add the eligible free gifts to the cart
+      assign free_gifts_block= section.blocks | where: 'type', 'free_gifts' | first
+      if free_gifts_block
+        assign default_metaobject_handle = product.handle | replace: '-', '_'
+        if template.suffix != product.template_suffix and template.suffix
+          assign metaobject_handle = template.suffix | handleize | replace: '-', '_' | prepend: '-' | prepend: default_metaobject_handle
+        endif
+      
+        assign gift_set= shop.metaobjects.gift_set[metaobject_handle] | default: shop.metaobjects.gift_set[default_metaobject_handle]
+  
+        if gift_set.free_products.value.count > 0  and gift_set.paid_products.value.count == gift_set.free_products.value.count and gift_set
+          assign index = index | plus: 1
+          if gift_set.free_products.value.count > 1
+            assign free_products= gift_set.free_products.value | reverse | reverse
+            assign default_index= free_gifts_block.settings.default_index | at_least: 1 | at_most: gift_set.free_products.value.count | minus: 1
+            assign add_bundle_items = add_bundle_items | append: '&items[' | append: index | append: '][id]=' | append: free_products[default_index].first_available_variant.id | append: '&items[' | append: index | append: '][quantity]=1'
+          else
+            assign free_product = gift_set.free_products.value | first
+            assign add_bundle_items = add_bundle_items | append: '&items[' | append: index | append: '][id]=' | append: free_product.first_available_variant.id | append: '&items[' | append: index | append: '][quantity]=1'
+          endif
+        endif
+      endif
+  
+      assign add_bundle_items = add_bundle_items | append: '&return_to=/checkout'
+    -%}
+  
+    <form id="{{ bundle_product_form_id }}" class="hidden" action="{{ routes.cart_clear_url }}" method="get">
+      <input type="hidden" name="return_to" value="{{ add_bundle_items }}">
+    </form>

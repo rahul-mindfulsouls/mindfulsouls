@@ -1,0 +1,99 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+      This snippet is used to add custom css to a section.
+
+    Example:
+
+      #shopify-section-section_id {
+      }
+      #shopify-block-block_id {
+      }
+      @media screen and (max-width: breakpoint_tabletpx) {
+      }
+      @media screen and (min-width: breakpoint_desktoppx) {
+      }
+
+    Notes:
+      Add as many as you want to target many blocks.
+      Render directly in the section.liquid file.
+
+    Usage:
+      {% render 'utility-css' %}
+
+******************************************
+{% endcomment %}
+
+{% style %}
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+
+  assign ids= section.blocks | map: 'id' | join: '|'
+  assign styles= section.blocks | where: 'type', 'css'
+  for style in styles
+    if style.settings.css != blank
+      assign css= style.settings.css
+      assign css= css | replace: 'section_id', section.id | replace: 'breakpoint_desktop', breakpoint_desktop | replace: 'breakpoint_tablet', breakpoint_tablet
+      if css contains 'block_id'
+        assign splitter= style.id | append: '|'
+        assign target_block= ids | split: splitter | last | split: '|' | first
+        assign css= css | replace: 'block_id', target_block
+      endif
+      echo css
+    endif
+  endfor
+%}
+{% endstyle %}
+
+{% comment %}
+  ? Needs to be present in the blocks schema.
+
+  "blocks":[
+    .
+    .
+    {
+      "type": "css",
+      "name": "Custom CSS",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Custom CSS",
+          "info": "Block made for developers for fast and unique implementations."
+        },
+        {
+          "type": "paragraph",
+          "content": "Please hide the block and do not delete."
+        },
+        {
+          "type": "textarea",
+          "id": "css",
+          "label": "CSS"
+        },
+        {
+          "type": "paragraph",
+          "content": "Type 'section_id'for the actual section id."
+        },
+        {
+          "type": "paragraph",
+          "content": "Type 'block_id' for the block id placed after this block."
+        },
+        {
+          "type": "paragraph",
+          "content": "Type 'breakpoint_desktop' for the desktop breakpoint."
+        },
+        {
+          "type": "paragraph",
+          "content": "Type 'breakpoint_tablet' for the tablet breakpoint."
+        },
+        {
+          "type": "paragraph",
+          "content": "All the values are replaced literally, thus more flexibility and control. Check the snippet utility-css for more info."
+        }
+      ]
+    }
+    .
+    .
+  ]
+{% endcomment %}

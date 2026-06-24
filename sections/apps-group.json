@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Apps",
+  "type": "custom.apps",
+  "sections": {
+    "56408de6-bc10-4647-b89b-f5b417d5f27e": {
+      "type": "gorgias",
+      "settings": {
+        "enable_chat": false,
+        "chat_id": "01GYCC4299JKCX5XS4FBEZQWKW",
+        "enable_contact_form": false,
+        "contact_form_id": "p91t8d0n",
+        "suffix": "contact"
+      }
+    },
+    "b11b7cd3-1ee7-4725-ad85-a8f49cb0144f": {
+      "type": "klaviyo",
+      "settings": {
+        "company_id": "HvtiT4",
+        "viewed_product": true,
+        "added_to_cart": true,
+        "notify_me": true
+      }
+    },
+    "clarity_K8hmCF": {
+      "type": "clarity",
+      "name": "VGL Clarity",
+      "settings": {
+        "project_id": "kn9kxt09jk"
+      }
+    },
+    "freshdesk_7gQdLk": {
+      "type": "freshdesk",
+      "name": "VGL Freshdesk",
+      "settings": {
+        "enable_widget": true,
+        "enable_contact_form": true,
+        "host": "https://mfs-support.freshdesk.com",
+        "token": "01KMMJSFRJCTZT9C6FKZG0YESC",
+        "widget_id": "01KPSTNEE1DV12YD72JM0W58N7",
+        "api_key": "qd_bZAFPtbSAQh4rTD5G"
+      }
+    },
+    "sezzle_8kQV8k": {
+      "type": "sezzle",
+      "name": "VGL Sezzle",
+      "settings": {
+        "widget_uuid": "299916ab-f7cb-4a1a-9353-27a2d0f713f6"
+      }
+    }
+  },
+  "order": [
+    "56408de6-bc10-4647-b89b-f5b417d5f27e",
+    "b11b7cd3-1ee7-4725-ad85-a8f49cb0144f",
+    "clarity_K8hmCF",
+    "freshdesk_7gQdLk",
+    "sezzle_8kQV8k"
+  ]
+}

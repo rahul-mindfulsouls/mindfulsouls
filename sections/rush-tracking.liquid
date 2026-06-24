@@ -1,0 +1,58 @@
+{% comment %}
+  ******************************************
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+      Info:
+        Integrate the Rush Tracking app.
+  ******************************************
+{% endcomment %}
+
+{% if section.blocks.size > 0 and request.path == '/a/track' %}
+  {% style %}
+    #rush-tracking-page{
+      display: none;
+    }
+  {% endstyle %}
+  {% render 'utility-section-width' %}
+
+
+  <div id="shopify-subsection-{{ section.id }}">
+    {% for block in section.blocks %}
+      {% render block %}
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Rush Tracking",
+  "tag": "section",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["custom.apps"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content",
+      "info":"This section is used to integrate the Rush Tracking app."
+    },
+    {
+      "type": "header",
+      "content": "General"
+    },
+    {
+      "type": "text",
+      "id": "section_max_widths",
+      "label": "Section Max Widths"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {"name": "VGL Rush Tracking"}
+  ]
+}
+{% endschema %}

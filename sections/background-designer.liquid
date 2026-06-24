@@ -1,0 +1,230 @@
+{% comment %}
+******************************************
+Author: Brahim Benzarti
+  Info:
+    Creates a background that can overflow before and after the target section,
+
+TODO Refactor needed
+******************************************
+{% endcomment %}
+
+{% if section.blocks.size > 0 %}
+  {% assign mobile_background = '' %}
+  {% assign tablet_background = '' %}
+  {% assign desktop_background = '' %}
+  {% assign height = 0 %}
+  {% assign top = 0 %}
+  {% for design_element in section.blocks %}
+    {% capture background %}{% if design_element.settings.enable %}url({{ design_element.settings.image | image_url: width: design_element.settings.image.width }}) {{ design_element.settings.positionX }}% {{ design_element.settings.positionY }}px{% if design_element.settings.cover %}/contain{% endif %} no-repeat,{% endif %}{% endcapture %}
+    {% capture background_bp %}{% if design_element.settings.enable_bp %}url({{ design_element.settings.image | image_url: width: design_element.settings.image.width }}) {{ design_element.settings.positionX_bp }}% {{ design_element.settings.positionY_bp }}px{% if design_element.settings.cover_bp %}/contain{% endif %} no-repeat,{% endif %}{% endcapture %}
+    {% capture background_bp_bp %}{% if design_element.settings.enable_bp_bp %}url({{ design_element.settings.image | image_url: width: design_element.settings.image.width }}) {{ design_element.settings.positionX_bp_bp }}% {{ design_element.settings.positionY_bp_bp }}px{% if design_element.settings.cover_bp_bp %}/contain{% endif %} no-repeat,{% endif %}{% endcapture %}
+    {% assign mobile_background = mobile_background | append: background %}
+    {% assign tablet_background = tablet_background | append: background_bp %}
+    {% assign desktop_background = desktop_background | append: background_bp_bp %}
+    {% if design_element.settings.overflow and design_element.settings.image.height > height %}{% assign height = design_element.settings.image.height %}{% endif %}
+    {% if design_element.settings.pullup > 0 and top == 0 %}{% assign top = design_element.settings.pullup %}{% endif %}
+  {% endfor %}
+  {% assign height = height | plus: top %}
+  {% assign mobile_background = mobile_background | replace_last: ',', ';' %}
+  {% assign tablet_background = tablet_background | replace_last: ',', ';' %}
+  {% assign desktop_background = desktop_background | replace_last: ',', ';' %}
+
+  {% style %}
+    #shopify-section-{{ section.id }} + *,
+    #shopify-section-{{ section.id }} + * > div:first-of-type {
+      position: relative;
+    }
+    #shopify-section-{{ section.id }} + * > div:first-of-type > *{
+      position: relative;
+      z-index: 1;
+    }
+    #shopify-section-{{ section.id }} + * > div:first-of-type::after{
+      content: '';
+      position: absolute;
+      pointer-events: none;
+      overflow: visible;
+      width: 100%;
+      height: 100%;
+      left: 0;
+      top: 0;
+      z-index: 0;
+      {% if top > 0 %}
+        top: -{{ top }}px;
+      {% endif %}
+      {% if height > 0 %}
+        height: {{ height }}px;
+      {% endif %}
+    }
+    @media all and (max-width: {{ section.settings.tablet_breakpoint | at_least: 2 | minus: 1 }}px){ #shopify-section-{{ section.id }} + * > div:first-of-type::after{ background: {{ mobile_background }}}}
+    @media all and (min-width: {{ section.settings.tablet_breakpoint }}px) and (max-width: {{ section.settings.desktop_breakpoint | at_least: section.settings.tablet_breakpoint | minus: 1 }}px){ #shopify-section-{{ section.id }} + * > div:first-of-type::after{ background: {{ tablet_background }}}}
+    @media all and (min-width: {{ section.settings.desktop_breakpoint }}px){ #shopify-section-{{ section.id }} + * > div:first-of-type::after{ background: {{ desktop_background }}}}
+  {% endstyle %}
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Background designer",
+    "tag": "section",
+    "settings": [
+      {
+        "type": "header",
+        "content": "General",
+        "info": "Place section before the target section"
+      },
+      {
+        "type": "number",
+        "id": "tablet_breakpoint",
+        "label": "Tablet breakpoint",
+        "default": 724
+      },
+      {
+        "type": "number",
+        "id": "desktop_breakpoint",
+        "label": "Desktop breakpoint",
+        "default": 1080
+      }
+    ],
+    "blocks": [
+      {
+        "type": "design_element",
+        "name": "Design Element",
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "This element displays and image at a specific place in the background."
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+          },
+          {
+            "type": "checkbox",
+            "id": "overflow",
+            "label": "Overflow",
+            "default": false,
+            "info": "Overflows the design elements, if checked this asset height will be the max overflow."
+          },
+          {
+            "type": "range",
+            "id": "pullup",
+            "min": 0,
+            "max": 2000,
+            "step": 20,
+            "unit": " px",
+            "label": "Pull up",
+            "default": 0
+          },
+          {
+            "type": "header",
+            "content": "Mobile"
+          },
+          {
+            "type": "checkbox",
+            "id": "enable",
+            "label": "Enable",
+            "default": true
+          },
+          {
+            "type": "range",
+            "id": "positionY",
+            "min": 0,
+            "max": 2000,
+            "step": 20,
+            "unit": " px",
+            "label": "Vertical position",
+            "default": 0
+          },
+          {
+            "type": "range",
+            "id": "positionX",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": " %",
+            "label": "Horizontal position",
+            "default": 0
+          },
+          {
+            "type": "checkbox",
+            "id": "cover",
+            "label": "Cover",
+            "default": false
+          },
+          {
+            "type": "header",
+            "content": "Tablet"
+          },
+          {
+            "type": "checkbox",
+            "id": "enable_bp",
+            "label": "Enable",
+            "default": true
+          },
+          {
+            "type": "range",
+            "id": "positionY_bp",
+            "min": 0,
+            "max": 2000,
+            "step": 20,
+            "unit": " px",
+            "label": "Vertical position",
+            "default": 0
+          },
+          {
+            "type": "range",
+            "id": "positionX_bp",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": " %",
+            "label": "Horizontal position",
+            "default": 0
+          },
+          {
+            "type": "checkbox",
+            "id": "cover_bp",
+            "label": "Cover",
+            "default": false
+          },
+          {
+            "type": "header",
+            "content": "Desktop"
+          },
+          {
+            "type": "checkbox",
+            "id": "enable_bp_bp",
+            "label": "Enable",
+            "default": true
+          },
+          {
+            "type": "range",
+            "id": "positionY_bp_bp",
+            "min": 0,
+            "max": 2000,
+            "step": 20,
+            "unit": " px",
+            "label": "Vertical position",
+            "default": 0
+          },
+          {
+            "type": "range",
+            "id": "positionX_bp_bp",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": " %",
+            "label": "Horizontal position",
+            "default": 0
+          },
+          {
+            "type": "checkbox",
+            "id": "cover_bp_bp",
+            "label": "Cover",
+            "default": false
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

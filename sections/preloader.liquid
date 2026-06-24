@@ -1,0 +1,94 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+      This is a section to preload assets like images, fonts, etc.
+******************************************
+{% endcomment %}
+
+{% if section.blocks.size > 0 %}
+  {% for block in section.blocks %}
+    {% assign priority = 'auto' %}
+    {% if block.settings.priority %}
+      {% assign priority = 'high' %}
+    {% endif %}
+    {% case block.type %}
+      {% when 'font' %}
+        <link href="{{ block.settings.font | font_url }}" rel="preload" as="font" priority="{{ priority }}">
+      {% when 'link' %}
+        {% if block.settings.url != nil %}
+          <script>
+            console.debug({{ block.settings.url.object | json }});
+          </script>
+        {% endif %}
+    {% endcase %}
+  {% endfor %}
+{% endif %}
+
+{% schema %}
+{
+  "name": "Assets",
+  "class": "hidden",
+  "disabled_on": {
+    "groups": ["header", "footer", "custom.apps"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Section created by Brahim Benzarti. Please request developer from the manager for efficient & fast modifications."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Asset link",
+      "settings": [
+        {
+          "type": "header",
+          "content": "General",
+          "info": "Adding any useless link will slow down the website. Please be careful."
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Asset link"
+        },
+        {
+          "type": "checkbox",
+          "id": "priority",
+          "label": "Priority",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "font",
+      "name": "Font",
+      "settings": [
+        {
+          "type": "header",
+          "content": "General",
+          "info": "Adding any useless fonts will slow down the website. Please be careful."
+        },
+        {
+          "type": "font_picker",
+          "id": "font",
+          "label": "Font",
+          "default": "sans-serif"
+        },
+        {
+          "type": "checkbox",
+          "id": "priority",
+          "label": "Priority",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VGL Assets"
+    }
+  ]
+}
+{% endschema %}

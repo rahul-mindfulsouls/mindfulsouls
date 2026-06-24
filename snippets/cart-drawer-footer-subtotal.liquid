@@ -1,0 +1,9 @@
+<div class="cart-drawer__footer-subtotal js-contents">
+  <span class="cart-drawer__footer-subtotal-label">Subtotal</span>
+  <span class="cart-drawer__footer-subtotal-value">
+    {% if cart.total_discount > 0 %}
+      <s>{{ cart.original_total_price | money }}</s>
+    {% endif %}
+    <strong>{{ cart.total_price | money }}</strong>
+  </span>
+</div>

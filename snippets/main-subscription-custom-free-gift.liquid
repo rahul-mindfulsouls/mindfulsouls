@@ -1,0 +1,126 @@
+{% liquid
+    assign products = block.settings.products
+%}
+
+{% style %}
+#shopify-block-{{ block.id }}{
+    --border-color: {{ block.settings.border_color }};
+    --background-color: {{ block.settings.background }};
+    display: flex;
+    flex-direction: column;
+    padding: 16px 14px;
+    background: var(--background-color);
+    outline: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+#shopify-block-{{ block.id }} .freegift--container {
+    --grid-columns: {{ block.settings.grid_columns }};
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns,3), 1fr);
+    gap: 8px;
+    justify-content: center;
+    max-width: 375px;
+    margin: auto;
+}
+
+#shopify-block-{{ block.id }} .gift--container:has(:checked) {
+    outline: 2px solid #18444A;
+}
+
+#shopify-block-{{ block.id }} .gift--container input {
+    position: fixed;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#shopify-block-{{ block.id }} .gift--container {
+    position: relative;
+}
+
+#shopify-block-{{ block.id }} .gift--container .checkmark {
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    width: 22px;
+    height: 22px;
+    border-radius: 3px;
+    border: 1px solid #CEE9DE;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#shopify-block-{{ block.id }} .gift--container:has(:checked) .checkmark svg {
+    display: flex;
+}
+
+#shopify-block-{{ block.id }} .gift--container .checkmark svg {
+    display: none;
+}
+
+#shopify-block-{{ block.id }} .gift-title {
+    font-family: Philosopher;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 24px;
+    text-align: center;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    margin: 0;
+    margin-bottom: 11px;
+    color: #2E2E30;
+}
+
+#shopify-block-{{ block.id }} .gift-subtitle {
+    font-family: Lato;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 18.2px;
+    text-align: center;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    margin: 0;
+    max-width: 375px;
+    margin: auto;
+    margin-bottom: 11px;
+    color:#2E2E30;
+}
+
+#shopify-block-{{ block.id }} .gift--container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #C5C0E7;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#shopify-block-{{ block.id }} .gift--container img {
+    width: 100%;
+    height: auto;
+}
+
+{% endstyle %}
+
+
+
+<div id="shopify-block-{{ block.id }}" {{ block.shopify_attributes }}>
+    <h3 class="gift-title">{{ block.settings.title }}</h3>
+    <p class="gift-subtitle">{{ block.settings.description }}</p>
+    <div class="freegift--container">
+        {% for gift_product in products %}
+            {% assign gift_product_id = gift_product.selected_or_first_available_variant.id %}
+            <label for="gift--{{ forloop.index }}" class="gift--container">
+                <input type="radio" id="gift--{{ forloop.index}}" name="items[2][id]" value="{{ gift_product_id }}" form="product-form-{{ section.id }}">
+                <span class="checkmark">
+                    <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M3.57582 5.71603C3.18678 5.33382 2.56322 5.33382 2.17418 5.71603L1.22608 6.6475C0.827171 7.03941 0.82717 7.68227 1.22607 8.07418L6.92418 13.6723C7.31322 14.0545 7.93678 14.0545 8.32582 13.6723L18.7739 3.40751C19.1728 3.0156 19.1728 2.37274 18.7739 1.98084L17.8258 1.04937C17.4368 0.667149 16.8132 0.667148 16.4242 1.04937L8.32582 9.00565C7.93678 9.38786 7.31322 9.38786 6.92418 9.00565L3.57582 5.71603Z" fill="#18444A"/>
+                    </svg>
+                </span>
+                {{ gift_product.featured_image | image_url: width: 260 | image_tag }}
+            </label>
+        {% endfor %}
+    </div>
+</div>

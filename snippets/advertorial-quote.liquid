@@ -1,0 +1,68 @@
+{% comment %}
+******************************************
+    Params:
+        quote: The Quote block of advertorial section.
+
+        Behaviour:
+            id: Block id
+            bp: To desktop breakpoint
+
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Date created: 2022-07-18
+    Last changes: 2022-07-22
+
+******************************************
+{% endcomment %}
+
+<div class="block-{{quote.id}}__quote" {{ quote.shopify_attributes }}>{{quote.settings.quote}}</div>
+
+<style>
+    .block-{{quote.id}}__quote{
+        background-color: {{quote.settings.background_color}};
+        margin-top: {{quote.settings.margin_top}}px;
+        padding: 12px 14px;
+    }
+    .block-{{quote.id}}__quote::before,
+    .block-{{quote.id}}__quote::after{
+        content: '';
+        background-image: url({{ 'quote.png' | asset_img_url }});
+        background-size: contain;
+        background-repeat: no-repeat;
+        width: 28px;height: 24px;
+        display: block;
+    }
+    .block-{{quote.id}}__quote::after{
+        transform: rotate(180deg);
+        margin-left: auto;
+    }
+    .block-{{quote.id}}__quote>p{
+        font-style: normal;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 19px;
+        text-align: center;
+        margin: 0px 22px;
+    }
+
+    @media screen and (min-width: {{bp}}) {
+        .block-{{quote.id}}__quote{
+            display: flex;
+            margin-top: {{quote.settings.margin_top_bp}}px;
+            padding: 22px 31px;
+        }
+        .block-{{quote.id}}__quote::before,
+        .block-{{quote.id}}__quote::after{
+            width: 46px;height: 33px;
+            margin: 0;
+        }
+        .block-{{quote.id}}__quote::after{
+            align-self: flex-end;
+        }
+        .block-{{quote.id}}__quote>p{
+            flex-grow: 1;
+            margin: 11px 32px;
+            font-size: 18px;
+            line-height: 22px;
+        }
+    }
+</style>

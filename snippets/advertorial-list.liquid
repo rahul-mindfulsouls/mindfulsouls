@@ -1,0 +1,252 @@
+{% comment %}
+******************************************
+    Params:
+        list: The list block of advertorial section.
+        pictures_click_destination: Destination page for picture clicks.
+        pictures_click_animation: Animation on picture hover.
+
+
+        Behaviour:
+            bp: To desktop breakpoint
+            styles: False if the snippet was loaded (no need for styles)
+
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Date created: 2022-07-18
+    Last changes: 2022-07-29
+
+******************************************
+{% endcomment %}
+
+{% if styles %}
+  <style>
+      @keyframes open {
+          0% {opacity: 0; margin-top: -20px;}
+          75% {opacity: 0.5;}
+          100% {opacity: 1; margin-top: 0px;}
+      }
+
+      .{{section.id}}__list_item>div{
+          font-style: normal;
+          font-size: 16px;
+          font-weight: 400;
+      }
+      .{{section.id}}__list_item>div>p:not(:last-child) {
+          margin-bottom: 24px;
+      }
+      .{{section.id}}__list_item_picture-container,
+      .{{section.id}}__list_item_picture-container--clickable{
+          position: relative;
+          overflow: hidden;
+          padding-top: 100%;
+      }
+      .{{section.id}}__list_item_picture{
+          transition: all 0.3s ease-in-out;
+          position: absolute;
+          top: 0;left:0;
+          width: 100%;height: 100%;
+          object-fit: cover;
+      }
+      .{{section.id}}__list_item_picture:-moz-loading{
+          opacity: 0;
+      }
+      .{{section.id}}__list details{
+          margin-top: {{ list.settings.more_margin_top }}px;
+      }
+      .{{section.id}}__list details summary{
+          color: {{ list.settings.more_color }};
+          cursor: pointer;
+      }
+      .{{section.id}}__list details summary::-webkit-details-marker,
+      .{{section.id}}__list details[open] summary{
+          display: none
+      }
+      .{{section.id}}__list details > div{
+          overflow: hidden;
+      }
+      .{{section.id}}__list details[open] > div{
+          animation: open .3s ease-in-out;
+      }
+      {% if list.settings.order_mobile != 'image_title_paragraph' %}
+          .{{section.id}}__list_item {
+              display: flex;
+              flex-direction: column;
+          }
+
+          {% if list.settings.order_mobile == 'title_image_paragraph' %}
+              @media screen and (max-width: {{bp}}) {
+                  .{{section.id}}__list_item_picture-container {
+                      order: 2;
+                      margin-bottom: 16px;
+                  }
+
+                  .{{section.id}}__list_item div:last-of-type {
+                      order: 3;
+                  }
+              }
+          {% endif %}
+
+          {% if list.settings.order_mobile == 'title_paragraph_image' %}
+              @media screen and (max-width: {{bp}}) {
+                  .{{section.id}}__list_item_picture-container {
+                      order: 3;
+                  }
+              }
+          {% endif %}
+      {% endif %}
+
+      @media screen and (min-width: {{bp}}) {
+          .{{section.id}}__list_item{
+              display: grid;
+              grid-template: auto auto / repeat(2, 1fr);
+          }
+          .{{section.id}}__list_item:not(.{{section.id}}__list_item:nth-of-type(1)){
+              margin-top: 57px;
+          }
+          .{{section.id}}__list_item_picture{
+              position: relative;
+              width: 350px;
+              height: 350px;
+              object-fit: cover;
+          }
+          .{{section.id}}__list_item_picture-container,
+          .{{section.id}}__list_item_picture-container--clickable{
+              width: fit-content;
+              height: fit-content;
+              align-self: center;
+              justify-self: right;
+              grid-column: 2;
+              grid-row: 1/-1;
+              padding: 0;
+          }
+          .{{section.id}}__list_item>div{
+              font-size: 18px;
+              line-height: 22px;
+              margin: 0;
+              height: fit-content;
+          }
+      }
+  </style>
+{% endif %}
+
+<style>
+  .block-{{list.id}}__list{
+      margin-top: var(--list-margin-top-mobile);
+  }
+  .block-{{list.id}}__list_item>h3{
+      font-style: normal;
+      {% if list.settings.title_style == 'first' %}
+          font-size: 16px;
+          line-height: 19px;
+          font-weight: 400;
+      {% elsif list.settings.title_style == 'second' %}
+          font-weight: 900;
+          font-size: 20px;
+          line-height: 24px;
+      {% endif %}
+      color: {{list.settings.color}};
+      font-weight: 700;
+  }
+  .block-{{list.id}}__list_item_description{
+    color: {{list.settings.paragraph_color}};
+  }
+    .block-{{list.id}}__list_item_description > :first-child {
+            margin-top: 0;
+    }
+    .block-{{list.id}}__list_item_description > :last-child {
+            margin-bottom: 0;
+    }
+  .block-{{list.id}}__list_item>div{
+      line-height: {{list.settings.paragraph_line_height}}px;
+  }
+  .block-{{list.id}}__list_item> h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+  }
+  @media screen and (min-width: {{bp}}) {
+      .block-{{list.id}}__list{
+          margin-top: var(--list-margin-top-desktop);
+      }
+      .block-{{list.id}}__list_item>h3{
+          margin: 0;
+          height: fit-content;
+          {% if list.settings.title_style == 'first' %}
+              font-size: 18px;
+              line-height: 22px;
+          {% elsif list.settings.title_style == 'second' %}
+              font-size: 24px;
+              line-height: 29px;
+          {% endif %}
+          margin-top: auto;
+          margin-bottom: 21px;
+      }
+      .block-{{list.id}}__list_item>div{
+          line-height: {{list.settings.paragraph_line_height_bp}}px;
+      }
+
+      {% case list.settings.direction %}
+        {% when 'r2l' %}
+          .block-{{list.id}}__list_item:nth-of-type(2n+1) .{{section.id}}__list_item_picture-container,
+          .block-{{list.id}}__list_item:nth-of-type(2n+1) .{{section.id}}__list_item_picture-container--clickable{
+              grid-column: 1;
+              justify-self: left;
+          }
+        {% when 'l2r' %}
+          .block-{{list.id}}__list_item:nth-of-type(2n) .{{section.id}}__list_item_picture-container,
+          .block-{{list.id}}__list_item:nth-of-type(2n) .{{section.id}}__list_item_picture-container--clickable{
+              grid-column: 1;
+              justify-self: left;
+          }
+      {% endcase %}
+  }
+
+  {% if list.settings.animate_picture_click and list.settings.clickable_list_pictures != nil or list.settings.animate_picture_click and pictures_click_animation and pictures_click_destination != nil %}
+      .block-{{list.id}}__list_item_picture-container--clickable{
+          overflow: hidden;
+          display: block;
+      }
+      .block-{{list.id}}__list_item_picture-container--clickable:hover .block-{{list.id}}__list_item_picture{
+          transform: scale(1.1);
+      }
+  {% endif %}
+</style>
+
+{% assign index = 0 %}
+<div class="{{section.id}}__list block-{{list.id}}__list" style="--list-margin-top-mobile: {{list.settings.bp_margin_top}}px; --list-margin-top-desktop: {{list.settings.margin_top}}px;" {{ list.shopify_attributes }}>
+  {% for block in section.blocks %}
+      {% if list.settings.list_id == block.settings.parent_id and block.settings.parent_id != nil and block.type == 'list_item' and list.settings.list_id != nil %}
+          {% assign index = index | plus: 1 %}
+          <div class="{{section.id}}__list_item block-{{list.id}}__list_item" {{ block.shopify_attributes }}>
+              {% if block.settings.picture != nil %}
+                  {% if list.settings.clickable_list_pictures != nil or pictures_click_destination != nil %}
+                      <a class="{{section.id}}__list_item_picture-container--clickable block-{{list.id}}__list_item_picture-container--clickable" href="{{list.settings.clickable_list_pictures.url | default: pictures_click_destination.url}}{% if section.settings.global_alternative_template != empty or list.settings.alternative_template != empty %}?view={{ list.settings.alternative_template | default: section.settings.global_alternative_template }}{% endif %}">
+                  {% else %}
+                      <div class="{{section.id}}__list_item_picture-container">
+                  {% endif %}
+                      {% assign picture_class = list.id | prepend: 'block-' | append: '__list_item_picture' | append: ' ' | append: section.id | append: '__list_item_picture' %}
+                      {{ block.settings.picture | image_url: width: block.settings.picture.width | image_tag: widths: "768,576,480,360,280", class: picture_class, loading: "lazy" }}
+                  {% if list.settings.clickable_list_pictures != nil or pictures_click_destination != nil %}
+                      </a>
+                  {% else %}
+                      </div>
+                  {% endif %}
+              {% endif %}
+              <h3>
+                {% if list.settings.enable_enumeration %}
+                  {{ block.settings.title | prepend: ". " | prepend: index }}
+                {% else %}
+                  {{ block.settings.title }}
+                {% endif %}
+              </h3>
+              <div class="block-{{list.id}}__list_item_description">
+                  {{ block.settings.description }}
+                  {% if block.settings.enable_more %}
+                      <details>
+                          <summary>{{ list.settings.more_title }}</summary>
+                          <div>{{ block.settings.more }}</div>
+                      </details>
+                  {% endif %}
+              </div>
+          </div>
+      {% endif %}
+  {% endfor %}
+</div>

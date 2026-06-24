@@ -1,0 +1,105 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "fd502690-4611-4635-9f32-030ef4ceceeb": {
+          "type": "link_list",
+          "settings": {
+            "heading": "<strong>SHOPPING</strong>",
+            "menu": "shopping-footer"
+          }
+        },
+        "footer-1": {
+          "type": "link_list",
+          "settings": {
+            "heading": "<strong>LEGAL</strong>",
+            "menu": "legal"
+          }
+        },
+        "footer-0": {
+          "type": "link_list",
+          "settings": {
+            "heading": "<strong>CUSTOMER SERVICE</strong>",
+            "menu": "customer-service"
+          }
+        },
+        "af892808-3622-4136-8178-dc4f731ffadd": {
+          "type": "link_list",
+          "settings": {
+            "heading": "<strong>MINDFUL CORNER</strong>",
+            "menu": "mindful-corner"
+          }
+        },
+        "8cc07811-104e-4f1b-a504-f7e529879195": {
+          "type": "contact_us",
+          "disabled": true,
+          "settings": {
+            "heading": "<strong>CONTACT US</strong>",
+            "phone": "1-888-307-1295",
+            "email": "Email us",
+            "availability": "24/7"
+          }
+        },
+        "106fe2fb-d453-43c7-ac24-28c4ec378535": {
+          "type": "brand_information",
+          "settings": {
+            "show_social_title": "<strong>FOLLOW US</strong>",
+            "show_social": true
+          }
+        }
+      },
+      "block_order": [
+        "fd502690-4611-4635-9f32-030ef4ceceeb",
+        "footer-1",
+        "footer-0",
+        "af892808-3622-4136-8178-dc4f731ffadd",
+        "8cc07811-104e-4f1b-a504-f7e529879195",
+        "106fe2fb-d453-43c7-ac24-28c4ec378535"
+      ],
+      "settings": {
+        "font_face": "lato_n4",
+        "google_font_face": "",
+        "font_size": 16,
+        "font_size_bp": 16,
+        "list_font_size": 12,
+        "list_font_size_bp": 12,
+        "color": "#000000",
+        "background-color": "rgb(233, 244, 235)",
+        "newsletter_enable": false,
+        "newsletter_heading": "Subscribe to our emails",
+        "logo_enable": true,
+        "logo_width": 200,
+        "logo_width_bp": 200,
+        "enable_follow_on_shop": false,
+        "show_social": false,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "payment_enable": false,
+        "show_policy": true,
+        "margin_top": 0,
+        "padding_top": 10,
+        "padding_top_bp": 20,
+        "padding_bottom": 10,
+        "padding_bottom_bp": 10,
+        "logo_padding": 5,
+        "logo_padding_bp": 5,
+        "section_max_widths": "1200"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

@@ -1,0 +1,552 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "theme_content_only",
+  "sections": {
+    "main": {
+      "type": "comment",
+      "settings": {
+        "comment": "<p>Please search for Fox Advertorial to start a new Advertorial page or add an existing one by searching for it's title. Contact developer if one is missing.</p>"
+      }
+    },
+    "section_custom_rfkwrp": {
+      "type": "section-custom",
+      "name": "VGL Custom Section",
+      "settings": {
+        "above_fold": false,
+        "liquid_custom": "",
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 0,
+        "padding_right_tablet": 0,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": ""
+      }
+    },
+    "19368941-ad76-4ff9-82d8-bb0ba68c5760": {
+      "type": "advertorial",
+      "blocks": {
+        "template--19460833214789__19368941-ad76-4ff9-82d8-bb0ba68c5760-paragraph-1": {
+          "type": "paragraph",
+          "settings": {
+            "title": "",
+            "picture": "shopify://shop_images/MS_adv_58awar-1.webp",
+            "video": "",
+            "video_height": 600,
+            "video_visplay": false,
+            "clickable_picture_product_destination": "",
+            "clickable_picture_product_alternative_template": "",
+            "subtitle": "",
+            "paragraph": "<p>We all know the feeling. It’s 11pm, you’ve been on your phone for an hour, and you feel worse than when you started. A growing number of people are making a deliberate swap — trading the scroll for something slower, quieter, and genuinely restorative. Here’s why Mindful Box has become the go-to alternative.</p>",
+            "secondary_video": "",
+            "secondary_video_height": 600,
+            "secondary_video_visplay": false,
+            "clickable_secondary_picture_product_destination": "",
+            "clickable_secondary_picture_product_alternative_template": "",
+            "accent_color": "#2e2e30",
+            "paragraph_color": "#2e2e30",
+            "link_color": "#334fb4",
+            "animate_picture_click": true,
+            "margin_top": 23,
+            "margin_top_bp": 35,
+            "title_font_size": 20,
+            "title_font_size_bp": 29,
+            "paragraph_line_height": 24,
+            "paragraph_line_height_bp": 22
+          }
+        },
+        "list_pVYyVm": {
+          "type": "list",
+          "settings": {
+            "color": "#2e2e30",
+            "paragraph_color": "#2e2e30",
+            "margin_top": 78,
+            "bp_margin_top": 15,
+            "clickable_list_pictures": "",
+            "alternative_template": "",
+            "animate_picture_click": true,
+            "title_style": "second",
+            "paragraph_line_height": 24,
+            "paragraph_line_height_bp": 28,
+            "direction": "r2l",
+            "enable_enumeration": true,
+            "list_id": 1,
+            "more_title": "Read more...",
+            "more_color": "",
+            "more_margin_top": 0,
+            "order_mobile": "title_image_paragraph"
+          }
+        },
+        "list_item_hTXqd3": {
+          "type": "list_item",
+          "settings": {
+            "title": "It Gives Your Hands (and Brain) Something Better To Do",
+            "description": "<p>A huge part of doom-scrolling is habitual — it’s what you reach for when you’re bored, tired, or anxious. Mindful Box gives you a different reach. A journal to write in. A calming ritual to follow. A product that asks you to slow down rather than speed up. Replacing a compulsive habit is far easier when you have a satisfying substitute, and Mindful Box is designed to be exactly that.</p>",
+            "more": "",
+            "enable_more": false,
+            "picture": "shopify://shop_images/MS_adv_58awar-2.webp",
+            "parent_id": 1
+          }
+        },
+        "update_GFWcY8": {
+          "type": "update",
+          "settings": {
+            "title": "",
+            "update": "<p>✅ Each box contains 6–8 carefully curated  self-care items — so there’s always something to reach for.</p><p>✅ Developed with input from mental wellness professionals<br/><br/>✅ Crystal work, journalling, and aromatherapy are all proven tools for breaking anxious scroll cycles.</p>",
+            "background_color": "#fdf6ff",
+            "accent": "#fdf6ff",
+            "margin_top": 10
+          }
+        },
+        "paragraph_MnDfJL": {
+          "type": "paragraph",
+          "disabled": true,
+          "settings": {
+            "title": "",
+            "picture": "shopify://shop_images/feedback-1.svg",
+            "video": "",
+            "video_height": 600,
+            "video_visplay": false,
+            "clickable_picture_product_destination": "",
+            "clickable_picture_product_alternative_template": "",
+            "subtitle": "",
+            "paragraph": "",
+            "secondary_video": "",
+            "secondary_video_height": 600,
+            "secondary_video_visplay": false,
+            "clickable_secondary_picture_product_destination": "",
+            "clickable_secondary_picture_product_alternative_template": "",
+            "accent_color": "#18444a",
+            "paragraph_color": "#000000",
+            "link_color": "#1c1c1c",
+            "animate_picture_click": true,
+            "margin_top": 10,
+            "margin_top_bp": 35,
+            "title_font_size": 20,
+            "title_font_size_bp": 29,
+            "paragraph_line_height": 19,
+            "paragraph_line_height_bp": 22
+          }
+        },
+        "paragraph_GmhrTK": {
+          "type": "paragraph",
+          "settings": {
+            "title": "",
+            "picture": "shopify://shop_images/feedback.svg",
+            "video": "",
+            "video_height": 600,
+            "video_visplay": false,
+            "clickable_picture_product_destination": "",
+            "clickable_picture_product_alternative_template": "",
+            "subtitle": "",
+            "paragraph": "",
+            "secondary_video": "",
+            "secondary_video_height": 600,
+            "secondary_video_visplay": false,
+            "clickable_secondary_picture_product_destination": "",
+            "clickable_secondary_picture_product_alternative_template": "",
+            "accent_color": "#18444a",
+            "paragraph_color": "#000000",
+            "link_color": "#1c1c1c",
+            "animate_picture_click": true,
+            "margin_top": 10,
+            "margin_top_bp": 35,
+            "title_font_size": 20,
+            "title_font_size_bp": 29,
+            "paragraph_line_height": 19,
+            "paragraph_line_height_bp": 22
+          }
+        },
+        "list_Un4CAL": {
+          "type": "list",
+          "settings": {
+            "color": "#2e2e30",
+            "paragraph_color": "#2e2e30",
+            "margin_top": 56,
+            "bp_margin_top": 15,
+            "clickable_list_pictures": "",
+            "alternative_template": "",
+            "animate_picture_click": true,
+            "title_style": "second",
+            "paragraph_line_height": 24,
+            "paragraph_line_height_bp": 28,
+            "direction": "r2l",
+            "enable_enumeration": false,
+            "list_id": 2,
+            "more_title": "Read more...",
+            "more_color": "",
+            "more_margin_top": 20,
+            "order_mobile": "image_title_paragraph"
+          }
+        },
+        "list_item_zQzmAY": {
+          "type": "list_item",
+          "settings": {
+            "title": "2. It Feeds the Craving, Just Not With Content You'll Regret",
+            "description": "<p>The algorithm is engineered to keep you hooked by delivering just enough novelty to make you stay. Mindful Box does something similar — but in a way that actually feels good afterwards. The anticipation of a new box, the surprise of discovering what’s inside, the sensory pleasure of using the products: it’s all genuine reward, with no anxiety hangover.</p>",
+            "more": "",
+            "enable_more": false,
+            "picture": "shopify://shop_images/rituals_1.gif",
+            "parent_id": 2
+          }
+        },
+        "paragraph_gDy7qr": {
+          "type": "paragraph",
+          "settings": {
+            "title": "",
+            "video": "",
+            "video_height": 600,
+            "video_visplay": false,
+            "clickable_picture_product_destination": "",
+            "clickable_picture_product_alternative_template": "",
+            "subtitle": "",
+            "paragraph": "",
+            "secondary_video": "",
+            "secondary_video_height": 600,
+            "secondary_video_visplay": false,
+            "clickable_secondary_picture_product_destination": "",
+            "clickable_secondary_picture_product_alternative_template": "",
+            "accent_color": "#18444a",
+            "paragraph_color": "#000000",
+            "link_color": "#1c1c1c",
+            "animate_picture_click": true,
+            "margin_top": 23,
+            "margin_top_bp": 35,
+            "title_font_size": 20,
+            "title_font_size_bp": 29,
+            "paragraph_line_height": 19,
+            "paragraph_line_height_bp": 22
+          }
+        },
+        "update_BxDMRV": {
+          "type": "update",
+          "settings": {
+            "title": "",
+            "update": "<p>✅  The unboxing moment is a genuine dopamine hit — excitement with no guilt attached.<br/><br/>✅  Each item arrives in its own canvas pouch, making every discovery feel intentional and beautiful.<br/><br/>✅  Over 1 million boxes delivered — the anticipation never gets old.</p>",
+            "background_color": "#fdf6ff",
+            "accent": "#fdf6ff",
+            "margin_top": 10
+          }
+        },
+        "paragraph_hjdbaC": {
+          "type": "paragraph",
+          "settings": {
+            "title": "",
+            "video": "",
+            "video_height": 600,
+            "video_visplay": false,
+            "clickable_picture_product_destination": "",
+            "clickable_picture_product_alternative_template": "",
+            "subtitle": "",
+            "paragraph": "",
+            "secondary_picture": "shopify://shop_images/feedback-2.svg",
+            "secondary_video": "",
+            "secondary_video_height": 600,
+            "secondary_video_visplay": false,
+            "clickable_secondary_picture_product_destination": "",
+            "clickable_secondary_picture_product_alternative_template": "",
+            "accent_color": "#18444a",
+            "paragraph_color": "#000000",
+            "link_color": "#1c1c1c",
+            "animate_picture_click": true,
+            "margin_top": 23,
+            "margin_top_bp": 35,
+            "title_font_size": 20,
+            "title_font_size_bp": 29,
+            "paragraph_line_height": 19,
+            "paragraph_line_height_bp": 22
+          }
+        },
+        "list_NjKRNJ": {
+          "type": "list",
+          "settings": {
+            "color": "#2e2e30",
+            "paragraph_color": "#2e2e30",
+            "margin_top": 56,
+            "bp_margin_top": 15,
+            "clickable_list_pictures": "",
+            "alternative_template": "",
+            "animate_picture_click": true,
+            "title_style": "second",
+            "paragraph_line_height": 24,
+            "paragraph_line_height_bp": 28,
+            "direction": "r2l",
+            "enable_enumeration": false,
+            "list_id": 3,
+            "more_title": "Read more...",
+            "more_color": "",
+            "more_margin_top": 20,
+            "order_mobile": "image_title_paragraph"
+          }
+        },
+        "list_item_ANrMiy": {
+          "type": "list_item",
+          "settings": {
+            "title": "3. It Reconnects You With the Physical World",
+            "description": "<p>Screens pull us out of our bodies and into an endless stream of other people’s realities. Mindful Box does the opposite. Whether it’s the scent of an essential oil, the weight of a crystal, or the texture of a beautifully made journal, everything in the box is a sensory invitation to come back to the present moment — to here, instead of everywhere else.</p>",
+            "more": "",
+            "enable_more": false,
+            "picture": "shopify://shop_images/MS_adv_58awar-3.webp",
+            "parent_id": 3
+          }
+        },
+        "update_xCDDry": {
+          "type": "update",
+          "settings": {
+            "title": "",
+            "update": "<p>✅  100% natural, ethically sourced gemstones — every stone has genuine weight, texture and energy.<br/><br/>✅ Aromatherapy items engage your olfactory system, the fastest route to calm in the nervous system.<br/><br/>✅  Each item comes with a guide explaining its properties and how to incorporate it into your day.</p>",
+            "background_color": "#fdf6ff",
+            "accent": "#fdf6ff",
+            "margin_top": 10
+          }
+        },
+        "list_geeVV8": {
+          "type": "list",
+          "settings": {
+            "color": "#2e2e30",
+            "paragraph_color": "#2e2e30",
+            "margin_top": 56,
+            "bp_margin_top": 15,
+            "clickable_list_pictures": "",
+            "alternative_template": "",
+            "animate_picture_click": true,
+            "title_style": "second",
+            "paragraph_line_height": 24,
+            "paragraph_line_height_bp": 28,
+            "direction": "r2l",
+            "enable_enumeration": false,
+            "list_id": 4,
+            "more_title": "Read more...",
+            "more_color": "",
+            "more_margin_top": 20,
+            "order_mobile": "image_title_paragraph"
+          }
+        },
+        "list_item_P4DPKb": {
+          "type": "list_item",
+          "settings": {
+            "title": "4. It Fits Seamlessly Into Your Evenings",
+            "description": "<p>You don’t need to overhaul your lifestyle to benefit from Mindful Box. Swap twenty minutes of scrolling for twenty minutes with your box. Light the candle. Make the tea. Write down three thoughts. It’s not a dramatic shift — but over time, it is a meaningful one. The people who stick with it often say it’s not just about the products; it’s about what that time starts to mean.</p>",
+            "more": "",
+            "enable_more": false,
+            "picture": "shopify://shop_images/Bez_nazwy_2.gif",
+            "parent_id": 4
+          }
+        },
+        "update_y3R7aR": {
+          "type": "update",
+          "settings": {
+            "title": "",
+            "update": "<p>✅  No setup, no prep — everything is ready the moment you open the box.<br/><br/>✅ Each ritual is designed to take as little as 5 minutes, fitting any schedule.<br/><br/>✅  Pause or cancel anytime — the subscription works around your life, not the other way round.</p>",
+            "background_color": "#fdf6ff",
+            "accent": "#fdf6ff",
+            "margin_top": 10
+          }
+        },
+        "paragraph_tG6hwc": {
+          "type": "paragraph",
+          "settings": {
+            "title": "",
+            "picture": "shopify://shop_images/feedback-4.svg",
+            "video": "",
+            "video_height": 600,
+            "video_visplay": false,
+            "clickable_picture_product_destination": "",
+            "clickable_picture_product_alternative_template": "",
+            "subtitle": "",
+            "paragraph": "",
+            "secondary_video": "",
+            "secondary_video_height": 600,
+            "secondary_video_visplay": false,
+            "clickable_secondary_picture_product_destination": "",
+            "clickable_secondary_picture_product_alternative_template": "",
+            "accent_color": "#18444a",
+            "paragraph_color": "#000000",
+            "link_color": "#1c1c1c",
+            "animate_picture_click": true,
+            "margin_top": 23,
+            "margin_top_bp": 35,
+            "title_font_size": 20,
+            "title_font_size_bp": 29,
+            "paragraph_line_height": 19,
+            "paragraph_line_height_bp": 22
+          }
+        },
+        "list_9AENin": {
+          "type": "list",
+          "settings": {
+            "color": "#2e2e30",
+            "paragraph_color": "#2e2e30",
+            "margin_top": 56,
+            "bp_margin_top": 15,
+            "clickable_list_pictures": "",
+            "alternative_template": "",
+            "animate_picture_click": true,
+            "title_style": "second",
+            "paragraph_line_height": 24,
+            "paragraph_line_height_bp": 28,
+            "direction": "r2l",
+            "enable_enumeration": false,
+            "list_id": 5,
+            "more_title": "Read more...",
+            "more_color": "",
+            "more_margin_top": 20,
+            "order_mobile": "image_title_paragraph"
+          }
+        },
+        "list_item_K8yDza": {
+          "type": "list_item",
+          "settings": {
+            "title": "5. It Reminds You What Slow Feels Like",
+            "description": "<p>We’ve been conditioned to move fast, consume quickly, and move on to the next thing before we’ve finished the last. Mindful Box is quietly counter-cultural in the best way. It’s designed to linger. To be savoured. To prompt the kind of presence that a screen almost never does. Once you remember what slow feels like, it gets harder to trade it back for a timeline.</p>",
+            "more": "",
+            "enable_more": false,
+            "picture": "shopify://shop_images/MS_adv_58awar-6.webp",
+            "parent_id": 5
+          }
+        },
+        "update_Uf9GLL": {
+          "type": "update",
+          "settings": {
+            "title": "",
+            "update": "<p>✅ The private community of 29,000+ like-minded members keeps you grounded between boxes.<br/><br/>✅ Monthly themes build a rhythm of intention that compounds over time.<br/><br/>✅ Subscribers consistently describe the box as ‘the best part of the month’ — not the fastest.</p>",
+            "background_color": "#fdf6ff",
+            "accent": "#fdf6ff",
+            "margin_top": 10
+          }
+        },
+        "paragraph_Nh3kRF": {
+          "type": "paragraph",
+          "settings": {
+            "title": "",
+            "picture": "shopify://shop_images/feedback-5.svg",
+            "video": "",
+            "video_height": 600,
+            "video_visplay": false,
+            "clickable_picture_product_destination": "",
+            "clickable_picture_product_alternative_template": "",
+            "subtitle": "",
+            "paragraph": "",
+            "secondary_video": "",
+            "secondary_video_height": 600,
+            "secondary_video_visplay": false,
+            "clickable_secondary_picture_product_destination": "",
+            "clickable_secondary_picture_product_alternative_template": "",
+            "accent_color": "#18444a",
+            "paragraph_color": "#000000",
+            "link_color": "#1c1c1c",
+            "animate_picture_click": true,
+            "margin_top": 23,
+            "margin_top_bp": 35,
+            "title_font_size": 20,
+            "title_font_size_bp": 29,
+            "paragraph_line_height": 19,
+            "paragraph_line_height_bp": 22
+          }
+        },
+        "discount_zNP4mB": {
+          "type": "discount",
+          "settings": {
+            "title": "<p>Your Reset Is Waiting —  Get 35% Off Your First Box</p>",
+            "text": "<p>✅ 6–8 premium items<br/>✅ Worth $140+<br/>✅ From $39.97/month<br/>✅ Free US shipping<br/>✅ Cancel anytime</p>",
+            "headline": "Add discount code:",
+            "code": "",
+            "button_text": "GET YOURS NOW",
+            "link": "mindful-soul-box-monthly-subscription-cf",
+            "alternative_template": "s-mb-main-rede-spring-c",
+            "picture": "shopify://shop_images/MS_advertorial_cta-box.jpg",
+            "accent": "#184442",
+            "paragraph_color": "#000000",
+            "color": "#ffffff",
+            "button_color": "#ffffff",
+            "background_color": "#eefcea",
+            "padding_top": 50,
+            "padding_bottom": 50,
+            "margin_top": 30
+          }
+        }
+      },
+      "block_order": [
+        "template--19460833214789__19368941-ad76-4ff9-82d8-bb0ba68c5760-paragraph-1",
+        "list_pVYyVm",
+        "list_item_hTXqd3",
+        "update_GFWcY8",
+        "paragraph_MnDfJL",
+        "paragraph_GmhrTK",
+        "list_Un4CAL",
+        "list_item_zQzmAY",
+        "paragraph_gDy7qr",
+        "update_BxDMRV",
+        "paragraph_hjdbaC",
+        "list_NjKRNJ",
+        "list_item_ANrMiy",
+        "update_xCDDry",
+        "list_geeVV8",
+        "list_item_P4DPKb",
+        "update_y3R7aR",
+        "paragraph_tG6hwc",
+        "list_9AENin",
+        "list_item_K8yDza",
+        "update_Uf9GLL",
+        "paragraph_Nh3kRF",
+        "discount_zNP4mB"
+      ],
+      "settings": {
+        "font_face": "lato_n4",
+        "google_font_face": "",
+        "title": "Top 5 Reasons Thousands Are Swapping Doom-Scrolling for Mindful Box",
+        "subtitle": "_______",
+        "rtc_margin_top": 4,
+        "rtc_margin_top_bp": 5,
+        "title_seperator": false,
+        "title_seperator_margin_top": 15,
+        "rte_seperator": false,
+        "rte_seperator_margin_top": 15,
+        "global_picture_destination": "",
+        "global_alternative_template": "",
+        "global_animate_picture_click": false,
+        "margin_top": 63,
+        "margin_bottom": 80,
+        "bp_margin_top": 25,
+        "bp_margin_bottom": 70,
+        "header_color": "#2e2e30",
+        "show_policy": true,
+        "policy": "<p>THIS IS AN ADVERTISEMENT AND NOT AN ACTUAL NEWS ARTICLE, BLOG, OR CONSUMER PROTECTION UPDATE<br/>MARKETING DISCLOSURE: <br/>This website is a market place. As such you should know that the owner has a monetary connection to the product and services advertised on the site. The owner receives payment whenever a qualified lead is referred but that is the extent of it.<br/>ADVERTISING DISCLOSURE: <br/>This website and the products & services referred to on the site are advertising marketplaces. This website is an advertisement and not a news publication. Any photographs of persons used on this site are models. The owner of this site and of the products and services referred to on this site only provides a service where consumers can obtain and compare.</p>",
+        "enable_seperator": true,
+        "show_links": true,
+        "privacy_policy": "",
+        "terms_of_service": "",
+        "enable_seperator_links": true,
+        "policy_color": "#2e2e309c"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "section_custom_rfkwrp",
+    "19368941-ad76-4ff9-82d8-bb0ba68c5760"
+  ]
+}

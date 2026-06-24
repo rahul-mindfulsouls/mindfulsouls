@@ -1,0 +1,490 @@
+
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+      This is not a plug and play utility, it's a template to be used in all sections that will use the slider-component.
+
+******************************************
+{% endcomment %}
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+%}
+
+{% style %}
+  #shopify-subsection-{{ section.id }} subscription-media-gallery{
+    --slider-arrow-icon: {% render 'icons-all', icon: section.settings.slider_arrow_icon, color: section.settings.slider_arrow_color, css: true %};
+    --slider-arrow-icon-hover: {% render 'icons-all', icon: section.settings.slider_arrow_icon, color: section.settings.slider_arrow_color_hover, css: true %};
+    --slider-arrow-size: {{ section.settings.slider_arrow_size }}px;
+    --slider-arrow-offset: {{ section.settings.slider_arrow_offset_mobile }}px;
+    --slider-arrow-vertical-position: {{ section.settings.slider_arrow_vertical_position }}%;
+    --slider-arrow-color: {{ section.settings.slider_arrow_color }};
+    --slider-arrow-background-color: {{ section.settings.slider_arrow_background_color }};
+    --slider-arrow-color-hover: {{ section.settings.slider_arrow_color_hover }};
+    --slider-arrow-background-color-hover: {{ section.settings.slider_arrow_background_color_hover }};
+    --slider-arrow-border-color: {{ section.settings.slider_arrow_border_color }};
+    --slider-arrow-border-style: {{ section.settings.slider_arrow_border_style }};
+    --slider-arrow-border-width: {{ section.settings.slider_arrow_border_width }}px;
+    --slider-arrow-border-radius: {{ section.settings.slider_arrow_border_radius }}px;
+    --slider-dots-border-color: {{ section.settings.slider_dots_border_color }};
+    --slider-dots-border-color-active: {{ section.settings.slider_dots_border_color_active }};
+    --slider-dots-background-color: {{ section.settings.slider_dots_background_color }};
+    --slider-dots-background-color-active: {{ section.settings.slider_dots_background_color_active }};
+    --slider-dots-border-width: {{ section.settings.slider_dots_border_width }}px;
+    --slider-dots-border-radius: {{ section.settings.slider_dots_border_radius }}%;
+    --slider-dots-size: {{ section.settings.slider_dots_size }}px;
+    --slider-dots-size-active: {{ section.settings.slider_dots_size_active }}px;
+    --slider-dots-gap: {{ section.settings.slider_dots_gap }}px;
+    --slider-dots-offset: {{ section.settings.slider_dots_offset }}px;
+    --slider-thumbnails-size: {{ section.settings.thumbnails_size }}px;
+    --slider-thumbnail-border-color: {{ section.settings.thumbnails_border_color }};
+    --slider-thumbnail-border-radius: {{ section.settings.thumbnails_border_radius }}%;
+  }
+
+  subscription-media-gallery .global-media-settings{
+    border: unset;
+  }
+  subscription-media-gallery .product-media-container{
+    background-color: transparent;
+  }
+
+  #shopify-subsection-{{ section.id }} subscription-media-gallery > .slideshow__controls.slider-buttons{
+    margin-top: var(--dots-margin-top);
+  }
+  #shopify-subsection-{{ section.id }} subscription-media-gallery > .slideshow__controls .slider-counter__link--dots > span.dot{
+    width: var(--slider-dots-size);
+    height: var(--slider-dots-size);
+    margin: 0 calc(var(--slider-dots-gap) / 2);
+    border-radius: var(--slider-dots-border-radius);
+    border: var(--slider-dots-border-width) solid var(--slider-dots-border-color);
+    background-color: var(--slider-dots-background-color);
+  }
+  #shopify-subsection-{{ section.id }} subscription-media-gallery > .slideshow__controls .product__media-item.grid__item.slideshow__slide.slider__slide{
+    margin: 0;
+    padding: 0;
+    width: 100%;
+  }
+  #shopify-subsection-{{ section.id }} subscription-media-gallery > .slideshow__controls .slider.slider--mobile{
+    scroll-padding: 0;
+  }
+  #shopify-subsection-{{ section.id }} button.slider-button{
+    {% if section.settings.arrows_style == "sides" %}
+    position: absolute;
+    top: var(--slider-arrow-vertical-position);
+    transform: translate(-50%, -150%);
+    {% endif %}
+    z-index: 1;
+    width: var(--slider-arrow-size);
+    height: var(--slider-arrow-size);
+    cursor: pointer;
+    background-color: unset;
+    border: unset;
+    border-radius: 50%;
+    color: var(--slider-arrow-color);
+    opacity: 0.3;
+    background: var(--slider-arrow-icon) center/contain no-repeat;
+    border: var(--slider-arrow-border-width) var(--slider-arrow-border-style) var(--slider-arrow-border-color);
+    border-radius: var(--slider-arrow-border-radius);
+    background-color: var(--slider-arrow-background-color);
+    -webkit-transition: all 0.2s linear;
+    -ms-transition: all 0.2s linear;
+    transition: all 0.2s linear;
+  }
+  #shopify-subsection-{{ section.id }} button.slider-button:hover{
+    background-image: var(--slider-arrow-icon-hover);
+    background-color: var(--slider-arrow-background-color-hover);
+    color: var(--slider-arrow-color-hover);
+    opacity: 1;
+  }
+  #shopify-subsection-{{ section.id }} button.slider-button[name="previous"]{
+    left: calc(var(--slider-arrow-offset) * 0.8);
+    transform: {% if section.settings.arrows_style == "sides" %}translate(50%, -150%){% endif %} rotate(180deg);
+  }
+  #shopify-subsection-{{ section.id }} button.slider-button[name="next"]{
+    right: calc(var(--slider-arrow-offset) * 0.8);
+  }
+
+  /* thumbnail styles */
+  #shopify-section-{{ section.id }} slider-component > ul{
+    height: auto;
+    min-height: var(--slider-thumbnails-size);
+  }
+  #shopify-section-{{ section.id }} slider-component[id^="GalleryThumbnails-"] ul.thumbnail-list{
+    flex-wrap: nowrap;
+    margin-top: 8px;
+  }
+  #shopify-section-{{ section.id }} slider-component > button{
+    display: none !important;
+  }
+  #shopify-section-{{ section.id }} button.thumbnail{
+    border-radius: var(--slider-thumbnail-border-radius);
+  }
+  #shopify-section-{{ section.id }} button.thumbnail[aria-current="true"]{
+    border: 1px solid var(--slider-thumbnail-border-color);
+  }
+  #shopify-section-{{ section.id }} slider-component[id^="GalleryThumbnails-"] li{
+    width: var(--slider-thumbnails-size);
+  }
+  #shopify-section-{{ section.id }} button.slider-button{
+    display: {% if section.settings.slider_enable_arrows_mobile %}block{% else %}none{% endif %};
+  }
+  #shopify-section-{{ section.id }} .slider-counter--dots{
+    display: {% if section.settings.slider_enable_dots_mobile %}block{% else %}none{% endif %};
+  }
+  #shopify-section-{{ section.id }} slider-component[id^="GalleryThumbnails-"] ul{
+    display: {% if section.settings.slider_enable_thumbnails_mobile %}flex{% else %}none{% endif %};
+  }
+
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-subsection-{{ section.id }} subscription-media-gallery{
+      --slider-arrow-offset: {{ section.settings.slider_arrow_offset_tablet }}px;
+    }
+    #shopify-section-{{ section.id }} button.slider-button{
+      display: {% if section.settings.slider_enable_arrows_tablet %}block{% else %}none{% endif %};
+    }
+    #shopify-section-{{ section.id }} .slider-counter--dots{
+      display: {% if section.settings.slider_enable_dots_tablet %}block{% else %}none{% endif %};
+    }
+    #shopify-section-{{ section.id }} slider-component[id^="GalleryThumbnails-"] ul{
+      display: {% if section.settings.slider_enable_thumbnails_tablet %}flex{% else %}none{% endif %};
+    }
+    #shopify-section-{{ section.id }} slider-component[id^="GalleryThumbnails-"] ul.thumbnail-list{
+      margin-top: 16px;
+    }
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-subsection-{{ section.id }} subscription-media-gallery{
+      --slider-arrow-offset: {{ section.settings.slider_arrow_offset_desktop }}px;
+    }
+    #shopify-section-{{ section.id }} button.slider-button{
+      display: {% if section.settings.slider_enable_arrows_desktop %}block{% else %}none{% endif %};
+    }
+    #shopify-section-{{ section.id }} .slider-counter--dots{
+      display: {% if section.settings.slider_enable_dots_desktop %}block{% else %}none{% endif %};
+    }
+    #shopify-section-{{ section.id }} slider-component[id^="GalleryThumbnails-"] ul{
+      display: {% if section.settings.slider_enable_thumbnails_desktop %}flex{% else %}none{% endif %};
+    }
+  }
+
+{% endstyle %}
+
+{% comment %} 
+  ? These settings are to be added to the section settings.
+
+  .
+  .
+  .
+  {
+    "type": "header",
+    "content": "Slider Settings",
+    "info": "Any control over the sliders please contact developers"
+  },
+  {
+    "type": "checkbox",
+    "id": "slider_adaptive_height_enable",
+    "label": "Adaptive height",
+    "default": false
+  },
+  {
+    "type": "checkbox",
+    "id": "slider_center_mode_enable",
+    "label": "Center Mode",
+    "default": false
+  },
+  {
+    "type": "header",
+    "content": "Arrows"
+  },
+  {
+    "type": "checkbox",
+    "id": "slider_enable_arrows",
+    "label": "Enable Arrows",
+    "default": false
+  },
+  {
+    "type": "select",
+    "id": "slider_arrow_icon",
+    "label": "Arrow Icon",
+    "options": [
+      {
+        "value": "arrow-v1",
+        "label": "Simple"
+      },
+      {
+        "value": "arrow-v2",
+        "label": "Arrow Head"
+      },
+      {
+        "value": "arrow-v3",
+        "label": "Circled Arrow Head"
+      },
+      {
+        "value": "arrow-v4",
+        "label": "Arrow Head v2"
+      },
+      {
+        "value": "arrow-v5",
+        "label": "Arrow Head v3 with padding"
+      }
+    ],
+    "default": "arrow-v3",
+    "info": "Reachout for developers to add more icons"
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_size",
+    "min": 10,
+    "max": 50,
+    "step": 1,
+    "unit": "px",
+    "label": "Size",
+    "default": 20
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_offset_mobile",
+    "min": -50,
+    "max": 50,
+    "step": 1,
+    "unit": "px",
+    "label": "Offset Mobile",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_offset_tablet",
+    "min": -50,
+    "max": 50,
+    "step": 1,
+    "unit": "px",
+    "label": "Offset Tablet",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_offset_desktop",
+    "min": -50,
+    "max": 50,
+    "step": 1,
+    "unit": "px",
+    "label": "Offset Desktop",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_vertical_position",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "%",
+    "label": "Vertical Position",
+    "default": 50
+  },
+  {
+    "type": "paragraph",
+    "content": "Normal state"
+  },
+  {
+    "type": "color",
+    "id": "slider_arrow_color",
+    "label": "Arrow Color"
+  },
+  {
+    "type": "color_background",
+    "id": "slider_arrow_background_color",
+    "label": "Arrow Background Color"
+  },
+  {
+    "type": "paragraph",
+    "content": "Hover state"
+  },
+  {
+    "type": "color",
+    "id": "slider_arrow_color_hover",
+    "label": "Arrow Color"
+  },
+  {
+    "type": "color_background",
+    "id": "slider_arrow_background_color_hover",
+    "label": "Arrow Background Color"
+  },
+  {
+    "type": "paragraph",
+    "content": "Border"
+  },
+  {
+    "type": "color",
+    "id": "slider_arrow_border_color",
+    "label": "Color"
+  },
+  {
+    "type": "select",
+    "id": "slider_arrow_border_style",
+    "label": "Style",
+    "options": [
+      {
+        "value": "solid",
+        "label": "Solid"
+      },
+      {
+        "value": "dashed",
+        "label": "Dashed"
+      },
+      {
+        "value": "dotted",
+        "label": "Dotted"
+      },
+      {
+        "value": "double",
+        "label": "Double"
+      },
+      {
+        "value": "groove",
+        "label": "Groove"
+      },
+      {
+        "value": "ridge",
+        "label": "Ridge"
+      },
+      {
+        "value": "inset",
+        "label": "Inset"
+      },
+      {
+        "value": "outset",
+        "label": "Outset"
+      },
+      {
+        "value": "none",
+        "label": "None"
+      }
+    ],
+    "default": "none"
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_border_width",
+    "min": 1,
+    "max": 10,
+    "step": 1,
+    "unit": "px",
+    "label": "Width",
+    "default": 1
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_border_radius",
+    "min": 0,
+    "max": 50,
+    "step": 1,
+    "unit": "%",
+    "label": "Radius",
+    "default": 0
+  },
+  {
+    "type": "header",
+    "content": "Dots"
+  },
+  {
+    "type": "checkbox",
+    "id": "slider_enable_dots",
+    "label": "Enable Dots",
+    "default": false
+  },
+  {
+    "type": "range",
+    "id": "slider_dots_border_width",
+    "min": 1,
+    "max": 10,
+    "step": 1,
+    "unit": "px",
+    "label": "Width",
+    "default": 1
+  },
+  {
+    "type": "range",
+    "id": "slider_dots_border_radius",
+    "min": 0,
+    "max": 50,
+    "step": 1,
+    "unit": "%",
+    "label": "Radius",
+    "default": 0
+  },
+  {
+    "type": "paragraph",
+    "content": "Normal state"
+  },
+  {
+    "type": "range",
+    "id": "slider_dots_size",
+    "min": 10,
+    "max": 50,
+    "step": 1,
+    "unit": "px",
+    "label": "Size",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "slider_dots_gap",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Gap",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "slider_dots_offset",
+    "min": 0,
+    "max": 200,
+    "step": 2,
+    "unit": "px",
+    "label": "Offset",
+    "default": 50,
+    "info": "Offset from the bottom of the slider"
+  },
+  {
+    "type": "color",
+    "id": "slider_dots_border_color",
+    "label": "Border Color"
+  },
+  {
+    "type": "color_background",
+    "id": "slider_dots_background_color",
+    "label": "Color"
+  },
+  {
+    "type": "paragraph",
+    "content": "Active state"
+  },
+  {
+    "type": "range",
+    "id": "slider_dots_size_active",
+    "min": 10,
+    "max": 50,
+    "step": 1,
+    "unit": "px",
+    "label": "Size",
+    "default": 10
+  },
+  {
+    "type": "color",
+    "id": "slider_dots_border_color_active",
+    "label": "Border Color"
+  },
+  {
+    "type": "color_background",
+    "id": "slider_dots_background_color_active",
+    "label": "Color"
+  },
+  .
+  .
+  .
+
+{% endcomment %}

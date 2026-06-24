@@ -1,0 +1,46 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "nezuko_XUwMTd": {
+      "type": "nezuko",
+      "blocks": {
+        "all_magazines_fkijWp": {
+          "type": "_all_magazines",
+          "name": "All Magazines",
+          "settings": {
+            "desc": "<h1>Looks like your magazine list is empty — but don’t worry! Discover our monthly digital magazine.</h1><h1><a href=\"/products/mindful-digital-magazine-subscription\" title=\"Mindful Digital Magazine Subscription\">LEARN MORE</a></h1>"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "all_magazines_fkijWp"
+      ],
+      "name": "nezuko - Digital Magazine subscription",
+      "settings": {
+        "digital_products": "digital-magazine-test",
+        "m_m": "",
+        "m_t": "",
+        "m_d": "",
+        "p_m": "20px  10px 0 10px",
+        "p_t": "20px  10px 0 10px",
+        "p_d": "20px 15px 0 15px",
+        "bg_c_m": "#f6e8f5",
+        "bg_c_t": "#f6e8f5",
+        "bg_c_d": "#f6e8f5",
+        "max_w_d": 1000
+      }
+    }
+  },
+  "order": [
+    "nezuko_XUwMTd"
+  ]
+}

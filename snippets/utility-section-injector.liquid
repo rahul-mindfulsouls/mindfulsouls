@@ -1,0 +1,327 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+      This snippet will serve as a place holder to injet target sections, weather:
+      - Template specific
+      - Defaulted sections
+      Inside another sectiono.
+
+    Params:
+      
+
+******************************************
+{% endcomment %}
+
+{% liquid 
+  assign breakpoint_desktop= block.settings.breakpoint_desktop | default: section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= block.settings.breakpoint_tablet | default: section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+%}
+
+{% style %}
+  {% if block.settings.css_for_mobile != empty %}
+    .section-injector-target-{{ block.id }}{
+      {{ block.settings.css_for_mobile }}
+    }
+  {% endif %}
+  {% if block.settings.css_for_tablet != empty %}
+    @media screen and (min-width: {{ breakpoint_tablet }}px){
+      .section-injector-target-{{ block.id }}{
+        {{ block.settings.css_for_tablet }}
+      }
+    }
+  {% endif %}
+  {% if block.settings.css_for_desktop != empty %}
+    @media screen and (min-width: {{ breakpoint_desktop }}px){
+      .section-injector-target-{{ block.id }}{
+        {{ block.settings.css_for_desktop }}
+      }
+    }
+  {% endif %}
+{% endstyle %}
+
+<script re>
+  (function(){
+    document.addEventListener('DOMContentLoaded', function(){
+      const settings= {
+        target_node: {
+          node: {% if block.settings.target_index %} document.querySelector('main > section:nth-of-type({{ block.settings.target_index }}) {{ block.settings.target_selector | default: '' }}') {% else %} null {% endif %},
+          block_node: {% if block.settings.target_index and block.settings.target_block_index %} document.querySelector('main > section:nth-of-type({{ block.settings.target_index }}) {{ block.settings.target_selector | default: '' }} [id^=shopify-block]:nth-of-type({{ block.settings.target_block_index }}) {{ block.settings.target_block_selector | default: '' }}') {% else %} null {% endif %},
+          index: {{ block.settings.target_index | default: 1 }},
+          selector: '{{ block.settings.target_selector | default: '' }}',
+          block_index: {{ block.settings.target_block_index | default: 1 }},
+          block_selector: '{{ block.settings.target_block_selector | default: '' }}',
+        },
+        destination_node: {
+          node: {% if block.settings.destination_index %} document.querySelector('main > section:nth-of-type({{ block.settings.destination_index }}) {{ block.settings.destination_selector | default: '' }}') {% else %} null {% endif %},
+          block_node: {% if block.settings.destination_index and block.settings.destination_block_index %} document.querySelector('main > section:nth-of-type({{ block.settings.destination_index }}) {{ block.settings.destination_selector | default: '' }} [id^=shopify-block]:nth-of-type({{ block.settings.destination_block_index }}) {{ block.settings.destination_block_selector | default: '' }}') {% else %} null {% endif %},
+          index: {{ block.settings.destination_index | default: 1 }},
+          selector: '{{ block.settings.destination_selector | default: '' }}',
+          block_index: {{ block.settings.destination_block_index | default: 1 }},
+          block_selector: '{{ block.settings.destination_block_selector | default: '' }}',
+        },
+        position: '{{ block.settings.position | default: 'insert_after' }}',
+        for_mobile: {{ block.settings.for_mobile | default: false }},
+        for_tablet: {{ block.settings.for_tablet | default: false }},
+        for_desktop: {{ block.settings.for_desktop | default: false }},
+        breakpoint_tablet: {{ breakpoint_tablet }},
+        breakpoint_desktop: {{ breakpoint_desktop }},
+      }
+
+      function respondToVisibility (parent) {
+        const observer = new MutationObserver (function (mutations) {
+          for (let mutation of mutations) {
+            if (parent.offsetParent == null) {
+              restoreChanges();
+              checkBreakpoints();
+              break;
+            }
+          }
+        });
+
+        const config = { attributes: true };
+        observer.observe(parent, config);
+      }
+
+      if(settings.target_node.node){
+        settings.target_node.parent_node= settings.target_node.node.parentNode;
+        settings.target_node.next_sibling_node= settings.target_node.node.nextSibling;
+        if(settings.target_node.block_node) settings.target_node.block_parent_node= settings.target_node.block_node.parentNode;
+
+        settings.target_node.node.classList.add('section-injector-target-{{ block.id }}')
+      }
+      if(settings.destination_node.node){
+        settings.destination_node.parent_node= settings.destination_node.node.parentNode;
+        settings.destination_node.next_sibling_node= settings.destination_node.node.nextSibling;
+        if(settings.destination_node.block_node) settings.destination_node.block_parent_node= settings.destination_node.block_node.parentNode;
+
+        respondToVisibility(settings.destination_node.node)
+      }
+
+      function executeChanges(){
+        if(settings.position == 'insert_after'){
+          if(settings.target_node.block_node){
+            if(settings.destination_node.block_node){
+              settings.destination_node.block_parent_node.insertBefore(settings.target_node.block_node, settings.destination_node.block_node.nextSibling)
+            }else if(settings.destination_node.node){
+              settings.destination_node.parent_node.insertBefore(settings.target_node.block_node, settings.destination_node.node.nextSibling)
+            }else{
+              settings.destination_node.parent_node.appendChild(settings.target_node.block_node)
+            }
+          }else if(settings.target_node.node){
+            if(settings.destination_node.block_node){
+              settings.destination_node.block_parent_node.insertBefore(settings.target_node.node, settings.destination_node.block_node.nextSibling)
+            }else if(settings.destination_node.node){
+              settings.destination_node.parent_node.insertBefore(settings.target_node.node, settings.destination_node.node.nextSibling)
+            }else{
+              settings.destination_node.parent_node.appendChild(settings.target_node.node)
+            }
+          }
+        }else if(settings.position == 'insert_before'){
+          if(settings.target_node.block_node){
+            if(settings.destination_node.block_node){
+              settings.destination_node.block_parent_node.insertBefore(settings.target_node.block_node, settings.destination_node.block_node)
+            }else if(settings.destination_node.node){
+              settings.destination_node.parent_node.insertBefore(settings.target_node.block_node, settings.destination_node.node)
+            }else{
+              settings.destination_node.parent_node.appendChild(settings.target_node.block_node)
+            }
+          }else if(settings.target_node.node){
+            if(settings.destination_node.block_node){
+              settings.destination_node.block_parent_node.insertBefore(settings.target_node.node, settings.destination_node.block_node)
+            }else if(settings.destination_node.node){
+              settings.destination_node.parent_node.insertBefore(settings.target_node.node, settings.destination_node.node)
+            }else{
+              settings.destination_node.parent_node.appendChild(settings.target_node.node)
+            }
+          }
+        }
+      }
+
+      function restoreChanges(){
+        if(settings.target_node.block_node){
+          if(settings.target_node.next_sibling_node){
+            settings.target_node.parent_node.insertBefore(settings.target_node.block_node, settings.target_node.next_sibling_node)
+          }else{
+            settings.target_node.parent_node.appendChild(settings.target_node.block_node)
+          }
+        }else if(settings.target_node.node){
+          if(settings.target_node.next_sibling_node){
+            settings.target_node.parent_node.insertBefore(settings.target_node.node, settings.target_node.next_sibling_node)
+          }else{
+            settings.target_node.parent_node.appendChild(settings.target_node.node)
+          }
+        }
+      }
+
+      function checkBreakpoints(){
+        if(settings.destination_node.node.offsetParent == null){
+          settings.target_node.node.classList.remove('section-injector-target-{{ block.id }}')
+          return
+        }
+
+        if(settings.for_mobile && window.innerWidth < settings.breakpoint_tablet){
+          executeChanges()
+        }else if(settings.for_tablet && window.innerWidth >= settings.breakpoint_tablet && window.innerWidth < settings.breakpoint_desktop){
+          executeChanges()
+        }else if(settings.for_desktop && window.innerWidth >= settings.breakpoint_desktop){
+          executeChanges()
+        }
+      }
+
+      window.addEventListener('resize', debounce(function(){
+        restoreChanges()
+        checkBreakpoints()
+      }, 500))
+
+      checkBreakpoints()
+    })
+  })()
+</script>
+
+{% comment %}
+  ? Needs to be present in the blocks schema.
+
+  "blocks":[
+    .
+    .
+    {
+      "type": "section_injector",
+      "name": "Section Injector",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Section Injector",
+          "info": "Block made for developers for fast and unique implementations."
+        },
+        {
+          "type": "paragraph",
+          "content": "Source"
+        },
+        {
+          "type": "number",
+          "id": "target_index",
+          "label": "Target section index",
+          "info": "Starts from 1."
+        },
+        {
+          "type": "text",
+          "id": "target_selector",
+          "label": "Target selectoor",
+          "info": "Targets the whole section by default."
+        },
+        {
+          "type": "number",
+          "id": "target_block_index",
+          "label": "Target block index",
+          "info": "Starts from 1."
+        },
+        {
+          "type": "text",
+          "id": "target_block_selector",
+          "label": "Target block selector",
+          "info": "Targets the whole section by default."
+        },
+        {
+          "type": "paragraph",
+          "content": "Destination"
+        },
+        {
+          "type": "number",
+          "id": "destination_index",
+          "label": "Destination index",
+          "info": "Starts from 1."
+        },
+        {
+          "type": "text",
+          "id": "destination_selector",
+          "label": "Destination selector",
+          "info": "Targets the whole section by default."
+        },
+        {
+          "type": "number",
+          "id": "destination_block_index",
+          "label": "Destination block index",
+          "info": "Starts from 1."
+        },
+        {
+          "type": "text",
+          "id": "destination_block_selector",
+          "label": "Destination block selector",
+          "info": "Targets the whole section by default."
+        },
+        {
+          "type": "paragraph",
+          "content": "Behavior"
+        },
+        {
+          "type": "select",
+          "id": "position",
+          "label": "Position",
+          "default": "insert_after",
+          "options": [
+            {
+              "value": "insert_before",
+              "label": "Insert before"
+            },
+            {
+              "value": "insert_after",
+              "label": "Insert after"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "for_mobile",
+          "label": "For mobile",
+          "default": false
+        },
+        {
+          "type": "textarea",
+          "id": "css_for_mobile",
+          "label": "CSS for mobile"
+        },
+        {
+          "type": "checkbox",
+          "id": "for_tablet",
+          "label": "For tablet",
+          "default": false
+        },
+        {
+          "type": "textarea",
+          "id": "css_for_tablet",
+          "label": "CSS for tablet"
+        },
+        {
+          "type": "checkbox",
+          "id": "for_desktop",
+          "label": "For desktop",
+          "default": false
+        },
+        {
+          "type": "textarea",
+          "id": "cssfor_desktop",
+          "label": "CSS for desktop"
+        },
+        {
+          "type": "paragraph",
+          "content": "Behavior"
+        },
+        {
+          "type": "number",
+          "id": "breakpoint_tablet",
+          "label": "Tablet Breakpoint (px)",
+          "placeholder": "768"
+        },
+        {
+          "type": "number",
+          "id": "breakpoint_desktop",
+          "label": "Desktop Breakpoint (px)",
+          "placeholder": "1280"
+        }
+      ]
+    },
+    .
+    .
+  ]
+{% endcomment %}

@@ -1,0 +1,117 @@
+{% comment %}
+    This block needs to be extended, it is using static values now.
+{% endcomment %}
+
+
+{% style %}
+    #shopify-block-{{ block.id }} {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+        padding-top: 70px;
+        max-width: 620px;
+    }
+
+    #shopify-block-{{ block.id }} .inner_accordion_image {
+        width: 70px;
+        height: 70px;
+    }
+
+    #shopify-block-{{ block.id }} .inner_accordion {
+        padding: 10px 16px;
+        border-radius: 20px;
+    }
+
+    #shopify-block-{{ block.id }} .inner_accordion_heading_container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    
+    #shopify-block-{{ block.id }} .inner_accordion_heading {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-family: 'Philosopher';
+        font-style: normal;
+        font-weight: 700;
+        font-size: 30px;
+        line-height: 110%;
+        text-align: center;
+        text-transform: capitalize;
+        color: #2E2E30;
+        
+    }
+
+    #shopify-block-{{ block.id }} .inner_accordion_content {
+        font-family: 'Lato';
+        font-style: normal;
+        font-weight: 500;
+        font-size: 18px;
+        line-height: 130%;
+        color: #2E2E30;
+    }
+
+    .inner_accordion[open] svg:first-of-type {
+        display:none;
+    }
+
+    .inner_accordion:not([open]) svg:first-of-type {
+        display:flex;
+    }
+
+    .inner_accordion[open] svg:last-child{
+        display:flex;
+    }
+
+    .inner_accordion:not([open]) svg:last-child {
+        display:none;
+    }
+
+    @media screen and (max-width: 768px) {
+
+        #shopify-block-{{ block.id }} {
+            padding-top: 24px;
+        }
+        
+        #shopify-block-{{ block.id }} .inner_accordion_heading {
+            font-size: 20px;
+            text-align: left;
+        }
+
+        #shopify-block-{{ block.id }} .inner_accordion_content {
+        font-size: 16px;
+        }
+
+        #shopify-block-{{ block.id }} .inner_accordion_content p {
+            margin: 8px 0;
+        }
+
+    }
+{% endstyle %}
+<div id="shopify-block-{{ block.id }}" {{ block.shopify_attributes }}>
+    {%- for accordion in accordion_blocks -%}
+        {% style %}
+            #Details-{{ accordion.id }}-{{ section.id }} {
+                background: {{ accordion.settings.background_color }};
+                color: {{ accordion.settings.text_color }};
+            }
+        {% endstyle %}
+        <details id="Details-{{ accordion.id }}-{{ section.id }}" class="inner_accordion" {{ accordion.shopify_attributes }} {% if accordion.settings.open %}open{% endif %}>
+        <summary id="Summary-{{ accordion.id }}-{{ section.id }}" class="inner_accordion_heading_container">
+            <div class="inner_accordion_heading">
+            {% if accordion.settings.image %}
+                <img src="{{ accordion.settings.image | image_url }}" class="inner_accordion_image" alt="{{accordion.settings.image.alt}}" loading="lazy" width="70" height="70">
+            {% endif %}
+            {{ accordion.settings.heading | default: accordion.settings.page.title }}
+            </div>
+            {% render 'icons-all', icon: block.settings.icons-responsive-row_icon %}
+        </summary>
+        <div class="inner_accordion_content" id="CollapsibleAccordion-{{ accordion.id }}-{{ section.id }}" role="region" aria-labelledby="Summary-{{ accordion.id }}-{{ section.id }}">
+            {{ accordion.settings.row_content }}
+            {{ accordion.settings.page.content }}
+        </div>
+        </details>
+    {%- endfor -%}
+</div>

@@ -1,0 +1,82 @@
+{% liquid
+  assign badge_count = 0
+  if block.settings.badge_1_image != blank or block.settings.badge_1_text != blank
+    assign badge_count = badge_count | plus: 1
+  endif
+  if block.settings.badge_2_image != blank or block.settings.badge_2_text != blank
+    assign badge_count = badge_count | plus: 1
+  endif
+  if block.settings.badge_3_image != blank or block.settings.badge_3_text != blank
+    assign badge_count = badge_count | plus: 1
+  endif
+  if block.settings.badge_4_image != blank or block.settings.badge_4_text != blank
+    assign badge_count = badge_count | plus: 1
+  endif
+%}
+
+{% if badge_count > 0 %}
+  {% style %}
+    #shopify-block-{{ block.id }} {
+      --trust-badges-gap: {{ block.settings.gap | default: 8 }}px;
+      --trust-badges-image-size: {{ block.settings.image_size | default: 18 }}px;
+      --trust-badges-text-color: {{ block.settings.text_color | default: '#000000' }};
+      --trust-badges-font-size: {{ block.settings.font_size | default: 11 }}px;
+      --trust-badges-line-height: {{ block.settings.line_height | default: 130 }}%;
+      --trust-badges-font-weight: {{ block.settings.font_weight | default: 600 }};
+      --trust-badges-margin-bottom: {{ block.settings.margin_bottom | default: 10 }}px;
+      --trust-badges-padding-horizontal: {{ block.settings.padding_horizontal | default: 0 }}px;
+    }
+  {% endstyle %}
+
+  <div id="shopify-block-{{ block.id }}" class="cart-drawer__trust-badges" {{ block.shopify_attributes }}>
+    {% if block.settings.heading != blank %}
+      <p class="cart-drawer__trust-badges-heading">{{ block.settings.heading }}</p>
+    {% endif %}
+
+    <div class="cart-drawer__trust-badges-list">
+      {% if block.settings.badge_1_image != blank or block.settings.badge_1_text != blank %}
+        <div class="cart-drawer__trust-badge">
+          {% if block.settings.badge_1_image != blank %}
+            {{ block.settings.badge_1_image | image_url: width: 80 | image_tag: class: 'cart-drawer__trust-badge-image', loading: 'lazy' }}
+          {% endif %}
+          {% if block.settings.badge_1_text != blank %}
+            <span class="cart-drawer__trust-badge-text">{{ block.settings.badge_1_text }}</span>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if block.settings.badge_2_image != blank or block.settings.badge_2_text != blank %}
+        <div class="cart-drawer__trust-badge">
+          {% if block.settings.badge_2_image != blank %}
+            {{ block.settings.badge_2_image | image_url: width: 80 | image_tag: class: 'cart-drawer__trust-badge-image', loading: 'lazy' }}
+          {% endif %}
+          {% if block.settings.badge_2_text != blank %}
+            <span class="cart-drawer__trust-badge-text">{{ block.settings.badge_2_text }}</span>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if block.settings.badge_3_image != blank or block.settings.badge_3_text != blank %}
+        <div class="cart-drawer__trust-badge">
+          {% if block.settings.badge_3_image != blank %}
+            {{ block.settings.badge_3_image | image_url: width: 80 | image_tag: class: 'cart-drawer__trust-badge-image', loading: 'lazy' }}
+          {% endif %}
+          {% if block.settings.badge_3_text != blank %}
+            <span class="cart-drawer__trust-badge-text">{{ block.settings.badge_3_text }}</span>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if block.settings.badge_4_image != blank or block.settings.badge_4_text != blank %}
+        <div class="cart-drawer__trust-badge">
+          {% if block.settings.badge_4_image != blank %}
+            {{ block.settings.badge_4_image | image_url: width: 80 | image_tag: class: 'cart-drawer__trust-badge-image', loading: 'lazy' }}
+          {% endif %}
+          {% if block.settings.badge_4_text != blank %}
+            <span class="cart-drawer__trust-badge-text">{{ block.settings.badge_4_text }}</span>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}

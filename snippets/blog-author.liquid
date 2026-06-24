@@ -1,0 +1,171 @@
+{% comment %}
+******************************************
+
+    
+    Goal:
+        To show blog article author info based on blog_author metaobject and blog_author metafield
+        to enable it on blog article, metafield with author info needs to be picked
+
+    Author: Skaidrius Prascienis https://github.com/Skaidrius
+    
+    Date created: 2024-05-09
+    Last changes: 2022-05-09
+
+******************************************
+{% endcomment %}
+
+
+    <style>
+          .article-template article {
+            border-radius: 15px;
+            /* background-color: {{ card_bg }}; */
+            color: #2E2E30;
+            padding: 16px;
+          }
+          .article-template .blog-author-block {
+            display: grid;
+            grid-template-columns: max-content 1fr;
+          }
+
+          .article-template .blog-author-block:nth-of-type(2) {
+            margin-top: 18px;
+          }
+          .article-template .author-heading {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 22.4px
+          }
+          .article-template .author-heading p {
+            margin: 0;
+          }
+          .article-template .author-title {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+          }
+          .article-template p {
+            font-size: 16px;
+          }
+          .article-template .author-content {
+            display: grid;
+            grid-column: 1/3;
+          }
+          .article-template p.author-bio {
+            line-height: 22.4px;
+          }
+          .article-template p.author-bio a {
+            font-weight: 700;
+          }
+          .article-template .blog-author-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 24px;
+          }
+          .article-template .blog-author-image img {
+            display: block;
+            border-radius: 50%;
+            clip-path: circle();
+          }
+
+          .article-template .author-bio {
+            margin: 16px 0;
+          }
+          .author-social-links a {
+            height: 0px;
+            font-size: 0px;
+          }
+          .author-social-links a:hover::after {
+            opacity: .7;
+          }
+          .author-social-links a::after {
+            display: inline-block;
+            content: "";
+            background-size: cover;
+            width: 30px;
+            height: 30px;
+            margin-right: 8px;
+          }
+          .x::after {
+            background-image: url('https://cdn.shopify.com/s/files/1/2987/3832/files/x.svg?v=1715585996');
+          }
+          .tiktok::after {
+            background-image: url('https://cdn.shopify.com/s/files/1/2987/3832/files/tiktok.svg?v=1715585997');
+          }
+          .facebook::after {
+            background-image: url('https://cdn.shopify.com/s/files/1/2987/3832/files/facebook.svg?v=1715585996');
+          }
+          .linkedin::after {
+            background-image: url('https://cdn.shopify.com/s/files/1/2987/3832/files/linkedin.svg?v=1715585996');
+          }
+          .instagram::after {
+            background-image: url('https://cdn.shopify.com/s/files/1/2987/3832/files/instagram1.png?v=1715586106');
+          }
+          .youtube::after {
+            background-image: url('https://cdn.shopify.com/s/files/1/2987/3832/files/youtube.svg?v=1715585997');
+          }
+          .url::after {
+            background-image: url('https://cdn.shopify.com/s/files/1/2987/3832/files/url.svg?v=1715585997');
+          }
+
+          @media (min-width: 768px) {
+            .article-template article {
+              padding: 24px 32px;
+            }
+            .article-template .author-title {
+              margin: 0 0 16px 0;
+            }
+            .article-template .author-content {
+              grid-column: 2/3;
+            }
+            .article-template .blog-author-image {
+              grid-row: 1 / 3;
+              margin-right: 32px;
+            }
+            .article-template .author-content p:first-of-type {
+              margin-top: 0;
+            }
+          }
+    </style>
+      
+        <article class="blog-author-block" style="background-color: {{ card_bg }}">
+          <div class="blog-author-image">
+            <picture>
+              <source media="(max-width: 767px)" 
+              srcset="{{ author.value.image | 
+              image_url: width: 140 }}">
+              <source media="(min-width: 768px)" 
+              srcset="{{ author.value.image | 
+              image_url: width: 200 }}">
+              <img src="{{ author.value.image }}" alt="Blog author image" />
+            </picture>
+          </div>
+          <div class="author-heading">
+            <p>{{ author_role }} by:</p>
+            <h4 class="author-title" >
+              {% unless pages[author.value.name].empty? %}
+                <a href="{{ pages[author.value.name].url }}">
+                  {{ author.value.name }}
+                </a>
+              {% else %}
+                {{ author.value.name }}
+              {% endunless %}
+          </div>
+          <div class="author-content">
+            <p class="author-bio"> {{ author.value.bio }}</p>
+            <div class="author-social-links">{{ author.value.social }}</div>
+          </div>
+        </article>
+
+{% comment %} values:
+{% for item in article.metafields %}
+  {% if item == custom.blog_author %}
+    {{ item.name }}
+  {% endif%%}
+{% endfor %}
+
+{% assign blog_authors = shop.metaobjects.blog_author.values %}
+{% for author in blog_authors %}
+  Author: {{ author.name }}
+{% endfor %} {% endcomment %}

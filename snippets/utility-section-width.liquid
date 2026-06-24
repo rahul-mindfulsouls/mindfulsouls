@@ -1,0 +1,44 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+      React the section width to different screen sizes
+
+    Params:
+      section_max_widths (optional string): A string of widths divided by a pipe (|) character.
+      slector (string): A string of the selector to apply the width to. Defaults to '> *' which is the direct children of the section.
+
+******************************************
+{% endcomment %}
+
+{% style %}
+  {% liquid
+    assign section_max_widths= section_max_widths | default: section.settings.section_max_widths
+    if section_max_widths != nil
+      assign widths = section_max_widths | split: '|'
+      assign selector = selector | default: '> *'
+      echo "#shopify-section-" | append: section.id | append: " " | append: selector | append: "{margin-left: auto; margin-right: auto;}"
+      for width in widths
+        echo "@media all and (min-width: " | append: width | append: "px) {#shopify-section-" | append: section.id | append: " " | append: selector | append: "{max-width: " | append: width | append: "px;}}"
+      endfor
+    endif
+  %}
+{% endstyle %}
+
+{% comment %} 
+? Needs to be present in the section schema.
+
+"settings": [
+  .
+  .
+  {
+    "type": "text",
+    "id": "section_max_widths",
+    "label": "Section Max Widths",
+    "default": "1200|1000|800|600|400",
+    "placeholder": "1200|1000|800|600|400"
+  }
+  .
+  .
+]
+{% endcomment %}

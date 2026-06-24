@@ -1,0 +1,366 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "preloader_section": {
+      "type": "custom-liquid",
+      "settings": {
+        "above_fold": true,
+        "custom_liquid": "<style>.shopify-section{opacity:0!important;}.shopify-section:first-child{opacity:1!important;}.rewards-page-loader{position:fixed;top:0;left:0;width:100%;height:100%;background:#fff;display:flex;align-items:center;justify-content:center;z-index:9999;}.rewards-page-loader .spinner{border:4px solid #f3f3f3;border-top:4px solid #ba7f35;border-radius:50%;width:50px;height:50px;animation:spin 1s linear infinite;}@keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}.shopify-section.loaded{opacity:1!important;transition:opacity 0.3s ease-in;}</style><div class=\"rewards-page-loader\" id=\"rewardsPageLoader\"><div class=\"spinner\"></div></div><script>(function(){function checkYotpoLoaded(){var yotpoElements=document.querySelectorAll('.yotpo-widget-instance, [data-yotpo-instance-id], .yotpo-loyalty, #yotpo-loyalty-container, [class*=\"yotpo\"]');var scriptsLoaded=Array.from(document.scripts).some(function(script){return script.src&&(script.src.includes('yotpo')||script.src.includes('loyalty'));});if((yotpoElements.length>0||scriptsLoaded)&&(document.querySelector('[data-yotpo-instance-id=\"780201\"]')||document.querySelector('.yotpo-loyalty'))){setTimeout(function(){var loader=document.getElementById('rewardsPageLoader');if(loader){loader.style.opacity='0';setTimeout(function(){loader.style.display='none';},300);}var sections=document.querySelectorAll('.shopify-section');sections.forEach(function(el){el.classList.add('loaded');});},500);return true;}return false;}var checkInterval=setInterval(function(){if(checkYotpoLoaded()){clearInterval(checkInterval);}},100);setTimeout(function(){if(document.getElementById('rewardsPageLoader')){clearInterval(checkInterval);var loader=document.getElementById('rewardsPageLoader');if(loader){loader.style.opacity='0';setTimeout(function(){loader.style.display='none';},300);}var sections=document.querySelectorAll('.shopify-section');sections.forEach(function(el){el.classList.add('loaded');});}},5000);})();</script>",
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 0,
+        "padding_right_tablet": 0,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": ""
+      }
+    },
+    "custom_liquid_A3Nx3P": {
+      "type": "custom-liquid",
+      "settings": {
+        "above_fold": false,
+        "custom_liquid": "<div class=\"yotpo-widget-instance\" data-yotpo-instance-id=\"780201\"></div>",
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 0,
+        "padding_right_tablet": 0,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": ""
+      }
+    },
+    "de4f458d-7641-4e35-aff7-bf8b8d492d84": {
+      "type": "collapsible-content",
+      "blocks": {
+        "26531dd4-f86a-4500-9fa3-2c372b61b882": {
+          "type": "css",
+          "settings": {
+            "css": "#shopify-section-section_id details{\nbackground-color: white;\nmargin-bottom: 15px;\npadding: 20px 30px;\nmax-width: 776px;\nmargin-left: auto;\nmargin-right : auto;\nbox-shadow: 4px 4px 15px rgba(0, 0, 0, 0.25);\nborder-radius: 15px;\n}\n#shopify-section-section_id summary svg{\nbackground-color: #E9F4EB;\nborder-radius: 50%;\npadding: 8px;\nwidth: 37px;\nheight:37px\n}\n#shopify-section-section_id details > div {\nborder-top: 2px solid black;\nmargin-top: 15px;\n}\n@media(min-width:breakpoint_tabletpx){\n#shopify-section-section_id details{\nmargin-bottom: 26px;\n}\n}"
+          }
+        },
+        "20559eef-ffe8-4227-9e53-ea9d5ba48b3e": {
+          "type": "text",
+          "settings": {
+            "text": "<h2><strong>FREQUENTLY ASKED QUESTIONS</strong></h2>",
+            "font_face": "lato_n4",
+            "google_font_face": "",
+            "font_size_mobile": 24,
+            "line_height_mobile": 120,
+            "font_size_tablet": 32,
+            "line_height_tablet": 120,
+            "font_size_desktop": 32,
+            "line_height_desktop": 120,
+            "block_alignment_mobile": "center",
+            "block_alignment_tablet": "center",
+            "block_alignment_desktop": "center",
+            "text_alignment_mobile": "center",
+            "text_alignment_tablet": "center",
+            "text_alignment_desktop": "center",
+            "text_color_mobile": "#18444a",
+            "text_color_tablet": "#18444a",
+            "text_color_desktop": "#18444a",
+            "link_color": "#000000",
+            "link_color_hover": "#000000",
+            "link_color_visited": "#000000",
+            "link_underline": "none",
+            "border_enable": false,
+            "border_color": "",
+            "background": "",
+            "border_style": "none",
+            "border_width": 1,
+            "border_radius": 0,
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0,
+            "margin_bottom_mobile": 24,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "margin_bottom_tablet": 36,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "padding_top_tablet": 0,
+            "padding_bottom_tablet": 0,
+            "padding_left_tablet": 0,
+            "padding_right_tablet": 0,
+            "margin_bottom_desktop": 36,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "padding_top_desktop": 0,
+            "padding_bottom_desktop": 0,
+            "padding_left_desktop": 0,
+            "padding_right_desktop": 0,
+            "class": ""
+          }
+        },
+        "75f98c74-6c5b-4c4c-befc-0266ac63118b": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Does it cost anything to sign up for the rewards program?</strong>",
+            "row_content": "<p>Not at all—it’s totally free to join! Points start accumulating on all your purchases, even without an account. However, only account holders can redeem points and use coupons. Creating an account is also free, and you’ll even earn 50 points just for signing up!</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "21237167-05e9-4506-ba5a-8ab982331e31": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How are points added to my account?</strong>",
+            "row_content": "<p>Each time you make a purchase, points are added automatically—1 point for every $1 you spend, excluding shipping and taxes. If your total includes cents, the points will reflect the whole dollar amount. For example, a $49.95 purchase earns you 49 points.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "99e2c140-7bc7-41c1-b4c8-c78084b6e262": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Can reward points be combined with other discounts?</strong>",
+            "row_content": "<p>No, rewards points and other discount codes can’t be used together. Rewards are designed for use on full-priced items.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "6dcb863e-7d42-42e2-ba26-0141db3c31db": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Can I redeem a product and apply a coupon code at the same time?</strong>",
+            "row_content": "<p>Currently, coupons can only be applied at checkout. To get a coupon, redeem your points for a coupon code by visiting<a href=\"https://mindfulsouls.com/pages/rewards\"> <span style=\"text-decoration:underline\">https://mindfulsouls.com/pages/rewards</span></a>. Click on \"Redeem My Points\" and be sure you have an account and you're logged into your account.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "9959d5db-8b45-4d6d-833e-43117def530d": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How do I redeem my points?</strong>",
+            "row_content": "<p>Simply log in to your account or create an account if you don’t have one and go to the Rewards Program page at<a href=\"https://mindfulsouls.com/pages/rewards\"><span style=\"text-decoration:underline\"> https://mindfulsouls.com/pages/rewards</span></a>. From there, click on \"Redeem My Points.\" </p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_Lg6Ue3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How do my points convert to dollars?</strong>",
+            "row_content": "<p>For every 100 points, you receive $5 in discounts. Here’s how you can apply your points:</p><ul><li>100 points: $5 off on purchases of $25+</li><li>200 points: $10 off on purchases of $45+</li><li>300 points: $15 off on purchases of $55+</li><li>500 points: $20 off on purchases of $65+</li></ul>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_Ki8mff": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How do I redeem my points for discounts, and what are they worth?</strong>",
+            "row_content": "<p>You can redeem points for discounts by logging into your account. The conversion rate is 100 points for $5 off. Here’s how you can apply your points:</p><ul><li>100 points = $5 off purchases of $25+</li><li>200 points = $10 off purchases of $45+</li><li>300 points = $15 off purchases of $55+</li><li>500 points = $20 off purchases of $65+</li></ul>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_NrBXeE": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How do I redeem my points for discounts, and what are they worth?</strong>",
+            "row_content": "<p>You can redeem points for discounts by logging into your account. The conversion rate is 100 points for $5 off. Here’s how you can apply your points:</p><ul><li>100 points = $5 off purchases of $25+</li><li>200 points = $10 off purchases of $45+</li><li>300 points = $15 off purchases of $55+</li><li>500 points = $20 off purchases of $65+</li></ul>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_TYigJj": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Is there a limit to how many points I can earn?</strong>",
+            "row_content": "<p>No, there’s no limit! You can earn as many points as you’d like through eligible purchases and actions, such as signing up for texts or sharing on social media. Just keep in mind that points expire 365 days after they’re earned, so be sure to use them before they expire!</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_7czgAz": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Can I return my order if I used points for a discount?</strong>",
+            "row_content": "<p>Yes, returning your order will result in any points earned on the purchase being removed from your account. Additionally, any points you used for the purchase will not be refunded to your points balance.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_EjXVkj": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>What if I made a second order using points earned from my first order, but I returned my first order?</strong>",
+            "row_content": "<p>Should you return your first order, the points applied to the second order will still be deducted from your account, regardless of the fact that they came from the refunded purchase.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_zW9TaH": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Will I lose my VIP status if a return lowers my points?</strong>",
+            "row_content": "<p>No need to worry! If a return brings you below the points needed for VIP status, your VIP level will stay the same, and you’ll retain all earned perks.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_m4AXaM": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Do my points have an expiration date?</strong>",
+            "row_content": "<p>Yes, points expire 365 days from the date they’re earned.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_L4yEWE": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How can I claim my birthday reward?</strong>",
+            "row_content": "<p>Be sure to enter your birthday in your rewards account, and when the day arrives, we’ll automatically add 50 bonus points to your account as a birthday treat!</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "collapsible_row_kqFrqJ": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Points and Coupon Redemption Notice</strong>",
+            "row_content": "<p>Please remember that while points accumulate on all purchases, only account holders can redeem points and use coupons.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        }
+      },
+      "block_order": [
+        "26531dd4-f86a-4500-9fa3-2c372b61b882",
+        "20559eef-ffe8-4227-9e53-ea9d5ba48b3e",
+        "75f98c74-6c5b-4c4c-befc-0266ac63118b",
+        "21237167-05e9-4506-ba5a-8ab982331e31",
+        "99e2c140-7bc7-41c1-b4c8-c78084b6e262",
+        "6dcb863e-7d42-42e2-ba26-0141db3c31db",
+        "9959d5db-8b45-4d6d-833e-43117def530d",
+        "collapsible_row_Lg6Ue3",
+        "collapsible_row_Ki8mff",
+        "collapsible_row_NrBXeE",
+        "collapsible_row_TYigJj",
+        "collapsible_row_7czgAz",
+        "collapsible_row_EjXVkj",
+        "collapsible_row_zW9TaH",
+        "collapsible_row_m4AXaM",
+        "collapsible_row_L4yEWE",
+        "collapsible_row_kqFrqJ"
+      ],
+      "settings": {
+        "above_fold": false,
+        "container_font_face": "lato_n4",
+        "container_title_font_size_mobile": 22,
+        "container_title_font_size_tablet": 22,
+        "container_title_font_size_desktop": 22,
+        "container_subtitle_font_size_mobile": 22,
+        "container_subtitle_font_size_tablet": 22,
+        "container_tsubitle_font_size_desktop": 22,
+        "row_title_font_face": "lato_n4",
+        "row_title_font_size_mobile": 22,
+        "row_title_font_size_tablet": 22,
+        "row_title_font_size_desktop": 22,
+        "row_content_font_face": "lato_n4",
+        "row_content_font_size_mobile": 22,
+        "row_content_font_size_tablet": 22,
+        "row_content_font_size_desktop": 22,
+        "container_title_color": "",
+        "container_title_background_color": "",
+        "row_title_color": "",
+        "row_title_background_color": "",
+        "container_expended_title_color": "",
+        "container_expended_title_background_color": "",
+        "row_expended_title_color": "",
+        "row_expended_title_background_color": "",
+        "icons-responsive-container_icon": "arrow",
+        "icons-responsive-row_icon": "arrow",
+        "container_drawer_padding_mobile": 0,
+        "container_drawer_padding_tablet": 0,
+        "container_drawer_padding_desktop": 0,
+        "container_padding_inline_mobile": 0,
+        "container_padding_inline_tablet": 0,
+        "container_padding_inline_desktop": 0,
+        "row_drawer_padding_mobile": 0,
+        "row_drawer_padding_tablet": 0,
+        "row_drawer_padding_desktop": 0,
+        "row_padding_inline_mobile": 0,
+        "row_padding_inline_tablet": 0,
+        "row_padding_inline_desktop": 0,
+        "containers_gap_mobile": 0,
+        "containers_gap_tablet": 0,
+        "containers_gap_desktop": 0,
+        "open_first_collapsible_row": false,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 45,
+        "padding_bottom_mobile": 55,
+        "padding_left_mobile": 15,
+        "padding_right_mobile": 15,
+        "padding_top_tablet": 70,
+        "padding_bottom_tablet": 70,
+        "padding_left_tablet": 15,
+        "padding_right_tablet": 15,
+        "padding_top_desktop": 70,
+        "padding_bottom_desktop": 70,
+        "padding_left_desktop": 15,
+        "padding_right_desktop": 15,
+        "background_color_mobile": "#ffffff",
+        "background_color_tablet": "#ffffff",
+        "background_color_desktop": "#ffffff",
+        "section_max_widths": ""
+      },
+      "name": "FAQ"
+    }
+  },
+  "order": [
+    "preloader_section",
+    "custom_liquid_A3Nx3P",
+    "de4f458d-7641-4e35-aff7-bf8b8d492d84"
+  ]
+}

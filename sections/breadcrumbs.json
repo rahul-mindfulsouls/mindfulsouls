@@ -1,0 +1,35 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Breadcrumbs",
+  "type": "aside",
+  "sections": {
+    "breadcrumbs_nav_MWGDNV": {
+      "type": "breadcrumbs-nav",
+      "settings": {
+        "enable_special_product_page": false,
+        "special_sp_template": "i-mscc",
+        "enable_product_page": true,
+        "enable_subox_page": false,
+        "enable_collection_page": false,
+        "enable_article_page": false,
+        "enable_pages_page": false,
+        "breadcrumb_arrow": "angle_right",
+        "breadcrumb_bg_color": "#ffffff",
+        "breadcrumb_text_color": "#184442",
+        "breadcrumb_accent_color_bool": false,
+        "breadcrumb_accent_color": "#4770db"
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs_nav_MWGDNV"
+  ]
+}

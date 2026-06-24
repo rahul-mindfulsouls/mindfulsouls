@@ -1,0 +1,88 @@
+{% liquid
+  # container search
+  assign blocks= section.blocks
+  assign container_block= section.blocks | where: 'type', 'container' | first
+  if container_block
+    assign container_ends_at= section.blocks | map: 'type' | join: ',' | split: 'container' | first | split: ',' | size
+  endif
+
+  assign blocks_types= section.blocks | map: 'type' | join: ','
+  assign block_found= false
+  if blocks_types contains 'media_placer'
+    assign blocks= '' | split: ''
+    if before_media
+      for block in section.blocks
+        if block.type == 'media_placer'
+          break
+        endif
+        assign target_block= section.blocks | where: 'id', block.id
+        assign blocks= blocks | concat: target_block
+      endfor
+    else
+      for block in section.blocks
+        if block_found
+          assign target_block= section.blocks | where: 'id', block.id
+          assign blocks= blocks | concat: target_block
+        else
+          if block.type == 'media_placer'
+            assign block_found= true
+          else
+            continue
+          endif
+        endif
+      endfor
+    endif
+  else
+    if before_media
+      assign blocks= nil
+    endif
+  endif
+
+  for block in blocks
+    if forloop.index0 == 0 and container_block
+      echo '<div class="main-subscription--container" ' | append: container_block.shopify_attributes | append: '>'
+    endif
+
+    case block.type
+      when 'text'
+        render 'text-custom', block: block, object: product, breakpoint_tablet: breakpoint_tablet, breakpoint_desktop: breakpoint_desktop
+      when 'buy_buttons'
+        render 'main-subscription-buy_buttons', block: block, product: product, show_pickup_availability: true, breakpoint_tablet: breakpoint_tablet, breakpoint_desktop: breakpoint_desktop
+      when 'rating'
+        render 'main-subscription-rating', block: block, product: product
+      when 'quality_badges'
+        render 'quality-badges', block: block, breakpoint_tablet: breakpoint_tablet, breakpoint_desktop: breakpoint_desktop
+      when 'payment_badges'
+        render 'payment-badges', block: block
+      when 'free_gifts'
+        render 'main-subscription-free_gifts', block: block, product: product, breakpoint_tablet: breakpoint_tablet, breakpoint_desktop: breakpoint_desktop
+      when 'custom_free_gift'
+        render 'main-subscription-custom-free-gift', block: block, product: product, breakpoint_tablet: breakpoint_tablet, breakpoint_desktop: breakpoint_desktop
+      when 'boxes_selector'
+        render 'main-subscription-boxes_selector', block: block, product: product, breakpoint_tablet: breakpoint_tablet, breakpoint_desktop: breakpoint_desktop
+      when 'prepaid_plans'
+        render 'main-subscription-prepaid_plans', block: block, breakpoint_desktop: breakpoint_desktop, breakpoint_tablet: breakpoint_tablet
+      when 'discount_code'
+        render 'discount-code', block: block, object: product, breakpoint_tablet: breakpoint_tablet, breakpoint_desktop: breakpoint_desktop
+      when 'custom_liquid'
+        render 'custom-liquid-block', block: block, object: product
+      when '@app'
+        render block
+    endcase
+
+    if container_ends_at == forloop.index0 
+      echo '</div>'
+    endif
+  endfor
+%}
+
+{% if container_block %}
+  {% style %}
+    .main-subscription--container{
+      background: {{ container_block.settings.background }};
+      border: {{ container_block.settings.border_size }}px solid {{ container_block.settings.border_color }};
+      border-radius: {{ container_block.settings.border_radius }}px;
+      padding: {{ container_block.settings.padding }}px;
+    }
+  {% endstyle %}
+{% endif %}

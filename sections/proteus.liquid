@@ -1,0 +1,2222 @@
+{% comment %} 
+  ! Please change all references that are written in Uppercase, select the following and relace all.
+    ? Yassine Boulila
+    ? Proteus
+    ? BLOCK_TYPE
+    ? BLOCK NAME
+{% endcomment %}
+
+{% comment %}
+  ******************************************
+    Author: YASSINE BOULILA
+      Info:
+        This is a template for a section with multiple slider use cases, mainly:
+        - Slider "Recently viewed"
+        - Slider "Related Items"
+        - Slider "Most popular items"
+  ******************************************
+{% endcomment %}
+
+
+{% comment %} ! section format {% endcomment %}
+{%- capture contentForQuerystring -%}{{ content_for_header }}{%- endcapture -%}
+  {%- assign pageUrl = contentForQuerystring
+    | split: '"pageurl":"'
+    | last
+    | split: '"'
+    | first
+    | split: '.myshopify.com'
+    | last
+    | replace: '\/', '/'
+    | replace: '%20', ' '
+    | replace: '\u0026', '&'
+  -%}
+{% render 'utility-section-fonts' %}
+
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+  assign block = section.blocks[0]
+  assign recently_viewed = false
+  case block.type
+    when 'Proteus-recently_viewed'
+      assign path = pageUrl
+      assign items_list = ""
+      if path contains "products_handle"
+        assign last_segment = path | split:'/' | last | split:'&' | last
+        assign product_ids = last_segment | split:'products_handle=' | last 
+        assign items_list = product_ids | split: ','
+      endif
+      assign recently_viewed = true
+    when 'Proteus-most_popular'
+      assign items_list = block.settings.collection.products
+      assign product_list = block.settings.product_list
+      assign product_list_count = product_list | size
+      if product_list_count > 0
+        assign items_list = product_list
+      endif
+    when 'Proteus-related_items'
+    unless product
+      assign product = block.settings.product
+    endunless
+    assign collections = product.collections
+    assign items_list = collections[1].products | default: collections[0].products
+  endcase
+%}
+
+{% style %}
+
+#shopify-section-{{ section.id }}{
+    --margin-top: {{ section.settings.margin_top_mobile }}px;
+    --margin-bottom: {{ section.settings.margin_bottom_mobile }}px;
+    --padding-top: {{ section.settings.padding_top_mobile }}px;
+    --padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    --padding-left: {{ section.settings.padding_left_mobile }}px;
+    --padding-right: {{ section.settings.padding_right_mobile }}px;
+    --background: {% if section.settings.background_image_mobile %}url({{ section.settings.background_image_mobile | image_url: width: section.settings.background_image_mobile.width }}) center/cover {% endif %}{{ section.settings.background_color_mobile }};
+    --min-height: {{ section.settings.min_height_mobile }}px;
+    --block-heading-font-family: {{ section.settings.block_google_font_face | default: section.settings.block_heading_font_face.family | default: section.settings.block_heading_font_face.fallback_families }};
+    --block-heading-font-style: {{ section.settings.block_heading_font_face.style | default: 'inherit' }};
+    --block-heading-font-weight: {{ section.settings.block_heading_font_face.weight }};
+    --block-heading-font-size: {{ section.settings.block_heading_font_size_mobile }}px;
+    --block-heading-line-height: {{ section.settings.block_heading_line_height }}%;
+    --block-heading-margin-bottom: {{ section.settings.block_heading_margin_bottom_mobile }}px;
+    --block-heading-color: {{ section.settings.block_heading_color }};
+    --block-heading-alignment: {{ section.settings.block_heading_alignment_mobile }};
+    --block-content-font-family: {{ section.settings.block_content_font_face.family | default: section.settings.block_content_font_face.fallback_families }};
+    --block-content-font-style: {{ section.settings.block_content_font_face.style | default: 'inherit' }};
+    --block-content-font-weight: {{ section.settings.block_content_font_face.weight }};
+    --block-content-font-size: {{ section.settings.block_content_font_size_mobile }}px;
+    --block-content-line-height: {{ section.settings.block_content_line_height }}%;
+    --block-content-margin-bottom: {{ section.settings.block_content_margin_bottom_mobile }}px;
+    --block-content-color: {{ section.settings.block_content_color }};
+    --block-content-alignment: {{ section.settings.block_content_alignment_mobile }};
+    --block-content-inner-gap: {{ section.settings.block_content_inner_gap_mobile }}px;
+    --block-list-padding-left: {{ section.settings.list_padding_left }}px;
+    --block-image-margin-bottom: {{ section.settings.block_image_margin_bottom_mobile }}px;
+    --block-horizontal-gap: {{ section.settings.horizontal_gap }}px;
+    --block-slides: {{ section.settings.slides_mobile }};
+
+    {% if section.settings.list_icon != nil %}
+    --block-list-style: outside url({{ section.settings.list_icon | image_url: width: 10 }});
+    {% endif %}
+
+    position: relative;
+    z-index: 0;
+    margin: var(--margin-top) auto var(--margin-bottom);
+    padding: var(--padding-top) var(--padding-right) var(--padding-bottom) var(--padding-left);
+    min-height: var(--min-height);
+    isolation: isolate;
+  }
+  #shopify-section-{{ section.id }}::before{
+    content: '';
+    z-index: -1;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    background: var(--background);
+  }
+  #shopify-subsection-{{ section.id }} > *{
+    position: relative;
+    z-index: 2;
+  }
+  .{{ section.id }}-proteus-slider > div,
+  .{{ section.id }}-step > div{
+    width: fit-content;
+  }
+  .{{ section.id }}-step--title,
+  .{{ section.id }}-proteus-slider--title{
+    font-family: var(--block-heading-font-family);
+    font-style: var(--block-heading-font-style);
+    font-weight: var(--block-heading-font-weight);
+    font-size: var(--block-heading-font-size);
+    line-height: var(--block-heading-line-height);
+    margin-bottom: var(--block-heading-margin-bottom);
+    color: var(--block-heading-color);
+    justify-self: var(--block-heading-alignment);
+    text-align: var(--block-heading-alignment);
+  }
+  .{{ section.id }}-step--description,
+  .{{ section.id }}-proteus-slider--description{
+    font-size: var(--block-content-font-size);
+    line-height: var(--block-content-line-height);
+    margin-bottom: var(--block-content-margin-bottom);
+    color: var(--block-content-color);
+    font-family: var(--block-content-font-family);
+    font-style: var(--block-content-font-style);
+    font-weight: var(--block-content-font-weight);
+    justify-self: var(--block-content-alignment);
+    text-align: var(--block-content-alignment);
+  }
+  .{{ section.id }}-step--description > *,
+  .{{ section.id }}-proteus-slider * p{
+    margin: 0;
+  }
+  .{{ section.id }}-step--description > *:not(:first-child),
+  .{{ section.id }}-proteus-slider--description > *:not(:first-child){
+    margin-top: var(--block-content-inner-gap);
+  }
+  .{{ section.id }}-step--description > ul{
+    text-align: left;
+    padding-left: var(--block-list-padding-left);
+  }
+
+
+  {% if section.settings.list_icon != nil %}
+    .{{ section.id }}-step > div > ul > li,
+    .{{ section.id }}-proteus-slider > div > ul > li{
+      list-style: var(--block-list-style);
+    }
+  {% endif %}
+  
+  #shopify-subsection-{{ section.id }}{
+    display: flex;
+    flex-direction: column;
+  }
+
+  #shopify-subsection-{{ section.id }} .bo-message--container{
+    padding: 16px;
+    max-width:600px;
+    width:100%;
+    border:1px solid red;
+    border-radius:5px;
+    font-size:16px;
+    line-height:1.2;margin:auto;display:flex;
+    flex-direction:column;
+    gap:12px;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+
+  #shopify-subsection-{{ section.id }} .proteus--title {
+    font-family: var(--block-heading-font-family);
+    font-style: var(--block-heading-font-style);
+    font-weight: var(--block-heading-font-weight);
+    font-size: var(--block-heading-font-size);
+    line-height: var(--block-heading-line-height);
+    margin-bottom: var(--block-heading-margin-bottom);
+    text-align: var(--block-heading-alignment);
+    color: var(--block-heading-color, #000000);
+  }
+
+  @media screen and (min-width: 1200px) {
+    #shopify-section-{{ section.id }} {
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-section-{{ section.id }}{
+    --margin-top: {{ section.settings.margin_top_tablet}}px;
+    --margin-bottom: {{ section.settings.margin_bottom_tablet}}px;
+    --padding-top: {{ section.settings.padding_top_tablet}}px;
+    --padding-bottom: {{ section.settings.padding_bottom_tablet}}px;
+    --padding-left: {{ section.settings.padding_left_tablet}}px;
+    --padding-right: {{ section.settings.padding_right_tablet}}px;
+    --background: {% if section.settings.background_image_tablet%}url({{ section.settings.background_image_tablet| image_url: width: section.settings.background_image_mobile.width }}) center/cover {% endif %}{{ section.settings.background_color_tablet}};
+    --min-height: {{ section.settings.min_height_tablet}}px;
+    --block-heading-font-family: {{ section.settings.block_google_font_face | default: section.settings.block_heading_font_face.family | default: section.settings.block_heading_font_face.fallback_families }};
+    --block-heading-font-style: {{ section.settings.block_heading_font_face.style | default: 'inherit' }};
+    --block-heading-font-weight: {{ section.settings.block_heading_font_face.weight }};
+    --block-heading-font-size: {{ section.settings.block_heading_font_size_tablet}}px;
+    --block-heading-line-height: {{ section.settings.block_heading_line_height }}%;
+    --block-heading-margin-bottom: {{ section.settings.block_heading_margin_bottom_tablet}}px;
+    --block-heading-color: {{ section.settings.block_heading_color }};
+    --block-heading-alignment: {{ section.settings.block_heading_alignment_tablet}};
+    --block-content-font-family: {{ section.settings.block_content_font_face.family | default: section.settings.block_content_font_face.fallback_families }};
+    --block-content-font-style: {{ section.settings.block_content_font_face.style | default: 'inherit' }};
+    --block-content-font-weight: {{ section.settings.block_content_font_face.weight }};
+    --block-content-font-size: {{ section.settings.block_content_font_size_tablet}}px;
+    --block-content-line-height: {{ section.settings.block_content_line_height }}%;
+    --block-content-margin-bottom: {{ section.settings.block_content_margin_bottom_tablet}}px;
+    --block-content-color: {{ section.settings.block_content_color }};
+    --block-content-alignment: {{ section.settings.block_content_alignment_tablet}};
+    --block-content-inner-gap: {{ section.settings.block_content_inner_gap_tablet}}px;
+    --block-list-padding-left: {{ section.settings.list_padding_left }}px;
+    --block-image-margin-bottom: {{ section.settings.block_image_margin_bottom_tablet}}px;
+    --block-horizontal-gap: {{ section.settings.horizontal_gap }}px;
+    --block-slides: {{ section.settings.slides_tablet}};
+    }
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-section-{{ section.id }}{
+    --margin-top: {{ section.settings.margin_top_desktop}}px;
+    --margin-bottom: {{ section.settings.margin_bottom_desktop}}px;
+    --padding-top: {{ section.settings.padding_top_desktop}}px;
+    --padding-bottom: {{ section.settings.padding_bottom_desktop}}px;
+    --padding-left: {{ section.settings.padding_left_desktop}}px;
+    --padding-right: {{ section.settings.padding_right_desktop}}px;
+    --background: {% if section.settings.background_image_desktop%}url({{ section.settings.background_image_desktop| image_url: width: section.settings.background_image_mobile.width }}) center/cover {% endif %}{{ section.settings.background_color_desktop}};
+    --min-height: {{ section.settings.min_height_desktop}}px;
+    --block-heading-font-family: {{ section.settings.block_google_font_face | default: section.settings.block_heading_font_face.family | default: section.settings.block_heading_font_face.fallback_families }};
+    --block-heading-font-style: {{ section.settings.block_heading_font_face.style | default: 'inherit' }};
+    --block-heading-font-weight: {{ section.settings.block_heading_font_face.weight }};
+    --block-heading-font-size: {{ section.settings.block_heading_font_size_desktop}}px;
+    --block-heading-line-height: {{ section.settings.block_heading_line_height }}%;
+    --block-heading-margin-bottom: {{ section.settings.block_heading_margin_bottom_desktop}}px;
+    --block-heading-color: {{ section.settings.block_heading_color }};
+    --block-heading-alignment: {{ section.settings.block_heading_alignment_desktop}};
+    --block-content-font-family: {{ section.settings.block_content_font_face.family | default: section.settings.block_content_font_face.fallback_families }};
+    --block-content-font-style: {{ section.settings.block_content_font_face.style | default: 'inherit' }};
+    --block-content-font-weight: {{ section.settings.block_content_font_face.weight }};
+    --block-content-font-size: {{ section.settings.block_content_font_size_desktop}}px;
+    --block-content-line-height: {{ section.settings.block_content_line_height }}%;
+    --block-content-margin-bottom: {{ section.settings.block_content_margin_bottom_desktop}}px;
+    --block-content-color: {{ section.settings.block_content_color }};
+    --block-content-alignment: {{ section.settings.block_content_alignment_desktop}};
+    --block-content-inner-gap: {{ section.settings.block_content_inner_gap_desktop}}px;
+    --block-list-padding-left: {{ section.settings.list_padding_left }}px;
+    --block-image-margin-bottom: {{ section.settings.block_image_margin_bottom_desktop}}px;
+    --block-horizontal-gap: {{ section.settings.horizontal_gap }}px;
+    --block-slides: {{ section.settings.slides_desktop}};
+    }
+  }
+{% endstyle %}
+
+{% render 'utility-section-width' %}
+{% render 'utility-css'%}
+{% if recently_viewed and product %}
+  <script>
+    (() => {
+      const product_handle = "{{ product.handle }}"
+      const proteus_slider_items = localStorage.getItem("proteus--recently-viewed");
+      if (proteus_slider_items === null) {
+        localStorage.setItem('proteus--recently-viewed',`${product_handle}`)
+        return
+      }
+      if (proteus_slider_items.indexOf(product_handle) != -1) {
+        return
+      }
+      localStorage.setItem('proteus--recently-viewed',`${proteus_slider_items},${product_handle}`)
+    })()
+  </script>
+{% endif %}
+
+{% if items_list.size == 0 and recently_viewed %}
+  {% unless request.design_mode %}
+    <script>
+      
+        (() => {
+          let proteus_slider_items = localStorage.getItem("proteus--recently-viewed");
+        if ( !proteus_slider_items) {
+          return
+        }
+        const section_id = "{{ section.id }}"
+        fetch(`/?section_id=${section_id}&products_handle=${proteus_slider_items}`)
+          .then((response) => response.text())
+          .then((responseText) => {
+            const html = new DOMParser().parseFromString(responseText, 'text/html');
+            const targetElement = document.querySelector("#shopify-subsection-{{ section.id }}");
+            const sourceElement = html.querySelector("#shopify-subsection-{{ section.id }}");
+            if (targetElement && sourceElement) {
+              targetElement.replaceWith(sourceElement);
+              customElements.whenDefined('slick-component').then(() => {
+                const slick_slider = sourceElement.querySelector('.{{ section.id }}-proteus');
+                if (slick_slider && typeof slick_slider.initSlider === 'function' && !slick_slider.classList.contains('slick-initialized')) {
+                  slick_slider.initSlider();
+                }
+              });
+            }
+          })
+          .catch((e) => {
+            console.error(e);
+          });
+        })()
+    </script>
+  {% endunless %}
+{% endif %}
+
+<div id="shopify-subsection-{{ section.id }}">
+  {% if items_list.size > 0 %}
+    <h3 class="proteus--title">
+      {{ block.settings.title }}
+    </h3>
+    {% render 'proteus-slider', block:block, items: items_list , recently_viewed: recently_viewed, breakpoint_desktop: breakpoint_desktop, breakpoint_tablet: breakpoint_tablet  %}
+  {% elsif request.design_mode %}
+    <div class="bo-message--container">
+    <span style="font-size: 22px;color:rgb(216, 12, 39);">
+      BackOffice Only
+    </span>
+    <div>
+      {% case block.type %}
+        {% when 'Proteus-recently_viewed' %}
+          This slider will shown when the customer goes to another product page.
+          (It won't be shown in the first product page). It also won't work on the backoffice, but you can see the result on the preview
+        {% when 'Proteus-most_popular' %}
+          If you are seeing this message, it means that the collection you have chosen does not have any products.
+        {% when 'Proteus-related_items' %}
+          If you are seeing this message, it means that the product that you are currently at does not have a "related collection"
+      {% endcase %}
+      </div>
+      <span style="font-size:10px;color:teal">Block type: {{ block.type }}</span>
+    </div>
+  {% endif %}
+</div>
+
+{% comment %} ! block format {% endcomment %}
+{% style %}
+  #shopify-block-{{ block.id }}{
+    --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+    --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+    --font-weight: {{ block.settings.font_face.weight }};
+    --font-size: {{ block.settings.font_size_mobile }}px;
+    --line-height: {{ block.settings.line_height_mobile }}%;
+    --text-color: {{ block.settings.text_color_mobile }};
+    --max-width: {{ block.settings.max_width_mobile }}px;
+    --margin-bottom: {{ block.settings.margin_bottom_mobile }}px;
+
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    color: var(--text-color);
+    max-width: var(--max-width);
+    margin-bottom: var(--margin-bottom);
+  }
+  #shopify-block-{{ block.id }} * {
+    color: inherit;
+    font-family: inherit;
+    font-style: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    text-align: inherit;
+  }
+
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-block-{{ block.id }}{
+      --font-size: {{ block.settings.font_size_tablet }}px;
+      --line-height: {{ block.settings.line_height_tablet }}%;
+      --text-color: {{ block.settings.text_color_tablet }};
+      --max-width: {{ block.settings.max_width_tablet }}px;
+      --margin-bottom: {{ block.settings.margin_bottom_tablet }}px;
+    }
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-block-{{ block.id }}{
+      --font-size: {{ block.settings.font_size_desktop }}px;
+      --line-height: {{ block.settings.line_height_desktop }}%;
+      --text-color: {{ block.settings.text_color_desktop }};
+      --max-width: {{ block.settings.max_width_desktop }}px;
+      --margin-bottom: {{ block.settings.margin_bottom_desktop }}px;
+    }
+  }
+{% endstyle %}
+
+
+{% comment %}
+  Check any utility blocks to include
+
+  * utility-css.liquid
+  * utility-section-fonts.liquid
+  * utility-section-width.liquid
+  * utility-slick-styles.liquid
+  * utility-text-formatter.liquid
+  * utility-gallery-controls.liquid
+  * utility-background-customizer.liquid
+  * utility-subscription-assertion.liquid
+
+{% endcomment %}
+
+
+
+{% schema %}
+{
+  "name": "Proteus",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer", "custom.apps"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Section created by YASSINE BOULILA. Please request developer from the manager for efficient & fast modifications."
+    },
+    {
+      "type": "checkbox",
+      "id": "above_fold",
+      "label": "Is Section Above the fold ?",
+      "info": "This is important for performance of the website ( please ask a developer if you don't know)",
+      "default": false,
+    },
+    {
+      "type": "header",
+      "content": "Slider Settings"
+    },
+    {
+      "type": "select",
+      "id": "structure_mobile",
+      "label": "Structure (Mobile)",
+      "options": [
+        {
+          "value": "slick",
+          "label": "Slider"
+        },
+        {
+          "value": "unslick",
+          "label": "Normal"
+        }
+      ],
+      "default": "slick"
+    },
+    {
+      "type": "select",
+      "id": "structure_tablet",
+      "label": "Structure (Tablet)",
+      "options": [
+        {
+          "value": "unslick-1",
+          "label": "Left to Right"
+        },
+        {
+          "value": "unslick-2",
+          "label": "Right to Left"
+        },
+        {
+          "value": "slick",
+          "label": "Slider"
+        },
+        {
+          "value": "unslick",
+          "label": "Normal"
+        }
+      ],
+      "default": "slick"
+    },
+    {
+      "type": "select",
+      "id": "structure_desktop",
+      "label": "Structure (Desktop)",
+      "options": [
+        {
+          "value": "1",
+          "label": "Left to Right"
+        },
+        {
+          "value": "2",
+          "label": "Right to Left"
+        },
+        {
+          "value": "slick",
+          "label": "Slider"
+        },
+        {
+          "value": "unslick",
+          "label": "Normal"
+        }
+      ],
+      "default": "slick"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show Rating",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "flow_desktop",
+      "label": "Flow (Desktop)",
+      "options": [
+        {
+          "value": "vertical",
+          "label": "Vertical"
+        },
+        {
+          "value": "horizontal",
+          "label": "Horizontal"
+        }
+      ],
+      "default": "vertical"
+    },
+    {
+      "type": "range",
+      "id": "horizontal_gap",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Horizontal gap",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "slides_mobile",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "unit": "sld",
+      "label": "Slides (Mobile)",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "slides_tablet",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "unit": "sld",
+      "label": "Slides (Tablet)",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "slides_desktop",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "unit": "sld",
+      "label": "Slides (Desktop)",
+      "default": 3
+    },
+    {
+      "type": "header",
+      "content": "Thumbnails settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "thumbnail_mobile",
+      "label": "Activate Thumbnail mobile ",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "thumbnail_tablet",
+      "label": "Activate Thumbnail tablet ",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "thumbnail_desktop",
+      "label": "Activate Thumbnail desktop ",
+      "default": false
+    },
+    {
+      "type": "number",
+      "id": "thumbnail_slides_to_show_mobile",
+      "label": "Slides to Show mobile",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "thumbnail_slides_to_show_tablet",
+      "label": "Slides to Show tablet",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "thumbnail_slides_to_show_desktop",
+      "label": "Slides to Show desktop",
+      "default": 0
+    },
+    {
+      "type": "paragraph",
+      "content": "Thumbnails margin"
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "margin top mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_margin_top_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "margin top tablet",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "margin top desktop",
+      "default": 0
+    },
+    {
+      "type": "paragraph",
+      "content": "Thumbnails border radius"
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_border_radius",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Thumbnail border radius",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Thumbnails border when selected"
+    },
+    {
+      "type": "paragraph",
+      "content": "border color"
+    },
+    {
+      "type": "color",
+      "id": "thumbnail_border_color_mobile",
+      "label": "mobile"
+    },
+    {
+      "type": "color",
+      "id": "thumbnail_border_color_tablet",
+      "label": "tablet"
+    },
+    {
+      "type": "color",
+      "id": "thumbnail_border_color_desktop",
+      "label": "desktop"
+    },
+    {
+      "type": "paragraph",
+      "content": "border width"
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_border_width_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_border_width_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "tablet",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_border_width_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "desktop",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "thumbnail_border_style",
+      "label": "Border Style",
+      "options": [
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "dashed",
+          "label": "Dashed"
+        },
+        {
+          "value": "dotted",
+          "label": "Dotted"
+        },
+        {
+          "value": "double",
+          "label": "Double"
+        },
+        {
+          "value": "groove",
+          "label": "Groove"
+        },
+        {
+          "value": "ridge",
+          "label": "Ridge"
+        },
+        {
+          "value": "inset",
+          "label": "Inset"
+        },
+        {
+          "value": "outset",
+          "label": "Outset"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Thumbnail max width"
+    },
+    {
+      "type": "text",
+      "id": "thumbnail_max_width_mobile",
+      "label": "mobile"
+    },
+    {
+      "type": "text",
+      "id": "thumbnail_max_width_tablet",
+      "label": "tablet"
+    },
+    {
+      "type": "text",
+      "id": "thumbnail_max_width_desktop",
+      "label": "desktop"
+    },
+    {
+      "type": "header",
+      "content": "Thumbnails gap"
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_gap_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_gap_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "tablet",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_gap_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "desktop",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "General"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "paragraph",
+      "content": "Heading settings"
+    },
+    {
+      "type": "font_picker",
+      "id": "block_heading_font_face",
+      "label": "Font",
+      "default": "lato_n4"
+    },
+    {
+      "type": "text",
+      "id": "block_google_font_face",
+      "label": "Google font",
+      "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)"
+    },
+    {
+      "type": "color",
+      "id": "block_heading_color",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "block_heading_font_size_mobile",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Font size (Mobile)",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "block_heading_font_size_tablet",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Font size (Tablet)",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "block_heading_font_size_desktop",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Font size (Desktop)",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "block_heading_line_height",
+      "min": 90,
+      "max": 190,
+      "step": 1,
+      "unit": "%",
+      "label": "Title Line height",
+      "default": 100
+    },
+    {
+      "type": "paragraph",
+      "content": "Content settings"
+    },
+    {
+      "type": "font_picker",
+      "id": "block_content_font_face",
+      "label": "Font",
+      "default": "mono"
+    },
+    {
+      "type": "color",
+      "id": "block_content_color",
+      "label": "Content color"
+    },
+    {
+      "type": "range",
+      "id": "block_content_font_size_mobile",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Content Font size (Mobile)",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "block_content_font_size_tablet",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Content Font size (Tablet)",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "block_content_font_size_desktop",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Content Font size (Desktop)",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "block_content_line_height",
+      "min": 90,
+      "max": 190,
+      "step": 1,
+      "unit": "%",
+      "label": "Content Line height",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "block_heading_margin_bottom_mobile",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Margin Bottom (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "block_heading_margin_bottom_tablet",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Margin Bottom (Tablet)",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "block_heading_margin_bottom_desktop",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Margin Bottom (Desktop)",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "block_image_margin_bottom_mobile",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Image Margin Bottom (Mobile)",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "block_image_margin_bottom_tablet",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Image Margin Bottom (Tablet)",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "block_image_margin_bottom_desktop",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Image Margin Bottom (Desktop)",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "block_title_margin_bottom_mobile",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Margin Bottom (Mobile)",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "block_title_margin_bottom_tablet",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Margin Bottom (Tablet)",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "block_title_margin_bottom_desktop",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Margin Bottom (Desktop)",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "block_price_margin_bottom_mobile",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Price Margin Bottom (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "block_price_margin_bottom_tablet",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Price Margin Bottom (Tablet)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "block_price_margin_bottom_desktop",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Price Margin Bottom (Desktop)",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Block styles",
+      "info": "These settings are shareed for Both Testimonial & Step blocks."
+    },
+    {
+      "type": "header",
+      "content": "Alignment"
+    },
+    {
+      "type": "select",
+      "id": "block_heading_alignment_mobile",
+      "label": "Heading alignment (Mobile)",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "block_heading_alignment_tablet",
+      "label": "Heading alignment (Tablet)",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "block_heading_alignment_desktop",
+      "label": "Heading alignment (Desktop)",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "block_content_alignment_mobile",
+      "label": "Content alignment (Mobile)",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "block_content_alignment_tablet",
+      "label": "Content alignment (Tablet)",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "block_content_alignment_desktop",
+      "label": "Content alignment (Desktop)",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "proteus_border_color",
+      "label": "Border color"
+    },
+    {
+      "type": "range",
+      "id": "proteus_border_size",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "label": "Border size",
+      "default": 1,
+      "info": "Pick 0 for not border"
+    },
+    {
+      "type": "color_background",
+      "id": "proteus_background_color",
+      "label": "Background color"
+    },
+    {
+      "type": "range",
+      "id": "proteus_image_size_mobile",
+      "min": 50,
+      "max": 300,
+      "step": 5,
+      "unit": "px",
+      "label": "Image size (Mobile)",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "proteus_image_size_tablet",
+      "min": 50,
+      "max": 300,
+      "step": 5,
+      "unit": "px",
+      "label": "Image size (Tablet)",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "proteus_image_size_desktop",
+      "min": 50,
+      "max": 300,
+      "step": 5,
+      "unit": "px",
+      "label": "Image size (Desktop)",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "proteus_min_height_mobile",
+      "min": 200,
+      "max": 700,
+      "step": 5,
+      "unit": "px",
+      "label": "Min height (Mobile)",
+      "default": 260
+    },
+    {
+      "type": "range",
+      "id": "proteus_min_height_tablet",
+      "min": 200,
+      "max": 700,
+      "step": 5,
+      "unit": "px",
+      "label": "Min height (Tablet)",
+      "default": 260
+    },
+    {
+      "type": "range",
+      "id": "proteus_min_height_desktop",
+      "min": 200,
+      "max": 700,
+      "step": 5,
+      "unit": "px",
+      "label": "Min height (Desktop)",
+      "default": 275
+    },
+    {
+      "type": "checkbox",
+      "id": "testimonial_shadows",
+      "label": "Shadows",
+      "default": false
+    },
+    {
+    "type": "header",
+    "content": "Slider Settings",
+    "info": "Any control over the sliders please contact developers"
+  },
+  {
+    "type": "checkbox",
+    "id": "slider_adaptive_height_enable",
+    "label": "Adaptive height",
+    "default": false
+  },
+  {
+    "type": "checkbox",
+    "id": "slider_center_mode_enable",
+    "label": "Center Mode",
+    "default": false
+  },
+  {
+    "type": "header",
+    "content": "Touch/click Slide Settings",
+    "info": "Clicking/touching right/left part of the slider will move to the next/prev slide"
+  },
+  {
+    "type": "paragraph",
+    "content": "Activate touch/click slide feature"
+  },
+  {
+    "type": "checkbox",
+    "id": "touch_click_mobile",
+    "label": "Touch/click mobile",
+    "default": false
+  },
+  {
+    "type": "checkbox",
+    "id": "touch_click_tablet",
+    "label": "Touch/click tablet",
+    "default": false
+  },
+  {
+    "type": "checkbox",
+    "id": "touch_click_desktop",
+    "label": "Touch/click desktop",
+    "default": false
+  },
+  {
+    "type": "header",
+    "content": "Touch/click slide Clickable Area"
+  },
+  {
+    "type": "paragraph",
+    "content": "clickable area starts from the offset left/right. If clickable area is 30px and offset is 20px so clickable area start from 20px and end in 50px ( 30px + 20px)"
+  },
+  {
+    "type": "paragraph",
+    "content": "mobile"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_area_left_mobile",
+    "label": "Clickable area left (px)",
+    "default": "0"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_offset_left_mobile",
+    "label": "Offset left (px)",
+    "default": "0"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_area_right_mobile",
+    "label": "Clickable area right (px)",
+    "default": "0"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_offset_right_mobile",
+    "label": "Offset right (px)",
+    "default": "0"
+  },
+  {
+    "type": "paragraph",
+    "content": "tablet"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_area_left_tablet",
+    "label": "Clickable area left (px)",
+    "default": "0"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_offset_left_tablet",
+    "label": "Offset left (px)",
+    "default": "0"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_area_right_tablet",
+    "label": "Clickable area right (px)",
+    "default": "0"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_offset_right_tablet",
+    "label": "Offset right (px)",
+    "default": "0"
+  },
+  {
+    "type": "paragraph",
+    "content": "desktop"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_area_left_desktop",
+    "label": "Clickable area left (px)",
+    "default": "0"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_offset_left_desktop",
+    "label": "Offset left (px)",
+    "default": "0"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_area_right_desktop",
+    "label": "Clickable area right (px)",
+    "default": "0"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_offset_right_desktop",
+    "label": "Offset right (px)",
+    "default": "0"
+  },
+  {
+    "type": "header",
+    "content": "Arrows"
+  },
+  {
+    "type": "select",
+    "id": "slider_arrow_icon",
+    "label": "Arrow Icon",
+    "options": [
+      {
+        "value": "arrow-v1",
+        "label": "Simple"
+      },
+      {
+        "value": "arrow-v2",
+        "label": "Arrow Head"
+      },
+      {
+        "value": "arrow-v3",
+        "label": "Circled Arrow Head"
+      },
+      {
+        "value": "arrow-v4",
+        "label": "Arrow Head v2"
+      },
+      {
+        "value": "arrow-v5",
+        "label": "Arrow Head v3 with padding"
+      }
+    ],
+    "default": "arrow-v3",
+    "info": "Reachout for developers to add more icons"
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_size",
+    "min": 10,
+    "max": 50,
+    "step": 1,
+    "unit": "px",
+    "label": "Size",
+    "default": 20
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_offset_mobile",
+    "min": -50,
+    "max": 50,
+    "step": 1,
+    "unit": "px",
+    "label": "Offset Mobile",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_offset_tablet",
+    "min": -50,
+    "max": 50,
+    "step": 1,
+    "unit": "px",
+    "label": "Offset Tablet",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_offset_desktop",
+    "min": -50,
+    "max": 50,
+    "step": 1,
+    "unit": "px",
+    "label": "Offset Desktop",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_vertical_position",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "%",
+    "label": "Vertical Position",
+    "default": 50
+  },
+  {
+    "type": "paragraph",
+    "content": "Normal state"
+  },
+  {
+    "type": "color",
+    "id": "slider_arrow_color",
+    "label": "Arrow Color"
+  },
+  {
+    "type": "color_background",
+    "id": "slider_arrow_background_color",
+    "label": "Arrow Background Color"
+  },
+  {
+    "type": "paragraph",
+    "content": "Hover state"
+  },
+  {
+    "type": "color",
+    "id": "slider_arrow_color_hover",
+    "label": "Arrow Color"
+  },
+  {
+    "type": "color_background",
+    "id": "slider_arrow_background_color_hover",
+    "label": "Arrow Background Color"
+  },
+  {
+    "type": "paragraph",
+    "content": "Border"
+  },
+  {
+    "type": "color",
+    "id": "slider_arrow_border_color",
+    "label": "Color"
+  },
+  {
+    "type": "select",
+    "id": "slider_arrow_border_style",
+    "label": "Style",
+    "options": [
+      {
+        "value": "solid",
+        "label": "Solid"
+      },
+      {
+        "value": "dashed",
+        "label": "Dashed"
+      },
+      {
+        "value": "dotted",
+        "label": "Dotted"
+      },
+      {
+        "value": "double",
+        "label": "Double"
+      },
+      {
+        "value": "groove",
+        "label": "Groove"
+      },
+      {
+        "value": "ridge",
+        "label": "Ridge"
+      },
+      {
+        "value": "inset",
+        "label": "Inset"
+      },
+      {
+        "value": "outset",
+        "label": "Outset"
+      },
+      {
+        "value": "none",
+        "label": "None"
+      }
+    ],
+    "default": "none"
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_border_width",
+    "min": 1,
+    "max": 10,
+    "step": 1,
+    "unit": "px",
+    "label": "Width",
+    "default": 1
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_border_radius",
+    "min": 0,
+    "max": 50,
+    "step": 1,
+    "unit": "%",
+    "label": "Radius",
+    "default": 0
+  },
+  {
+    "type": "header",
+    "content": "Dots"
+  },
+  {
+    "type": "checkbox",
+    "id": "slider_enable_dots",
+    "label": "Enable Dots",
+    "default": false
+  },
+  {
+    "type": "range",
+    "id": "slider_dots_border_width",
+    "min": 1,
+    "max": 10,
+    "step": 1,
+    "unit": "px",
+    "label": "Width",
+    "default": 1
+  },
+  {
+    "type": "range",
+    "id": "slider_dots_border_radius",
+    "min": 0,
+    "max": 50,
+    "step": 1,
+    "unit": "%",
+    "label": "Radius",
+    "default": 0
+  },
+  {
+    "type": "paragraph",
+    "content": "Normal state"
+  },
+  {
+    "type": "range",
+    "id": "slider_dots_size",
+    "min": 10,
+    "max": 50,
+    "step": 1,
+    "unit": "px",
+    "label": "Size",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "slider_dots_gap",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Gap",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "slider_dots_offset",
+    "min": 0,
+    "max": 200,
+    "step": 2,
+    "unit": "px",
+    "label": "Offset",
+    "default": 50,
+    "info": "Offset from the bottom of the slider"
+  },
+  {
+    "type": "color",
+    "id": "slider_dots_border_color",
+    "label": "Border Color"
+  },
+  {
+    "type": "color_background",
+    "id": "slider_dots_background_color",
+    "label": "Color"
+  },
+  {
+    "type": "paragraph",
+    "content": "Active state"
+  },
+  {
+    "type": "range",
+    "id": "slider_dots_size_active",
+    "min": 10,
+    "max": 50,
+    "step": 1,
+    "unit": "px",
+    "label": "Size",
+    "default": 10
+  },
+  {
+    "type": "color",
+    "id": "slider_dots_border_color_active",
+    "label": "Border Color"
+  },
+  {
+    "type": "color_background",
+    "id": "slider_dots_background_color_active",
+    "label": "Color"
+  },
+    {
+      "type": "header",
+      "content": "Breakpoints"
+    },
+    {
+      "type": "number",
+      "id": "breakpoint_desktop",
+      "label": "Desktop Breakpoint (px)"
+    },
+    {
+      "type": "number",
+      "id": "breakpoint_tablet",
+      "label": "Tablet Breakpoint (px)"
+    },
+    {
+      "type": "header",
+      "content": "Margin Mobile"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Margin Tablet"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Margin Desktop"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Padding Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Left",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_right_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Right",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Padding Tablet"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_left_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Left",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_right_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Right",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Padding Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_left_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Left",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_right_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Right",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color",
+      "id": "background_color_mobile",
+      "label": "Background Color Mobile"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mobile",
+      "label": "Background Image Mobile"
+    },
+    {
+      "type": "color",
+      "id": "background_color_tablet",
+      "label": "Background Color Tablet"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_tablet",
+      "label": "Background Image Tablet"
+    },
+    {
+      "type": "color",
+      "id": "background_color_desktop",
+      "label": "Background Color Desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_desktop",
+      "label": "Background Image Desktop"
+    },
+    {
+      "type": "header",
+      "content": "Min Height"
+    },
+    {
+      "type": "number",
+      "id": "min_height_mobile",
+      "label": "Min Height Mobile (px)"
+    },
+    {
+      "type": "number",
+      "id": "min_height_tablet",
+      "label": "Min Height Tablet (px)"
+    },
+    {
+      "type": "number",
+      "id": "min_height_desktop",
+      "label": "Min Height Desktop (px)"
+    },
+    {
+      "type": "header",
+      "content": "Max Width"
+    },
+    {
+      "type": "text",
+      "id": "section_max_widths",
+      "label": "Section Max Widths"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "Proteus-recently_viewed",
+      "name": "Recently viewed",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Content",
+          "info":"This slider will be shown after the customer goes through more than 1 product page"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "Title",
+          "default": "Recently Viewed Items"
+        },
+        {
+          "type": "header",
+          "content": "Slider settings"
+        },
+        {
+          "type": "checkbox",
+          "id": "slider_enable_variable_width",
+          "label": "Variable width?",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "slider_enable_swipe_to_slide",
+          "label": "Swipe to slide?",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "slider_enable_infinite",
+          "label": "Infinite Slides?",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "slider_enable_arrows",
+          "label": "Enable Arrows",
+          "default": true
+        },
+        {
+          "type": "header",
+          "content": "Autoplay"
+        },
+        {
+          "type": "checkbox",
+          "id": "slider_enable_autoplay",
+          "label": "Enable Autoplay?",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "Proteus-most_popular",
+      "name": "Most popular items",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "Title",
+          "default": "Most Popular Items"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Choose a collection to display"
+        },
+        {
+          "type": "product_list",
+          "id": "product_list",
+          "label": "Choose a list of products to display",
+          "limit": 50,
+          "info": "This option overrides the collection option when selected"
+        },
+        {
+          "type": "header",
+          "content": "Slider settings"
+        },
+        {
+          "type": "checkbox",
+          "id": "slider_enable_variable_width",
+          "label": "Variable width?",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "slider_enable_swipe_to_slide",
+          "label": "Swipe to slide?",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "slider_enable_infinite",
+          "label": "Infinite Slides?",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "slider_enable_arrows",
+          "label": "Enable Arrows",
+          "default": true
+        },
+        {
+          "type": "header",
+          "content": "Autoplay"
+        },
+        {
+          "type": "checkbox",
+          "id": "slider_enable_autoplay",
+          "label": "Enable Autoplay?",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "Proteus-related_items",
+      "name": "Related items",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "Title",
+          "default": "Related Items"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Choose a product",
+          "info": "If this block is being used in a product page, you don't need to choose a product"
+        },
+        {
+          "type": "header",
+          "content": "Slider settings"
+        },
+        {
+          "type": "checkbox",
+          "id": "slider_enable_variable_width",
+          "label": "Variable width?",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "slider_enable_swipe_to_slide",
+          "label": "Swipe to slide?",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "slider_enable_infinite",
+          "label": "Infinite Slides?",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "slider_enable_arrows",
+          "label": "Enable Arrows?",
+          "default": true
+        },
+        {
+          "type": "header",
+          "content": "Autoplay"
+        },
+        {
+          "type": "checkbox",
+          "id": "slider_enable_autoplay",
+          "label": "Enable Autoplay?",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "css",
+      "name": "Custom CSS",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Custom CSS",
+          "info": "Block made for developers for fast and unique implementations."
+        },
+        {
+          "type": "paragraph",
+          "content": "Please hide the block and do not delete."
+        },
+        {
+          "type": "textarea",
+          "id": "css",
+          "label": "CSS"
+        },
+        {
+          "type": "paragraph",
+          "content": "Type 'section_id'for the actual section id."
+        },
+        {
+          "type": "paragraph",
+          "content": "Type 'block_id'for the block id placed after this block."
+        },
+        {
+          "type": "paragraph",
+          "content": "Type 'breakpoint_desktop' for the desktop breakpoint."
+        },
+        {
+          "type": "paragraph",
+          "content": "Type 'breakpoint_tablet' for the tablet breakpoint."
+        },
+        {
+          "type": "paragraph",
+          "content": "All the values are replaced literally, thus more flexibility and control. Check the snippet utility-css for more info."
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VGL Proteus",
+      "settings": {},
+      "blocks": []
+    }
+  ]
+}
+{% endschema %}

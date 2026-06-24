@@ -1,0 +1,64 @@
+{% doc %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+  ******************************************
+  @description Renders subscription prepaid plans.
+  @param {object} plan - Selling Plan
+  @param {object} block - Block settings
+  @param {number} forloop_index0 - forloop.index0
+  @example
+  {% render 'main-subscription-prepaid-plans-label', plan:plan, block:block, forloop_index0 %}
+{% enddoc %}
+
+<div class="pp__total-price {% if block.settings.pre_selected == forloop_index0 %}is-active{% endif %}" data-plan="pp-{{ plan.id }}">
+{% liquid
+  assign source_template = template.suffix
+  unless plan.options[0].value == "1"
+    assign source_template = template.suffix | append: "-" | append: plan.options[0].value
+  endunless
+  
+  if plan.price_adjustments[0].value_type == 'fixed_amount' and plan.price_adjustments[0].value == 0 and forloop_index0 == 0
+    assign compare_at_price = product.compare_at_price | default: 0
+    assign plan_price = product.price
+  else
+    assign plan_frequency = plan.options[0].value | times: 1.0
+    assign normal_product_price_by_frequency = product.price | times: plan_frequency
+    assign plan_price = plan.price_adjustments[0].value
+    if plan.price_adjustments[0].value < normal_product_price_by_frequency
+      assign compare_at_price = normal_product_price_by_frequency
+    else
+      assign compare_at_price = plan.price_adjustments[0].value
+    endif
+  endif
+  assign plan_settings = product.metafields.custom.prepaid_plans.value | where: 'number_of_boxes',plan_frequency | first
+  assign product_handle = product.handle | replace: '-', '_'
+  assign default_metaobject_handle = template.suffix | handleize | replace: '-', '_' | prepend: '-' | prepend: product_handle
+  assign metaobject_handle = source_template | handleize | replace: '-', '_' | prepend: '-' | prepend: product_handle
+  assign gift_set= shop.metaobjects.gift_set[metaobject_handle] | default: shop.metaobjects.gift_set[default_metaobject_handle]
+  #assign gift_set = plan.gift_set.value
+  for gift in gift_set.paid_products.value
+    unless gift.price == 0
+      assign compare_at_price = compare_at_price | plus: gift.price
+    else
+      assign compare_at_price = compare_at_price | plus: gift.compare_at_price
+    endunless
+  endfor
+%}
+
+{% if compare_at_price > plan_price %}
+  <s>{{ compare_at_price | money }}</s>
+{% endif %}
+<span>{{ plan_price | money }}</span>
+</div>
+<div class="pp__frequency {% if block.settings.pre_selected == forloop_index0 %}is-active{% endif %}" data-plan="pp-{{ plan.id }}">
+  <script>
+  console.log('plan_settings');
+  console.log({{ plan_settings | json }})
+  </script>
+  
+  {% if plan_settings.billing_details %}
+    {{ plan_settings.billing_details }}
+  {% else %}  
+    Billed {%- render 'plan-frequency-label', frequency: plan_frequency -%}. Cancel or change anytime.
+  {% endif %}
+</div>

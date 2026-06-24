@@ -1,0 +1,168 @@
+{% liquid
+  assign free_shipping_goal= block.settings.free_shipping_price | times: 100
+  if subscriptions_in_cart.size > 0
+    assign free_shipping_percent = 100
+  else
+    if amount_collected >= free_shipping_goal 
+      assign free_shipping_percent = 100
+    else
+      assign free_shipping_percent = amount_collected | times: 100.00 | divided_by: free_shipping_goal | floor 
+    endif
+  endif
+
+  if free_shipping_percent == 100
+    assign shipping_message= block.settings.free_shipping_message
+  else
+    assign shipping_message= block.settings.paid_shipping_message
+    if block.settings.paid_shipping_message contains '[remaining]'
+      assign price= free_shipping_goal | minus: amount_collected
+      case block.settings.currency
+        when 'money_with_currency'
+          assign price= price | money_with_currency
+        when 'money_without_currency'
+          assign price= price | money_without_currency
+        when 'money'
+          assign price= price | money
+      endcase
+      if block.settings.trailing
+        assign price= price | replace_last: '.00', ''
+      endif
+      assign shipping_message= shipping_message | replace: '[remaining]', price
+    endif
+  endif
+%}
+
+{% style %}
+  #shopify-block-{{ block.id }}{
+    --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+    --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+    --font-weight: {{ block.settings.font_face.weight }};
+    --font-size: {{ block.settings.font_size_mobile }}px;
+    --line-height: {{ block.settings.line_height_mobile }}%;
+    --text-color: {{ block.settings.text_color_mobile }};
+    --max-width: {{ block.settings.max_width_mobile }}px;
+    --margin-bottom: {{ block.settings.margin_bottom_mobile }}px;
+    --progress-background-color: {{ block.settings.bar_placeholder_color }};
+    --progress-color: {{ block.settings.bar_color }};
+    --gap: {{ block.settings.gap_mobile }}px;
+    --height: {{ block.settings.height }}px;
+    --progress-border-radius: {{ block.settings.progress_border_radius | default: 5 }}px;
+
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    color: var(--text-color);
+    max-width: var(--max-width);
+    margin-bottom: var(--margin-bottom);
+    display: block;
+  }
+  #shopify-block-{{ block.id }} * {
+    color: inherit;
+    font-family: inherit;
+    font-style: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    text-align: inherit;
+  }
+  #shopify-block-{{ block.id }} > p.cart-progress-message{
+    margin: 0px;
+    margin-bottom: var(--gap);
+    text-align: center;
+  }
+  #shopify-block-{{ block.id }} .progress{
+    position: relative;
+    margin: 0 auto;
+    border-radius: var(--progress-border-radius);
+    height: var(--height);
+    background-color: var(--progress-background-color);
+  }
+  #shopify-block-{{ block.id }} .progress-bar{
+    display: block;
+    height: 100%;
+    border-radius: var(--progress-border-radius);
+    background: var(--progress-color);
+    transition: width 0.5s ease-in;
+    -webkit-transition: width 0.5s ease-in;
+    -moz-transition: width 0.5s ease-in;
+    -o-transition: width 0.5s ease-in;
+    -ms-transition: width 0.5s ease-in;
+  }
+
+  #shopify-block-{{ block.id }} .progress-dot {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background-color: white;
+    border: 1px solid #18444A;
+    width: 28px;
+    height: 28px;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+  }
+
+  
+  #shopify-block-{{ block.id }} .progress-dot-inner {
+    position: absolute;
+    bottom: 24px;
+    transform: translateX(-50%);
+    width: max-content;
+    left: 50%
+  }
+
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-block-{{ block.id }}{
+      --font-size: {{ block.settings.font_size_tablet }}px;
+      --line-height: {{ block.settings.line_height_tablet }}%;
+      --text-color: {{ block.settings.text_color_tablet }};
+      --max-width: {{ block.settings.max_width_tablet }}px;
+      --margin-bottom: {{ block.settings.margin_bottom_tablet }}px;
+      --gap: {{ block.settings.gap_tablet }}px;
+    }
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-block-{{ block.id }}{
+      --font-size: {{ block.settings.font_size_desktop }}px;
+      --line-height: {{ block.settings.line_height_desktop }}%;
+      --text-color: {{ block.settings.text_color_desktop }};
+      --max-width: {{ block.settings.max_width_desktop }}px;
+      --margin-bottom: {{ block.settings.margin_bottom_desktop }}px;
+      --gap: {{ block.settings.gap_desktop }}px;
+    }
+  }
+{% endstyle %}
+
+<cart-progress id="shopify-block-{{ block.id }}" {{ block.shopify_attributes }}>
+  {% if shipping_message %}
+    <p class="cart-progress-message">{{ shipping_message }}</p>
+  {% endif %}
+  <div class="progress" data-free-shipping-percent="{{ free_shipping_percent }}">
+    {% if cart.total_price > 0 %}
+      <span class="atc-progress--current-total">
+        {{ cart.total_price | money }}
+      </span>
+    {% endif %}
+    {% for dot in progress_dots %}
+      {% assign price = dot.settings.prize_price | times: 100 %}
+      {% assign percentage = price | times: 100 | divided_by: free_shipping_goal %}
+      {% style %}
+        #ProgressDot-{{ dot.id }}{
+          background: {{ dot.settings.background_color }};
+          color: {{ dot.settings.text_color }};
+        }
+      {% endstyle %}
+      <span id="ProgressDot-{{ dot.id }}" style="left: {{ percentage }}%" class="progress-dot" {{ dot.shopify_attributes }}>
+        {% render 'icons-all', icon: dot.settings.icon  %}
+        <span class="progress-dot-inner">
+          {{ dot.settings.prize_price | times:100 | money_without_trailing_zeros }}
+        </span>
+      </span>
+    {% endfor %}
+    <span class="progress-bar" style="width: {{ free_shipping_percent }}%"></span>
+    </div>
+</cart-progress>

@@ -1,0 +1,100 @@
+{% comment %}
+  ******************************************
+    Author: Brahim Benzarti
+      Info:
+        This is a template for a new section
+  ******************************************
+{% endcomment %}
+
+{% assign buy_Button_block = section.blocks | where: "type", "quantity_and_buy" | first | default: section.blocks | where: "type", "buy_or_subscribe" | first %}
+
+{% style %}
+    #NotifyMe-{{ section.id }}{
+    --margin-bottom: {{ block.settings.margin_bottom_mobile }}px;
+    margin-bottom: var(--margin-bottom);
+  }
+
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #NotifyMe-{{ section.id }}{
+      --margin-bottom: {{ block.settings.margin_bottom_tablet }}px;
+    }
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #NotifyMe-{{ section.id }}{
+      --margin-bottom: {{ block.settings.margin_bottom_desktop }}px;
+    }
+  }
+
+  #shopify-section-{{ section.id }} .klaviyo-bis-trigger{
+    {% if buy_Button_block.settings.border_style == 'none' %}border: {{ buy_Button_block.settings.buy_border_width }}px {{ buy_Button_block.settings.buy_border_style }} {{ buy_Button_block.settings.border_color_mobile }};{% endif %}
+    font-family: {{ buy_Button_block.settings.google_font_face | default: buy_Button_block.settings.font_face.family | default: buy_Button_block.settings.font_face.fallback_families }};
+    font-style: {{ buy_Button_block.settings.font_face.style | default: 'inherit' }};
+    font-weight: {{ buy_Button_block.settings.font_face.weight }};
+    font-size: {{ buy_Button_block.settings.font_size_mobile }}px;
+    line-height: {{ buy_Button_block.settings.line_height_mobile }}%;
+    color: {{ buy_Button_block.settings.text_color_mobile }};
+    background-color: {{ buy_Button_block.settings.background_color_mobile }};
+    padding: {{ buy_Button_block.settings.padding_vertical_mobile }}px {{ buy_Button_block.settings.padding_horizontal_mobile }}px;
+    border-radius: {{ buy_Button_block.settings.buy_border_radius }}px;
+    border: {{ buy_Button_block.settings.buy_border_width }}px {{ buy_Button_block.settings.buy_border_style }} {{ buy_Button_block.settings.border_color_mobile }};
+    display: block;
+    width: 100%;
+    cursor: pointer;
+    text-align: center;
+    height: fit-content;
+    text-decoration: none !important;
+    transition: all 0.5s ease-in-out;
+    -o-transition: all 0.5s ease-in-out;
+    -moz-transition: all 0.5s ease-in-out;
+    -webkit-transition: all 0.5s ease-in-out;
+  }
+  #shopify-section-{{ section.id }} .klaviyo-bis-trigger:hover,
+  #shopify-section-{{ section.id }} .klaviyo-bis-trigger:disabled{
+    color: {{ buy_Button_block.settings.text_color_hover_mobile }};
+    background-color: {{ buy_Button_block.settings.background_color_hover_mobile }};
+    border-color: {{ buy_Button_block.settings.border_color_hover_mobile }};
+  }
+  #shopify-section-{{ section.id }} .klaviyo-bis-trigger:disabled{
+    cursor: not-allowed;
+  }
+
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-section-{{ section.id }} .klaviyo-bis-trigger{
+      font-family: {{ buy_Button_block.settings.google_font_face | default: buy_Button_block.settings.font_face.family | default: buy_Button_block.settings.font_face.fallback_families }};
+      font-style: {{ buy_Button_block.settings.font_face.style | default: 'inherit' }};
+      font-weight: {{ buy_Button_block.settings.font_face.weight }};
+      font-size: {{ buy_Button_block.settings.font_size_tablet }}px;
+      line-height: {{ buy_Button_block.settings.line_height_tablet }}%;
+      color: {{ buy_Button_block.settings.text_color_tablet }};
+      background-color: {{ buy_Button_block.settings.background_color_tablet }};
+      padding: {{ buy_Button_block.settings.padding_vertical_tablet }}px {{ buy_Button_block.settings.padding_horizontal_tablet }}px;
+    }
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-section-{{ section.id }} .klaviyo-bis-trigger{
+      font-family: {{ buy_Button_block.settings.google_font_face | default: buy_Button_block.settings.font_face.family | default: buy_Button_block.settings.font_face.fallback_families }};
+      font-style: {{ buy_Button_block.settings.font_face.style | default: 'inherit' }};
+      font-weight: {{ buy_Button_block.settings.font_face.weight }};
+      font-size: {{ buy_Button_block.settings.font_size_desktop }}px;
+      line-height: {{ buy_Button_block.settings.line_height_desktop }}%;
+      color: {{ buy_Button_block.settings.text_color_desktop }};
+      background-color: {{ buy_Button_block.settings.background_color_desktop }};
+      padding: {{ buy_Button_block.settings.padding_vertical_desktop }}px {{ buy_Button_block.settings.padding_horizontal_desktop }}px;
+    }
+  }
+{% endstyle %}
+
+<div id="NotifyMe-{{ section.id }}" {{ block.shopify_attributes }}>
+  <a class="klaviyo-bis-trigger {% if product.selected_or_first_available_variant.available %}hidden{% endif %}" href="#">{{ block.settings.product_page_text }}</a>
+</div>
+
+<script class="notify_me_settings" type="application/json" {{ block.shopify_attributes }}>
+  {
+    "id": "{{ block.id }}",
+    "type": "{{ block.type }}",
+    "settings": {{ block.settings | json }},
+    "anchor": "NotifyMe-{{ section.id }}"
+  }
+</script>

@@ -1,0 +1,2034 @@
+{% comment %}
+   ******************************************
+  Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+  Created at : 22/09/2025
+  Purpose: Build Your Box
+  Temporary Solution ( need to be updated )
+  ******************************************
+{% endcomment %}
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+%}
+
+{% style %}
+  #shopify-section-{{ section.id }}{
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 99999999999999;
+    width: 100%;
+    display: none;
+  }
+  #shopify-section-{{ section.id }}.is-active{
+    display: block;
+  }
+  body.zeintsu {
+    overflow: hidden;
+  }
+
+  #shopify-subsection-{{ section.id }}{
+    --margin: {{ section.settings.m_m | default: 'auto' }};
+    --padding: {{ section.settings.p_m | default: 0 }};
+    --max-width: {{ section.settings.max_w_m }}px;
+    --background: {% if section.settings.bg_i_m %}url({{ section.settings.bg_i_m | image_url: width: section.settings.bg_i_m.width }}) center/cover {% endif %}{{ section.settings.bg_c_m | default:"white" }};
+    --min-height: {{ section.settings.min_h_m | default: 0 }}px;
+    --background-color: {{ section.settings.bg_c_m | default:"transparent" }};
+
+    background: var(--background);
+    background-color: var(--background-color);
+    margin: var(--margin);
+    padding: var(--padding);
+    min-height: var(--min-height);
+    max-width: var(--max-width);
+    width: 100%;
+    position: relative;
+    height: 100vh;
+  }
+  #shopify-subsection-{{ section.id }} .zeintsu__back-btn {
+    position: fixed;
+    height: max-content;
+    top: 14px;
+    left: 12px;
+  }
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-subsection-{{ section.id }}{
+      --margin: {{ section.settings.m_t | default: 'auto' }};
+      --padding: {{ section.settings.p_t | default: 0 }};
+      --max-width: {{ section.settings.max_w_t }}px;
+      --background: {% if section.settings.bg_i_t %}url({{ section.settings.bg_i_t | image_url: width: section.settings.bg_i_t.width }}) center/cover {% endif %}{{ section.settings.bg_c_t | default:"white" }};
+      --min-height: {{ section.settings.min_h_t | default: 0 }}px;
+      --background-color: {{ section.settings.bg_c_t | default:"transparent" }};
+    }
+
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-subsection-{{ section.id }}{
+      --margin: {{ section.settings.m_d | default: 'auto' }};
+      --padding: {{ section.settings.p_d | default: 0 }};
+      --max-width: {{ section.settings.max_w_d }}px;
+      --background: {% if section.settings.bg_i_d %}url({{ section.settings.bg_i_d | image_url: width: section.settings.bg_i_d.width }}) center/cover {% endif %}{{ section.settings.bg_c_d | default:"white" }};
+      --min-height: {{ section.settings.min_h_d | default: 0 }}px;
+      --background-color: {{ section.settings.bg_c_d | default:"transparent" }};
+    }
+    #shopify-subsection-{{ section.id }} .zeintsu__back-btn {
+      top: 32px;
+      left: 22px;
+    }
+  }
+{% endstyle %}
+
+<div id="shopify-subsection-{{ section.id }}">
+  <zeintsu-build-box>
+    {% content_for 'blocks' %}
+  </zeintsu-build-box>
+</div>
+<script>
+    window.Shopify.money_format = {{ shop.money_format | json }};
+    window.Shopify.formatMoney = function(cents, format) {
+      if (typeof cents == 'string') { cents = cents.replace('.',''); }
+      var value = '';
+      var placeholderRegex = /\{\{\s*(\w+)\s*\}\}/;
+      var formatString = (format || this.money_format);
+
+      function defaultOption(opt, def) {
+        return (typeof opt == 'undefined' ? def : opt);
+      }
+
+      function formatWithDelimiters(number, precision, thousands, decimal) {
+        precision = defaultOption(precision, 2);
+        thousands = defaultOption(thousands, ',');
+        decimal   = defaultOption(decimal, '.');
+
+        if (isNaN(number) || number == null) { return 0; }
+
+        number = (number/100.0).toFixed(precision);
+
+        var parts   = number.split('.'),
+            dollars = parts[0].replace(/(\d)(?=(\d\d\d)+(?!\d))/g, '$1' + thousands),
+            cents   = parts[1] ? (decimal + parts[1]) : '';
+
+        return dollars + cents;
+      }
+
+      switch(formatString.match(placeholderRegex)[1]) {
+        case 'amount':
+          value = formatWithDelimiters(cents, 2);
+          break;
+        case 'amount_no_decimals':
+          value = formatWithDelimiters(cents, 0);
+          break;
+        case 'amount_with_comma_separator':
+          value = formatWithDelimiters(cents, 2, '.', ',');
+          break;
+        case 'amount_no_decimals_with_comma_separator':
+          value = formatWithDelimiters(cents, 0, '.', ',');
+          break;
+      }
+
+      return formatString.replace(placeholderRegex, value);
+    };
+    customElements.define('zeintsu-build-box', class zeintsuBuildBox extends HTMLElement {
+      constructor() {
+        super()
+      }
+      connectedCallback() {
+        this.stepsDOM = this.querySelectorAll(".step")
+        this.numberOfSteps = this.stepsDOM.length
+        this.stepsData = new Map()
+        this.currentStep = 0
+        
+        onPubSubReady(() => {
+          subscribe("zeintsu:next", (event) => {
+            this.updateStepData(event,"next")
+            this.next()
+          })
+          subscribe("zeintsu:skip", () => {
+            this.updateStepData(event,"skip")
+            this.next()
+          })
+          subscribe("zeintsu:prev", () => {
+            this.prev()
+          })
+          subscribe("zeintsu:start", () => {
+            this.start()
+          })
+          subscribe("zeintsu:checkout", () => {
+            const url = this.checkout()
+            console.log(url)
+            if(url) location.href = url 
+          })
+        })
+      }
+
+      next() {
+        this.currentStep + 1 >= this.numberOfSteps ? this.currentStep = (this.numberOfSteps - 1) : this.currentStep += 1
+        this.updateStepDOM()
+      }
+      prev(event) {
+        if(this.currentStep <= 0) {
+          this.close()
+          this.currentStep = 0
+          return
+        }
+        this.currentStep <= 0 ? this.currentStep = 0 : this.currentStep -= 1
+        const step = document.querySelectorAll("#shopify-section-{{section.id}} zeintsu-build-box .step")[this.currentStep]
+        if (!step) return;
+        const stepType = step.getAttribute("data-type")
+        this.stepsData.set(stepType,null)
+        this.updateStepDOM()
+      }
+      checkout(){
+        const stepsData = [...this.stepsData.values()].reverse()
+        let addToCartParams  = "/cart/add?" 
+        let toCheckout = `return_to=/checkout?discount=`
+        let index_ = 0
+        for (const index in stepsData) {
+          const stepData = stepsData[index]
+          if(!stepData) continue
+          if(stepData.size === 0) continue
+
+          for(const productIndex in stepData) {
+            const product = stepData[productIndex]
+            index_ += 1
+            if(!product) continue
+            if(product.discount) {
+              toCheckout += `${product.discount},`
+            }
+            addToCartParams  += `items[${index_}][id]=${product.variant_id}&items[${index_}][quantity]=1${product.selling_plan ? `&items[${index_}][selling_plan]=${product.selling_plan}` : ""}${product.source_template ? `&items[${index_}][properties[Source Template]]=${product.source_template}&attributes[Source Template]=${product.source_template}` : ""}&`  
+          }
+        }
+        addToCartParams += toCheckout
+        return "/cart/clear?return_to=" + encodeURIComponent(addToCartParams)
+      }
+      updateStepDOM(){
+        // Update active step class
+        this.stepsDOM.forEach(step => step.classList.remove('is-active'))
+        const currentStepDOM = this.stepsDOM[this.currentStep]
+        currentStepDOM.classList.add("is-active")
+
+        const stepType = currentStepDOM.getAttribute("data-type")
+
+        // Handle build summary
+        if(currentStepDOM.querySelector('.zeintsu__build-summary')) {
+          this.renderBuildSummary(currentStepDOM)
+        }
+
+        // Handle final summary
+        if(stepType === "summary") {
+          this.renderFinalSummary(currentStepDOM)
+        }
+      }
+
+      renderBuildSummary(stepDOM) {
+        const buildSummary = stepDOM.querySelector('.zeintsu__build-summary')
+        const items = []
+
+        Array.from(this.stepsData).forEach(([key, data], index) => {
+          if(!data) return
+
+          const priceDisplay = this.getPriceDisplay(data[0])
+          items.push(`
+            <div class="build-summary__step">
+              <span class="build-summary__index">${(index + 1)}</span>
+              <span class="build-summary__title">${data[0].title}</span>
+              <span class="build-summary__price ${data[0].price == 0 ? 'is-free' : ''}">
+                ${priceDisplay}
+              </span>
+            </div>
+          `)
+        })
+
+        items.push(`
+            <div class="build-summary__step">
+              <span class="build-summary__index">${(this.stepsData.size + 1)}</span>
+              <span class="build-summary__title">${buildSummary.getAttribute("data-title")}</span>
+              <span class="build-summary__price}"></span>
+            </div>
+          `)
+
+        buildSummary.innerHTML = items.join('')
+      }
+
+
+      renderFinalSummary(stepDOM) {
+        const summaryDOM = stepDOM.querySelector(".zeintsu__summary")
+        if(!summaryDOM) return
+
+        let total = 0
+        const items = []
+
+        this.stepsData.forEach(products => {
+          if(!products) return
+          if(products.size === 0) return
+
+          for(let product of products){
+            if(product.selected == false) return
+            total += product.price
+            const priceDisplay = this.getPriceDisplay(product)
+  
+            items.push(`
+              <div class="zeintsu__summary-product">
+                <img src="${product.image}&width=200" loading="lazy" alt="${product.title}" />
+                <p>${product.title}</p>
+                <div class="summary-product__price ${product.price == 0 ? 'is-free' : ''}">
+                  ${priceDisplay}
+                </div>
+              </div>
+            `)
+            
+          }
+
+        })
+
+        items.push(`<div class="zeintsu__summary-total"><p>Total:</p> <span>${Shopify.formatMoney(total)}</span></div>`)
+        summaryDOM.innerHTML = items.join('')
+      }
+
+      getPriceDisplay(data, showFullPrice = true) {
+        if(data.selected === false) return 'Not Selected'
+
+        const parts = []
+        if(data.compare_at_price != null) {
+          parts.push(`<s>${Shopify.formatMoney(data.compare_at_price)}</s>`)
+        }
+        parts.push(data.price == 0 ? "FREE" : Shopify.formatMoney(data.price))
+
+        return parts.join(' ')
+      }
+      updateStepData(event, eventType) {
+        const step = event.currentTarget.closest(".step");
+        const stepType = step.getAttribute("data-type")
+        if (!step) return;
+        const input = step.querySelector(".zeintsu__input-target");
+        if (!input) return;
+
+        let elements = [];
+
+        if (input.type === "radio") {
+          const selected = step.querySelector(`input[name="${input.name}"]:checked`);
+          elements = [selected];
+        }else if(input.type === "checkbox"){
+          elements = step.querySelectorAll(`input[name="${input.name}"]:checked`);
+        }else {
+          elements = [input];
+        }
+        if(elements.size === 0 ) {
+          console.debug("No Selected Element ")
+          return
+        }
+        let stepData = []
+        try{
+          for(let element of elements ){
+            const script = element?.previousElementSibling
+            if (script?.tagName === 'SCRIPT' && script.type === 'application/json'){
+              const data = JSON.parse(script.textContent);
+              if(eventType === "skip"){
+                stepData.push({...data,selected:false})
+                continue
+              }
+              stepData.push(data)
+            }
+          }
+        }catch(error){
+           this.stepsData.set(stepType,null)
+          console.error('Invalid JSON:', error);
+        }
+
+        this.stepsData.set(stepType,stepData)
+      }
+      close(){
+        document.querySelector("#shopify-section-{{ section.id }}").classList.remove("is-active")
+        document.querySelector("body").classList.remove("zeintsu")
+      }
+      start(){
+        document.querySelector("#shopify-section-{{ section.id }}").classList.add("is-active")
+        document.querySelector("body").classList.add("zeintsu")
+        this.currentStep = 0
+        this.stepsData.clear()
+        this.updateStepDOM()
+      }
+    })
+    {% if request.design_mode %}
+      document.addEventListener("shopify:block:select", (event) => {
+        let target = event.target
+        if(!target.classList.contains("step")) {
+          target = target.closest(".step")
+        }
+        const stepsDOM = document.querySelectorAll(`#shopify-section-${event.detail.sectionId} .step`)
+        stepsDOM.forEach(step => step.classList.remove('is-active'))
+        target.classList.add("is-active")
+        document.querySelector("#shopify-section-{{ section.id }}").classList.add("is-active")
+      })
+    {% endif %}
+</script>
+
+
+{% schema %}
+  { 
+    "name": "Zeintsu",
+    "tag": "section",
+
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Section created by Ahmed Ben Mahmoud. Please request developer from the manager for efficient & fast modifications."
+      },
+      {
+        "type": "header",
+        "content": "Publish Events Available",
+        "info": "Events Available that can be used in blocks like button"
+      },
+      {
+        "type": "paragraph",
+        "content": "zeintsu:next — Slide to next step and add selected product"
+      },
+      {
+        "type": "paragraph",
+        "content": "zeintsu:skip — Slide to next step without adding selected product"
+      },
+      {
+        "type": "paragraph",
+        "content": "zeintsu:prev — Slide to previous step"
+      },
+      {
+        "type": "paragraph",
+        "content": "zeintsu:checkout — Go to Checkout"
+      },
+      {
+        "type": "paragraph",
+        "content": "zeintsu:start — Start 'Build your box' functionality"
+      },
+      {
+        "type": "header",
+        "content": "General Settings"
+      },
+      {
+        "type": "header",
+        "content": "Margin",
+        "info": "Use CSS shorthand for margins - Top Right Bottom Left, ie: 12px 10px 15px 10px"
+      },
+      {
+        "type": "text",
+        "id": "m_m",
+        "label": "Mobile"
+      },
+      {
+        "type": "text",
+        "id": "m_t",
+        "label": "Tablet"
+      },
+      {
+        "type": "text",
+        "id": "m_d",
+        "label": "Desktop"
+      },
+      {
+        "type": "header",
+        "content": "Paddings",
+        "info": "Use CSS shorthand for Paddings - Top Right Bottom Left, ie: 12px 10px 15px 10px"
+      },
+      {
+        "type": "text",
+        "id": "p_m",
+        "label": "Mobile"
+      },
+      {
+        "type": "text",
+        "id": "p_t",
+        "label": "Tablet"
+      },
+      {
+        "type": "text",
+        "id": "p_d",
+        "label": "Desktop"
+      },
+      {
+        "type": "header",
+        "content": "Background"
+      },
+      {
+        "type": "color_background",
+        "id": "bg_c_m",
+        "label": "Background Color Mobile"
+      },
+      {
+        "type": "image_picker",
+        "id": "bg_i_m",
+        "label": "Background Image Mobile"
+      },
+      {
+        "type": "color_background",
+        "id": "bg_c_t",
+        "label": "Background Color Tablet"
+      },
+      {
+        "type": "image_picker",
+        "id": "bg_i_t",
+        "label": "Background Image Tablet"
+      },
+      {
+        "type": "color_background",
+        "id": "bg_c_d",
+        "label": "Background Color Desktop"
+      },
+      {
+        "type": "image_picker",
+        "id": "bg_i_d",
+        "label": "Background Image Desktop"
+      },
+      {
+        "type": "header",
+        "content": "Min Height"
+      },
+      {
+        "type": "number",
+        "id": "min_h_m",
+        "label": "Min Height Mobile (px)"
+      },
+      {
+        "type": "number",
+        "id": "min_h_t",
+        "label": "Min Height Tablet (px)"
+      },
+      {
+        "type": "number",
+        "id": "min_h_d",
+        "label": "Min Height Desktop (px)"
+      },
+      {
+        "type": "header",
+        "content": "Max Width (px)"
+      },
+      {
+        "type": "number",
+        "id": "max_w_m",
+        "label": "Section Max Widths Mobile "
+      },
+      {
+        "type": "number",
+        "id": "max_w_t",
+        "label": "Section Max Widths Tablet "
+      },
+      {
+        "type": "number",
+        "id": "max_w_d",
+        "label": "Section Max Widths Desktop "
+      },
+      {
+        "type": "header",
+        "content": "Breakpoints"
+      },
+      {
+        "type": "number",
+        "id": "breakpoint_tablet",
+        "label": "Tablet Breakpoint (px)",
+        "placeholder": "768"
+      },
+      {
+        "type": "number",
+        "id": "breakpoint_desktop",
+        "label": "Desktop Breakpoint (px)",
+        "placeholder": "1280"
+      }
+    ],
+    "blocks": [
+      { "type": "button_custom" },
+      { "type": "text-custom" },
+      { "type": "image_custom" },
+      { "type": "@app" },
+      { "type": "_zeintsu_step" },
+      {"type": "_zeintsu_free_gift"},
+      { "type": "_zeintsu_box" },
+      {"type": "_zeintsu_summary"},
+      {"type": "_zeintsu_addon"},
+      {"type": "_zeintsu_build_summary"}
+    ],
+    "presets": [
+      {
+        "name": "Zeintsu - Build your box",
+        "settings": {
+          "m_m": "",
+          "m_t": "",
+          "m_d": "",
+          "p_m": "",
+          "p_t": "",
+          "p_d": "",
+          "bg_c_m": "linear-gradient(270deg, rgba(234, 246, 242, 1), rgba(235, 225, 244, 1) 100%)",
+          "bg_c_t": "linear-gradient(270deg, rgba(234, 246, 242, 1), rgba(235, 225, 244, 1) 100%)",
+          "bg_c_d": "linear-gradient(270deg, rgba(234, 246, 242, 1), rgba(235, 225, 244, 1) 100%)"
+        },
+        "blocks": [
+          {
+            "type": "button_custom",
+            "name": "Button",
+            "settings": {
+              "button_text": "Back",
+              "behavior": "publish",
+              "button_link": "",
+              "button_publish": "zeintsu:prev",
+              "font_face": "lato_n7",
+              "google_font_face": "",
+              "text_transform": "none",
+              "text_decoration": "none",
+              "font_size_mobile": 16,
+              "line_height_mobile": 110,
+              "font_size_tablet": 16,
+              "line_height_tablet": 110,
+              "font_size_desktop": 20,
+              "line_height_desktop": 110,
+              "text_color_mobile": "#2e2e30",
+              "background_color_mobile": "#ffffff",
+              "border_color_mobile": "#ffffff",
+              "text_color_tablet": "#2e2e30",
+              "background_color_tablet": "#ffffff",
+              "border_color_tablet": "#ffffff",
+              "text_color_desktop": "#2e2e30",
+              "background_color_desktop": "#ffffff",
+              "border_color_desktop": "#ffffff",
+              "text_color_hover_mobile": "#2e2e30",
+              "background_color_hover_mobile": "#ffffff",
+              "border_color_hover_mobile": "#ffffff",
+              "text_color_hover_tablet": "#2e2e30",
+              "background_color_hover_tablet": "#ffffff",
+              "border_color_hover_tablet": "#ffffff",
+              "text_color_hover_desktop": "#2e2e30",
+              "background_color_hover_desktop": "#ffffff",
+              "border_color_hover_desktop": "#ffffff",
+              "border_radius": 5,
+              "border_width": 0,
+              "border_style": "none",
+              "icon_pos": "left",
+              "icon_img": "shopify://shop_images/left_arrow.svg",
+              "width": "fit-content",
+              "max_width_enabled": false,
+              "max_width_mobile": 0,
+              "max_width_tablet": 0,
+              "max_width_desktop": 0,
+              "margin_bottom_mobile": 0,
+              "padding_vertical_mobile": 12,
+              "padding_horizontal_mobile": 12,
+              "margin_bottom_tablet": 0,
+              "padding_vertical_tablet": 12,
+              "padding_horizontal_tablet": 12,
+              "margin_bottom_desktop": 0,
+              "padding_vertical_desktop": 12,
+              "padding_horizontal_desktop": 21,
+              "class": "zeintsu__back-btn"
+            },
+            "blocks":  []
+          },
+          {
+            "type": "_zeintsu_step",
+            "name": "Step 1",
+            "settings": {
+              "type": "main-box",
+              "bg_c_m": "",
+              "bg_c_t": "",
+              "bg_c_d": "",
+              "dir_m": "column",
+              "dir_t": "column",
+              "dir_d": "column",
+              "p_m": "47px 16px",
+              "p_t": "47px 0",
+              "p_d": "60px 0"
+            },
+            "blocks": [
+              {
+                "type": "text-custom",
+                "name": "Text",
+                "settings": {
+                  "text": "<p>Choose Your Journey</p>",
+                  "font_face": "lato_n7",
+                  "google_font_face": "Philosopher",
+                  "fs_m": 28,
+                  "lh_m": 110,
+                  "fs_t": 28,
+                  "lh_t": 110,
+                  "fs_d": 36,
+                  "lh_d": 110,
+                  "b_align_m": "center",
+                  "b_align_t": "center",
+                  "b_align_d": "center",
+                  "t_align_m": "center",
+                  "t_align_t": "center",
+                  "t_align_d": "center",
+                  "t_c_m": "#2e2e30",
+                  "t_c_t": "#2e2e30",
+                  "t_c_d": "#2e2e30",
+                  "show_links": false,
+                  "link_color": "#000000",
+                  "link_color_hover": "#000000",
+                  "link_color_visited": "#000000",
+                  "link_underline": "none",
+                  "border_enable": false,
+                  "border_color": "",
+                  "bg_c": "",
+                  "br_style": "none",
+                  "br_w": 1,
+                  "br_r": 0,
+                  "enable_list": false,
+                  "li_gap_m": 0,
+                  "li_gap_t": 0,
+                  "li_gap_d": 0,
+                  "li_icon_size": 15,
+                  "enable_spacing": true,
+                  "mb_m": 24,
+                  "ml_m": 0,
+                  "mr_m": 0,
+                  "pt_m": 0,
+                  "pb_m": 0,
+                  "pl_m": 0,
+                  "pr_m": 0,
+                  "mb_t": 24,
+                  "ml_t": 0,
+                  "mr_t": 0,
+                  "pt_t": 0,
+                  "pb_t": 0,
+                  "pl_t": 0,
+                  "pr_t": 0,
+                  "mb_d": 16,
+                  "ml_d": 0,
+                  "mr_d": 0,
+                  "pt_d": 0,
+                  "pb_d": 0,
+                  "pl_d": 0,
+                  "pr_d": 0,
+                  "class": ""
+                },
+                "blocks": []
+              },
+              {
+                "type": "text-custom",
+                "name": "Text",
+                "settings": {
+                  "text": "<p>Pick the subscription that feels right for you and let tranquility arrive at your door every month.</p>",
+                  "font_face": "lato_n4",
+                  "google_font_face": "",
+                  "fs_m": 16,
+                  "lh_m": 150,
+                  "fs_t": 16,
+                  "lh_t": 150,
+                  "fs_d": 18,
+                  "lh_d": 130,
+                  "b_align_m": "center",
+                  "b_align_t": "center",
+                  "b_align_d": "center",
+                  "t_align_m": "center",
+                  "t_align_t": "center",
+                  "t_align_d": "center",
+                  "t_c_m": "#2e2e30",
+                  "t_c_t": "#2e2e30",
+                  "t_c_d": "#2e2e30",
+                  "show_links": false,
+                  "link_color": "#000000",
+                  "link_color_hover": "#000000",
+                  "link_color_visited": "#000000",
+                  "link_underline": "none",
+                  "border_enable": false,
+                  "border_color": "",
+                  "bg_c": "",
+                  "br_style": "none",
+                  "br_w": 1,
+                  "br_r": 0,
+                  "enable_list": false,
+                  "li_gap_m": 0,
+                  "li_gap_t": 0,
+                  "li_gap_d": 0,
+                  "li_icon_size": 15,
+                  "enable_spacing": true,
+                  "mb_m": 24,
+                  "ml_m": 0,
+                  "mr_m": 0,
+                  "pt_m": 0,
+                  "pb_m": 0,
+                  "pl_m": 0,
+                  "pr_m": 0,
+                  "mb_t": 24,
+                  "ml_t": 0,
+                  "mr_t": 0,
+                  "pt_t": 0,
+                  "pb_t": 0,
+                  "pl_t": 0,
+                  "pr_t": 0,
+                  "mb_d": 32,
+                  "ml_d": 0,
+                  "mr_d": 0,
+                  "pt_d": 0,
+                  "pb_d": 0,
+                  "pl_d": 0,
+                  "pr_d": 0,
+                  "max_w_m": 360,
+                  "class": ""
+                },
+                "blocks": []
+              },
+              {
+                "type": "group",
+                "name": "Group",
+                "settings": {
+                  "name": "",
+                  "active": true,
+                  "dir_m": "column",
+                  "vert_m": "center",
+                  "hori_m": "center",
+                  "r_gap_m": 16,
+                  "bg_m": "",
+                  "dir_t": "column",
+                  "vert_t": "center",
+                  "hori_t": "center",
+                  "r_gap_t": 16,
+                  "bg_t": "",
+                  "dir_d": "row",
+                  "vert_d": "flex-start",
+                  "hori_d": "center",
+                  "r_gap_d": 0,
+                  "c_gap_d": 32,
+                  "bg_c": "",
+                  "br_m": 0,
+                  "br_t": 0,
+                  "br_d": 0,
+                  "m_m": "0 0 24px 0",
+                  "m_t": "0 auto 24px auto",
+                  "m_d": "0 auto 32px auto",
+                  "p_m": "",
+                  "p_t": "",
+                  "p_d": "",
+                  "max_w_m": "",
+                  "max_w_t": "540px",
+                  "max_w_d": "1080px",
+                  "class": ""
+                },
+                "blocks": [
+                  {
+                    "type": "_zeintsu_box",
+                    "name": "Zeintsu Box",
+                    "settings": {
+                      "header": "<p>⭐️ ALL-TIME BEST SELLER</p>",
+                      "review": "<p><em> \"Every month feels like a new adventure. I never know what I’ll unbox, but it always feels intentional.\" - Sarah K.</em></p>",
+                      "prod": "mindful-soul-box-monthly-subscription-cf",
+                      "prod_img": "shopify://shop_images/Group_1000004181.png",
+                      "prod_title": "",
+                      "desc": "<p>For people who love variety</p>",
+                      "list": "<ul><li>Crystals, gem jewelry, aromatherapy & more</li><li>Surprise and variety each month</li><li>Everything you need for guided rituals</li></ul>",
+                      "list_icon": "shopify://shop_images/Vector_f6363639-2ab8-4405-8861-20e2f52fd637.svg",
+                      "main_color": "#c34069",
+                      "bg_color": "#fff2f1"
+                    },
+                    "blocks": []
+                  },
+                  {
+                    "type": "_zeintsu_box",
+                    "name": "Zeintsu Box",
+                    "settings": {
+                      "header": "<p>🔥️️ LIMITED MONTHLY SPOTS</p>",
+                      "review": "<p><em> \"I’ve learned so much about crystals through this box. It’s like a masterclass delivered monthly.\"  - Miguel A.</em></p>",
+                      "prod": "crystal-subscription-box",
+                      "prod_img": "shopify://shop_images/Crystal_Box.png",
+                      "prod_title": "",
+                      "desc": "<p>For people who can’t get enough crystals</p>",
+                      "list": "<ul><li>Crystals only, every month</li><li>Deep learning and guidance</li><li>A growing crystal collection</li></ul>",
+                      "list_icon": "shopify://shop_images/Vector_f6363639-2ab8-4405-8861-20e2f52fd637.svg",
+                      "main_color": "#6f3b97",
+                      "bg_color": "#f7f3ff"
+                    },
+                    "blocks": []
+                  }
+                ]
+              },
+              {
+                "type": "button_custom",
+                "name": "Button",
+                "settings": {
+                  "button_text": "Next",
+                  "behavior": "publish",
+                  "button_link": "",
+                  "button_publish": "zeintsu:next",
+                  "font_face": "lato_n7",
+                  "google_font_face": "",
+                  "text_transform": "none",
+                  "text_decoration": "none",
+                  "font_size_mobile": 20,
+                  "line_height_mobile": 110,
+                  "font_size_tablet": 20,
+                  "line_height_tablet": 110,
+                  "font_size_desktop": 20,
+                  "line_height_desktop": 110,
+                  "text_color_mobile": "#ffffff",
+                  "background_color_mobile": "#0f6e12",
+                  "border_color_mobile": "#0f6e12",
+                  "text_color_tablet": "#ffffff",
+                  "background_color_tablet": "#0f6e12",
+                  "border_color_tablet": "#0f6e12",
+                  "text_color_desktop": "#ffffff",
+                  "background_color_desktop": "#0f6e12",
+                  "border_color_desktop": "#0f6e12",
+                  "text_color_hover_mobile": "#ffffff",
+                  "background_color_hover_mobile": "#0f6e12",
+                  "border_color_hover_mobile": "#0f6e12",
+                  "text_color_hover_tablet": "#ffffff",
+                  "background_color_hover_tablet": "#0f6e12",
+                  "border_color_hover_tablet": "#0f6e12",
+                  "text_color_hover_desktop": "#ffffff",
+                  "background_color_hover_desktop": "#0f6e12",
+                  "border_color_hover_desktop": "#0f6e12",
+                  "border_radius": 100,
+                  "border_width": 0,
+                  "border_style": "none",
+                  "icon_pos": "none",
+                  "width": "100%",
+                  "max_width_enabled": true,
+                  "max_width_mobile": 360,
+                  "max_width_tablet": 360,
+                  "max_width_desktop": 428,
+                  "margin_bottom_mobile": 0,
+                  "padding_vertical_mobile": 14,
+                  "padding_horizontal_mobile": 24,
+                  "margin_bottom_tablet": 0,
+                  "padding_vertical_tablet": 14,
+                  "padding_horizontal_tablet": 24,
+                  "margin_bottom_desktop": 0,
+                  "padding_vertical_desktop": 14,
+                  "padding_horizontal_desktop": 24,
+                  "class": ""
+                },
+                "blocks": []
+              }
+            ]
+          },
+          {
+            "type": "_zeintsu_step",
+            "name": "Step 2",
+            "settings": {
+              "type": "free-gift",
+              "bg_c_m": "",
+              "bg_c_t": "",
+              "bg_c_d": "",
+              "dir_m": "column",
+              "dir_t": "column",
+              "dir_d": "row",
+              "p_m": "",
+              "p_t": "",
+              "p_d": ""
+            },
+            "blocks": [
+              {
+                "type": "image_custom",
+                "name": "Image",
+                "settings": {
+                  "im_m_hide": false,
+                  "im_m": "shopify://shop_images/Screenshot_2025-09-17_at_11.34.18_3.png",
+                  "im_t_hide": false,
+                  "im_t": "shopify://shop_images/Screenshot_2025-09-17_at_11.34.18_3.png",
+                  "im_d_hide": false,
+                  "im_d": "shopify://shop_images/Screenshot_2025-09-17_at_11.34.18_3.png",
+                  "m_w_i_m": "",
+                  "m_w_i_t": "",
+                  "m_w_i_d": "50%",
+                  "min_h_i_m": "414px",
+                  "min_h_i_t": "",
+                  "min_h_i_d": "100vh",
+                  "max_h_i_m": "",
+                  "max_h_i_t": "",
+                  "max_h_i_d": "",
+                  "mb_m": 0,
+                  "mb_t": 0,
+                  "mb_d": 0,
+                  "br_m": 0,
+                  "br_t": 0,
+                  "br_d": 0
+                },
+                "blocks":  []
+              },
+              {
+                "type": "group",
+                "name": "Group",
+                "settings": {
+                  "name": "",
+                  "active": true,
+                  "dir_m": "none",
+                  "vert_m": "center",
+                  "hori_m": "center",
+                  "bg_m": "",
+                  "dir_t": "none",
+                  "vert_t": "center",
+                  "hori_t": "center",
+                  "bg_t": "",
+                  "dir_d": "none",
+                  "vert_d": "center",
+                  "hori_d": "center",
+                  "bg_c": "",
+                  "br_m": 0,
+                  "br_t": 0,
+                  "br_d": 0,
+                  "m_m": "",
+                  "m_t": "",
+                  "m_d": "",
+                  "p_m": "",
+                  "p_t": "",
+                  "p_d": "",
+                  "max_w_m": "",
+                  "max_w_t": "",
+                  "max_w_d": "50%",
+                  "class": ""
+                },
+                "blocks": [
+                  {
+                    "type": "group",
+                    "name": "Group",
+                    "settings": {
+                      "name": "",
+                      "active": true,
+                      "dir_m": "none",
+                      "vert_m": "center",
+                      "hori_m": "center",
+                      "bg_m": "#FFF6F6",
+                      "dir_t": "none",
+                      "vert_t": "center",
+                      "hori_t": "center",
+                      "bg_t": "#FFF6F6",
+                      "dir_d": "none",
+                      "vert_d": "center",
+                      "hori_d": "center",
+                      "bg_c": "#FFF6F6",
+                      "br_m": 20,
+                      "br_t": 20,
+                      "br_d": 30,
+                      "m_m": "-55px auto 80px auto",
+                      "m_t": "-55px auto 80px auto",
+                      "m_d": "auto",
+                      "p_m": "24px 16px",
+                      "p_t": "40px 94px",
+                      "p_d": "40px 94px",
+                      "max_w_m": "calc(100% - (16px * 2))",
+                      "max_w_t": "700px",
+                      "max_w_d": "700px",
+                      "class": ""
+                    },
+                    "blocks": [
+                      {
+                        "type": "text-custom",
+                        "name": "Text",
+                        "settings": {
+                          "text": "<p>Claim Your FREE Gift</p>",
+                          "font_face": "lato_n7",
+                          "google_font_face": "Philosopher",
+                          "fs_m": 28,
+                          "lh_m": 110,
+                          "fs_t": 28,
+                          "lh_t": 110,
+                          "fs_d": 36,
+                          "lh_d": 110,
+                          "b_align_m": "center",
+                          "b_align_t": "center",
+                          "b_align_d": "center",
+                          "t_align_m": "center",
+                          "t_align_t": "center",
+                          "t_align_d": "center",
+                          "t_c_m": "#2e2e30",
+                          "t_c_t": "#2e2e30",
+                          "t_c_d": "#2e2e30",
+                          "show_links": false,
+                          "link_color": "#000000",
+                          "link_color_hover": "#000000",
+                          "link_color_visited": "#000000",
+                          "link_underline": "none",
+                          "border_enable": false,
+                          "border_color": "",
+                          "bg_c": "",
+                          "br_style": "none",
+                          "br_w": 1,
+                          "br_r": 0,
+                          "enable_list": false,
+                          "li_gap_m": 0,
+                          "li_gap_t": 0,
+                          "li_gap_d": 0,
+                          "li_icon_size": 15,
+                          "enable_spacing": true,
+                          "mb_m": 24,
+                          "ml_m": 0,
+                          "mr_m": 0,
+                          "pt_m": 0,
+                          "pb_m": 0,
+                          "pl_m": 0,
+                          "pr_m": 0,
+                          "mb_t": 24,
+                          "ml_t": 0,
+                          "mr_t": 0,
+                          "pt_t": 0,
+                          "pb_t": 0,
+                          "pl_t": 0,
+                          "pr_t": 0,
+                          "mb_d": 16,
+                          "ml_d": 0,
+                          "mr_d": 0,
+                          "pt_d": 0,
+                          "pb_d": 0,
+                          "pl_d": 0,
+                          "pr_d": 0,
+                          "class": ""
+                        },
+                        "blocks":  []
+                      },
+                      {
+                        "type": "_zeintsu_free_gift",
+                        "name": "Zeintsu free gift",
+                        "settings": {
+                          "gift_set": "mindful_soul_box_monthly_subscription_cf-s",
+                          "desc": "<p>Get our best-selling aromatherapy kit FREE with your first box—18 natural essential oils to elevate your rituals.</p>",
+                          "duration": 1800
+                        },
+                        "blocks":  []
+                      },
+                      {
+                        "type": "button_custom",
+                        "name": "Button",
+                        "settings": {
+                          "button_text": "CLAIM MY FREE GIFT",
+                          "behavior": "publish",
+                          "button_link": "",
+                          "button_publish": "zeintsu:next",
+                          "font_face": "lato_n7",
+                          "google_font_face": "",
+                          "text_transform": "none",
+                          "text_decoration": "none",
+                          "font_size_mobile": 20,
+                          "line_height_mobile": 110,
+                          "font_size_tablet": 20,
+                          "line_height_tablet": 110,
+                          "font_size_desktop": 20,
+                          "line_height_desktop": 110,
+                          "text_color_mobile": "#ffffff",
+                          "background_color_mobile": "#0f6e12",
+                          "border_color_mobile": "#0f6e12",
+                          "text_color_tablet": "#ffffff",
+                          "background_color_tablet": "#0f6e12",
+                          "border_color_tablet": "#0f6e12",
+                          "text_color_desktop": "#ffffff",
+                          "background_color_desktop": "#0f6e12",
+                          "border_color_desktop": "#0f6e12",
+                          "text_color_hover_mobile": "#ffffff",
+                          "background_color_hover_mobile": "#0f6e12",
+                          "border_color_hover_mobile": "#0f6e12",
+                          "text_color_hover_tablet": "#ffffff",
+                          "background_color_hover_tablet": "#0f6e12",
+                          "border_color_hover_tablet": "#0f6e12",
+                          "text_color_hover_desktop": "#ffffff",
+                          "background_color_hover_desktop": "#0f6e12",
+                          "border_color_hover_desktop": "#0f6e12",
+                          "border_radius": 100,
+                          "border_width": 0,
+                          "border_style": "none",
+                          "icon_pos": "none",
+                          "width": "100%",
+                          "max_width_enabled": true,
+                          "max_width_mobile": 360,
+                          "max_width_tablet": 360,
+                          "max_width_desktop": 416,
+                          "margin_bottom_mobile": 8,
+                          "padding_vertical_mobile": 14,
+                          "padding_horizontal_mobile": 24,
+                          "margin_bottom_tablet": 8,
+                          "padding_vertical_tablet": 14,
+                          "padding_horizontal_tablet": 24,
+                          "margin_bottom_desktop": 8,
+                          "padding_vertical_desktop": 14,
+                          "padding_horizontal_desktop": 24,
+                          "class": ""
+                        },
+                        "blocks":  []
+                      },
+                      {
+                        "type": "button_custom",
+                        "name": "Button",
+                        "settings": {
+                          "button_text": "Skip Free Gift",
+                          "behavior": "publish",
+                          "button_link": "",
+                          "button_publish": "zeintsu:skip",
+                          "font_face": "lato_n7",
+                          "google_font_face": "",
+                          "text_transform": "none",
+                          "text_decoration": "none",
+                          "font_size_mobile": 20,
+                          "line_height_mobile": 110,
+                          "font_size_tablet": 20,
+                          "line_height_tablet": 110,
+                          "font_size_desktop": 20,
+                          "line_height_desktop": 110,
+                          "text_color_mobile": "#608875",
+                          "background_color_mobile": "#ffffff",
+                          "border_color_mobile": "#b2cdc9",
+                          "text_color_tablet": "#608875",
+                          "background_color_tablet": "#ffffff",
+                          "border_color_tablet": "#b2cdc9",
+                          "text_color_desktop": "#608875",
+                          "background_color_desktop": "#ffffff",
+                          "border_color_desktop": "#b2cdc9",
+                          "text_color_hover_mobile": "#608875",
+                          "background_color_hover_mobile": "#ffffff",
+                          "border_color_hover_mobile": "#b2cdc9",
+                          "text_color_hover_tablet": "#608875",
+                          "background_color_hover_tablet": "#ffffff",
+                          "border_color_hover_tablet": "#b2cdc9",
+                          "text_color_hover_desktop": "#608875",
+                          "background_color_hover_desktop": "#ffffff",
+                          "border_color_hover_desktop": "#b2cdc9",
+                          "border_radius": 100,
+                          "border_width": 1,
+                          "border_style": "solid",
+                          "icon_pos": "none",
+                          "width": "100%",
+                          "max_width_enabled": true,
+                          "max_width_mobile": 360,
+                          "max_width_tablet": 360,
+                          "max_width_desktop": 416,
+                          "margin_bottom_mobile": 24,
+                          "padding_vertical_mobile": 14,
+                          "padding_horizontal_mobile": 24,
+                          "margin_bottom_tablet": 24,
+                          "padding_vertical_tablet": 14,
+                          "padding_horizontal_tablet": 24,
+                          "margin_bottom_desktop": 38,
+                          "padding_vertical_desktop": 14,
+                          "padding_horizontal_desktop": 24,
+                          "class": ""
+                        },
+                        "blocks":  []
+                      },
+                      {
+                        "type": "text-custom",
+                        "name": "Text",
+                        "settings": {
+                          "text": "<p>⚡ New subscriber exclusive — only 30 left</p>",
+                          "font_face": "lato_n7",
+                          "google_font_face": "",
+                          "fs_m": 16,
+                          "lh_m": 90,
+                          "fs_t": 16,
+                          "lh_t": 90,
+                          "fs_d": 16,
+                          "lh_d": 90,
+                          "b_align_m": "center",
+                          "b_align_t": "center",
+                          "b_align_d": "center",
+                          "t_align_m": "center",
+                          "t_align_t": "center",
+                          "t_align_d": "center",
+                          "t_c_m": "#2e2e30",
+                          "t_c_t": "#2e2e30",
+                          "t_c_d": "#2e2e30",
+                          "show_links": false,
+                          "link_color": "#000000",
+                          "link_color_hover": "#000000",
+                          "link_color_visited": "#000000",
+                          "link_underline": "none",
+                          "border_enable": false,
+                          "border_color": "",
+                          "bg_c": "",
+                          "br_style": "none",
+                          "br_w": 1,
+                          "br_r": 0,
+                          "enable_list": false,
+                          "li_gap_m": 0,
+                          "li_gap_t": 0,
+                          "li_gap_d": 0,
+                          "li_icon_size": 15,
+                          "enable_spacing": true,
+                          "mb_m": 0,
+                          "ml_m": 0,
+                          "mr_m": 0,
+                          "pt_m": 0,
+                          "pb_m": 0,
+                          "pl_m": 0,
+                          "pr_m": 0,
+                          "mb_t": 0,
+                          "ml_t": 0,
+                          "mr_t": 0,
+                          "pt_t": 0,
+                          "pb_t": 0,
+                          "pl_t": 0,
+                          "pr_t": 0,
+                          "mb_d": 0,
+                          "ml_d": 0,
+                          "mr_d": 0,
+                          "pt_d": 0,
+                          "pb_d": 0,
+                          "pl_d": 0,
+                          "pr_d": 0,
+                          "max_w_m": 360,
+                          "class": ""
+                        },
+                        "blocks":  []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "_zeintsu_step",
+            "name": "Step 3",
+            "settings": {
+              "type": "addons",
+              "bg_c_m": "",
+              "bg_c_t": "",
+              "bg_c_d": "",
+              "dir_m": "column",
+              "dir_t": "column",
+              "dir_d": "row",
+              "p_m": "",
+              "p_t": "",
+              "p_d": ""
+            },
+            "blocks": [
+              {
+                "type": "image_custom",
+                "name": "Image",
+                "settings": {
+                  "im_m_hide": false,
+                  "im_m": "shopify://shop_images/Group_1000004195.png",
+                  "im_t_hide": false,
+                  "im_t": "shopify://shop_images/Group_1000004195.png",
+                  "im_d_hide": false,
+                  "im_d": "shopify://shop_images/Group_1000004195.png",
+                  "m_w_i_m": "",
+                  "m_w_i_t": "",
+                  "m_w_i_d": "50%",
+                  "min_h_i_m": "414px",
+                  "min_h_i_t": "",
+                  "min_h_i_d": "100vh",
+                  "max_h_i_m": "",
+                  "max_h_i_t": "",
+                  "max_h_i_d": "",
+                  "mb_m": 0,
+                  "mb_t": 0,
+                  "mb_d": 0,
+                  "br_m": 0,
+                  "br_t": 0,
+                  "br_d": 0
+                },
+                "blocks":  []
+              },
+              {
+                "type": "group",
+                "name": "Group",
+                "settings": {
+                  "name": "",
+                  "active": true,
+                  "dir_m": "none",
+                  "vert_m": "center",
+                  "hori_m": "center",
+                  "bg_m": "",
+                  "dir_t": "none",
+                  "vert_t": "center",
+                  "hori_t": "center",
+                  "bg_t": "",
+                  "dir_d": "none",
+                  "vert_d": "center",
+                  "hori_d": "center",
+                  "bg_c": "",
+                  "br_m": 0,
+                  "br_t": 0,
+                  "br_d": 0,
+                  "m_m": "",
+                  "m_t": "",
+                  "m_d": "",
+                  "p_m": "",
+                  "p_t": "",
+                  "p_d": "",
+                  "max_w_m": "",
+                  "max_w_t": "",
+                  "max_w_d": "50%",
+                  "class": ""
+                },
+                "blocks": [
+                  {
+                    "type": "group",
+                    "name": "Group",
+                    "settings": {
+                      "name": "",
+                      "active": true,
+                      "dir_m": "none",
+                      "vert_m": "center",
+                      "hori_m": "center",
+                      "bg_m": "#FFF6F6",
+                      "dir_t": "none",
+                      "vert_t": "center",
+                      "hori_t": "center",
+                      "bg_t": "#FFF6F6",
+                      "dir_d": "none",
+                      "vert_d": "center",
+                      "hori_d": "center",
+                      "bg_c": "#FFF6F6",
+                      "br_m": 20,
+                      "br_t": 20,
+                      "br_d": 30,
+                      "m_m": "-55px auto 80px auto",
+                      "m_t": "-55px auto 80px auto",
+                      "m_d": "auto",
+                      "p_m": "24px 16px",
+                      "p_t": "40px 100px",
+                      "p_d": "40px 100px",
+                      "max_w_m": "calc(100% - (5px * 2))",
+                      "max_w_t": "700px",
+                      "max_w_d": "700px",
+                      "class": ""
+                    },
+                    "blocks": [
+                      {
+                        "type": "text-custom",
+                        "name": "Text",
+                        "settings": {
+                          "text": "<p>Make Your First Box Even More Powerful</p>",
+                          "font_face": "lato_n7",
+                          "google_font_face": "Philosopher",
+                          "fs_m": 28,
+                          "lh_m": 110,
+                          "fs_t": 28,
+                          "lh_t": 110,
+                          "fs_d": 36,
+                          "lh_d": 110,
+                          "b_align_m": "center",
+                          "b_align_t": "center",
+                          "b_align_d": "center",
+                          "t_align_m": "center",
+                          "t_align_t": "center",
+                          "t_align_d": "center",
+                          "t_c_m": "#2e2e30",
+                          "t_c_t": "#2e2e30",
+                          "t_c_d": "#2e2e30",
+                          "show_links": false,
+                          "link_color": "#000000",
+                          "link_color_hover": "#000000",
+                          "link_color_visited": "#000000",
+                          "link_underline": "none",
+                          "border_enable": false,
+                          "border_color": "",
+                          "bg_c": "",
+                          "br_style": "none",
+                          "br_w": 1,
+                          "br_r": 0,
+                          "enable_list": false,
+                          "li_gap_m": 0,
+                          "li_gap_t": 0,
+                          "li_gap_d": 0,
+                          "li_icon_size": 15,
+                          "enable_spacing": true,
+                          "mb_m": 24,
+                          "ml_m": 0,
+                          "mr_m": 0,
+                          "pt_m": 0,
+                          "pb_m": 0,
+                          "pl_m": 0,
+                          "pr_m": 0,
+                          "mb_t": 24,
+                          "ml_t": 0,
+                          "mr_t": 0,
+                          "pt_t": 0,
+                          "pb_t": 0,
+                          "pl_t": 0,
+                          "pr_t": 0,
+                          "mb_d": 16,
+                          "ml_d": 0,
+                          "mr_d": 0,
+                          "pt_d": 0,
+                          "pb_d": 0,
+                          "pl_d": 0,
+                          "pr_d": 0,
+                          "max_w_d": 0,
+                          "class": ""
+                        },
+                        "blocks":  []
+                      },
+                      {
+                        "type": "text-custom",
+                        "name": "Text",
+                        "settings": {
+                          "text": "<p>These special items are chosen to complement your box and take your rituals even further.</p>",
+                          "font_face": "lato_n4",
+                          "google_font_face": "",
+                          "fs_m": 14,
+                          "lh_m": 130,
+                          "fs_t": 18,
+                          "lh_t": 130,
+                          "fs_d": 18,
+                          "lh_d": 130,
+                          "b_align_m": "center",
+                          "b_align_t": "center",
+                          "b_align_d": "center",
+                          "t_align_m": "center",
+                          "t_align_t": "center",
+                          "t_align_d": "center",
+                          "t_c_m": "#2e2e30",
+                          "t_c_t": "#2e2e30",
+                          "t_c_d": "#2e2e30",
+                          "show_links": false,
+                          "link_color": "#000000",
+                          "link_color_hover": "#000000",
+                          "link_color_visited": "#000000",
+                          "link_underline": "none",
+                          "border_enable": false,
+                          "border_color": "",
+                          "bg_c": "",
+                          "br_style": "none",
+                          "br_w": 1,
+                          "br_r": 0,
+                          "enable_list": false,
+                          "li_gap_m": 0,
+                          "li_gap_t": 0,
+                          "li_gap_d": 0,
+                          "li_icon_size": 15,
+                          "enable_spacing": true,
+                          "mb_m": 24,
+                          "ml_m": 0,
+                          "mr_m": 0,
+                          "pt_m": 0,
+                          "pb_m": 0,
+                          "pl_m": 0,
+                          "pr_m": 0,
+                          "mb_t": 24,
+                          "ml_t": 0,
+                          "mr_t": 0,
+                          "pt_t": 0,
+                          "pb_t": 0,
+                          "pl_t": 0,
+                          "pr_t": 0,
+                          "mb_d": 24,
+                          "ml_d": 0,
+                          "mr_d": 0,
+                          "pt_d": 0,
+                          "pb_d": 0,
+                          "pl_d": 0,
+                          "pr_d": 0,
+                          "max_w_m": 300,
+                          "max_w_t": 400,
+                          "max_w_d": 400,
+                          "class": ""
+                        },
+                        "blocks":  []
+                      },
+                      {
+                        "type": "_zeintsu_addon",
+                        "name": "Zeintsu Addon",
+                        "settings": {
+                          "prod": "the-crystal-wisdom-card-deck",
+                          "prod_img": "shopify://shop_images/MET.png",
+                          "prod_title": "<p>Crystal Wisdom Card Deck</p>",
+                          "desc": "<p>Turn your crystals into daily guidance with this 71-card deck.</p>",
+                          "info": "<p>Sold Out 3 Times 🧨</p>",
+                          "dis_code": "CCD10",
+                          "dis_type": "fixed",
+                          "dis_val": 10
+                        },
+                        "blocks":  []
+                      },
+                      {
+                        "type": "_zeintsu_addon",
+                        "name": "Zeintsu Addon",
+                        "settings": {
+                          "prod": "magnetic-energy-talisman",
+                          "prod_img": "shopify://shop_images/MET2.png",
+                          "prod_title": "<p>Magnetic Energy Talisman</p>",
+                          "desc": "<p>Turn your crystals into daily guidance with this 71-card deck.</p>",
+                          "info": "<p>Crafted In Small Batches ⌛️</p>",
+                          "dis_code": "MET12",
+                          "dis_type": "fixed",
+                          "dis_val": 12
+                        },
+                        "blocks":  []
+                      },
+                      {
+                        "type": "_zeintsu_addon",
+                        "name": "Zeintsu Addon",
+                        "settings": {
+                          "prod": "set-of-12-natural-crystal-bracelets",
+                          "prod_img": "shopify://shop_images/CMB.png",
+                          "prod_title": "<p>12 Crystal Bracelet Set</p>",
+                          "desc": "<p>A full set of 12 natural crystal bracelets—stack, swap, or gift.</p>",
+                          "info": "<p>Gift-Ready Box 🎁</p>",
+                          "dis_code": "CBS15",
+                          "dis_type": "fixed",
+                          "dis_val": 15
+                        },
+                        "blocks":  []
+                      },
+                      {
+                        "type": "button_custom",
+                        "name": "Button",
+                        "settings": {
+                          "button_text": "ADD TO MY BOX",
+                          "behavior": "publish",
+                          "button_link": "",
+                          "button_publish": "zeintsu:next",
+                          "font_face": "lato_n7",
+                          "google_font_face": "",
+                          "text_transform": "none",
+                          "text_decoration": "none",
+                          "font_size_mobile": 20,
+                          "line_height_mobile": 110,
+                          "font_size_tablet": 20,
+                          "line_height_tablet": 110,
+                          "font_size_desktop": 20,
+                          "line_height_desktop": 110,
+                          "text_color_mobile": "#ffffff",
+                          "background_color_mobile": "#0f6e12",
+                          "border_color_mobile": "#0f6e12",
+                          "text_color_tablet": "#ffffff",
+                          "background_color_tablet": "#0f6e12",
+                          "border_color_tablet": "#0f6e12",
+                          "text_color_desktop": "#ffffff",
+                          "background_color_desktop": "#0f6e12",
+                          "border_color_desktop": "#0f6e12",
+                          "text_color_hover_mobile": "#ffffff",
+                          "background_color_hover_mobile": "#0f6e12",
+                          "border_color_hover_mobile": "#0f6e12",
+                          "text_color_hover_tablet": "#ffffff",
+                          "background_color_hover_tablet": "#0f6e12",
+                          "border_color_hover_tablet": "#0f6e12",
+                          "text_color_hover_desktop": "#ffffff",
+                          "background_color_hover_desktop": "#0f6e12",
+                          "border_color_hover_desktop": "#0f6e12",
+                          "border_radius": 100,
+                          "border_width": 0,
+                          "border_style": "none",
+                          "icon_pos": "none",
+                          "width": "100%",
+                          "max_width_enabled": true,
+                          "max_width_mobile": 360,
+                          "max_width_tablet": 360,
+                          "max_width_desktop": 416,
+                          "margin_bottom_mobile": 8,
+                          "padding_vertical_mobile": 14,
+                          "padding_horizontal_mobile": 24,
+                          "margin_bottom_tablet": 8,
+                          "padding_vertical_tablet": 14,
+                          "padding_horizontal_tablet": 24,
+                          "margin_bottom_desktop": 8,
+                          "padding_vertical_desktop": 14,
+                          "padding_horizontal_desktop": 24,
+                          "class": ""
+                        },
+                        "blocks":  []
+                      },
+                      {
+                        "type": "button_custom",
+                        "name": "Button",
+                        "settings": {
+                          "button_text": "No Thanks, Just My Box",
+                          "behavior": "publish",
+                          "button_link": "",
+                          "button_publish": "zeintsu:skip",
+                          "font_face": "lato_n7",
+                          "google_font_face": "",
+                          "text_transform": "none",
+                          "text_decoration": "none",
+                          "font_size_mobile": 20,
+                          "line_height_mobile": 110,
+                          "font_size_tablet": 20,
+                          "line_height_tablet": 110,
+                          "font_size_desktop": 20,
+                          "line_height_desktop": 110,
+                          "text_color_mobile": "#608875",
+                          "background_color_mobile": "#ffffff",
+                          "border_color_mobile": "#b2cdc9",
+                          "text_color_tablet": "#608875",
+                          "background_color_tablet": "#ffffff",
+                          "border_color_tablet": "#b2cdc9",
+                          "text_color_desktop": "#608875",
+                          "background_color_desktop": "#ffffff",
+                          "border_color_desktop": "#b2cdc9",
+                          "text_color_hover_mobile": "#608875",
+                          "background_color_hover_mobile": "#ffffff",
+                          "border_color_hover_mobile": "#b2cdc9",
+                          "text_color_hover_tablet": "#608875",
+                          "background_color_hover_tablet": "#ffffff",
+                          "border_color_hover_tablet": "#b2cdc9",
+                          "text_color_hover_desktop": "#608875",
+                          "background_color_hover_desktop": "#ffffff",
+                          "border_color_hover_desktop": "#b2cdc9",
+                          "border_radius": 100,
+                          "border_width": 1,
+                          "border_style": "solid",
+                          "icon_pos": "none",
+                          "width": "100%",
+                          "max_width_enabled": true,
+                          "max_width_mobile": 360,
+                          "max_width_tablet": 360,
+                          "max_width_desktop": 416,
+                          "margin_bottom_mobile": 0,
+                          "padding_vertical_mobile": 14,
+                          "padding_horizontal_mobile": 24,
+                          "margin_bottom_tablet": 0,
+                          "padding_vertical_tablet": 14,
+                          "padding_horizontal_tablet": 24,
+                          "margin_bottom_desktop": 0,
+                          "padding_vertical_desktop": 14,
+                          "padding_horizontal_desktop": 24,
+                          "class": ""
+                        },
+                        "blocks":  []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "_zeintsu_step",
+            "name": "Step 4",
+            "settings": {
+              "type": "summary",
+              "bg_c_m": "",
+              "bg_c_t": "",
+              "bg_c_d": "",
+              "dir_m": "column",
+              "dir_t": "column",
+              "dir_d": "row",
+              "p_m": "",
+              "p_t": "",
+              "p_d": ""
+            },
+            "blocks": [
+              {
+                "type": "image_custom",
+                "name": "Image",
+                "settings": {
+                  "im_m_hide": false,
+                  "im_m": "shopify://shop_images/medidate_woman_mindful_box_5f1ec584-6580-4361-ac62-7ce6f24015d4.png",
+                  "im_t_hide": false,
+                  "im_t": "shopify://shop_images/medidate_woman_mindful_box_5f1ec584-6580-4361-ac62-7ce6f24015d4.png",
+                  "im_d_hide": false,
+                  "im_d": "shopify://shop_images/medidate_woman_mindful_box_5f1ec584-6580-4361-ac62-7ce6f24015d4.png",
+                  "m_w_i_m": "",
+                  "m_w_i_t": "",
+                  "m_w_i_d": "50%",
+                  "min_h_i_m": "414px",
+                  "min_h_i_t": "",
+                  "min_h_i_d": "100vh",
+                  "max_h_i_m": "",
+                  "max_h_i_t": "",
+                  "max_h_i_d": "",
+                  "mb_m": 0,
+                  "mb_t": 0,
+                  "mb_d": 0,
+                  "br_m": 0,
+                  "br_t": 0,
+                  "br_d": 0
+                },
+                "blocks":  []
+              },
+              {
+                "type": "group",
+                "name": "Group",
+                "settings": {
+                  "name": "",
+                  "active": true,
+                  "dir_m": "none",
+                  "vert_m": "center",
+                  "hori_m": "center",
+                  "bg_m": "",
+                  "dir_t": "none",
+                  "vert_t": "center",
+                  "hori_t": "center",
+                  "bg_t": "",
+                  "dir_d": "none",
+                  "vert_d": "center",
+                  "hori_d": "center",
+                  "bg_c": "",
+                  "br_m": 0,
+                  "br_t": 0,
+                  "br_d": 0,
+                  "m_m": "",
+                  "m_t": "",
+                  "m_d": "",
+                  "p_m": "",
+                  "p_t": "",
+                  "p_d": "",
+                  "max_w_m": "",
+                  "max_w_t": "",
+                  "max_w_d": "50%",
+                  "class": ""
+                },
+                "blocks": [
+                  {
+                    "type": "group",
+                    "name": "Group",
+                    "settings": {
+                      "name": "",
+                      "active": true,
+                      "dir_m": "none",
+                      "vert_m": "center",
+                      "hori_m": "center",
+                      "bg_m": "#FFF6F6",
+                      "dir_t": "none",
+                      "vert_t": "center",
+                      "hori_t": "center",
+                      "bg_t": "#FFF6F6",
+                      "dir_d": "none",
+                      "vert_d": "center",
+                      "hori_d": "center",
+                      "bg_c": "#FFF6F6",
+                      "br_m": 20,
+                      "br_t": 20,
+                      "br_d": 30,
+                      "m_m": "-55px auto 80px auto",
+                      "m_t": "-55px auto 80px auto",
+                      "m_d": "auto",
+                      "p_m": "24px 16px",
+                      "p_t": "40px 100px",
+                      "p_d": "40px 100px",
+                      "max_w_m": "calc(100% - (16px * 2))",
+                      "max_w_t": "700px",
+                      "max_w_d": "700px",
+                      "class": ""
+                    },
+                    "blocks": [
+                      {
+                        "type": "text-custom",
+                        "name": "Text",
+                        "settings": {
+                          "text": "<p>Your Journey Starts Now</p>",
+                          "font_face": "lato_n7",
+                          "google_font_face": "Philosopher",
+                          "fs_m": 28,
+                          "lh_m": 110,
+                          "fs_t": 28,
+                          "lh_t": 110,
+                          "fs_d": 36,
+                          "lh_d": 110,
+                          "b_align_m": "center",
+                          "b_align_t": "center",
+                          "b_align_d": "center",
+                          "t_align_m": "center",
+                          "t_align_t": "center",
+                          "t_align_d": "center",
+                          "t_c_m": "#2e2e30",
+                          "t_c_t": "#2e2e30",
+                          "t_c_d": "#2e2e30",
+                          "show_links": false,
+                          "link_color": "#000000",
+                          "link_color_hover": "#000000",
+                          "link_color_visited": "#000000",
+                          "link_underline": "none",
+                          "border_enable": false,
+                          "border_color": "",
+                          "bg_c": "",
+                          "br_style": "none",
+                          "br_w": 1,
+                          "br_r": 0,
+                          "enable_list": false,
+                          "li_gap_m": 0,
+                          "li_gap_t": 0,
+                          "li_gap_d": 0,
+                          "li_icon_size": 15,
+                          "enable_spacing": true,
+                          "mb_m": 24,
+                          "ml_m": 0,
+                          "mr_m": 0,
+                          "pt_m": 0,
+                          "pb_m": 0,
+                          "pl_m": 0,
+                          "pr_m": 0,
+                          "mb_t": 24,
+                          "ml_t": 0,
+                          "mr_t": 0,
+                          "pt_t": 0,
+                          "pb_t": 0,
+                          "pl_t": 0,
+                          "pr_t": 0,
+                          "mb_d": 16,
+                          "ml_d": 0,
+                          "mr_d": 0,
+                          "pt_d": 0,
+                          "pb_d": 0,
+                          "pl_d": 0,
+                          "pr_d": 0,
+                          "max_w_d": 0,
+                          "class": ""
+                        },
+                        "blocks":  []
+                      },
+                      {
+                        "type": "text-custom",
+                        "name": "Text",
+                        "settings": {
+                          "text": "<p>Order Summary</p>",
+                          "font_face": "lato_n4",
+                          "google_font_face": "",
+                          "fs_m": 14,
+                          "lh_m": 130,
+                          "fs_t": 18,
+                          "lh_t": 130,
+                          "fs_d": 18,
+                          "lh_d": 130,
+                          "b_align_m": "center",
+                          "b_align_t": "center",
+                          "b_align_d": "center",
+                          "t_align_m": "center",
+                          "t_align_t": "center",
+                          "t_align_d": "center",
+                          "t_c_m": "#2e2e30",
+                          "t_c_t": "#2e2e30",
+                          "t_c_d": "#2e2e30",
+                          "show_links": false,
+                          "link_color": "#000000",
+                          "link_color_hover": "#000000",
+                          "link_color_visited": "#000000",
+                          "link_underline": "none",
+                          "border_enable": false,
+                          "border_color": "",
+                          "bg_c": "",
+                          "br_style": "none",
+                          "br_w": 1,
+                          "br_r": 0,
+                          "enable_list": false,
+                          "li_gap_m": 0,
+                          "li_gap_t": 0,
+                          "li_gap_d": 0,
+                          "li_icon_size": 15,
+                          "enable_spacing": true,
+                          "mb_m": 24,
+                          "ml_m": 0,
+                          "mr_m": 0,
+                          "pt_m": 0,
+                          "pb_m": 0,
+                          "pl_m": 0,
+                          "pr_m": 0,
+                          "mb_t": 24,
+                          "ml_t": 0,
+                          "mr_t": 0,
+                          "pt_t": 0,
+                          "pb_t": 0,
+                          "pl_t": 0,
+                          "pr_t": 0,
+                          "mb_d": 24,
+                          "ml_d": 0,
+                          "mr_d": 0,
+                          "pt_d": 0,
+                          "pb_d": 0,
+                          "pl_d": 0,
+                          "pr_d": 0,
+                          "max_w_m": 300,
+                          "max_w_t": 400,
+                          "max_w_d": 400,
+                          "class": ""
+                        },
+                        "blocks":  []
+                      },
+                      {
+                        "type": "_zeintsu_summary",
+                        "name": "Zeintsu Summary",
+                        "settings": {
+                          "header": "",
+                          "review": "",
+                          "prod": "",
+                          "prod_title": "",
+                          "desc": "",
+                          "list": "",
+                          "main_color": "",
+                          "bg_color": ""
+                        },
+                        "blocks":  []
+                      },
+                      {
+                        "type": "image_custom",
+                        "name": "Image",
+                        "settings": {
+                          "im_m_hide": false,
+                          "im_m": "shopify://shop_images/Frame_1000004230.png",
+                          "im_t_hide": false,
+                          "im_t": "shopify://shop_images/Frame_1000004230.png",
+                          "im_d_hide": false,
+                          "im_d": "shopify://shop_images/Frame_1000004230.png",
+                          "m_w_i_m": "306",
+                          "m_w_i_t": "434",
+                          "m_w_i_d": "434",
+                          "min_h_i_m": "",
+                          "min_h_i_t": "",
+                          "min_h_i_d": "",
+                          "max_h_i_m": "",
+                          "max_h_i_t": "",
+                          "max_h_i_d": "",
+                          "mb_m": 24,
+                          "mb_t": 24,
+                          "mb_d": 24,
+                          "br_m": 0,
+                          "br_t": 0,
+                          "br_d": 0
+                        },
+                        "blocks":  []
+                      },
+                      {
+                        "type": "button_custom",
+                        "name": "Button",
+                        "settings": {
+                          "button_text": "ORDER YOUR FIRST BOX",
+                          "behavior": "publish",
+                          "button_link": "",
+                          "button_publish": "zeintsu:checkout",
+                          "font_face": "lato_n7",
+                          "google_font_face": "",
+                          "text_transform": "none",
+                          "text_decoration": "none",
+                          "font_size_mobile": 20,
+                          "line_height_mobile": 110,
+                          "font_size_tablet": 20,
+                          "line_height_tablet": 110,
+                          "font_size_desktop": 20,
+                          "line_height_desktop": 110,
+                          "text_color_mobile": "#ffffff",
+                          "background_color_mobile": "#0f6e12",
+                          "border_color_mobile": "#0f6e12",
+                          "text_color_tablet": "#ffffff",
+                          "background_color_tablet": "#0f6e12",
+                          "border_color_tablet": "#0f6e12",
+                          "text_color_desktop": "#ffffff",
+                          "background_color_desktop": "#0f6e12",
+                          "border_color_desktop": "#0f6e12",
+                          "text_color_hover_mobile": "#ffffff",
+                          "background_color_hover_mobile": "#0f6e12",
+                          "border_color_hover_mobile": "#0f6e12",
+                          "text_color_hover_tablet": "#ffffff",
+                          "background_color_hover_tablet": "#0f6e12",
+                          "border_color_hover_tablet": "#0f6e12",
+                          "text_color_hover_desktop": "#ffffff",
+                          "background_color_hover_desktop": "#0f6e12",
+                          "border_color_hover_desktop": "#0f6e12",
+                          "border_radius": 100,
+                          "border_width": 0,
+                          "border_style": "none",
+                          "icon_pos": "none",
+                          "width": "100%",
+                          "max_width_enabled": true,
+                          "max_width_mobile": 360,
+                          "max_width_tablet": 360,
+                          "max_width_desktop": 416,
+                          "margin_bottom_mobile": 8,
+                          "padding_vertical_mobile": 14,
+                          "padding_horizontal_mobile": 24,
+                          "margin_bottom_tablet": 8,
+                          "padding_vertical_tablet": 14,
+                          "padding_horizontal_tablet": 24,
+                          "margin_bottom_desktop": 8,
+                          "padding_vertical_desktop": 14,
+                          "padding_horizontal_desktop": 24,
+                          "class": ""
+                        },
+                        "blocks":  []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

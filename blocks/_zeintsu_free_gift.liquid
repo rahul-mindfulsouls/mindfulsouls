@@ -1,0 +1,218 @@
+{% doc %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+  ******************************************
+  @param {number} breakpoint_desktop - The minimum width in pixels at which the desktop view should be activated.
+  @param {number} breakpoint_tablet - The minimum width in pixels at which the tablet view should be activated.
+{% enddoc %}
+
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+  assign gift_set = block.settings.gift_set
+%}
+
+{% style %}
+  #shopify-block-{{ block.id }} p {
+    margin: 0;
+  }
+  #shopify-block-{{ block.id }}  .free-gift__container {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    column-gap: 8px;
+    margin-bottom: 24px;
+  }
+  #shopify-block-{{ block.id }} .free-gift__img{
+    width: 100%;
+    position: relative;
+    height: max-content;
+    grid-row: 1/3;
+    grid-column: 1;
+  }
+  #shopify-block-{{ block.id }} .free-gift__img img{
+    width: 100%;
+    height: auto;
+    max-width: 100px;
+  }
+  #shopify-block-{{ block.id }} .free-gift__price {
+    --font-size: 15px;
+    --font-family: "Lato";
+    --line-height: 1;
+    --font-weight: 900;
+    --color: white;
+    --background-color: #E62D4C;
+    --border-radius:  4px;
+
+    font-size: var(--font-size);
+    font-family: var(--font-family);
+    line-height: var(--line-height);
+    font-weight: var(--font-weight);
+    color: var(--color);
+    background-color: var(--background-color);
+    border-radius:  var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: auto;
+    padding: 3.5px 6px;
+  }
+   
+  #shopify-block-{{ block.id }} .free-gift__desc {
+    --font-size: 16px;
+    --font-family: "Lato";
+    --line-height: 1.3;
+    --font-weight: 400;
+    --color: #2E2E30;
+
+    font-size: var(--font-size);
+    font-family: var(--font-family);
+    line-height: var(--line-height);
+    font-weight: var(--font-weight);
+    color: var(--color);
+    grid-row: 1;
+    grid-column: 2;
+  }
+  #shopify-block-{{ block.id }} .free-gift__timer {
+    --font-size: 20px;
+    --font-family: "Lato";
+    --line-height: 1.2;
+    --font-weight: 800;
+    --color: #2E2E30;
+    --background-color: white;
+    --padding: 0 4px;
+
+    font-size: var(--font-size);
+    font-family: var(--font-family);
+    line-height: var(--line-height);
+    font-weight: var(--font-weight);
+    color: var(--color);
+    grid-row: 2;
+    grid-column: 2;
+    width: max-content;
+    height: max-content;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    justify-items: center;
+    column-gap: 8px;
+  }
+  #shopify-block-{{ block.id }} .free-gift__timer countdown-timer{
+    grid-column: 1/5;
+  }
+  #shopify-block-{{ block.id }} .free-gift__timer div {
+    display: grid;
+    grid-template-columns: 1fr max-content 1fr max-content 1fr max-content 1fr;
+    background-color: var(--background-color);
+    padding: var(--padding);
+  }
+  #shopify-block-{{ block.id }} .free-gift__timer .timer__label {
+    font-size: 10px;
+    font-weight: 600;
+    grid-row: 2;
+  }
+  #shopify-block-{{ block.id }} .free-gift__timer div span{
+    --color: #F30041;
+
+    color: var(--color);
+  }
+    #shopify-block-{{ block.id }} .free-gift__timer div p {
+      font-size: inherit;
+      font-weight: inherit;
+      text-align: center;
+      margin: 0 8px;
+    }
+ 
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-block-{{ block.id }} {
+      --background: {% if block.settings.bg_i_t %}url({{ block.settings.bg_i_t | image_url: width: block.settings.bg_i_t.width }}) center/cover {% endif %}{{ block.settings.bg_c_t | default:"white" }};
+      --background-color: {{ block.settings.bg_c_t | default:"transparent" }};
+      --flex-direction: {{ block.settings.dir_t }};
+    }
+
+  }
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+     #shopify-block-{{ block.id }} {
+      --background: {% if block.settings.bg_i_d %}url({{ block.settings.bg_i_d | image_url: width: block.settings.bg_i_d.width }}) center/cover {% endif %}{{ block.settings.bg_c_d | default:"white" }};
+      --background-color: {{ block.settings.bg_c_d | default:"transparent" }};
+      --flex-direction: {{ block.settings.dir_d }};
+    }
+    #shopify-block-{{ block.id }}  .free-gift__container {
+      column-gap: 16px;
+    }
+  }
+{% endstyle %}
+
+<div id="shopify-block-{{ block.id }}" class="free_gift" {{ block.shopify_attributes }}>
+  <div class="free-gift__container">
+    {% assign paid_gift = gift_set.paid_products.value | first  %}
+    {% assign free_gift = gift_set.free_products.value | first  %}
+    <script type="application/json">
+      {
+        "variant_id": {{ free_gift.variants[0].id }},
+        "title": {{ paid_gift.title | json}},
+        "image": {{ paid_gift.featured_image | image_url  | json}},
+        "price": 0,
+        "compare_at_price": {{ paid_gift.price }}
+      }
+    </script>
+    <input class="zeintsu__input-target" type="hidden" name="items[1]id" value="{{ free_gift.variants[0].id }}">
+    <div class="free-gift__img">
+      {{ paid_gift.featured_image | image_url: width: paid_gift.featured_image.width| image_tag }}
+      <div class="free-gift__price">
+        <s>{{ paid_gift.price | money_with_currency }}</s>
+        <p>FREE</p>
+      </div>
+    </div>
+    <div class="free-gift__desc">
+      {{ block.settings.desc }}
+    </div>
+    <div class="free-gift__timer">
+      {% render 'utility-text-formatter' block:block, content: "<div>[DD]<p>:</p>[HH]<p>:</p>[MM]<p>:</p>[SS]</div>"  %}
+      <p class="timer__label">Days</p>
+      <p class="timer__label">Hours</p>
+      <p class="timer__label">Minutes</p>
+      <p class="timer__label">Seconds</p>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "zeintsu free gift",
+    "tag": null,
+    "blocks": [],
+    "settings": [
+      {
+        "type": "header",
+        "content": "Settings"
+      },
+      {
+        "type": "metaobject",
+        "id": "gift_set",
+        "metaobject_type": "gift_set",
+        "label": "Gift Set"
+      },
+      {
+        "type": "richtext",
+        "id": "desc",
+        "label": "Description"
+      },
+      {
+        "type": "header",
+        "content": "Timer Settings"
+      },
+      {
+        "type": "number",
+        "id": "duration",
+        "label": "Timer Duration in seconds",
+      }
+    ],
+    "presets": [
+      { "name": "Zeintsu free gift" }
+    ]
+  }
+{% endschema %}

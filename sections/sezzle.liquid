@@ -1,0 +1,130 @@
+{% comment %}
+  ******************************************
+    Author: Manas Oswal
+      Info:
+        Integrate the Sezzle price widget.
+  ******************************************
+{% endcomment %}
+
+{% liquid
+  assign sezzle_widget_enabled = false
+  if section.settings.widget_uuid != blank
+    assign sezzle_widget_enabled = true
+  endif
+%}
+
+{% if request.design_mode == false and theme.role == 'main' and sezzle_widget_enabled %}
+  <script type="text/javascript">
+  document.sezzleConfig = {
+      "configGroups": [
+          // {
+          // "targetXPath": ".product-option/.product-option-container/.product-option-pricing/.product-option-price",
+          // "renderToPath": "../..",
+          // "urlMatch": "product",
+          // "alignment": "right",
+          // {% comment %} "relatedElementActions": [{
+          //   "relatedPath": "../..",
+          //   "initialAction": function(r,w){
+          //     if(r.querySelector('.product-variant-id') && !r.querySelector('.product-variant-id').checked){
+          //       w.style.display = "none"
+          //     }
+          //   }
+          // }] {% endcomment %}
+          // },{
+          //     "targetXPath": ".product__info-container/.price--on-sale/.price__sale/.price-item--sale",
+          //     "renderToPath": "../../..",
+          //     "urlMatch": "product",
+          //     "relatedElementActions": [{
+          //         "relatedPath": "../..",
+          //         "initialAction": function(r,w){
+          //             if(getComputedStyle(r).display === "none"){
+          //                 w.style.display = "none"
+          //             }
+          //             if(w.nextElementSibling && w.nextElementSibling.className.indexOf("sezzle-shopify-info-button") > -1){
+          //                 w.nextElementSibling.style.display = "none"
+          //             }
+          //         }
+          //     }]
+          // },
+          // {
+          //     "targetXPath": ".product__info-container/.price__regular/.price-item--regular",
+          //     "renderToPath": "../../..",
+          //     "urlMatch": "product",
+          //     "relatedElementActions": [{
+          //         "relatedPath": "../../../../..",
+          //         "initialAction": function(r,w){
+          //             if(r.querySelector(".price--on-sale")){
+          //                 w.style.display = "none"
+          //             }
+          //             var allwidgets = document.getElementsByClassName("sezzle-shopify-info-button");
+          //             for (let i = 0; i < allwidgets.length; i++){
+          //                 let widgetIndex = allwidgets[i].className.split("sezzlewidgetindex-")[1].split(" ")[0];
+          //                 if(!document.querySelector('[data-sezzleindex="'+widgetIndex+'"]')) {
+          //                     allwidgets[i].style.display = "none"
+          //                 }
+          //             }
+          //         }
+          //     }]
+          // },
+          // FOR CART -
+         //   {
+         //       "targetXPath": ".totals__subtotal-value",
+         //       "urlMatch": "cart",
+         //       "alignment": "right",
+         //       "alignmentSwitchMinWidth": 768,
+         //       "alignmentSwitchType": "center",
+         //       "relatedElementActions": [{
+         //        "relatedPath": ".",
+         //        "initialAction": function(r,w){
+         //          if(document.querySelector('#main-cart-items').textContent.indexOf('Subscription') > -1){
+         //            w.style.display = "none"
+         //          }
+         //        }
+         //       }]
+         //  },
+         //  {
+         //      "targetXPath": ".cart-drawer__footer-subtotal-value",
+         //      "urlMatch": "",
+         //      "alignment": "right",
+         //      "alignmentSwitchMinWidth": 768,
+         //      "alignmentSwitchType": "center",
+         //      "relatedElementActions": [{
+         //       "relatedPath": ".",
+         //       "initialAction": function(r,w){
+         //         if(document.querySelector('#CartDrawer-Form').textContent.indexOf('Subscription') > -1){
+         //           w.style.display = "none"
+         //         }
+         //       }
+         //      }]
+         // }
+      ]
+  }
+  </script>
+  <script async type="text/javascript" src="https://widget.sezzle.com/v1/javascript/price-widget?uuid={{section.settings.widget_uuid}}"></script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Sezzle",
+  "tag": "section",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["custom.apps"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content",
+      "info": "This section is used to integrate the Sezzle price widget. To stop this, please remove the app block or app embed."
+    },
+    {
+      "type": "text",
+      "id": "widget_uuid",
+      "label": "Sezzle widget UUID"
+    }
+  ],
+  "presets": [
+    {"name": "VGL Sezzle"}
+  ]
+}
+{% endschema %}

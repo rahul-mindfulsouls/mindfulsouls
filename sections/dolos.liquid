@@ -1,0 +1,200 @@
+{% comment %}
+  ******************************************
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+      Info:
+        This is a template for a new section
+  ******************************************
+{% endcomment %}
+
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+%}
+
+<div id="shopify-subsection-{{ section.id }}">
+  {% for block in section.blocks %}
+    {% case block.type %}
+      {% when 'section_injector' %}
+        {% render 'utility-section-injector', block: block, breakpoint_desktop: breakpoint_desktop, breakpoint_tablet: breakpoint_tablet %}
+    {% endcase %}
+  {% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "Dolos",
+  "tag": "section",
+  "class": "hidden",
+  "limit": 1,
+  "disabled_on": {
+    "groups": ["header", "footer", "custom.apps"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Section created by Brahim Benzarti. Please request developer from the manager for efficient & fast modifications."
+    },
+    {
+      "type": "header",
+      "content": "Breakpoints"
+    },
+    {
+      "type": "number",
+      "id": "breakpoint_tablet",
+      "label": "Tablet Breakpoint (px)",
+      "placeholder": "768"
+    },
+    {
+      "type": "number",
+      "id": "breakpoint_desktop",
+      "label": "Desktop Breakpoint (px)",
+      "placeholder": "1280"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "section_injector",
+      "name": "Section Injector",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Section Injector",
+          "info": "Block made for developers for fast and unique implementations."
+        },
+        {
+          "type": "paragraph",
+          "content": "Source"
+        },
+        {
+          "type": "number",
+          "id": "target_index",
+          "label": "Target section index",
+          "info": "Starts from 1."
+        },
+        {
+          "type": "text",
+          "id": "target_selector",
+          "label": "Target selectoor",
+          "info": "Targets the whole section by default."
+        },
+        {
+          "type": "number",
+          "id": "target_block_index",
+          "label": "Target block index",
+          "info": "Starts from 1."
+        },
+        {
+          "type": "text",
+          "id": "target_block_selector",
+          "label": "Target block selector",
+          "info": "Targets the whole section by default."
+        },
+        {
+          "type": "paragraph",
+          "content": "Destination"
+        },
+        {
+          "type": "number",
+          "id": "destination_index",
+          "label": "Destination index",
+          "info": "Starts from 1."
+        },
+        {
+          "type": "text",
+          "id": "destination_selector",
+          "label": "Destination selector",
+          "info": "Targets the whole section by default."
+        },
+        {
+          "type": "number",
+          "id": "destination_block_index",
+          "label": "Destination block index",
+          "info": "Starts from 1."
+        },
+        {
+          "type": "text",
+          "id": "destination_block_selector",
+          "label": "Destination block selector",
+          "info": "Targets the whole section by default."
+        },
+        {
+          "type": "paragraph",
+          "content": "Behavior"
+        },
+        {
+          "type": "select",
+          "id": "position",
+          "label": "Position",
+          "default": "insert_after",
+          "options": [
+            {
+              "value": "insert_before",
+              "label": "Insert before"
+            },
+            {
+              "value": "insert_after",
+              "label": "Insert after"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "for_mobile",
+          "label": "For mobile",
+          "default": false
+        },
+        {
+          "type": "textarea",
+          "id": "css_for_mobile",
+          "label": "CSS for mobile"
+        },
+        {
+          "type": "checkbox",
+          "id": "for_tablet",
+          "label": "For tablet",
+          "default": false
+        },
+        {
+          "type": "textarea",
+          "id": "css_for_tablet",
+          "label": "CSS for tablet"
+        },
+        {
+          "type": "checkbox",
+          "id": "for_desktop",
+          "label": "For desktop",
+          "default": false
+        },
+        {
+          "type": "textarea",
+          "id": "cssfor_desktop",
+          "label": "CSS for desktop"
+        },
+        {
+          "type": "paragraph",
+          "content": "Behavior"
+        },
+        {
+          "type": "number",
+          "id": "breakpoint_tablet",
+          "label": "Tablet Breakpoint (px)",
+          "placeholder": "768"
+        },
+        {
+          "type": "number",
+          "id": "breakpoint_desktop",
+          "label": "Desktop Breakpoint (px)",
+          "placeholder": "1280"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VGL Dolos",
+      "settings": {},
+      "blocks": []
+    }
+  ]
+}
+{% endschema %}

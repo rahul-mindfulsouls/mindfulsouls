@@ -1,0 +1,1168 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+      
+
+    Params:
+      
+
+******************************************
+{% endcomment %}
+
+
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+%}
+
+{% style %}
+  #shopify-section-{{ section.id }}{
+    margin: {{ section.settings.margin_top_mobile | default: 0 }}px auto {{ section.settings.margin_bottom_mobile | default: 0 }}px auto;
+    padding: {{ section.settings.padding_top_mobile | default: 0 }}px {{ section.settings.padding_right_mobile | default: 0 }}px {{ section.settings.padding_bottom_mobile | default: 0 }}px {{ section.settings.padding_left_mobile | default: 0 }}px;
+    background-color: {{ section.settings.background_color_mobile }};
+    min-height: {{ section.settings.min_height_mobile | default: 0 }}px;
+    isolation: isolate;
+  }
+  #shopify-subsection-{{ section.id }}{
+
+  }
+
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-section-{{ section.id }}{
+      margin: {{ section.settings.margin_top_tablet | default: 0 }}px auto {{ section.settings.margin_bottom_tablet | default: 0 }}px auto;
+      padding: {{ section.settings.padding_top_tablet | default: 0 }}px {{ section.settings.padding_right_tablet | default: 0 }}px {{ section.settings.padding_bottom_tablet | default: 0 }}px {{ section.settings.padding_left_tablet | default: 0 }}px;
+      background-color: {{ section.settings.background_color_tablet }};
+      min-height: {{ section.settings.min_height_tablet | default: 0 }}px;
+    }
+    #shopify-subsection-{{ section.id }}{
+    }
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-section-{{ section.id }}{
+      margin: {{ section.settings.margin_top_desktop | default: 0 }}px auto {{ section.settings.margin_bottom_desktop | default: 0 }}px auto;
+      padding: {{ section.settings.padding_top_desktop | default: 0 }}px {{ section.settings.padding_right_desktop | default: 0 }}px {{ section.settings.padding_bottom_desktop | default: 0 }}px {{ section.settings.padding_left_desktop | default: 0 }}px;
+      background-color: {{ section.settings.background_color_desktop }};
+      min-height: {{ section.settings.min_height_desktop | default: 0 }}px;
+    }
+    #shopify-subsection-{{ section.id }}{
+    }
+  }
+{% endstyle %}
+
+{% render 'utility-section-width' %}
+
+<div id="shopify-subsection-{{ section.id }}">
+  {% liquid 
+    for block in section.blocks
+      case block.type
+        when 'title'
+          render 'text-image-simple-banner--title', block: block, breakpoint_tablet: breakpoint_tablet, breakpoint_desktop: breakpoint_desktop
+        when 'paragraph'
+          render 'text-image-simple-banner--paragraph', block: block, breakpoint_tablet: breakpoint_tablet, breakpoint_desktop: breakpoint_desktop
+        when 'button'
+          render 'text-image-simple-banner--button', block: block, breakpoint_tablet: breakpoint_tablet, breakpoint_desktop: breakpoint_desktop
+        when 'image'
+          render 'text-image-simple-banner--image', block: block, breakpoint_tablet: breakpoint_tablet, breakpoint_desktop: breakpoint_desktop
+      endcase
+    endfor
+  %}
+</div>
+
+{% schema %}
+{
+  "name": "Simple Text & Image",
+  "disabled_on": {
+    "groups": ["header", "footer", "custom.apps"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Section created by AUTHOR_NAME. Please request developer from the manager for efficient & fast modifications."
+    },
+    {
+      "type": "header",
+      "content": "Additional"
+    },
+    {
+      "type": "header",
+      "content": "Margin Mobile"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Margin Tablet"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Margin Desktop"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Padding Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Left",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_right_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Right",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Padding Tablet"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_left_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Left",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_right_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Right",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Padding Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_left_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Left",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_right_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Right",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Color Settings"
+    },
+    {
+      "type": "color_background",
+      "id": "background_color_desktop",
+      "label": "Background Color Desktop"
+    },
+    {
+      "type": "color_background",
+      "id": "background_color_tablet",
+      "label": "Background Color Tablet"
+    },
+    {
+      "type": "color_background",
+      "id": "background_color_mobile",
+      "label": "Background Color Mobile"
+    },
+    {
+      "type": "header",
+      "content": "Breakpoints"
+    },
+    {
+      "type": "number",
+      "id": "breakpoint_desktop",
+      "label": "Desktop Breakpoint (px)"
+    },
+    {
+      "type": "number",
+      "id": "breakpoint_tablet",
+      "label": "Tablet Breakpoint (px)"
+    },
+    {
+      "type": "header",
+      "content": "Min Height"
+    },
+    {
+      "type": "number",
+      "id": "min_height_mobile",
+      "label": "Min Height Mobile (px)"
+    },
+    {
+      "type": "number",
+      "id": "min_height_tablet",
+      "label": "Min Height Tablet (px)"
+    },
+    {
+      "type": "number",
+      "id": "min_height_desktop",
+      "label": "Min Height Desktop (px)"
+    },
+    {
+      "type": "header",
+      "content": "Max Width"
+    },
+    {
+      "type": "text",
+      "id": "section_max_widths",
+      "label": "Section Max Widths"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "richtext",
+          "id": "header",
+          "label": "Title"
+        },
+        {
+          "type": "header",
+          "content": "Typography"
+        },
+        {
+          "type": "font_picker",
+          "id": "font",
+          "label": "Font",
+          "default": "lato_n4"
+        },
+        {
+          "type": "text",
+          "id": "google_font",
+          "label": "Google font",
+          "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Title Font size (Mobile)",
+          "default": 22
+        },
+        {
+          "type": "range",
+          "id": "font_size_bp",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Title Font size (Desktop)",
+          "default": 22
+        },
+        {
+          "type": "range",
+          "id": "line_height",
+          "min": 50,
+          "max": 150,
+          "step": 1,
+          "unit": "%",
+          "label": "Title line height (Mobile)",
+          "default": 136
+        },
+        {
+          "type": "range",
+          "id": "line_height_bp",
+          "min": 50,
+          "max": 150,
+          "step": 1,
+          "unit": "%",
+          "label": "Title line height (Desktop)",
+          "default": 136
+        },
+        {
+          "type": "header",
+          "content": "Design"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Color"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment (Mobile)",
+          "options": [
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "select",
+          "id": "alignment_bp",
+          "label": "Alignment (Desktop)",
+          "options": [
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "header",
+          "content": "Spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing top (Mobile)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_top_bp",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing top (Desktop)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing bottom (Mobile)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_bp",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing bottom (Desktop)",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Additional"
+        },
+        {
+          "type": "range",
+          "id": "max_width",
+          "min": 250,
+          "max": 750,
+          "step": 5,
+          "unit": "px",
+          "label": "Max width (Desktop)",
+          "default": 410
+        },
+        {
+          "type": "range",
+          "id": "padding_inline",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Padding inline",
+          "default": 33
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "name": "Paragraph",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "richtext",
+          "id": "header",
+          "label": "Content"
+        },
+        {
+          "type": "paragraph",
+          "content": "Hint: type [price] to show the price if applicable."
+        },
+        {
+          "type": "header",
+          "content": "Typography"
+        },
+        {
+          "type": "font_picker",
+          "id": "font",
+          "label": "Font",
+          "default": "lato_n4"
+        },
+        {
+          "type": "text",
+          "id": "google_font",
+          "label": "Google font",
+          "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size (Mobile)",
+          "default": 22
+        },
+        {
+          "type": "range",
+          "id": "font_size_bp",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size (Desktop)",
+          "default": 22
+        },
+        {
+          "type": "range",
+          "id": "line_height",
+          "min": 50,
+          "max": 150,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height (Mobile)",
+          "default": 136
+        },
+        {
+          "type": "range",
+          "id": "line_height_bp",
+          "min": 50,
+          "max": 150,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height (Desktop)",
+          "default": 136
+        },
+        {
+          "type": "header",
+          "content": "Design"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Color"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment (Mobile)",
+          "options": [
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "select",
+          "id": "alignment_bp",
+          "label": "Alignment (Desktop)",
+          "options": [
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "header",
+          "content": "Spacing"
+        },
+        {
+          "type": "range",
+          "id": "sentence_gap",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Sentence gap (Mobile)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "sentence_gap_bp",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Sentence gap (Desktop)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "list_gap",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "List gap (Mobile)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "list_gap_bp",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "List gap (Desktop)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing top (Mobile)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_top_bp",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing top (Desktop)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing bottom (Mobile)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_bp",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing bottom (Desktop)",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Additional"
+        },
+        {
+          "type": "range",
+          "id": "padding_inline",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Padding inline",
+          "default": 33
+        },
+        {
+          "type": "range",
+          "id": "max_width",
+          "min": 250,
+          "max": 750,
+          "step": 5,
+          "unit": "px",
+          "label": "Max width (Desktop)",
+          "default": 410
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon",
+          "info": "Changes the list icon if applicable."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_lcp",
+          "label": "Is image LCP ?",
+          "info": "This is important for performance of the website ( please ask a developer if you don't know)",
+          "default": false,
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "background_image",
+          "label": "Background_image"
+        },
+        {
+          "type": "color_background",
+          "id": "background_color",
+          "label": "Background color"
+        },
+        {
+          "type": "header",
+          "content": "Position"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Inner alignment",
+          "options": [
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "select",
+          "id": "position",
+          "label": "Position (Mobile)",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto"
+            },
+            {
+              "value": "before",
+              "label": "Top"
+            },
+            {
+              "value": "after",
+              "label": "Bottom"
+            }
+          ],
+          "default": "before"
+        },
+        {
+          "type": "select",
+          "id": "position_bp",
+          "label": "Position (Desktop)",
+          "options": [
+            {
+              "value": "1",
+              "label": "Left"
+            },
+            {
+              "value": "2",
+              "label": "Right"
+            }
+          ],
+          "default": "1"
+        },
+        {
+          "type": "range",
+          "id": "width",
+          "min": 25,
+          "max": 75,
+          "step": 1,
+          "unit": " %",
+          "label": "Width (Desktop)",
+          "default": 50
+        },
+        {
+          "type": "header",
+          "content": "Dimentions"
+        },
+        {
+          "type": "range",
+          "id": "height",
+          "min": 100,
+          "max": 1000,
+          "step": 10,
+          "unit": "px",
+          "label": "Height (Mobile)",
+          "default": 420
+        },
+        {
+          "type": "range",
+          "id": "height_bp",
+          "min": 100,
+          "max": 1000,
+          "step": 10,
+          "unit": "px",
+          "label": "Height (Desktop)",
+          "default": 490
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "header",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Destination"
+        },
+        {
+          "type": "header",
+          "content": "Typography"
+        },
+        {
+          "type": "font_picker",
+          "id": "font",
+          "label": "Font",
+          "default": "lato_n4"
+        },
+        {
+          "type": "text",
+          "id": "google_font",
+          "label": "Google font",
+          "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size (Mobile)",
+          "default": 22
+        },
+        {
+          "type": "range",
+          "id": "font_size_bp",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size (Desktop)",
+          "default": 22
+        },
+        {
+          "type": "range",
+          "id": "line_height",
+          "min": 50,
+          "max": 150,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height (Mobile)",
+          "default": 136
+        },
+        {
+          "type": "range",
+          "id": "line_height_bp",
+          "min": 50,
+          "max": 150,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height (Desktop)",
+          "default": 136
+        },
+        {
+          "type": "header",
+          "content": "Design"
+        },
+        {
+          "type": "range",
+          "id": "radius",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Radius",
+          "default": 50
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Color"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "Background color"
+        },
+        {
+          "type": "range",
+          "id": "border",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "unit": "px",
+          "label": "Border",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "padding",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Padding (Mobile)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "padding_inline",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Padding Inline (Mobile)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "padding_bp",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Padding (Desktop)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "padding_inline_bp",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Padding Inline (Desktop)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "width",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": " %",
+          "label": "Width",
+          "default": 80
+        },
+        {
+          "type": "range",
+          "id": "max_width",
+          "min": 100,
+          "max": 1000,
+          "step": 10,
+          "unit": "px",
+          "label": "Max Width",
+          "default": 400
+        },
+        {
+          "type": "checkbox",
+          "id": "auto_width",
+          "label": "Auto width",
+          "default": false,
+          "info": "Discards Width and Max Width."
+        },
+        {
+          "type": "color",
+          "id": "border_color",
+          "label": "Border color"
+        },
+        {
+          "type": "header",
+          "content": "Spacing"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing top (Mobile)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_top_bp",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing top (Desktop)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing bottom (Mobile)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_bp",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing bottom (Desktop)",
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "css",
+      "name": "Custom css",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Type #section_[id] to select the section id."
+        },
+        {
+          "type": "textarea",
+          "id": "css",
+          "label": "CSS"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VGL Simple Text & Image Banner"
+    }
+  ]
+}
+{% endschema %}

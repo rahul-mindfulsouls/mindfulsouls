@@ -1,0 +1,157 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 0,
+        "padding_right_tablet": 0,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": ""
+      }
+    },
+    "rich_text_HDUncg": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_eGAFrt": {
+          "type": "heading",
+          "settings": {
+            "heading": "Inês Alessandra",
+            "heading_size": "h1"
+          }
+        },
+        "heading_rRmkEt": {
+          "type": "heading",
+          "settings": {
+            "heading": "Content Lead & Gem Specialist",
+            "heading_size": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading_eGAFrt",
+        "heading_rRmkEt"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "accent-1",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "image_with_text_AiUNmx": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_Gf3yqQ": {
+          "type": "heading",
+          "settings": {
+            "heading": "About Inês",
+            "heading_size": "h1"
+          }
+        },
+        "text_NURrjk": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Meet Inês Alessandra, our esteemed Copywriting Team Lead and a dedicated gem specialist. With a passion for the shimmering world of gemstones, Inês has crafted extensive content, enlightening many with her deep knowledge and love for these earthly treasures. She views gemstones not just as objects of beauty, but as keystones in the intricate web of nature's marvels. Outside the realm of words and gems, Inês finds joy in exploring the great outdoors, her soul resonating with the natural world in every step. Her expertise and enthusiasm for gemology shine through in every piece of content she creates, making her an invaluable gem in our team.</p><p></p><p></p><p></p><p></p>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "heading_Gf3yqQ",
+        "text_NURrjk"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Ines_Alessandra.jpg",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
+        "desktop_content_position": "top",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "color_scheme": "background-1",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "rich_text_Ei96NT": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_JRV7hw": {
+          "type": "heading",
+          "settings": {
+            "heading": "About Our Geological & Lithotherapy Review Process",
+            "heading_size": "h1"
+          }
+        },
+        "text_zccDah": {
+          "type": "text",
+          "settings": {
+            "text": "<p>All of our gemstones are 100% natural and come with a certified authenticity seal from a reputable lab. Moreover, we ethically source all items directly from their native locations without any intermediaries. We also ensure that our content is endorsed by experts in gems, all of whom possess knowledge in geology or lithotherapy, enabling us to deliver the best content to you. Not only are our crystals certified, but they have also been thoroughly checked, as has the content.</p>"
+          }
+        },
+        "button_rFEh8L": {
+          "type": "button",
+          "settings": {
+            "button_label": "Read More About Us",
+            "button_link": "shopify://pages/about-mindfulsouls",
+            "button_style_secondary": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_JRV7hw",
+        "text_zccDah",
+        "button_rFEh8L"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "accent-1",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_HDUncg",
+    "image_with_text_AiUNmx",
+    "rich_text_Ei96NT"
+  ]
+}

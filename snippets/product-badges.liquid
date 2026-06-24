@@ -1,0 +1,28 @@
+{% comment %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+      Info:
+        product badges
+    Accept:
+
+      - product: {Object} Product object.
+    Usage:
+    {%render 'product-badges', product:product %} 
+  ******************************************
+{% endcomment %}
+
+{% liquid
+  assign container = "<span style='background-color:[bg-color];color:[color]' class='product-badge'>[text]</span>"
+  assign selected_collection = nil
+  assign minimum_order = nil
+  for collection in product.collections 
+    if collection.metafields.product_badge.order.value and collection.metafields.product_badge.order.value != ""
+      if minimum_order == nil or collection.metafields.product_badge.order.value < minimum_order
+        assign minimum_order = collection.metafields.product_badge.order.value
+        assign selected_collection = collection.metafields.product_badge
+      endif
+    endif
+  endfor
+  echo container | replace:"[bg-color]", selected_collection.background_color.value | replace:"[color]", selected_collection.color.value | replace:"[text]", selected_collection.title.value
+%}
+

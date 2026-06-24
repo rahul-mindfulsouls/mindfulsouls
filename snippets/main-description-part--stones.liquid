@@ -1,0 +1,185 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+      Renders the stone blocks for a product description
+
+******************************************
+{% endcomment %}
+{% assign stone_block= section.blocks | where: 'type', 'stone' | first %}
+{% if stone_block %}
+  {% style %}
+    #shopify-block-{{ stone_block.id }}{
+      --font-family: {{ stone_block.settings.google_font_face | default: stone_block.settings.font_face.family | default: stone_block.settings.font_face.fallback_families }};
+      --font-style: {{ stone_block.settings.font_face.style | default: 'inherit' }};
+      --font-weight: {{ stone_block.settings.font_face.weight }};
+      --font-size: {{ stone_block.settings.font_size_mobile }}px;
+      --line-height: {{ stone_block.settings.line_height_mobile }}%;
+      --text-color: {{ stone_block.settings.text_color_mobile }};
+      --label-color: {{ stone_block.settings.label_color_desktop }};
+      --max-width: {{ stone_block.settings.max_width_mobile }}px;
+      --margin-bottom: {{ stone_block.settings.margin_bottom_mobile }}px;
+      --background-color: {{ stone_block.settings.background_color }};
+      --border-width: {{ stone_block.settings.border_width }}px;
+      --border-style: {{ stone_block.settings.border_style }};
+      --border-color: {{ stone_block.settings.border_color }};
+      --border-radius: {{ stone_block.settings.border_radius }}px;
+      --image-width: {{ stone_block.settings.image_width }}px;
+      --image-background-color: {{ stone_block.settings.image_background_color }};
+      --margin-top: {{ stone_block.settings.inner_gap }}px;
+
+      max-width: var(--max-width);
+      margin-bottom: var(--margin-bottom);
+      margin-left: auto;
+      margin-right: auto;
+      width: 100%;
+    }
+    #shopify-block-{{ stone_block.id }} div[id^="shopify-subblock-{{ stone_block.id }}"]{
+      display: grid;
+      align-items: center;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      border: var(--border-width) var(--border-style) var(--border-color);
+      background-color: var(--background-color);
+      border-radius: var(--border-radius);
+    }
+    #shopify-block-{{ stone_block.id }} div[id^="shopify-subblock-{{ stone_block.id }}"]:not(:first-child){
+      margin-top: var(--margin-top);
+    }
+    #shopify-block-{{ stone_block.id }} div[id^="shopify-subblock-{{ stone_block.id }}"] > p{
+      color: var(--text-color);
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      margin: 0 !important;
+      padding: 0 !important;
+      text-align: left !important;
+    }
+    #shopify-block-{{ stone_block.id }} div[id^="shopify-subblock-{{ stone_block.id }}"] > p:first-of-type{
+      padding-top: 15px !important;
+    }
+    #shopify-block-{{ stone_block.id }} div[id^="shopify-subblock-{{ stone_block.id }}"] > p:last-of-type{
+      padding-bottom: 15px !important;
+    }
+    #shopify-block-{{ stone_block.id }} div[id^="shopify-subblock-{{ stone_block.id }}"] > p > span{
+      color: var(--label-color) !important;
+    }
+    #shopify-block-{{ stone_block.id }} div[id^="shopify-subblock-{{ stone_block.id }}"] > .stone-image{
+      background-color: var(--image-background-color);
+      position: relative;
+      grid-row: span 3;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      border-radius: inherit;
+    }
+    #shopify-block-{{ stone_block.id }} div[id^="shopify-subblock-{{ stone_block.id }}"] > .stone-image img{
+      width: var(--image-width) !important;
+      max-height: 130px !important;
+      object-fit: contain;
+      object-position: center;
+      padding-top: 50px;
+      padding-bottom: 10px;
+    }
+    #shopify-block-{{ stone_block.id }} div[id^="shopify-subblock-{{ stone_block.id }}"] > .stone-image span{
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      width: 100%;
+      text-align: center;
+      transform: translateX(-50%);
+      color: var(--text-color);
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+    }
+
+    @media all and (max-width: 400px){
+      #shopify-block-{{ stone_block.id }} div[id^="shopify-subblock-{{ stone_block.id }}"]{
+        grid-template-columns: unset;
+        grid-template-rows: auto 1fr;
+      }
+      #shopify-block-{{ stone_block.id }} div[id^="shopify-subblock-{{ stone_block.id }}"] > p{
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+      }
+    }
+
+    @media all and (min-width: {{ breakpoint_tablet }}px){
+      #shopify-block-{{ stone_block.id }}{
+        --font-size: {{ stone_block.settings.font_size_tablet }}px;
+        --line-height: {{ stone_block.settings.line_height_tablet }}%;
+        --text-color: {{ stone_block.settings.text_color_tablet }};
+        --label-color: {{ stone_block.settings.label_color_tablet }};
+        --max-width: {{ stone_block.settings.max_width_tablet }}px;
+        --margin-bottom: {{ stone_block.settings.margin_bottom_tablet }}px;
+      }
+    }
+
+    @media all and (min-width: {{ breakpoint_desktop }}px){
+      #shopify-block-{{ stone_block.id }}{
+        --font-size: {{ stone_block.settings.font_size_desktop }}px;
+        --line-height: {{ stone_block.settings.line_height_desktop }}%;
+        --text-color: {{ stone_block.settings.text_color_desktop }};
+        --label-color: {{ stone_block.settings.label_color_desktop }};
+        --max-width: {{ stone_block.settings.max_width_desktop }}px;
+        --margin-bottom: {{ stone_block.settings.margin_bottom_desktop }}px;
+      }
+    }
+  {% endstyle %}
+
+  <div id="shopify-block-{{ stone_block.id }}" {{ stone_block.shopify_attributes }}>
+    {% liquid
+      # Needs to be changed to support the [stone:stone_name1,stone_name2] syntax, needs to update all products descriptions.
+      comment
+      assign description= product.description
+      if product.description contains '[stone:' and stone_block
+        assign description_parts= product.description | split: '[stone:'
+        for part in description_parts
+          assign part_stones= part | split: ']' | first
+          assign stones= part_stones | split: ','
+          for stone in stones
+            assign stone_handle= stone | handleize
+            assign stone_object= shop.metaobjects.stone[stone_handle]
+            if stone_object
+              capture stone_formatted
+                render 'main-description-stone', block: stone_block, stone: stone_object
+              endcapture
+              assign stones_formatted= stones_formatted | append: stone_formatted
+            endif
+    
+            echo stone_object | json | prepend: '<script>console.debug(' | append: ')</script>'
+          endfor
+          assign description= description | replace_first: '[stone:', '' | replace_first: part_stones, '' | replace_first: ']', ''
+        endfor
+      endif
+      endcomment
+
+      assign description_parted= product.description | split: 'MS-'
+      if description_parted.size > 1
+        for parted in description_parted
+          assign stone= parted | split: '<' | first
+          assign check= stone | split: ' '
+          if check.size == 1
+            assign stone_handle= stone | handleize
+            assign stone_object= shop.metaobjects.stone[stone_handle]
+            if stone_object
+              capture stone_formatted
+                render 'main-description-stone', block: stone_block, stone: stone_object, index: forloop.index
+              endcapture
+              assign stones_formatted= stones_formatted | append: stone_formatted
+            endif
+          endif
+        endfor
+      endif
+
+      assign description= description | replace_first: 'MS-', ''
+
+      echo stones_formatted
+    %}
+  </div>
+{% endif %}

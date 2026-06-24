@@ -1,0 +1,14 @@
+{% assign frequency = frequency | default: 1 %}
+
+{% case frequency %}
+  {% when 1 %}
+    Monthly
+  {% when 3 %}
+    Quarterly
+  {% when 6 %}
+    Semi-Annually
+  {% when 12 %}
+    Annually
+  {% else %}
+    Every {{ frequency | floor }} months
+{% endcase %}

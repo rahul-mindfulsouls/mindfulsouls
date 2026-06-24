@@ -1,0 +1,194 @@
+{% layout none %}
+{% liquid
+  assign subscriptions_via_selling_plan = false
+  assign selling_plans_in_cart = cart.items | where: 'selling_plan_allocation'
+
+  if selling_plans_in_cart.size > 0
+    assign subscriptions_via_selling_plan = true
+    assign subscriptions_in_cart = selling_plans_in_cart
+  else
+    assign subscriptions_in_cart = '' | split: ''
+    for item in cart.items
+      if item.product.metafields.subscriptions.original_handle
+        assign subscription_handle = item.product.metafields.subscriptions.original_handle | split: ' '
+        assign subscriptions_in_cart = subscriptions_in_cart | concat: subscription_handle
+      endif
+    endfor
+  endif
+
+  assign subscriptions_in_cart = subscriptions_in_cart | uniq
+  assign free_products_in_cart = cart.items | map: 'product' | where: 'template_suffix', 'free-item'
+  assign verified_free_products_in_cart = '' | split: ''
+  assign clear_cart = false
+%}
+
+{% capture operations %}
+  {% liquid
+    echo '['
+
+    for item in cart.items
+      assign exit_intent_item_encoded = item.product_id | base64_encode
+      if item.properties['__exit_intent_gift'] == exit_intent_item_encoded and item.product.template_suffix == 'free-item'
+        assign verified_exit_intent_product = item.product | sort
+        assign verified_free_products_in_cart = verified_free_products_in_cart | concat: verified_exit_intent_product
+      endif
+    endfor
+
+    if cart.items.size == 1 and verified_free_products_in_cart.size == 1
+      assign clear_cart = true
+    endif
+
+    if clear_cart
+      echo '{"action":"clear"},'
+    endif
+
+    if subscriptions_in_cart.size > 0 and clear_cart == false
+      for subscription_referance in subscriptions_in_cart
+        assign original_product = subscription_referance.product
+        assign original_product_line_item = subscription_referance
+
+        unless subscriptions_via_selling_plan
+          assign original_product = all_products[subscription_referance]
+          assign original_product_line_item = cart.items | where: 'variant_id', original_product.metafields.subscriptions.original_to_hidden_variant_map.first.last.discount_variant_id | first
+        endunless
+
+        unless original_product and original_product_line_item
+          continue
+        endunless
+
+        assign default_metaobject_handle = original_product.handle | replace: '-', '_'
+        assign metaobject_handle = default_metaobject_handle
+        assign disabled_gifts = original_product_line_item.properties['__disable_free_gifts']
+
+        if disabled_gifts != blank
+          continue
+        endif
+
+        if original_product_line_item.properties['_source_template'] != original_product.template_suffix and original_product_line_item.properties['_source_template']
+          assign metaobject_handle = original_product_line_item.properties['_source_template'] | handleize | replace: '-', '_' | prepend: '-' | prepend: default_metaobject_handle
+        endif
+
+        assign gift_set = shop.metaobjects.gift_set[metaobject_handle] | default: shop.metaobjects.gift_set[default_metaobject_handle]
+
+        unless gift_set
+          continue
+        endunless
+
+        assign allowed_free_products_ids_current_sub = gift_set.free_products.value | map: 'id'
+        assign gift_set_free_products_in_cart = '' | split: ''
+
+        for free_product_in_cart in free_products_in_cart
+          if allowed_free_products_ids_current_sub contains free_product_in_cart.id
+            assign free_product = free_product_in_cart | sort
+            assign gift_set_free_products_in_cart = gift_set_free_products_in_cart | concat: free_product
+          endif
+        endfor
+
+        unless gift_set.allow_all.value
+          for allowed_free_product_in_cart in gift_set_free_products_in_cart
+            assign gift_set_claimed_free_product = cart.items | map: 'product' | map: 'id' | find: allowed_free_product_in_cart.id
+            if gift_set_claimed_free_product.size > 0
+              assign gift_set_free_products_in_cart = allowed_free_product_in_cart | sort
+              break
+            endif
+          endfor
+        endunless
+
+        assign gift_set_free_products_in_cart = gift_set_free_products_in_cart | uniq
+
+        if gift_set_free_products_in_cart.size > 0
+          assign items_to_correct = '' | split: ''
+          assign gift_set_free_products_in_cart_ids = gift_set_free_products_in_cart | map: 'first_available_variant' | map: 'id'
+
+          for variant_id in gift_set_free_products_in_cart_ids
+            assign duplicate_items = cart.items | where: 'variant_id', variant_id
+            if duplicate_items.size > 1
+              echo '{"action":"remove","product_ids":['
+              echo variant_id
+              echo ']},'
+            endif
+          endfor
+
+          for item in cart.items
+            if gift_set_free_products_in_cart_ids contains item.variant_id
+              if item.quantity > 1
+                assign item_to_correct = item | sort
+                assign items_to_correct = items_to_correct | concat: item_to_correct
+              endif
+            endif
+          endfor
+
+          if items_to_correct.size > 0
+            assign products_to_correct = items_to_correct | map: 'product'
+            assign verified_free_products_in_cart = products_to_correct | concat: verified_free_products_in_cart
+            assign variants_id_to_correct = items_to_correct | map: 'variant_id'
+            echo '{"action":"correct","product_ids":['
+            for id in variants_id_to_correct
+              echo id
+              unless forloop.last
+                echo ','
+              endunless
+            endfor
+            echo ']},'
+          else
+            assign verified_free_products_in_cart = gift_set_free_products_in_cart | concat: verified_free_products_in_cart
+          endif
+        else
+          assign free_products = gift_set.free_products.value
+
+          unless gift_set.allow_all.value
+            assign first_free_product = gift_set.free_products.value | first
+            assign free_products = first_free_product | sort
+          endunless
+
+          assign free_products_ids = free_products | map: 'first_available_variant' | map: 'id'
+          assign verified_free_products_in_cart = free_products | concat: verified_free_products_in_cart
+
+          if free_products_ids.size > 0
+            echo '{"action":"add","items":['
+            for id in free_products_ids
+              echo '{"id":'
+              echo id
+              echo ',"quantity":1}'
+              unless forloop.last
+                echo ','
+              endunless
+            endfor
+            echo ']},'
+          endif
+        endif
+      endfor
+    endif
+
+    if free_products_in_cart.size > 0 and clear_cart == false
+      assign verified_free_products_in_cart = verified_free_products_in_cart | uniq
+
+      if free_products_in_cart.size != verified_free_products_in_cart.size
+        assign verified_free_products_in_cart_ids = verified_free_products_in_cart | map: 'id'
+        assign invalid_free_products_in_cart = '' | split: ''
+
+        for free_product in free_products_in_cart
+          unless verified_free_products_in_cart_ids contains free_product.id
+            assign invalid_free_product = free_product | sort
+            assign invalid_free_products_in_cart = invalid_free_products_in_cart | concat: invalid_free_product
+          endunless
+        endfor
+
+        if invalid_free_products_in_cart.size > 0
+          assign product_ids = invalid_free_products_in_cart | map: 'first_available_variant' | map: 'id'
+          echo '{"action":"remove","product_ids":['
+          for id in product_ids
+            echo id
+            unless forloop.last
+              echo ','
+            endunless
+          endfor
+          echo ']},'
+        endif
+      endif
+    endif
+
+    echo ']'
+  %}
+{% endcapture %}
+{{ operations | replace: ',]', ']' | strip_newlines | strip }}

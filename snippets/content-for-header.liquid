@@ -1,0 +1,99 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+      This is a snippet to render content_for_header.
+      ! Really important please be advised.
+
+******************************************
+{% endcomment %}
+
+{% liquid
+  if settings.content_for_header_mutate?
+    # ? Shopify scripts
+    assign mutated_content_for_header= content_for_header | replace_first: 's.async', 's.defer'
+    assign blacklisted_hosts = '' | split: ''
+    capture disable_loox_scripts
+      render 'utility-loox-scripts-disabled'
+    endcapture
+
+    if disable_loox_scripts == 'true' or settings.content_for_header_loox == false
+      assign host	= 'loox.io' | split: '|'
+      assign blacklisted_hosts = blacklisted_hosts | concat: host
+    endif
+
+    unless settings.content_for_header_trustpilot
+      assign host	= 'ecommplugins-trustboxsettings.trustpilot.com|ecommplugins-scripts.trustpilot.com' | split: '|'
+      assign blacklisted_hosts = blacklisted_hosts | concat: host
+    endunless
+
+    unless settings.content_for_header_recharge
+      assign host	= 'static.rechargecdn.com' | split: '|'
+      assign blacklisted_hosts = blacklisted_hosts | concat: host
+    endunless
+
+    unless settings.content_for_header_smile
+      assign host	= 'js.smile.io' | split: '|'
+      assign blacklisted_hosts = blacklisted_hosts | concat: host
+    endunless
+
+    unless settings.content_for_header_tolstoy
+      assign host	= 'widget.gotolstoy.com' | split: '|'
+      assign blacklisted_hosts = blacklisted_hosts | concat: host
+    endunless
+
+    unless settings.content_for_header_instafeed
+      assign host	= 'cdn.nfcube.com' | split: '|'
+      assign blacklisted_hosts = blacklisted_hosts | concat: host
+    endunless
+
+    unless settings.content_for_header_pushowl
+      assign host	= 'cdn.pushowl.com' | split: '|'
+      assign blacklisted_hosts = blacklisted_hosts | concat: host
+    endunless
+
+    unless settings.content_for_header_wickedreports
+      assign host	= 'widget.wickedreports.com' | split: '|'
+      assign blacklisted_hosts = blacklisted_hosts | concat: host
+    endunless
+
+    unless settings.content_for_header_refersion
+      assign host	= 'cdn.refersion.com' | split: '|'
+      assign blacklisted_hosts = blacklisted_hosts | concat: host
+    endunless
+
+    unless settings.content_for_header_personalizer
+      assign host	= 'edge.personalizer.io' | split: '|'
+      assign blacklisted_hosts = blacklisted_hosts | concat: host
+    endunless
+
+    unless settings.content_for_header_mpnq4trk
+      assign host	= 'www.mpnq4trk.com' | split: '|'
+      assign blacklisted_hosts = blacklisted_hosts | concat: host
+    endunless
+
+    unless settings.content_for_header_cozycountryredirectii
+      assign host	= 'cozycountryredirectii.addons.business|cozycountryredirectiii.addons.business' | split: '|'
+      assign blacklisted_hosts = blacklisted_hosts | concat: host
+    endunless
+
+    unless settings.content_for_header_convert
+      assign host	= 'cdn-4.convertexperiments.com' | split: '|'
+      assign blacklisted_hosts = blacklisted_hosts | concat: host
+    endunless
+
+    # Blacklisting domains
+    if blacklisted_hosts.size > 0
+      assign blacklisting = blacklisted_hosts | json | prepend: 'var blacklisted_hosts = ' | append: ';function addHttpsIfMissing(e){return/^https?:\/\//i.test(e)||(e="https://"+e),e};function blacklisted(url) {if (blacklisted_hosts.find(function (host){return new URL(url).host === host})) return true;return false;};function asyncLoad()'
+      assign mutated_content_for_header= mutated_content_for_header | replace_first: 'function asyncLoad()', blacklisting | replace_first: "var s = document.createElement('script');", "if (blacklisted(addHttpsIfMissing(urls[i]))) continue;var s = document.createElement('script');"
+    endif
+
+    unless settings.content_for_header_previewbar
+      assign mutated_content_for_header = mutated_content_for_header | replace_first: 'previewBarInjector.init();', 'if(false) previewBarInjector.init();'
+    endunless
+
+    echo mutated_content_for_header
+  else
+    echo content_for_header
+  endif
+%}

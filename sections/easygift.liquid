@@ -1,0 +1,34 @@
+{% comment %}
+  ******************************************
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+      Info:
+        Integrate the Easy Gift app.
+  ******************************************
+{% endcomment %}
+
+{% if customer %}
+  <script type="text/javascript" src="https://cdn.506.io/eg/script.js?shop={{ shop.permanent_domain }}&id={{ customer.id }}&order_count={{ customer.orders_count }}&total_spent={{ customer.total_spent }}&tags={{ customer.tags | join: "," }}" defer="defer"></script>
+{% else %}
+  <script type="text/javascript" src="https://cdn.506.io/eg/script.js?shop={{ shop.permanent_domain }}" defer="defer"></script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Easy Gift",
+  "tag": "section",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["custom.apps"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content",
+      "info":"This section is used to integrate the Easy Gift app."
+    }
+  ],
+  "presets": [
+    {"name": "VGL Easy Gift"}
+  ]
+}
+{% endschema %}

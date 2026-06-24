@@ -1,0 +1,40 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+******************************************
+{% endcomment %}
+
+{% liquid 
+  for block in section.blocks
+    if forloop.index > index
+      case block.type
+        when 'text'
+          render 'text-custom', block: block, breakpoint_tablet: breakpoint_tablet, breakpoint_desktop: breakpoint_desktop
+        when 'description'
+          assign content= product.description | replace: '<img src=', '<img loading="lazy" src='
+          capture description
+            render 'text-custom', block: block, type: block.type, class: 'description' , content: content, breakpoint_tablet: breakpoint_tablet, breakpoint_desktop: breakpoint_desktop
+          endcapture
+
+          # TODO: needs to be removed once a solid solution is istablished
+          # ? This is the logic for adding stones to the product description.
+          if description contains 'MS-'
+            capture description_stones
+              render 'main-description-part--stones', breakpoint_tablet: breakpoint_tablet, breakpoint_desktop: breakpoint_desktop
+              echo 'MS-'
+            endcapture
+
+            assign description= description | replace_first: 'MS-', description_stones | replace: 'MS-APATITE', '' | replace: 'MS-TERAHERTZ', '' | replace: 'MS-TANZANITE', '' | replace: 'MS-SAPPHIRE', '' | replace: 'MS-MOLDAVITE', '' | replace: 'MS-JADE', '' | replace: 'MS-EMERALD', '' | replace: 'MS-EILAT', '' | replace: 'MS-CHALCEDONY', '' | replace: 'MS-BISMUTH', '' | replace: 'MS-LABRADORITE', '' | replace: 'MS-RAINBOW-QUARTZ', '' | replace: 'MS-AMETHYST', '' | replace: 'MS-OBSIDIAN', '' | replace: 'MS-ROSE-QUARTZ', '' | replace: 'MS-FLUORITE', '' | replace: 'MS-BLUE-SANDSTONE', '' | replace: 'MS-GARNET', '' | replace: 'MS-TOURMALINE', '' | replace: 'MS-PERIDOT', '' | replace: 'MS-CITRINE', '' | replace: 'MS-RED-JASPER', '' | replace: 'MS-QUARTZ', '' | replace: 'MS-AQUAMARINE', '' | replace: 'MS-LAPIS-LAZULI', '' | replace: 'MS-CARNELIAN', '' | replace: 'MS-TIGERS-EYE', '' | replace: 'MS-OPAL', '' | replace: 'MS-GREEN-AVENTURINE', '' | replace: 'MS-TURQUOISE', '' | replace: 'MS-GOLD-SANDSTONE', '' | replace: 'MS-AGATE', '' | replace: 'MS-MOONSTONE', '' | replace: 'MS-LARIMAR', '' | replace: 'MS-MALACHITE', '' | replace: 'MS-HEMATITE', '' | replace: 'MS-ONYX', '' | replace: 'MS-RHODONITE', '' | replace: 'MS-HOWLITE', '' | replace: 'MS-JASPER', '' | replace: 'MS-SODALITE', '' | replace: 'MS-TOPAZ', '' | replace: 'MS-AMAZONITE', '' | replace: 'MS-SUNSTONE', '' | replace: 'MS-SELENITE', '' | replace: 'MS-SMOKY-QUARTZ', '' | replace: 'MS-STRAWBERRY-QUARTZ', '' | replace: 'MS-GEMSTONE-MIX', '' | replace: 'MS-CHAKRA-GEMSTONES', '' | replace: 'MS-ALEXANDRITE', '' | replace: 'MS-UNAKITE', '' | replace: 'MS-LEPIDOLITE', '' | replace: 'MS-AZURITE', '' | replace: 'MS-CALCITE', '' | replace: 'MS-CELESTITE', '' | replace: 'MS-KYANITE', '' | replace: 'MS-PYRITE', '' | replace: 'MS-SHUNGIT', ''
+          endif
+
+          # ? This the logic for adding the call us image.
+          assign description= description | replace: 'call-us', ''
+
+          echo description
+        when 'image'
+          render 'image-custom', block: block, breakpoint_tablet: breakpoint_tablet, breakpoint_desktop: breakpoint_desktop
+      endcase
+    endif
+  endfor
+%}

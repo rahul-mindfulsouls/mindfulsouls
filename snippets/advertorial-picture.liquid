@@ -1,0 +1,51 @@
+{% comment %}
+  ******************************************
+      Info: ADDED FOR DEMO VERSION OF ADVERTORIAL PAGES. Generates an image tag for a specific picture
+
+      Params:
+          Picture (picture): The concerned picture
+          Resset (string): The desired resolutions (Resolutions higher than the picture width will be discarded)
+              default: "1400,1200,992,768,576"
+          Class (string): Custom class to be added to the image tag.
+
+      Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+      Date created: 2022-07-26
+      Last changes: 2022-07-26
+
+      Included in:
+  ******************************************
+{% endcomment %}
+
+{% liquid
+  assign real_width = picture.width
+  unless resset
+    assign resset = '768,576,480,360,280'
+  endunless
+  assign desired_widths = resset | split: ','
+  for width in desired_widths
+    assign w = width | plus: 0
+    if real_width >= w
+      assign initial_width = width
+      if forloop.first
+        assign supported_widths = resset | split: ','
+      elsif forloop.last
+        assign supported_widths = width | split: ','
+      else
+        assign i = forloop.index | minus: 2
+        assign br = desired_widths[i] | append: ','
+        assign supported_widths = resset | split: br | last | split: ','
+      endif
+      break
+    endif
+  endfor
+%}
+
+<img
+  class="{{ class }}"
+  width="{{ initial_width }}"
+  height="{{ picture.height }}"
+  src="{{ picture | image_url: width: initial_width }}"
+  alt="{{ picture.alt }}"
+  srcset="{% for width in supported_widths %}{{ picture | image_url: width: width | append: ' ' | append: width | append: 'w, ' }}{% endfor %}"
+  loading="lazy"
+>

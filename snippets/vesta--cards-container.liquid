@@ -1,0 +1,398 @@
+{% comment %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+      Info:
+        This is a block for cards_container used in vesta.liquid section
+  ******************************************
+{% endcomment %}
+
+{% style %}
+  #shopify-block-{{ block.id }}{
+    --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+    --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+    --font-weight: {{ block.settings.font_face.weight }};
+    --margin-bottom: {{ block.settings.margin_bottom_mobile | append:"px" }};
+    --min-height: {{ block.settings.min_height_mobile | append:"px"}};
+    --border-radius:20px;
+    --max-width: {{block.settings.max_width_mobile | append:"px"}};
+    {% if block.settings.max_width_mobile == 0 or block.settings.max_width_mobile == nil %}
+      --max-width:"unset";
+    {% endif %}
+
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight);
+    min-height: var(--min-height);
+    margin-bottom: var(--margin-bottom);
+    margin-left: auto;
+    margin-right:auto;
+    background-color:white;
+    width: 90vw;
+    max-width: var(--max-width);
+    border-radius: var(--border-radius);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: min-content auto;
+  }
+  #shopify-block-{{ block.id }} [name="tabs"] + #tab1{
+    grid-column: 1/2;
+    grid-row: 1/2;
+  }
+  #shopify-block-{{ block.id }} [name="tabs"] + #tab2{
+    grid-column: 2/3;
+    grid-row: 1/2;
+  } 
+  #shopify-block-{{ block.id }} [name="tabs"] + label{
+    --title-color: {{block.settings.tab_title_color_mobile}};
+    --title-color-hover: {{block.settings.tab_title_color_mobile_hover}};
+    --bg-color: {{block.settings.tab_head_bg_color_mobile}};
+    --bg-color-hover: {{block.settings.tab_head_bg_color_mobile_hover}};
+    --padding: 15px 5px;
+    --font-size:18px;
+    color: var(--title-color);
+    background-color: var(--bg-color);
+    cursor:pointer;
+    text-align:center;
+    padding: var(--padding);
+    font-size:var(--font-size);
+    line-height: 120%;
+    font-weight:400;
+    border-bottom:10px solid var(--title-color);
+  }
+  #shopify-block-{{ block.id }} [name="tabs"] + label:nth-of-type(1){
+    border-radius:var(--border-radius) 0 0 0;
+  }
+  #shopify-block-{{ block.id }} [name="tabs"] + label:nth-of-type(2){
+    border-radius: 0 var(--border-radius) 0 0;
+  }
+  #shopify-block-{{ block.id }} [name="tabs"]{
+    display:none;
+  }
+  #shopify-block-{{ block.id }} [name="tabs"]:checked + label{
+    color: var(--title-color-hover);
+    background-color: var(--bg-color-hover);
+    border-bottom-color:var(--title-color-hover);
+  } 
+
+  #shopify-block-{{ block.id }} .tab{
+    --padding-top: {{ block.settings.padding_top_mobile }}px;
+    --padding-bottom: {{ block.settings.padding_bottom_mobile }}px;
+    --padding-left: {{ block.settings.padding_left_mobile }}px;
+    --padding-right: {{ block.settings.padding_right_mobile }}px;
+    
+    grid-column: 1/3;
+    grid-row: 2/3;
+    padding: var(--padding-top) var(--padding-right) var(--padding-bottom) var(--padding-left);
+    width:100%;
+    height: auto;
+    margin: auto;
+  }
+  #shopify-block-{{ block.id }} .tab-content1{
+    --number-of-columns: {{block.settings.number_columns_mobile }};
+    --row-gap: {{ block.settings.row_gap_mobile}}px;
+    --column-gap: {{ block.settings.column_gap_mobile}}px;
+    {% if block.settings.max_width_tab1_mobile == 0 or block.settings.max_width_tab1_mobile == nil %}
+      --max-width-tab1:"unset";
+    {% else %}
+      --max-width-tab1: {{block.settings.max_width_tab1_mobile | append:"%"}};
+    {% endif %}
+
+    flex-direction:row;
+    flex-wrap:wrap;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    max-width: var(--max-width-tab1);
+  }
+  #shopify-block-{{ block.id }} .tab-content1 .tab__single-card{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    cursor:pointer;
+    margin:calc( var(--row-gap) / 2 ) calc( var(--column-gap) / 2 );
+    width: calc(100% / var(--number-of-columns) - var(--column-gap))
+  }
+  #shopify-block-{{ block.id }} .tab-content2 .tab__single-card{
+    width:100%;
+  }
+  #shopify-block-{{ block.id }} .tab__title{
+    text-align:center;
+  }
+  #shopify-block-{{ block.id }} .tab-content1 .tab__title{
+    --font-size:14px;
+    --line-height:17px;
+    
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    color:black;
+  }
+  #shopify-block-{{ block.id }} .tab-content2 .tab__title{
+    --font-size:22px;
+    --line-height:22px;
+
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    color:#18444A;
+    margin-bottom:20px;
+  }
+  #shopify-block-{{ block.id }} .tab__title > *,#shopify-block-{{ block.id }} .tab__description >  * {
+    margin:0;
+  }
+  #shopify-block-{{ block.id }} .tab-content2 .tab__description{
+    --font-size:16px;
+    --line-height:22px;
+    --max-width:100%;
+
+    font-size: var(--font-size);
+    font-weight: var(--font-weight);
+    max-width: var(--max-width);
+    color:#2E2E30;
+  }
+  #shopify-block-{{ block.id }} .tab-content2 .tab__description ul{
+    margin-top:10px;
+  }
+  #shopify-block-{{ block.id }} .tab__single-card .single-card__image{
+    width: 100%;
+    padding-top: 100%;
+    height: 0;
+    position: relative;
+    overflow: hidden;
+    text-align:center;
+    margin-bottom:10px;
+  }
+  #shopify-block-{{ block.id }} .tab__single-card img,#shopify-block-{{ block.id }} .tab__single-card svg{
+    width:100%;
+    object-fit: cover;
+    height: 100%;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform: translate(-50%, -50%);
+    border-radius:50%;
+  }
+  #shopify-block-{{ block.id }} .tab-content2 .single-card__image{
+    --max-width:185px;
+    --margin-left: auto;
+    --margin-right: auto;
+    --margin-bottom: 30px;
+    --padding-top: 0;
+    --position: relative;
+    --overflow: unset;
+
+    max-width: var(--max-width);
+    height: var(--max-width);
+    margin-left: var(--margin-left);
+    margin-right: var(--margin-right);
+    margin-bottom: var(--margin-bottom);
+    padding-top: var(--padding-top);
+    position: var(--position);
+    overflow: var(--overflow);
+  }
+  #shopify-block-{{ block.id }} .tab-content2 .single-card__image img{
+    position: unset;
+    transform: unset;
+  }
+  #shopify-block-{{ block.id }} .tab-content1, #shopify-block-{{ block.id }} .tab-content2{
+    display: none;
+  }
+  #shopify-block-{{ block.id }} #tab1:checked ~ .tab-content1{
+    display: flex;
+  }
+  #shopify-block-{{ block.id }} #tab2:checked ~ .tab-content2{
+    display: block;
+  }
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-block-{{ block.id }}{
+        --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+        --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+        --font-weight: {{ block.settings.font_face.weight }};
+        --margin-bottom: {{ block.settings.margin_bottom_tablet }}px;
+        --min-height: {{ block.settings.min_height_tablet | append:"px" }};
+        --max-width: {{block.settings.max_width_tablet | append:"px"}};
+        {% if block.settings.max_width_tablet == 0 or block.settings.max_width_tablet == nil %}
+          --max-width:"unset";
+        {% endif %}
+    }
+    #shopify-block-{{ block.id }} [name="tabs"] + label{
+        --title-color: {{block.settings.tab_title_color_tablet}};
+        --title-color-hover: {{block.settings.tab_title_color_tablet_hover}};
+        --bg-color: {{block.settings.tab_head_bg_color_tablet}};
+        --bg-color-hover: {{block.settings.tab_head_bg_color_tablet_hover}};
+        --padding: 40px 5px 15px 5px;
+        --font-size:24px;
+    }
+    #shopify-block-{{ block.id }} .tab{
+      --padding-top: {{ block.settings.padding_top_tablet }}px;
+      --padding-bottom: {{ block.settings.padding_bottom_tablet }}px;
+      --padding-left: {{ block.settings.padding_left_tablet }}px;
+      --padding-right: {{ block.settings.padding_right_tablet }}px;
+    }
+    #shopify-block-{{ block.id }} .tab-content1{
+      --number-of-columns: {{block.settings.number_columns_tablet}};
+      --row-gap: {{ block.settings.row_gap_tablet}}px;
+      --column-gap: {{ block.settings.column_gap_tablet}}px;
+      {% if block.settings.max_width_tab1_tablet == 0 or block.settings.max_width_tab1_tablet == nil %}
+        --max-width-tab1:"unset";
+      {% else %}
+        --max-width-tab1: {{block.settings.max_width_tab1_tablet | append:"%"}};
+      {% endif %}
+    }
+    #shopify-block-{{ block.id }} .tab-content1 .tab__title{
+      --font-size:20px;
+      --line-height:24px;
+    }
+    #shopify-block-{{ block.id }} .tab-content2 .tab__single-card {
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    #shopify-block-{{ block.id }} .tab-content2 .single-card__image{
+      --max-width:285px;
+
+      grid-column: 1/2;
+      grid-row: 1/3;
+    }
+    #shopify-block-{{ block.id }} .tab-content2 .tab__title{
+      --font-size:22px;
+      --line-height:22px;
+
+      grid-column: 2/3;
+      grid-row: 1/2;
+      height: max-content;
+      margin-top: auto;
+      text-align: left;
+    }
+    #shopify-block-{{ block.id }} .tab-content2 .tab__description{
+      --max-width:450px;
+
+      grid-column: 2/3;
+      grid-row: 2/3;
+      height: max-content;
+      margin-bottom: auto;
+    }
+  }
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-block-{{ block.id }}{
+      --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+      --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.font_face.weight }};
+      --margin-bottom: {{ block.settings.margin_bottom_desktop }}px;
+      --min-height: {{ block.settings.min_height_desktop | append:"px" }};
+      --max-width: {{block.settings.max_width_desktop | append:"px"}};
+      {% if block.settings.max_width_desktop == 0 or block.settings.max_width_desktop == nil %}
+        --max-width:"unset";
+      {% endif %}
+    }
+    #shopify-block-{{ block.id }} [name="tabs"] + label{
+        --title-color: {{block.settings.tab_title_color_tablet}};
+        --title-color-hover: {{block.settings.tab_title_color_tablet_hover}};
+        --bg-color: {{block.settings.tab_head_bg_color_tablet}};
+        --bg-color-hover: {{block.settings.tab_head_bg_color_tablet_hover}};
+        --padding: 40px 5px 15px 5px;
+        --font-size:24px;
+    }
+    #shopify-block-{{ block.id }} .tab{
+      --padding-top: {{ block.settings.padding_top_desktop }}px;
+      --padding-bottom: {{ block.settings.padding_bottom_desktop }}px;
+      --padding-left: {{ block.settings.padding_left_desktop }}px;
+      --padding-right: {{ block.settings.padding_right_desktop }}px;
+    }
+    #shopify-block-{{ block.id }} .tab-content1{
+      --number-of-columns: {{block.settings.number_columns_desktop }};
+      --row-gap: {{ block.settings.row_gap_desktop}}px;
+      --column-gap: {{ block.settings.column_gap_desktop}}px;
+      {% if block.settings.max_width_tab1_desktop == 0 or block.settings.max_width_tab1_desktop == nil %}
+        --max-width-tab1:"unset";
+      {% else %}
+        --max-width-tab1: {{block.settings.max_width_tab1_desktop | append:"%"}};
+      {% endif %}
+    }
+    #shopify-block-{{ block.id }} .tab-content1 .tab__title{
+      --font-size:20px;
+      --line-height:24px;
+    }
+    #shopify-block-{{ block.id }} .tab-content2 .single-card__image{
+      --max-width:285px;
+    }
+  }
+{% endstyle %}
+
+<div id="shopify-block-{{ block.id }}" {{ block.shopify_attributes }}>
+    <input type="radio" name="tabs" id="tab1" checked />
+    <label for="tab1">{{block.settings.tab1_title}}</label>
+    <input type="radio" name="tabs" id="tab2" />
+    <label for="tab2">{{block.settings.tab2_title}}</label>
+    {%- comment -%} we have 2 tabs {%- endcomment -%}
+    {% for i in (1..2) %}
+        {%- if i == 2 -%}
+        <slick-component 
+            class="tab tab-content{{i}}"
+            breakpoints = "0-slick|{{breakpoint_tablet}}-slick|{{breakpoint_desktop}}-slick"
+            slick-slides_to_show= "1"
+            slick-slides_to_scroll= "1"
+            slick-dots= "{{section.settings.slider_enable_dots}}"
+            slick-arrows= "{{section.settings.slider_enable_arrows}}"
+            slick-center_mode= "{{section.settings.slider_center_mode_enable}}"
+            slick-adaptive_height= "{{section.settings.slider_adaptive_height_enable}}"
+        >
+        {%- else -%}
+        <div class="tab tab-content{{i}}">
+        {% endif %}
+            {% for block in section.blocks %}
+                {% if block.type == "card" %}
+                    {% assign image = block.settings.image | default: block.settings.product.images[0] %}
+                    {% assign imageAlt = image.alt | default: "image" %}
+                    <div class="tab__single-card" {{ block.shopify_attributes }}>
+                        <div class="single-card__image">
+                          {% if image %}
+                            {{ image | image_url: width: image.width | image_tag: widths: "450,700,1200", loading: "lazy", alt: imageAlt }}
+                          {% else %}
+                            {{ 'image' | placeholder_svg_tag }}
+                          {% endif %}
+                        </div>
+                        <div class="tab__title" >{{block.settings.title | default: block.settings.product.title}}</div>
+                        {%- comment -%} in tab 2 we have description {%- endcomment -%}
+                        {% if i == 2 %}
+                        <div class="tab__description" >{{block.settings.description}}</div>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {%- if i == 2 -%}
+        </slick-component>
+        {%- else -%}
+        </div>
+        {% endif %}
+    {% endfor %}
+</div>
+
+<script src="{{ 'slider-component.js' | asset_url }}" defer="defer"></script>
+
+<script re >
+  (() =>{
+    const currentSlickComponent = document.querySelector("#shopify-block-{{ block.id }} slick-component")
+    const tab2Element = document.querySelector("#shopify-block-{{ block.id }} #tab2")
+    const setSlickPosition = (event)=>{
+      if(event.target.checked){
+        currentSlickComponent.slick.setPosition()
+        tab2Element.removeEventListener("change",setSlickPosition)
+      }
+    }
+    // this script is made to fix display none issue of slick
+    tab2Element.addEventListener("change",setSlickPosition)
+
+    // open the right slider when cliking on image card
+    const tab1SingleCard = document.querySelectorAll("#shopify-block-{{ block.id }} .tab-content1 .tab__single-card")
+    tab1SingleCard.forEach(el => {
+      el.addEventListener("click",(e) =>{
+        tab1SingleCard.forEach((el,index) => {
+          if(el === e.currentTarget){
+            tab2Element.click() 
+            currentSlickComponent.slick.goTo(index)
+          }
+        })
+      })
+    })
+  })()
+</script>
+

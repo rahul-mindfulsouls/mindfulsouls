@@ -1,0 +1,441 @@
+{% comment %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+      Params:
+        block: (block): the block object
+        breakpoint_tablet: (int): breakpoint for tablet devices
+        breakpoint_desktop: (int): breakpoint for desktop devices
+
+  ******************************************
+{% endcomment %}
+
+{% style %}
+  #shopify-section-{{ section.id }} .images-reviews__container{
+   --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+   --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+   --font-weight: {{ block.settings.font_face.weight | default: 'inherit' }};
+
+   font-family: var(--font-family);
+   font-style: var(--font-style);
+   font-weight: var(--font-weight);
+   display:flex;
+   flex-direction: row;
+   justify-content:center;
+   align-items:center;
+   margin: 0;
+  }
+  #shopify-section-{{ section.id }} .images-reviews__child{
+   --color: {{ block.settings.child_text_color }};
+   --border-radius: {{ block.settings.child_border_radius_mobile | default: 0 }}%;
+   --border: {{ block.settings.child_border_width_mobile | default: 0 }}px {{ block.settings.child_border_style }} {{ block.settings.child_border_color }};
+   --font-size: {{ block.settings.font_size_mobile | default: 10 }}px;
+   --line-height: {{ block.settings.line_height_mobile | default: 100 }}%;
+   --max-width: {{ block.settings.child_max_width_mobile | default: 0 }}px;
+
+   border-radius: var(--border-radius);
+   border: var(--border);
+   color: var(--color);
+   font-size: var(--font-size);
+   line-height: var(--line-height);
+   width: var(--max-width);
+   height: var(--max-width);
+   max-width: var(--max-width);
+   display: flex;
+   align-items:center;
+   justify-content: center;
+   box-sizing: content-box;
+   margin: 0;
+   margin-left: -10px;
+   margin-bottom: 5px;
+  }
+  #shopify-section-{{ section.id }} .images-reviews__child > * {
+   margin: 0;
+  }
+  #shopify-section-{{ section.id }} .images-reviews__child img{
+   border-radius: var(--border-radius);
+   width: 100%;
+   height: 100%;
+  }
+  #shopify-section-{{ section.id }} .images-reviews__stars{
+   display: flex;
+   flex-direction: row;
+   justify-content: center;
+   align-items: center;
+   margin: 0;
+   margin-bottom: 5px;
+  }
+  #shopify-section-{{ section.id }} .images-reviews__stars svg{
+   --color: {{block.settings.stars_color}};
+
+   color: var(--color);
+  }
+  @media all and (min-width: {{breakpoint_tablet}}px){
+   #shopify-section-{{ section.id }} .images-reviews__child{
+     --border-radius: {{ block.settings.child_border_radius_tablet| default: 0 }}%;
+     --border: {{ block.settings.child_border_width_tablet | default: 0 }}px {{ block.settings.child_border_style }} {{ block.settings.child_border_color }};
+     --font-size: {{ block.settings.font_size_tablet | default: 10 }}px;
+     --line-height: {{ block.settings.line_height_tablet | default: 100 }}%;
+     --max-width: {{ block.settings.child_max_width_tablet | default: 0 }}px;
+   }
+  }
+  @media all and (min-width: {{breakpoint_desktop}}px){
+   #shopify-section-{{ section.id }} .images-reviews__child{
+     --border-radius: {{ block.settings.child_border_radius_desktop| default: 0 }}%;
+     --border: {{ block.settings.child_border_width_desktop | default: 0 }}px {{ block.settings.child_border_style }} {{ block.settings.child_border_color }};
+     --font-size: {{ block.settings.font_size_desktop | default: 10 }}px;
+     --line-height: {{ block.settings.line_height_desktop | default: 100 }}%;
+     --max-width: {{ block.settings.child_max_width_desktop | default: 0 }}px;
+   }
+  }
+{% endstyle %}
+
+{% assign container = block %}
+<div class="images-reviews__container" id="shopify-block-{{ block.id }}" {{ block.shopify_attributes }}>
+  {% for block in section.blocks %}
+    {% case block.type %}
+      {% when 'image-review' %}
+        <div
+          style="{% unless block.settings.image %} background-color:{{container.settings.child_background_color }} {% endunless %}"
+          class="images-reviews__child"
+          id="shopify-block-{{ block.id }}"
+          {{ block.shopify_attributes }}
+        >
+          {% if block.settings.image %}
+            {%- capture numbers -%}
+              {{container.settings.child_max_width_mobile}},
+              {{container.settings.child_max_width_tablet}},
+              {{container.settings.child_max_width_desktop}},
+            {%- endcapture -%}
+            {% assign numbers = numbers | split: ',' %}
+            {%- assign largest = 0 -%}
+            {%- for number in numbers -%}
+              {%- assign current_number = number | plus: 0 -%}
+              {%- if current_number > largest -%}
+                {%- assign largest = current_number -%}
+              {%- endif -%}
+            {%- endfor -%}
+
+            {% if largest == 0 %}
+              {% assign largest = block.settings.image.width %}
+            {% else %}
+              {% assign largest = largest | plus: 40 %}
+            {% endif %}
+            {{ block.settings.image | image_url: width: largest | image_tag: laoding: 'lazy' }}
+          {% else %}
+            {{ block.settings.text }}
+          {% endif %}
+        </div>
+    {% endcase %}
+  {% endfor %}
+</div>
+{% assign stars = container.settings.stars %}
+{% if container.settings.loox_rating and product.metafields.loox.avg_rating %}
+  {% assign stars = product.metafields.loox.avg_rating | round %}
+{% endif %}
+<div class="images-reviews__stars">
+  {% for i in (1..stars) %}
+    <svg width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M9.74359 0L12.5613 5.71865L19.0103 6.56434L14.3028 10.9443L15.4707 17.1857L9.74359 14.174L4.01645 17.1857L5.18437 10.9443L0.476885 6.56434L6.92584 5.71865L9.74359 0Z" fill="currentColor"/>
+    </svg>
+  {% endfor %}
+</div>
+
+{%- comment -%}
+  {
+    "type": "images-reviews-container",
+    "name": "Images/Reviews container",
+    "limit": 1,
+    "settings": [
+      {
+        "type": "header",
+        "content": "General"
+      },
+      {
+        "type": "paragraph",
+        "content": "ratings"
+      },
+      {
+        "type": "checkbox",
+        "id": "loox_rating",
+        "label": "use loox rating ( number of stars )",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "stars",
+        "min": 0,
+        "max": 5,
+        "step": 1,
+        "unit": "*",
+        "label": "Stars",
+        "default": 5
+      },
+      {
+        "type": "color",
+        "id": "stars_color",
+        "label": "Stars color",
+        "default": "#F5B942"
+      },
+      {
+        "type": "paragraph",
+        "content": "Typography"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_face",
+        "label": "Font",
+        "default": "lato_n4"
+      },
+      {
+        "type": "text",
+        "id": "google_font_face",
+        "label": "Google font",
+        "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)"
+      },
+      {
+        "type": "paragraph",
+        "content": "Font size & Line height Mobile"
+      },
+      {
+        "type": "range",
+        "id": "font_size_mobile",
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font size",
+        "default": 12
+      },
+      {
+        "type": "range",
+        "id": "line_height_mobile",
+        "min": 90,
+        "max": 190,
+        "step": 1,
+        "unit": "%",
+        "label": "Line height",
+        "default": 100
+      },
+      {
+        "type": "paragraph",
+        "content": "Font size & Line height Tablet"
+      },
+      {
+        "type": "range",
+        "id": "font_size_tablet",
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font size",
+        "default": 17
+      },
+      {
+        "type": "range",
+        "id": "line_height_tablet",
+        "min": 90,
+        "max": 190,
+        "step": 1,
+        "unit": "%",
+        "label": "Line height",
+        "default": 100
+      },
+      {
+        "type": "paragraph",
+        "content": "Font size & Line height Desktop"
+      },
+      {
+        "type": "range",
+        "id": "font_size_desktop",
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font size",
+        "default": 17
+      },
+      {
+        "type": "range",
+        "id": "line_height_desktop",
+        "min": 90,
+        "max": 190,
+        "step": 1,
+        "unit": "%",
+        "label": "Line height",
+        "default": 100
+      },
+      {
+        "type": "color",
+        "id": "child_text_color",
+        "label": "Child text color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "child_background_color",
+        "label": "Child background color",
+        "default": "#4c5667"
+      },
+      {
+        "type": "color",
+        "id": "child_border_color",
+        "label": "Child border color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "select",
+        "id": "child_border_style",
+        "label": "Child border Style",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "dashed",
+            "label": "Dashed"
+          },
+          {
+            "value": "dotted",
+            "label": "Dotted"
+          },
+          {
+            "value": "double",
+            "label": "Double"
+          },
+          {
+            "value": "groove",
+            "label": "Groove"
+          },
+          {
+            "value": "ridge",
+            "label": "Ridge"
+          },
+          {
+            "value": "inset",
+            "label": "Inset"
+          },
+          {
+            "value": "outset",
+            "label": "Outset"
+          },
+          {
+            "value": "none",
+            "label": "None"
+          }
+        ],
+        "default": "solid"
+      },
+      {
+        "type": "paragraph",
+        "content": "child border width"
+      },
+      {
+        "type": "range",
+        "id": "child_border_width_mobile",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "mobile",
+        "default": 2
+      },
+      {
+        "type": "range",
+        "id": "child_border_width_tablet",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "tablet",
+        "default": 2
+      },
+      {
+        "type": "range",
+        "id": "child_border_width_desktop",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "desktop",
+        "default": 2
+      },
+      {
+        "type": "paragraph",
+        "content": "child border radius"
+      },
+      {
+        "type": "range",
+        "id": "child_border_radius_mobile",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "%",
+        "label": "mobile",
+        "default": 50
+      },
+      {
+        "type": "range",
+        "id": "child_border_radius_tablet",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "%",
+        "label": "tablet",
+        "default": 50
+      },
+      {
+        "type": "range",
+        "id": "child_border_radius_desktop",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "%",
+        "label": "desktop",
+        "default": 50
+      },
+      {
+        "type": "paragraph",
+        "content": "child max width"
+      },
+      {
+        "type": "text",
+        "id": "child_max_width_mobile",
+        "label": "mobile",
+        "default": "40"
+      },
+      {
+        "type": "text",
+        "id": "child_max_width_tablet",
+        "label": "tablet",
+        "default": "60"
+      },
+      {
+        "type": "text",
+        "id": "child_max_width_desktop",
+        "label": "desktop",
+        "default": "60"
+      }
+    ]
+  },
+  {
+    "type": "image-review",
+    "name": "Image/Review (child)",
+    "settings": [
+      {
+        "type": "header",
+        "content": "General"
+      },
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Image"
+      },
+      {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text"
+      }
+    ]
+  }
+{%- endcomment -%}

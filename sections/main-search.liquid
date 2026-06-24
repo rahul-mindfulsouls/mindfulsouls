@@ -1,0 +1,1638 @@
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+%}
+{{ 'component-search.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+  {{ 'component-facets.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+{%- if section.settings.show_quick_add -%}
+  <link rel="stylesheet" href="{{'quick-add.css' | asset_url}}" media="print" onload="this.media='all'">
+  <noscript>
+    {{ 'quick-add.css' | asset_url | stylesheet_tag }}
+  </noscript>
+  <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<script src="{{ 'main-search.js' | asset_url }}" defer="defer"></script>
+
+<style>
+  .template-search__header {
+    margin-bottom: 3rem;
+  }
+
+  .template-search__search {
+    margin: 0 auto 3.5rem;
+    max-width: 74.1rem;
+  }
+
+  .template-search__search .search {
+    margin-top: 3rem;
+  }
+
+  .template-search--empty {
+    padding-bottom: 18rem;
+  }
+
+  @media screen and (min-width: {{breakpoint_tablet}}px) {
+    .template-search__header {
+      margin-bottom: 5rem;
+    }
+  }
+
+  .search__button .icon {
+    height: 1.8rem;
+  }
+</style>
+
+{%- liquid
+  assign sort_by = search.sort_by | default: search.default_sort_by
+  assign terms = search.terms | escape
+  assign search_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
+-%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  #shopify-section-{{ section.id }} .products-grid{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding:0;
+    margin: 0 auto;
+  }
+  #shopify-section-{{ section.id }} .grid__element{
+    --gap: {{section.settings.gap_mobile}}px;
+    --width: calc( 100% / {{section.settings.number_columns_mobile}} - calc( var(--gap) * {{section.settings.number_columns_mobile | minus: 1}} / {{section.settings.number_columns_mobile}} ));
+    --margin-top: calc( var(--gap) / 2 );
+    --margin-bottom: calc( var(--gap) / 2 );
+    --margin-right: calc( var(--gap) / 2 );
+    --margin-left: calc( var(--gap) / 2 );
+
+    margin: var(--margin-top) var(--margin-right) var(--margin-bottom) var(--margin-left);
+    width: var(--width);
+    max-width: var(--width);
+  }
+  #shopify-section-{{section.id}} .grid__element.no-margin-left__mobile{
+    --margin-left: 0;
+  }
+  #shopify-section-{{section.id}} .grid__element.no-margin-right__mobile{
+    --margin-right: 0;
+  }
+  #shopify-section-{{ section.id }} #products-grid{
+    position: relative;
+  }
+  #shopify-section-{{ section.id }} #products-grid .loading-overlay {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: none;
+    width: 100%;
+    padding: 0 1.5rem;
+    opacity: 0.7;
+    position: absolute;
+    z-index: 1;
+    background: #ffffff;
+    background-attachment: fixed;
+  }
+  #shopify-section-{{ section.id }} #products-grid.loading .loading-overlay {
+    display: block;
+  }
+  @media all and (min-width:{{breakpoint_tablet}}px){
+    #shopify-section-{{ section.id }} .grid__element{
+      --gap: {{section.settings.gap_tablet}}px;
+      --width: calc( 100% / {{section.settings.number_columns_tablet}} - calc( var(--gap ) * {{section.settings.number_columns_tablet | minus: 1}} / {{section.settings.number_columns_tablet}} ));
+      --margin-top: calc( var(--gap) / 2 );
+      --margin-bottom: calc( var(--gap) / 2 );
+      --margin-right: calc( var(--gap) / 2 );
+      --margin-left: calc( var(--gap) / 2 );
+    }
+    #shopify-section-{{section.id}} .grid__element.no-margin-left__mobile{
+      --margin-left: calc( var(--gap) / 2 );
+    }
+    #shopify-section-{{section.id}} .grid__element.no-margin-right__mobile{
+      --margin-right: calc( var(--gap) / 2 );
+    }
+    #shopify-section-{{section.id}} .grid__element.no-margin-left__tablet{
+      --margin-left: 0;
+    }
+    #shopify-section-{{section.id}} .grid__element.no-margin-right__tablet{
+      --margin-right: 0;
+    }
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  @media all and (min-width:{{breakpoint_desktop}}px){
+    #shopify-section-{{ section.id }} .grid__element{
+      --gap: {{section.settings.gap_desktop}}px;
+      --width: calc( 100% / {{section.settings.number_columns_desktop}} - calc( var(--gap) * {{section.settings.number_columns_desktop | minus: 1}} / {{section.settings.number_columns_desktop}} ));
+      --margin-top: calc( var(--gap) / 2 );
+      --margin-bottom: calc( var(--gap) / 2 );
+      --margin-right: calc( var(--gap) / 2 );
+      --margin-left: calc( var(--gap) / 2 );
+    }
+    #shopify-section-{{section.id}} .grid__element.no-margin-left__tablet{
+      --margin-left: calc( var(--gap) / 2 );
+    }
+    #shopify-section-{{section.id}} .grid__element.no-margin-right__tablet{
+      --margin-right: calc( var(--gap) / 2 );
+    }
+    #shopify-section-{{section.id}} .grid__element.no-margin-left__desktop{
+      --margin-left: 0;
+    }
+    #shopify-section-{{section.id}} .grid__element.no-margin-right__desktop{
+      --margin-right: 0;
+    }
+  }
+{%- endstyle -%}
+
+{% paginate search.results by 24 %}
+  <div class="template-search{% unless search.performed and search.results_count > 0 %} template-search--empty{% endunless %} section-{{ section.id }}-padding">
+    <div class="template-search__header page-width">
+      <h1 class="h2 center">
+        {%- if search.performed -%}
+          {{- 'templates.search.title' | t -}}
+        {%- else -%}
+          {{- 'general.search.search' | t -}}
+        {%- endif -%}
+      </h1>
+      <div class="template-search__search">
+        {%- if settings.predictive_search_enabled -%}
+          <predictive-search data-loading-text="{{ 'accessibility.loading' | t }}">
+        {%- endif -%}
+            <main-search>
+              <form action="{{ routes.search_url }}" method="get" role="search" class="search">
+                <div class="field">
+                  <input
+                    class="search__input field__input"
+                    id="Search-In-Template"
+                    type="search"
+                    name="q"
+                    value="{{ search.terms | escape }}"
+                    placeholder="{{ 'general.search.search' | t }}"
+                    {%- if settings.predictive_search_enabled -%}
+                      role="combobox"
+                      aria-expanded="false"
+                      aria-owns="predictive-search-results"
+                      aria-controls="predictive-search-results"
+                      aria-haspopup="listbox"
+                      aria-autocomplete="list"
+                      autocorrect="off"
+                      autocomplete="off"
+                      autocapitalize="off"
+                      spellcheck="false"
+                    {%- endif -%}
+                  >
+                  <label class="field__label" for="Search-In-Template">{{ 'general.search.search' | t }}</label>
+                  <input name="options[prefix]" type="hidden" value="last">
+
+                  {%- if settings.predictive_search_enabled -%}
+                    <div class="predictive-search predictive-search--search-template" tabindex="-1" data-predictive-search>
+                      <div class="predictive-search__loading-state">
+                        <svg aria-hidden="true" focusable="false" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                          <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                        </svg>
+                      </div>
+                    </div>
+
+                    <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+                  {%- endif -%}
+
+                  <button type="reset" class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}" aria-label="{{ 'general.search.reset' | t }}">
+                    <svg class="icon icon-close" aria-hidden="true" focusable="false">
+                      <use xlink:href="#icon-reset">
+                    </svg>
+                  </button>
+                  <button type="submit" class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
+                    <svg class="icon icon-search" aria-hidden="true" focusable="false">
+                      <use xlink:href="#icon-search">
+                    </svg>
+                  </button>
+                </div>
+              </form>
+            </main-search>
+        {%- if settings.predictive_search_enabled -%}
+          </predictive-search>
+        {%- endif -%}
+
+      </div>
+      {%- if search.performed -%}
+        {%- unless section.settings.enable_filtering or section.settings.enable_sorting -%}
+          {%- if search.results_count > 0 -%}
+            <p role="status">{{ 'templates.search.results_with_count_and_term' | t: terms: search.terms, count: search.results_count }}</p>
+          {%- endif -%}
+        {%- endunless -%}
+        {%- if search.results_count == 0 and search.filters == empty -%}
+          <p role="status">{{ 'templates.search.no_results' | t: terms: search.terms }}</p>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+    {%- if search.performed -%}
+      {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' and search.filters != empty -%}
+        <facet-filters-form class="facets facets-vertical-sort page-width small-hide no-js-hidden">
+          <form class="facets-vertical-form" id="FacetSortForm">
+            <div class="facet-filters sorting caption">
+              <div class="facet-filters__field">
+                <h2 class="facet-filters__label caption-large text-body">
+                  <label for="SortBy">{{ 'products.facets.sort_by_label' | t }}</label>
+                </h2>
+                <div class="select">
+                  {%- assign sort_by = search.sort_by | default: search.default_sort_by -%}
+                  <select name="sort_by" class="facet-filters__sort select__select caption-large" id="SortBy" aria-describedby="a11y-refresh-page-message">
+                    {%- for option in search.sort_options -%}
+                      <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected="selected"{% endif %}>{{ option.name | escape }}</option>
+                    {%- endfor -%}
+                  </select>
+                  {% render 'icon-caret' %}
+                </div>
+              </div>
+              <noscript>
+                <button type="submit" class="facets__button-no-js button button--secondary">{{ 'products.facets.sort_button' | t }}</button>
+              </noscript>
+            </div>
+
+            <div class="product-count-vertical light" role="status">
+              <h2 class="product-count__text text-body">
+                <span id="ProductCountDesktop">
+                  {%- if search.results_count -%}
+                    {{ 'templates.search.results_with_count' | t: terms: search.terms, count: search.results_count }}
+                  {%- elsif search.products_count == search.all_products_count -%}
+                    {{ 'products.facets.product_count_simple' | t: count: search.products_count }}
+                  {%- else -%}
+                    {{ 'products.facets.product_count' | t: product_count: search.products_count, count: search.all_products_count }}
+                  {%- endif -%}
+                </span>
+              </h2>
+              <div class="loading-overlay__spinner">
+                <svg aria-hidden="true" focusable="false" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                  <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                </svg>
+              </div>
+            </div>
+          </form>
+        </facet-filters-form>
+      {%- endif -%}
+      <div{% if section.settings.filter_type == 'vertical' %} class="facets-vertical page-width"{% endif %}>
+        {%- if search.filters != empty -%}
+          {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+            <aside aria-labelledby="verticalTitle" class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}" id="main-search-filters" data-id="{{ section.id }}">
+              {% render 'facets', results: search, enable_filtering: section.settings.enable_filtering, enable_sorting: section.settings.enable_sorting, filter_type: section.settings.filter_type, paginate: paginate %}
+            </aside>
+          {%- endif -%}
+        {%- endif -%}
+        <div class="product-grid-container" id="ProductGridContainer">
+          {%- if search.results.size == 0 and search.filters != empty -%}
+            <div class="template-search__results collection collection--empty{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}" id="product-grid" data-id="{{ section.id }}">
+              <div class="loading-overlay gradient"></div>
+              <div class="title-wrapper center">
+                <h2 class="title title--primary">
+                  {{ 'sections.collection_template.empty' | t }}<br>
+                  {{ 'sections.collection_template.use_fewer_filters_html' | t: link: search_url, class: "underlined-link link" }}
+                </h2>
+              </div>
+            </div>
+          {%- else -%}
+            {% assign render_style = true %}
+            <div class="template-search__results collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}" id="product-grid" data-id="{{ section.id }}">
+              <div class="loading-overlay gradient"></div>
+              <ul id="products-grid" data-id="{{ section_id }}" class="products-grid" >
+                {%- for item in search.results -%}
+                  {% assign lazy_load = false %}
+                  {%- if forloop.index > 2 -%}
+                    {%- assign lazy_load = true -%}
+                  {%- endif -%}
+                  {% liquid
+                    assign products_forloop_index = forloop.index
+                    assign margin_classes = ""
+                    
+                    if products_forloop_index == 1
+                      assign margin_classes = margin_classes | append: "no-margin-left__mobile no-margin-left__tablet no-margin-left__desktop"
+                    else
+                      # mobile margins
+                      assign margin_check = products_forloop_index | modulo: section.settings.number_columns_mobile
+                      if margin_check == 0 
+                        assign margin_classes =margin_classes | append: " no-margin-right__mobile"
+                      elsif margin_check == 1
+                        assign margin_classes =margin_classes | append: " no-margin-left__mobile"
+                      endif 
+                      # tablet
+                      assign margin_check = products_forloop_index | modulo: section.settings.number_columns_tablet
+                      if margin_check == 0 
+                        assign margin_classes =margin_classes | append: " no-margin-right__tablet"
+                      elsif margin_check == 1
+                        assign margin_classes =margin_classes | append: " no-margin-left__tablet"
+                      endif
+                      assign margin_check = products_forloop_index | modulo: section.settings.number_columns_desktop
+                      if margin_check == 0 
+                        assign margin_classes =margin_classes | append: " no-margin-right__desktop"
+                      elsif margin_check == 1
+                        assign margin_classes =margin_classes | append: " no-margin-left__desktop"
+                      endif
+                    endif
+                  %}
+                  <li class="grid__element {{margin_classes}} {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}" data-cascade" >
+                    {%- case item.object_type -%}
+                      {%- when 'product' -%}
+                        {%- capture product_settings -%}{%- if section.settings.product_show_vendor -%}vendor,{%- endif -%}title,price{%- endcapture -%}
+                        {% render 'card-product',
+                          card_product: item,
+                          lazy_load: lazy_load,
+                          breakpoint_tablet: breakpoint_tablet,
+                          breakpoint_desktop: breakpoint_desktop,
+                          snippet_settings: section.settings,
+                          render_style: render_style
+                        %}
+                        {% assign render_style = false %}
+                      {%- when 'article' -%}
+                        {% render 'article-card',
+                          article: item,
+                          show_image: true,
+                          show_date: section.settings.article_show_date,
+                          show_author: section.settings.article_show_author,
+                          show_badge: true,
+                          media_aspect_ratio: 1,
+                          lazy_load: lazy_load
+                        %}
+                      {%- when 'page' -%}
+                        <div class="article-card-wrapper card-wrapper underline-links-hover">
+                          <div class="card card--card card--text ratio color-{{ settings.blog_card_color_scheme }}" style="--ratio-percent: 100%;">
+                            <div class="card__content">
+                              <div class="card__information">
+                                <h3 class="card__heading">
+                                  <a href="{{ item.url }}" class="full-unstyled-link">
+                                    {{ item.title | truncate: 50 | escape }}
+                                  </a>
+                                </h3>
+                              </div>
+                              <div class="card__badge {{ settings.badge_position }}">
+                                <span class="badge color-background-1">{{ 'templates.search.page' | t }}</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    {%- endcase -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+              {%- if paginate.pages > 1 -%}
+                {% render 'pagination', paginate: paginate %}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+{% endpaginate %}
+
+{% schema %}
+{
+  "name": "t:sections.main-search.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [ 
+    {
+      "type": "header",
+      "content": "Breakpoints Settings"
+    },
+    {
+        "type": "number",
+        "id": "breakpoint_tablet",
+        "label": "Tablet Breakpoint (px)",
+        "info":"if set to 0 -> we use default tablet breakpoint 768px(between 768px and desktop breakpoint)"
+    },
+    {
+        "type": "number",
+        "id": "breakpoint_desktop",
+        "label": "Desktop Breakpoint (px)",
+        "info":"if set to 0 -> we use default desktop breakpoint 990px (more than 990px)"
+    },
+    {
+        "type": "paragraph",
+        "content": "Mobile breakpoint is from 0px to tablet breakpoint"
+    },
+    {
+      "type": "header",
+      "content": "Number of columns"
+    },
+    {
+      "type": "range",
+      "id": "number_columns_mobile",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "unit": ".",
+      "label": "Mobile",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "number_columns_tablet",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "unit": ".",
+      "label": "Tablet",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "number_columns_desktop",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "unit": ".",
+      "label": "Desktop",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "gap Settings"
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "gap_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Tablet",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "gap_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Desktop",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Filtering and sorting"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "Enable filtering",
+      "info": "Customize filters with the Search & Discovery app. Learn more",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "filter_type",
+      "options": [
+        {
+          "value": "horizontal",
+          "label": "Horizontal"
+        },
+        {
+          "value": "vertical",
+          "label": "Vertical"
+        },
+        {
+          "value": "drawer",
+          "label": "Drawer"
+        }
+      ],
+      "label": "Desktop filter layout",
+      "info": "Drawer is the default mobile layout.",
+      "default": "horizontal"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "Enable sorting",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-search.settings.header__2.content",
+      "info": "t:sections.main-search.settings.header__2.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "article_show_date",
+      "default": true,
+      "label": "t:sections.main-search.settings.article_show_date.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "article_show_author",
+      "default": false,
+      "label": "t:sections.main-search.settings.article_show_author.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "Product Card Settings"
+    },
+    {
+      "type": "select",
+      "id": "media_aspect_ratio",
+      "label": "Image Aspect Ratio",
+      "options": [
+          {
+          "value": "square",
+          "label": "Square"
+          },
+          {
+          "value": "portrait",
+          "label": "Portrait"
+          }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badges",
+      "label": "Show Badges",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "label": "Show Wishlist",
+      "default": false
+    },	
+    {
+      "type": "font_picker",
+      "id": "font_face",
+      "label": "Font",
+      "default": "sans-serif"
+    },
+    {
+      "type": "text",
+      "id": "google_font_face",
+      "label": "Google font",
+      "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)"
+    },
+    {
+      "type": "header",
+      "content": "Gap settings",
+      "info": "Gap between top part (product image) and bottom part ( product info )"
+    },
+    {
+      "type": "range",
+      "id": "gap_content_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Gap Mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "gap_content_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Gap Tablet",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "gap_content_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Gap Desktop",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Image Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "label": "Show Secondary Image",
+      "info": "Show the secondary image on hover",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Vendor Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show Vendor",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "position_vendor",
+      "label": "Vendor Position",
+      "options": [
+        {
+        "value": "flex-start",
+        "label": "left"
+        },
+        {
+        "value": "center",
+        "label": "center"
+        },
+        {
+        "value": "flex-end",
+        "label": "right"
+        }
+      ],
+      "default": "flex-start"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_vendor_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Bottom Mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_vendor_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Bottom Tablet",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_vendor_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Bottom Desktop",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Title Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "clamp_title_mobile",
+      "label": "Clamp Title Mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "clamp_title_tablet",
+      "label": "Clamp Title Tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "clamp_title_desktop",
+      "label": "Clamp Title Desktop",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "text_transform_title",
+      "label": "Title Transform",
+      "options": [
+          {
+          "value": "none",
+          "label": "None"
+          },
+          {
+          "value": "capitalize",
+          "label": "Capitalize"
+          },
+          {
+          "value": "uppercase",
+          "label": "Uppercase"
+          },
+          {
+          "value": "lowercase",
+          "label": "Lowercase"
+          }
+      ],
+      "default": "capitalize"
+    },
+    {
+      "type": "select",
+      "id": "position_title",
+      "label": "Title Position",
+      "options": [
+        {
+        "value": "flex-start",
+        "label": "left"
+        },
+        {
+        "value": "center",
+        "label": "center"
+        },
+        {
+        "value": "flex-end",
+        "label": "right"
+        }
+      ],
+      "default": "flex-start"
+    },
+    {
+      "type": "header",
+      "content": "Font size & Line height & color Mobile"
+    },
+    {
+      "type": "range",
+      "id": "font_size_title_mobile",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "line_height_title_mobile",
+      "min": 90,
+      "max": 190,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height",
+      "default": 150
+    },
+    {
+        "type": "color",
+        "id": "color_title_mobile",
+        "label": "Color"
+    },
+    {
+      "type": "header",
+      "content": "Font size & Line height & color Tablet"
+    },
+    {
+      "type": "range",
+      "id": "font_size_title_tablet",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "line_height_title_tablet",
+      "min": 90,
+      "max": 190,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height",
+      "default": 150
+    },
+    {
+        "type": "color",
+        "id": "color_title_tablet",
+        "label": "Color"
+    },
+    {
+      "type": "header",
+      "content": "Font size & Line height & color Desktop"
+    },
+    {
+      "type": "range",
+      "id": "font_size_title_desktop",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "line_height_title_desktop",
+      "min": 90,
+      "max": 190,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height",
+      "default": 150
+    },
+    {
+        "type": "color",
+        "id": "color_title_desktop",
+        "label": "Color"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_title_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Bottom Mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_title_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Bottom Tablet",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_title_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Bottom Desktop",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Rating Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show Rating",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "position_rating",
+      "label": "Rating Position",
+      "options": [
+        {
+        "value": "flex-start",
+        "label": "left"
+        },
+        {
+        "value": "center",
+        "label": "center"
+        },
+        {
+        "value": "flex-end",
+        "label": "right"
+        }
+      ],
+      "default": "flex-start"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_rating_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Bottom Mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_rating_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Bottom Tablet",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_rating_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Bottom Desktop",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Price Settings"
+    },
+    {
+      "type": "text",
+      "id": "from_price_text",
+      "label": "From price text",
+      "default": "From [price]",
+      "info": "use [price] to render product price"
+    },
+    {
+      "type": "checkbox",
+      "id": "currency_code_enabled",
+      "label": "Enable currency code",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Price Gap",
+      "info": "gap between sale price and regular price and discount tooltip"
+    },
+    {
+      "type": "range",
+      "id": "gap_price_mobile",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Gap mobile",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "gap_price_tablet",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Gap tablet",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "gap_price_desktop",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Gap desktop",
+      "default": 5
+    },
+    {
+      "type": "select",
+      "id": "position_price",
+      "label": "Price Position",
+      "options": [
+        {
+        "value": "flex-start",
+        "label": "left"
+        },
+        {
+        "value": "center",
+        "label": "center"
+        },
+        {
+        "value": "flex-end",
+        "label": "right"
+        }
+      ],
+      "default": "flex-start"
+    },
+    {
+      "type": "header",
+      "content": "Font size & Line height Mobile"
+    },
+    {
+      "type": "range",
+      "id": "font_size_price_mobile",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "line_height_price_mobile",
+      "min": 90,
+      "max": 190,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height",
+      "default": 150
+    },
+    {
+      "type": "header",
+      "content": "Font size & Line height Tablet"
+    },
+    {
+      "type": "range",
+      "id": "font_size_price_tablet",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "line_height_price_tablet",
+      "min": 90,
+      "max": 190,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height",
+      "default": 150
+    },
+    {
+      "type": "header",
+      "content": "Font size & Line height Desktop"
+    },
+    {
+      "type": "range",
+      "id": "font_size_price_desktop",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "line_height_price_desktop",
+      "min": 90,
+      "max": 190,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height",
+      "default": 150
+    },
+    {
+      "type": "header",
+      "content": "Price Color"
+    },
+    {
+        "type": "color",
+        "id": "color_price_mobile",
+        "label": "Color Mobile"
+    },
+    {
+        "type": "color",
+        "id": "color_price_tablet",
+        "label": "Color Tablet"
+    },
+    {
+        "type": "color",
+        "id": "color_price_desktop",
+        "label": "Color Desktop"
+    },
+    {
+      "type": "header",
+      "content": "Sale Price Color"
+    },
+    {
+        "type": "color",
+        "id": "color_sale_price_mobile",
+        "label": "Color Mobile"
+    },
+    {
+        "type": "color",
+        "id": "color_sale_price_tablet",
+        "label": "Color Tablet"
+    },
+    {
+        "type": "color",
+        "id": "color_sale_price_desktop",
+        "label": "Color Desktop"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_price_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Bottom Mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_price_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Bottom Tablet",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_price_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Bottom Desktop",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "% Discount ToolTip Settings"
+    },
+    {
+    "type": "checkbox",
+    "id": "show_discount_percent_tooltip",
+    "label": "Enable Discount Tooltip",
+    "default": true
+    },
+    {
+      "type": "header",
+      "content": "Font size & Line height Mobile"
+    },
+    {
+      "type": "range",
+      "id": "font_size_tooltip_mobile",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "line_height_tooltip_mobile",
+      "min": 90,
+      "max": 190,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height",
+      "default": 150
+    },
+    {
+      "type": "header",
+      "content": "Font size & Line height Tablet"
+    },
+    {
+      "type": "range",
+      "id": "font_size_tooltip_tablet",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "line_height_tooltip_tablet",
+      "min": 90,
+      "max": 190,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height",
+      "default": 150
+    },
+    {
+      "type": "header",
+      "content": "Font size & Line height Desktop"
+    },
+    {
+      "type": "range",
+      "id": "font_size_tooltip_desktop",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "line_height_tooltip_desktop",
+      "min": 90,
+      "max": 190,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height",
+      "default": 150
+    },
+    {
+      "type": "header",
+      "content": "Tooltip text Color"
+    },
+    {
+        "type": "color",
+        "id": "color_tooltip_mobile",
+        "label": "Color Mobile"
+    },
+    {
+        "type": "color",
+        "id": "color_tooltip_tablet",
+        "label": "Color Tablet"
+    },
+    {
+        "type": "color",
+        "id": "color_tooltip_desktop",
+        "label": "Color Desktop"
+    },
+    {
+      "type": "header",
+      "content": "Tooltip Background Color"
+    },
+    {
+        "type": "color",
+        "id": "background_color_tooltip_mobile",
+        "label": "Background Color Mobile"
+    },
+    {
+        "type": "color",
+        "id": "background_color_tooltip_tablet",
+        "label": "Background Color Tablet"
+    },
+    {
+        "type": "color",
+        "id": "background_color_tooltip_desktop",
+        "label": "Background Color Desktop"
+    },
+    {
+      "type": "header",
+      "content": "Tooltip border Color"
+    },
+    {
+        "type": "color",
+        "id": "border_color_tooltip_mobile",
+        "label": "Color Mobile"
+    },
+    {
+        "type": "color",
+        "id": "border_color_tooltip_tablet",
+        "label": "Color Tablet"
+    },
+    {
+        "type": "color",
+        "id": "border_color_tooltip_desktop",
+        "label": "Color Desktop"
+    },
+    {
+      "type": "header",
+      "content": "ATC Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "Show Quick Add",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_selling_plans",
+      "label": "Show Selling Plans Quick Add",
+      "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "atc_text",
+      "label": "ATC text",
+      "default": "<p>Add to Cart</p>"
+    },
+    {
+      "type": "select",
+      "id": "atc-icons_button",
+      "label": "ATC Button Icon",
+      "options": [
+        {
+          "value": "cart-v2",
+          "label": "cart"
+        },
+        {
+          "value": "sold-out",
+          "label": "Sold out"
+        }
+      ],
+      "default": "cart-v2",
+      "info": "Reachout for developers to add more icons"
+    },
+    {
+      "type": "richtext",
+      "id": "atc_sold_out_text",
+      "label": "ATC text ( sold out )",
+      "default": "<p>Sold out</p>"
+    },
+    {
+      "type": "select",
+      "id": "sold_out-icons_button",
+      "label": "ATC ( sold out ) Button Icon",
+      "options": [
+        {
+          "value": "cart-v2",
+          "label": "cart"
+        },
+        {
+          "value": "sold-out",
+          "label": "Sold out"
+        }
+      ],
+      "default": "sold-out",
+      "info": "Reachout for developers to add more icons"
+    },
+    {
+      "type": "richtext",
+      "id": "atc_choose_options_text",
+      "label": "ATC text ( choose options )",
+      "default": "<p>SEE OPTIONS</p>"
+    },
+    {
+      "type": "select",
+      "id": "choose_options-icons_button",
+      "label": "ATC (choose options ) Button Icon",
+      "options": [
+        {
+          "value": "cart",
+          "label": "cart"
+        },
+        {
+          "value": "sold-out",
+          "label": "Sold out"
+        }
+      ],
+      "default": "cart",
+      "info": "Reachout for developers to add more icons"
+    },
+    {
+      "type": "header",
+      "content": "Font size & Line height Mobile"
+    },
+    {
+      "type": "range",
+      "id": "font_size_atc_mobile",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "line_height_atc_mobile",
+      "min": 90,
+      "max": 190,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height",
+      "default": 150
+    },
+    {
+      "type": "header",
+      "content": "Font size & Line height Tablet"
+    },
+    {
+      "type": "range",
+      "id": "font_size_atc_tablet",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "line_height_atc_tablet",
+      "min": 90,
+      "max": 190,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height",
+      "default": 150
+    },
+    {
+      "type": "header",
+      "content": "Font size & Line height Desktop"
+    },
+    {
+      "type": "range",
+      "id": "font_size_atc_desktop",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "line_height_atc_desktop",
+      "min": 90,
+      "max": 190,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height",
+      "default": 150
+    },
+    {
+      "type": "header",
+      "content": "ATC text Color"
+    },
+    {
+        "type": "color",
+        "id": "color_atc_mobile",
+        "label": "Color Mobile"
+    },
+    {
+        "type": "color",
+        "id": "color_atc_tablet",
+        "label": "Color Tablet"
+    },
+    {
+        "type": "color",
+        "id": "color_atc_desktop",
+        "label": "Color Desktop"
+    },
+    {
+      "type": "header",
+      "content": "ATC Background Color"
+    },
+    {
+        "type": "color",
+        "id": "background_color_atc_mobile",
+        "label": "Color Mobile"
+    },
+    {
+        "type": "color",
+        "id": "background_color_atc_tablet",
+        "label": "Color Tablet"
+    },
+    {
+        "type": "color",
+        "id": "background_color_atc_desktop",
+        "label": "Color Desktop"
+    },
+    {
+      "type": "header",
+      "content": "ATC Padding Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_atc_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_atc_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "ATC Padding Tablet"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_atc_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_atc_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "ATC Padding Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_atc_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_atc_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Spacing ATC"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_atc_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Bottom Mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_atc_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Bottom Tablet",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_atc_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Bottom Desktop",
+      "default": 0
+    }
+  ]
+}
+{% endschema %}

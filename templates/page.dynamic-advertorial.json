@@ -1,0 +1,94 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "theme_content_only",
+  "sections": {
+    "main": {
+      "type": "comment",
+      "disabled": true,
+      "settings": {
+        "comment": "<p>Please search for Fox Advertorial to start a new Advertorial page or add an existing one by searching for it's title. Contact developer if one is missing.</p>"
+      }
+    },
+    "section_custom_d6GRpe": {
+      "type": "section-custom",
+      "blocks": {
+        "css_t9iXLR": {
+          "type": "css",
+          "settings": {
+            "css": ".advertorialName {\n  text-align: center;\n  padding: 10px;\n  margin: 0px;\n  font-family: Roboto;\n  font-weight: bolder;\n}\n.logoInAdvertorial {\n  background-color: white;\n  padding: 20px;\n  text-align: center;\n}"
+          }
+        }
+      },
+      "block_order": [
+        "css_t9iXLR"
+      ],
+      "custom_css": [],
+      "name": "VGL Custom Section",
+      "settings": {
+        "liquid_custom": "<p class=\"advertorialName\">Advertorial</p>\n<div class=\"logoInAdvertorial\">\n  <img\n    src=\"https://cdn.shopify.com/s/files/1/2987/3832/files/MS_logo_1_1_1024x_ab813ead-3ddf-4a9d-868a-5090ba518a3e.webp?v=1748360940E\"\n    alt=\"Logo\" style=\"max-width: 200px; height: auto;\" loading=\"lazy\">\n</div>",
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 0,
+        "padding_right_tablet": 0,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "#dddddd",
+        "background_color_tablet": "#dddddd",
+        "background_color_desktop": "#dddddd",
+        "section_max_widths": ""
+      }
+    },
+    "main_page_TYFXEk": {
+      "type": "main-page",
+      "settings": {
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 0,
+        "padding_right_tablet": 0,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "#eaf1f7",
+        "background_color_tablet": "#eaf1f7",
+        "background_color_desktop": "#eaf1f7",
+        "section_max_widths": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "section_custom_d6GRpe",
+    "main_page_TYFXEk"
+  ]
+}

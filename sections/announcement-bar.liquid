@@ -1,0 +1,1426 @@
+{% comment %}
+  ******************************************
+      Info:
+          A promo section built to work seamlessly with the header
+
+      Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+
+      Edited by: Skaidrius Prascienis https://github.com/skaidrius
+
+  ******************************************
+{% endcomment %}
+
+{% liquid
+  assign breakpoint_desktop = section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet = section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+
+  assign universal_slides = section.blocks | map: 'settings' | where: 'persist', false | where: 'universal'
+  assign persisting_slides = section.blocks | map: 'settings' | where: 'persist'
+  assign template_sticky = false
+
+  if template.suffix
+    assign sticky_templates = shop.metaobjects.sticky_announcement['sticky-announcement'].templates.value
+    if sticky_templates contains template.suffix
+      assign template_sticky = true
+    endif
+    assign persisting_slide = persisting_slides | where: 'link', request.path | where: 'template', template.suffix | first
+  endif
+
+  unless persisting_slide
+    for slide in persisting_slides
+      assign slide_template = slide.template | replace_first: 's-', ''
+      if slide.universal and request.path == '/' and slide_template == template.suffix
+        assign persisting_slide = slide
+        break
+      endif
+    endfor
+    unless persisting_slide
+      for slide in persisting_slides
+        assign slide_template = slide.template | replace_first: 's-', ''
+        if slide.universal and request.page_type == 'product' and slide_template == template.suffix
+          assign persisting_slide = slide
+          break
+        endif
+      endfor
+    endunless
+  endunless
+
+  assign template_suffix = template.suffix | default: ''
+  if template_suffix == product.template_suffix
+    assign template_suffix = ''
+  endif
+  assign exclusive_slides = section.blocks | map: 'settings' | where: 'universal', false | where: 'persist', false | where: 'exclusive', true | where: 'link', request.path | where: 'template', ''
+  assign exclusive_template_slides = section.blocks | map: 'settings' | where: 'universal', false | where: 'persist', false | where: 'exclusive', true | where: 'link', request.path | where: 'template', template_suffix
+  assign additional_slides = section.blocks | map: 'settings' | where: 'universal', false | where: 'persist', false | where: 'exclusive', false | where: 'prioritized', false | where: 'link', request.path | where: 'template', template_suffix
+  assign additional_priority_slides = section.blocks | map: 'settings' | where: 'universal', false | where: 'persist', false | where: 'exclusive', false | where: 'prioritized', true | where: 'link', request.path | where: 'template', template_suffix
+
+  assign exclusive_count = exclusive_slides | size
+  assign exclusive_template_count = exclusive_template_slides | size
+  if exclusive_template_count > 0
+    assign slides = exclusive_template_slides
+  elsif  exclusive_count > 0
+    assign slides = exclusive_slides
+  else
+    assign slides = additional_priority_slides | concat: universal_slides | concat: additional_slides
+  endif
+
+  assign slides_count = slides | size
+  assign slides_number = slides_count | minus: 1
+  for slide in slides
+    if slide.hide_from_cart == true and request.page_type == 'cart'
+      assign slides_number = slides_number | minus: 1
+    endif
+  endfor
+%}
+
+{% render 'utility-section-fonts' %}
+
+{% style %}
+  {% if section.settings.sticky_announcement or template_sticky %}
+    #shopify-section-{{ section.id }} {
+      position: sticky;
+      top: 0;
+    }
+
+    :root {
+      --header-announcement-overhead: 30px
+    }
+  {% endif %}
+  :root{
+    --announcement-height: 30px;
+  }
+  #shopify-section-{{ section.id }}{
+    --padding-top: {{ section.settings.padding_top_mobile | default: 0 }}px;
+    --padding-bottom: {{ section.settings.padding_bottom_mobile | default: 0 }}px;
+    --padding-inline: {{ section.settings.padding_inline_mobile | default: 0 }}px;
+    --font-family: {{ section.settings.google_font_face | default: section.settings.font_face.family | default: section.settings.font_face.fallback_families }};
+    --font-style: {{ section.settings.font_face.style | default: 'inherit' }};
+    --font-weight: {{ section.settings.font_face.weight }};
+    --font-size: {{ section.settings.font_size_mobile }}px;
+    --line-height: {{ section.settings.line_height_mobile }}%;
+    --text-color: {{ section.settings.text_color_mobile }};
+    --text-color-hover: {{ section.settings.text_color_hover_mobile }};
+    --background: {{ section.settings.background_color_mobile }};
+    --background-hover: {{ section.settings.background_color_hover_mobile }};
+
+    grid-row: 1;
+    color: var(--text-color);
+    background: var(--background);
+    overflow: hidden;
+    width: 100%;
+    height: fit-content;
+  }
+  #shopify-section-{{ section.id }} a,
+  #shopify-section-{{ section.id }} a:visited{
+    color: inherit;
+    text-decoration: none;
+  }
+  #shopify-section-{{ section.id }}:hover{
+    color: var(--text-color-hover);
+    background: var(--background-hover);
+  }
+  #shopify-section-{{ section.id }} announcement-bar::after{
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: transparent;
+    transition: all 3s ease-out;
+    -webkit-transition: all 3s ease-out;
+    pointer-events: none;
+  }
+  #shopify-section-{{ section.id }} announcement-bar[processing]::after{
+    background: white;
+  }
+  {% if section.settings.pause_on_hover %}
+  #shopify-section-{{ section.id }}:hover #shopify-subsection-{{ section.id }}{
+    animation-play-state: paused;
+  }
+  {% endif %}
+  #shopify-section-{{ section.id }} *{
+    padding: 0; margin: 0;
+  }
+  #shopify-subsection-{{ section.id }}{
+    display: flex;
+    align-items: center;
+  }
+  #shopify-subsection-{{ section.id }} > div{
+    padding-top: var(--padding-top);
+    padding-bottom: var(--padding-bottom);
+    padding-inline: var(--padding-inline);
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+
+    display: flex;
+    align-self: stretch;
+    align-items: center;
+    justify-content: center;
+    min-width: 100vw;
+  }
+
+  #shopify-subsection-{{ section.id }} > div > p{
+    text-align: center;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  #shopify-subsection-{{ section.id }} > div > p countdown-timer.countdown-timer--calendar{
+    margin-left: 0.2rem;
+  }
+
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-section-{{ section.id }}{
+      --padding-top: {{ section.settings.padding_top_tablet | default: 0 }}px;
+      --padding-bottom: {{ section.settings.padding_bottom_tablet | default: 0 }}px;
+      --padding-inline: {{ section.settings.padding_inline_tablet | default: 0 }}px;
+      --font-size: {{ section.settings.font_size_tablet }}px;
+      --line-height: {{ section.settings.line_height_tablet }}%;
+      --text-color: {{ section.settings.text_color_tablet }};
+      --text-color-hover: {{ section.settings.text_color_hover_tablet }};
+      --background: {{ section.settings.background_color_tablet }};
+      --background-hover: {{ section.settings.background_color_hover_tablet }};
+    }
+  }
+
+  @media all and (max-width: {{ breakpoint_tablet | minus: 1 }}px){
+    #shopify-subsection-{{ section.id }} > div > p countdown-timer.countdown-timer--calendar{
+      display: flex;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0.35rem auto 0;
+      justify-content: center;
+      gap: 0.25rem;
+    }
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-section-{{ section.id }}{
+      --padding-top: {{ section.settings.padding_top_desktop | default: 0 }}px;
+      --padding-bottom: {{ section.settings.padding_bottom_desktop | default: 0 }}px;
+      --padding-inline: {{ section.settings.padding_inline_desktop | default: 0 }}px;
+      --font-size: {{ section.settings.font_size_desktop }}px;
+      --line-height: {{ section.settings.line_height_desktop }}%;
+      --text-color: {{ section.settings.text_color_desktop }};
+      --text-color-hover: {{ section.settings.text_color_hover_desktop }};
+      --background: {{ section.settings.background_color_desktop }};
+      --background-hover: {{ section.settings.background_color_hover_desktop }};
+    }
+  }
+
+  {% for slide in slides %}
+    {% if slide.custom %}
+      #shopify-block-{{ section.id | append: forloop.index }}{
+        font-size: {{ slide.font_size_mobile }}px;
+        line-height: {{ slide.line_height_mobile }}%;
+        color: {{ slide.text_color_mobile }};
+        background: {{ slide.background_color_mobile }};
+      }
+
+      #shopify-block-{{ section.id | append: forloop.index }} * {
+        max-width: {{ slide.max_width }}px;
+      }
+      #shopify-block-{{ section.id | append: forloop.index }}:hover{
+        color: {{ slide.text_color_hover_mobile }};
+        background: {{ slide.background_color_hover_mobile }};
+      }
+      @media all and (min-width: {{ breakpoint_tablet }}px){
+        #shopify-block-{{ section.id | append: forloop.index }}{
+          font-size: {{ slide.font_size_tablet }}px;
+          line-height: {{ slide.line_height_tablet }}%;
+          color: {{ slide.text_color_tablet }};
+          background: {{ slide.background_color_tablet }};
+        }
+
+        #shopify-block-{{ section.id | append: forloop.index }} * {
+          max-width: {{ slide.max_width_tablet }}px;
+        }
+        #shopify-block-{{ section.id | append: forloop.index }}:hover{
+          color: {{ slide.text_color_hover_tablet }};
+          background: {{ slide.background_color_hover_tablet }};
+        }
+      }
+      @media all and (min-width: {{ breakpoint_desktop }}px){
+        #shopify-block-{{ section.id | append: forloop.index }}{
+          font-size: {{ slide.font_size_desktop }}px;
+          line-height: {{ slide.line_height_desktop }}%;
+          color: {{ slide.text_color_desktop }};
+          background: {{ slide.background_color_desktop }};
+        }
+
+        #shopify-block-{{ section.id | append: forloop.index }} * {
+          max-width: {{ slide.max_width_desktop }}px;
+        }
+        #shopify-block-{{ section.id | append: forloop.index }}:hover{
+          color: {{ slide.text_color_hover_desktop }};
+          background: {{ slide.background_color_hover_desktop }};
+        }
+      }
+    {% endif %}
+  {% endfor %}
+{% endstyle %}
+
+<announcement-bar id="shopify-subsection-{{ section.id }}" processing>
+  {% for slide in slides %}
+    {% if slide.hide_from_cart == true and request.page_type == 'cart' %}
+      {% continue %}
+    {% endif %}
+    <div id="shopify-block-{{ section.id | append: forloop.index }}">
+      <p>{% render 'utility-text-formatter',
+        content: slide.heading,
+        duration: slide.duration,
+        save_state: slide.save_state,
+        on_finish: slide.on_finish,
+        timer_style: slide.timer_style,
+        timer_id: section.id | append: ':' | append: forloop.index
+      %}</p>
+    </div>
+  {% endfor %}
+</announcement-bar>
+
+<script re>
+  (function(){
+    if(!customElements.get('announcement-bar')){
+      customElements.define('announcement-bar', class AnnouncementBar extends HTMLElement {
+        constructor(){
+          super();
+          this.override= false;
+          this.shopify_section = document.getElementById("shopify-section-{{ section.id }}");
+          this.persisting= { slide: {{ persisting_slide.template | json }}, slides: {} }
+          {% for persisting_slide in persisting_slides %}
+            {% capture rendered_heading %}{%- render 'utility-text-formatter',
+              content: persisting_slide.heading,
+              duration: persisting_slide.duration,
+              save_state: persisting_slide.save_state,
+              on_finish: persisting_slide.on_finish,
+              timer_style: persisting_slide.timer_style,
+              timer_id: section.id | append: ':persist-' | append: forloop.index
+            -%}{% endcapture %}
+            this.persisting.slides[{{ persisting_slide.template | json }}]= {{ persisting_slide | json }};
+            this.persisting.slides[{{ persisting_slide.template | json }}].heading= {{ rendered_heading | json }};
+            {% assign cart_customizer_handle = persisting_slide.template | handleize %}
+            {% assign cart_customizer = shop.metaobjects.cart_customizer[cart_customizer_handle] %}
+            {% if cart_customizer %}
+              {% assign additional_details = cart_customizer.additional_details | metafield_tag %}
+              {% capture rendered_additional_details %}{%- render 'utility-text-formatter', content: additional_details -%}{% endcapture %}
+              this.persisting.slides[{{ persisting_slide.template | json }}].cart_customizer= {{ cart_customizer | json }};
+              this.persisting.slides[{{ persisting_slide.template | json }}].cart_customizer.featured_image= {{ cart_customizer.featured_image.value | json }};
+              this.persisting.slides[{{ persisting_slide.template | json }}].cart_customizer.additional_details= {{ rendered_additional_details | json }};
+            {% endif %}
+          {% endfor %}
+
+          this.persisting.default_slide= Object.values(this.persisting.slides).find(function(slide){ return slide.default_persist });
+          if(this.persisting.default_slide) this.persisting.default_slide= this.persisting.default_slide.template;
+        }
+
+        connectedCallback(){
+          this.correctHeight();
+          this.managePersistingSlide();
+          this.reveal();
+
+          this.cartCustomizer();
+        }
+
+        correctHeight(){
+          const announcement_bar_observer= new IntersectionObserver((entries) => {
+            entries.forEach(function(entry){
+              if (entry.isIntersecting) {
+                document.documentElement.style.setProperty('--announcement-height', `${entry.target.offsetHeight}px`)
+                {% if section.settings.sticky_announcement or template_sticky %}
+                document.documentElement.style.setProperty('--header-announcement-overhead', `${entry.target.offsetHeight}px`)
+                {% endif %}
+              }else{
+                document.documentElement.style.setProperty('--announcement-height', `0px`)
+                {% if section.settings.sticky_announcement or template_sticky %}
+                  document.documentElement.style.setProperty('--header-announcement-overhead', `0px`)
+                {% endif %}
+              }
+            })
+          })
+          if(this.shopify_section) {
+            announcement_bar_observer.observe(this.shopify_section)
+          }
+        }
+
+        persistSlide(){
+          const current_location= new URL(window.location)
+          const current_announcement_bar= this.persisting.slides[window.localStorage.getItem("announcement_bar_persist")]
+          if(current_location.pathname == current_announcement_bar.link || current_announcement_bar.universal){
+            this.style.animation= 'none';
+            while(this.firstChild) this.removeChild(this.firstChild);
+            const css = `
+              #shopify-section-{{ section.id }} #shopify-block-persisting {
+                font-size: ${current_announcement_bar.font_size_mobile}px;
+                line-height: ${current_announcement_bar.line_height_mobile}%;
+                color: ${current_announcement_bar.text_color_mobile};
+                background: ${current_announcement_bar.background_color_mobile};
+              }
+              #shopify-section-{{ section.id }} #shopify-block-persisting:hover {
+                color: ${current_announcement_bar.text_color_hover_mobile};
+                background: ${current_announcement_bar.background_color_hover_mobile};
+              }
+              @media all and (min-width: {{breakpoint_tablet}}px) {
+                #shopify-section-{{ section.id }} #shopify-block-persisting {
+                  font-size: ${current_announcement_bar.font_size_tablet}px;
+                  line-height: ${current_announcement_bar.line_height_tablet}%;
+                  color: ${current_announcement_bar.text_color_tablet};
+                  background: ${current_announcement_bar.background_color_tablet};
+                }
+                #shopify-section-{{ section.id }} #shopify-block-persisting:hover {
+                  color: ${current_announcement_bar.text_color_hover_tablet};
+                  background: ${current_announcement_bar.background_color_hover_tablet};
+                }
+              }
+              @media all and (min-width: {{breakpoint_desktop}}px) {
+                #shopify-section-{{ section.id }} #shopify-block-persisting {
+                  font-size: ${current_announcement_bar.font_size_desktop}px;
+                  line-height: ${current_announcement_bar.line_height_desktop}%;
+                  color: ${current_announcement_bar.text_color_desktop};
+                  background: ${current_announcement_bar.background_color_desktop};
+                }
+                #shopify-section-{{ section.id }} #shopify-block-persisting:hover {
+                  color: ${current_announcement_bar.text_color_hover_desktop};
+                  background: ${current_announcement_bar.background_color_hover_desktop};
+                }
+              }
+            `;
+
+            const slide_style = document.createElement('style');
+            slide_style.textContent = css;
+            this.shopify_section.append(slide_style);
+
+            const slide= document.createElement('div')
+            slide.id= `shopify-block-persisting`;
+            const slide_content= document.createElement('p')
+            slide_content.innerHTML= current_announcement_bar.heading;
+            slide.appendChild(slide_content)
+            this.appendChild(slide)
+          }
+        }
+
+        updateURLs(){
+          const regex = /^\/products\/|^\/$/;
+          const current_location= new URL(window.location)
+          const current_announcement_bar= this.persisting.slides[window.localStorage.getItem("announcement_bar_persist")]
+          if(current_location.pathname == current_announcement_bar.link && current_location.searchParams.get('view') != window.localStorage.getItem("announcement_bar_persist")){
+            current_location.searchParams.set('view', window.localStorage.getItem("announcement_bar_persist"))
+            window.history.replaceState({}, '', current_location)
+            window.location.href= current_location
+          }else if(!current_location.pathname.includes('subscription') && current_announcement_bar.universal && current_location.pathname != current_announcement_bar.link && regex.exec(current_location.pathname) && current_location.searchParams.get('view') != window.localStorage.getItem("announcement_bar_persist").replace(/s-/, '') ){
+            current_location.searchParams.set('view', window.localStorage.getItem("announcement_bar_persist").replace(/s-/, ''))
+            window.history.replaceState({}, '', current_location)
+            window.location.href= current_location
+          }
+
+          document.addEventListener("DOMContentLoaded", function(){
+            document.querySelectorAll('a[href*="/products/"],a[href="/"],button[data-product-url*="/products/"]').forEach(function(link){
+              const new_url= new URL(link.href || link.dataset.productUrl)
+              if(new_url.pathname == current_announcement_bar.link){
+                new_url.searchParams.set('view', window.localStorage.getItem("announcement_bar_persist"))
+                if(link.href) link.href= new_url
+                if(link.dataset.productUrl) link.dataset.productUrl= new_url
+              }else if(current_announcement_bar.universal){
+                new_url.searchParams.set('view', window.localStorage.getItem("announcement_bar_persist").replace(/s-/, ''))
+                if(link.href) link.href= new_url
+                if(link.dataset.productUrl) link.dataset.productUrl= new_url
+              }
+            })
+          })
+        }
+
+        managePersistingSlide(){
+          if(this.persisting.slide){
+            console.debug('Announcement Bar: Persisting slide found.')
+            window.localStorage.setItem("announcement_bar_persist", this.persisting.slide)
+          }else if(this.persisting.default_slide && window.localStorage.getItem("announcement_bar_persist")){
+            console.debug('Announcement Bar: Default persisting slide found.')
+            window.localStorage.setItem("announcement_bar_persist", this.persisting.default_slide)
+          }
+
+          if(Object.keys(this.persisting.slides).includes(window.localStorage.getItem("announcement_bar_persist"))){
+            this.persistSlide()
+            this.updateURLs()
+          }else{
+            window.localStorage.removeItem("announcement_bar_persist")
+          }
+        }
+
+        reveal(){
+          this.removeAttribute('processing')
+        }
+
+        cartCustomizer(){
+          const current_location= new URL(window.location.href)
+          if(current_location.pathname == '/cart'){
+            const current_announcement_bar= this.persisting.slides[window.localStorage.getItem("announcement_bar_persist")]
+            if(current_announcement_bar){
+              if(current_announcement_bar.cart_customizer){
+                const current_details= document.querySelector(`.cart-item__name[href*='${current_announcement_bar.cart_customizer.subscription_handle}'] + dl .metafield-rich_text_field`)
+                if(current_details) current_details.innerHTML= current_announcement_bar.cart_customizer.additional_details;
+                const current_featured_image= document.querySelector(`.subscription-card__image[data-product-handle='${current_announcement_bar.cart_customizer.subscription_handle}'] img`)
+                if(current_featured_image) current_featured_image.src= current_announcement_bar.cart_customizer.featured_image;
+              }
+            }
+            {%- assign main_cart_customizer = shop.metaobjects.cart_customizer['default'] -%}
+            {%- if main_cart_customizer -%}
+            else{
+              {% assign additional_details = main_cart_customizer.additional_details | metafield_tag -%}
+              {%- capture rendered_additional_details -%}{%- render 'utility-text-formatter', content: additional_details -%}{%- endcapture -%}
+              const cart_customizer= {{ main_cart_customizer | json }};
+              cart_customizer.featured_image= {{ main_cart_customizer.featured_image.value | json }};
+              cart_customizer.additional_details= {{ rendered_additional_details | json }};
+              const current_details= document.querySelector(`.cart-item__name[href*='${cart_customizer.subscription_handle}'] + dl .metafield-rich_text_field`)
+              if(current_details) current_details.innerHTML= cart_customizer.additional_details;
+              const current_featured_image= document.querySelector(`.subscription-card__image[data-product-handle='${cart_customizer.subscription_handle}'] img`)
+              if(current_featured_image) current_featured_image.src= cart_customizer.featured_image;
+            }{%- endif -%}
+          }
+        }
+      })
+    }
+  })();
+</script>
+
+{% if slides_number > 0 %}
+  {% style %}
+    @keyframes announcement_bar_scroll {
+        {% liquid
+            assign animation_step = 50 | divided_by: slides_number
+            assign animation_timeout = section.settings.rest | times: animation_step | divided_by: 100
+            assign current_step = 0
+            assign last_step = 100
+            for i in (0..slides_number)
+                if forloop.last
+                    echo  current_step | minus: animation_timeout | append: "%, " | append: current_step | append: "%{transform: translateX(calc(-100vw * " | append: i | append: " ));}"
+                else
+                    echo  current_step | minus: animation_timeout | append: "%, " | append: current_step | append: "%{transform: translateX(calc(-100vw * " | append: i | append: " ));}"
+                    assign current_step = current_step | plus: animation_step
+                    echo  last_step | minus: animation_timeout | append: "%, " | append: last_step | append: "%{transform: translateX(calc(-100vw * " | append: i | append: " ));}"
+                    assign last_step = last_step | minus: animation_step
+                endif
+            endfor
+        %}
+    }
+
+    #shopify-subsection-{{ section.id }}{
+        animation: announcement_bar_scroll {{ slides_count | times: section.settings.speed }}s ease-in-out {{ section.settings.animation_delay }}s infinite;
+      }
+  {% endstyle %}
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "limit": 1,
+  "tag": "section",
+  "class": "announcement_bar",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Behavior"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_announcement",
+      "label": "Enable Sticky Announcement Bar",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Animation speed",
+      "default": 5,
+      "info": "Time taken buy one slide."
+    },
+    {
+      "type": "range",
+      "id": "animation_delay",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Animation start delay",
+      "default": 4,
+      "info": "Set animation start delay"
+    },
+    {
+      "type": "range",
+      "id": "rest",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Animation rest",
+      "default": 50,
+      "info": "Still time for each slide."
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on hover",
+      "default": true,
+      "info": "Pause the animation when the mouse is over the section."
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "font_face",
+      "label": "Font",
+      "default": "sans-serif"
+    },
+    {
+      "type": "text",
+      "id": "google_font_face",
+      "label": "Google font",
+      "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)"
+    },
+    {
+      "type": "header",
+      "content": "Font size & Line height Mobile"
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "line_height_mobile",
+      "min": 90,
+      "max": 190,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height",
+      "default": 150
+    },
+    {
+      "type": "header",
+      "content": "Font size & Line height Tablet"
+    },
+    {
+      "type": "range",
+      "id": "font_size_tablet",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "line_height_tablet",
+      "min": 90,
+      "max": 190,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height",
+      "default": 150
+    },
+    {
+      "type": "header",
+      "content": "Font size & Line height Desktop"
+    },
+    {
+      "type": "range",
+      "id": "font_size_desktop",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "line_height_desktop",
+      "min": 90,
+      "max": 190,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height",
+      "default": 150
+    },
+    {
+      "type": "header",
+      "content": "Design"
+    },
+    {
+      "type": "paragraph",
+      "content": "Normal state"
+    },
+    {
+      "type": "color",
+      "id": "text_color_mobile",
+      "label": "Text Color Mobile",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color_tablet",
+      "label": "Text Color Tablet",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color_desktop",
+      "label": "Text Color Desktop",
+      "default": "#000000"
+    },
+    {
+      "type": "color_background",
+      "id": "background_color_mobile",
+      "label": "Background Color Mobile"
+    },
+    {
+      "type": "color_background",
+      "id": "background_color_tablet",
+      "label": "Background Color Tablet"
+    },
+    {
+      "type": "color_background",
+      "id": "background_color_desktop",
+      "label": "Background Color Desktop"
+    },
+    {
+      "type": "paragraph",
+      "content": "Hover state"
+    },
+    {
+      "type": "color",
+      "id": "text_color_hover_mobile",
+      "label": "Text Color Mobile",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color_hover_tablet",
+      "label": "Text Color Tablet",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color_hover_desktop",
+      "label": "Text Color Desktop",
+      "default": "#000000"
+    },
+    {
+      "type": "color_background",
+      "id": "background_color_hover_mobile",
+      "label": "Background Color Mobile"
+    },
+    {
+      "type": "color_background",
+      "id": "background_color_hover_tablet",
+      "label": "Background Color Tablet"
+    },
+    {
+      "type": "color_background",
+      "id": "background_color_hover_desktop",
+      "label": "Background Color Desktop"
+    },
+    {
+      "type": "header",
+      "content": "Padding Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_inline_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Inline",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Padding Tablet"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_inline_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Inline",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Padding Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_inline_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Inline",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Content"
+        },
+        {
+          "type": "paragraph",
+          "content": "Tip: Add [DD], [HH], [MM], or [SS] to the content to render a countdown."
+        },
+        {
+          "type": "number",
+          "id": "duration",
+          "label": "Timer Duration (seconds)"
+        },
+        {
+          "type": "checkbox",
+          "id": "save_state",
+          "label": "Save timer state",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "on_finish",
+          "label": "Timer finish text"
+        },
+        {
+          "type": "select",
+          "id": "timer_style",
+          "label": "Timer style",
+          "options": [
+            {
+              "value": "",
+              "label": "Inline"
+            },
+            {
+              "value": "calendar",
+              "label": "Calendar"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "header",
+          "content": "Availability"
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_from_cart",
+          "label": "Hide From Cart",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "universal",
+          "label": "Universal",
+          "default": true,
+          "info": "If checked, this slide will be displayed on all pages."
+        },
+        {
+          "type": "paragraph",
+          "content": "Otherwise, this slide will be displayed only on the page listed below."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Enabled at",
+          "info": "If Universal is unchecked, this slide will be displayed only on the page listed here."
+        },
+        {
+          "type": "text",
+          "id": "template",
+          "label": "Template",
+          "info": "Optional with the link."
+        },
+        {
+          "type": "checkbox",
+          "id": "prioritized",
+          "label": "Prioritized",
+          "default": false,
+          "info": "If checked, this slide will be displayed Universal slides. Slides follow theme order in general."
+        },
+        {
+          "type": "checkbox",
+          "id": "exclusive",
+          "label": "Exclusive",
+          "default": false,
+          "info": "If checked, this slide will be the only one displayed on the page."
+        },
+        {
+          "type": "header",
+          "content": "Persisting settings",
+          "info": "These announcements will persist upon visit."
+        },
+        {
+          "type": "checkbox",
+          "id": "persist",
+          "label": "Persist",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "default_persist",
+          "label": "Default",
+          "default": false,
+          "info": "If checked, this slide will be the default persisting slide. If previously there was a persisting slide, it will be replaced by this one."
+        },
+        {
+          "type": "header",
+          "content": "Additional settings",
+          "info": "These settings will override the section level settings."
+        },
+        {
+          "type": "checkbox",
+          "id": "custom",
+          "label": "Use Custom styles",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Font size & Line height Mobile"
+        },
+        {
+          "type": "range",
+          "id": "font_size_mobile",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "line_height_mobile",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150
+        },
+        {
+          "type": "header",
+          "content": "Font size & Line height Tablet"
+        },
+        {
+          "type": "range",
+          "id": "font_size_tablet",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "line_height_tablet",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150
+        },
+        {
+          "type": "header",
+          "content": "Font size & Line height Desktop"
+        },
+        {
+          "type": "range",
+          "id": "font_size_desktop",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "line_height_desktop",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150
+        },
+        {
+          "type": "header",
+          "content": "Design"
+        },
+        {
+          "type": "paragraph",
+          "content": "Normal state"
+        },
+        {
+          "type": "color",
+          "id": "text_color_mobile",
+          "label": "Text Color Mobile",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "text_color_tablet",
+          "label": "Text Color Tablet",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "text_color_desktop",
+          "label": "Text Color Desktop",
+          "default": "#000000"
+        },
+        {
+          "type": "color_background",
+          "id": "background_color_mobile",
+          "label": "Background Color Mobile"
+        },
+        {
+          "type": "color_background",
+          "id": "background_color_tablet",
+          "label": "Background Color Tablet"
+        },
+        {
+          "type": "color_background",
+          "id": "background_color_desktop",
+          "label": "Background Color Desktop"
+        },
+        {
+          "type": "paragraph",
+          "content": "Hover state"
+        },
+        {
+          "type": "color",
+          "id": "text_color_hover_mobile",
+          "label": "Text Color Mobile",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "text_color_hover_tablet",
+          "label": "Text Color Tablet",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "text_color_hover_desktop",
+          "label": "Text Color Desktop",
+          "default": "#000000"
+        },
+        {
+          "type": "color_background",
+          "id": "background_color_hover_mobile",
+          "label": "Background Color Mobile"
+        },
+        {
+          "type": "color_background",
+          "id": "background_color_hover_tablet",
+          "label": "Background Color Tablet"
+        },
+        {
+          "type": "color_background",
+          "id": "background_color_hover_desktop",
+          "label": "Background Color Desktop"
+        },
+        {
+          "type": "header",
+          "content": "Spacing settings"
+        },
+        {
+          "type": "number",
+          "id": "max_width",
+          "label": "Max Width Mobile"
+        },
+        {
+          "type": "number",
+          "id": "max_width_tablet",
+          "label": "Max Width Tablet"
+        },
+        {
+          "type": "number",
+          "id": "max_width_desktop",
+          "label": "Max Width Desktop"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VGL Announcements Bar"
+    },
+    {
+      "name": "PR-MS_US Announcements Bar",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "heading": "Free Shipping On All Orders Over $60",
+            "universal": true,
+            "link": "",
+            "template": "",
+            "prioritized": false,
+            "exclusive": false,
+            "custom": false,
+            "font_size_mobile": 10,
+            "line_height_mobile": 150,
+            "font_size_tablet": 10,
+            "line_height_tablet": 150,
+            "font_size_desktop": 10,
+            "line_height_desktop": 150,
+            "text_color_mobile": "#000000",
+            "text_color_tablet": "#000000",
+            "text_color_desktop": "#000000",
+            "background_color_mobile": "",
+            "background_color_tablet": "",
+            "background_color_desktop": "",
+            "text_color_hover_mobile": "#000000",
+            "text_color_hover_tablet": "#000000",
+            "text_color_hover_desktop": "#000000",
+            "background_color_hover_mobile": "",
+            "background_color_hover_tablet": "",
+            "background_color_hover_desktop": ""
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "heading": "ALWAYS FREE SHIPPING",
+            "universal": false,
+            "link": "shopify:\/\/products\/divine-mindful-subscription-box",
+            "template": "",
+            "prioritized": false,
+            "exclusive": true,
+            "custom": false,
+            "font_size_mobile": 10,
+            "line_height_mobile": 150,
+            "font_size_tablet": 10,
+            "line_height_tablet": 150,
+            "font_size_desktop": 10,
+            "line_height_desktop": 150,
+            "text_color_mobile": "#000000",
+            "text_color_tablet": "#000000",
+            "text_color_desktop": "#000000",
+            "background_color_mobile": "",
+            "background_color_tablet": "",
+            "background_color_desktop": "",
+            "text_color_hover_mobile": "#000000",
+            "text_color_hover_tablet": "#000000",
+            "text_color_hover_desktop": "#000000",
+            "background_color_hover_mobile": "",
+            "background_color_hover_tablet": "",
+            "background_color_hover_desktop": ""
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "heading": "🚚 Free Shipping",
+            "universal": false,
+            "link": "shopify:\/\/products\/mindful-soul-box-monthly-subscription-cf",
+            "template": "",
+            "prioritized": false,
+            "exclusive": true,
+            "custom": false,
+            "font_size_mobile": 10,
+            "line_height_mobile": 150,
+            "font_size_tablet": 10,
+            "line_height_tablet": 150,
+            "font_size_desktop": 10,
+            "line_height_desktop": 150,
+            "text_color_mobile": "#000000",
+            "text_color_tablet": "#000000",
+            "text_color_desktop": "#000000",
+            "background_color_mobile": "",
+            "background_color_tablet": "",
+            "background_color_desktop": "",
+            "text_color_hover_mobile": "#000000",
+            "text_color_hover_tablet": "#000000",
+            "text_color_hover_desktop": "#000000",
+            "background_color_hover_mobile": "",
+            "background_color_hover_tablet": "",
+            "background_color_hover_desktop": ""
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "heading": "🏆 1M+ Boxes Sold",
+            "universal": false,
+            "link": "shopify:\/\/products\/mindful-soul-box-monthly-subscription-cf",
+            "template": "",
+            "prioritized": false,
+            "exclusive": true,
+            "custom": false,
+            "font_size_mobile": 10,
+            "line_height_mobile": 150,
+            "font_size_tablet": 10,
+            "line_height_tablet": 150,
+            "font_size_desktop": 10,
+            "line_height_desktop": 150,
+            "text_color_mobile": "#000000",
+            "text_color_tablet": "#000000",
+            "text_color_desktop": "#000000",
+            "background_color_mobile": "",
+            "background_color_tablet": "",
+            "background_color_desktop": "",
+            "text_color_hover_mobile": "#000000",
+            "text_color_hover_tablet": "#000000",
+            "text_color_hover_desktop": "#000000",
+            "background_color_hover_mobile": "",
+            "background_color_hover_tablet": "",
+            "background_color_hover_desktop": ""
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "heading": "✅ 100% Certified Genuine Crystals",
+            "universal": false,
+            "link": "shopify:\/\/products\/mindful-soul-box-monthly-subscription-cf",
+            "template": "",
+            "prioritized": false,
+            "exclusive": true,
+            "custom": false,
+            "font_size_mobile": 10,
+            "line_height_mobile": 150,
+            "font_size_tablet": 10,
+            "line_height_tablet": 150,
+            "font_size_desktop": 10,
+            "line_height_desktop": 150,
+            "text_color_mobile": "#000000",
+            "text_color_tablet": "#000000",
+            "text_color_desktop": "#000000",
+            "background_color_mobile": "",
+            "background_color_tablet": "",
+            "background_color_desktop": "",
+            "text_color_hover_mobile": "#000000",
+            "text_color_hover_tablet": "#000000",
+            "text_color_hover_desktop": "#000000",
+            "background_color_hover_mobile": "",
+            "background_color_hover_tablet": "",
+            "background_color_hover_desktop": ""
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "heading": "🚚 Free Shipping",
+            "universal": false,
+            "link": "shopify:\/\/products\/mindful-soul-box-monthly-subscription-cf",
+            "template": "",
+            "prioritized": false,
+            "exclusive": true,
+            "custom": false,
+            "font_size_mobile": 10,
+            "line_height_mobile": 150,
+            "font_size_tablet": 10,
+            "line_height_tablet": 150,
+            "font_size_desktop": 10,
+            "line_height_desktop": 150,
+            "text_color_mobile": "#000000",
+            "text_color_tablet": "#000000",
+            "text_color_desktop": "#000000",
+            "background_color_mobile": "",
+            "background_color_tablet": "",
+            "background_color_desktop": "",
+            "text_color_hover_mobile": "#000000",
+            "text_color_hover_tablet": "#000000",
+            "text_color_hover_desktop": "#000000",
+            "background_color_hover_mobile": "",
+            "background_color_hover_tablet": "",
+            "background_color_hover_desktop": ""
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "heading": "<strong>HOLIDAY sale: Use code HOLIDAY33[color:#F30041] at checkout to get 33%[color:#F30041] OFF[color:#F30041] storewide! 🎄🎁<\/strong>",
+            "universal": false,
+            "link": "\/",
+            "template": "black33",
+            "prioritized": false,
+            "exclusive": true,
+            "custom": true,
+            "font_size_mobile": 13,
+            "line_height_mobile": 123,
+            "font_size_tablet": 14,
+            "line_height_tablet": 114,
+            "font_size_desktop": 15,
+            "line_height_desktop": 106,
+            "text_color_mobile": "#2E2E30",
+            "text_color_tablet": "#2E2E30",
+            "text_color_desktop": "#2E2E30",
+            "background_color_mobile": "#CBF0FF",
+            "background_color_tablet": "#CBF0FF",
+            "background_color_desktop": "#CBF0FF",
+            "text_color_hover_mobile": "#2E2E30",
+            "text_color_hover_tablet": "#2E2E30",
+            "text_color_hover_desktop": "#2E2E30",
+            "background_color_hover_mobile": "#CBF0FF",
+            "background_color_hover_tablet": "#CBF0FF",
+            "background_color_hover_desktop": "#CBF0FF"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "heading": "<strong>HOLIDAY sale: Use code HOLIDAY33[color:#F30041] at checkout to get 33%[color:#F30041] OFF[color:#F30041] storewide! 🎄🎁<\/strong>",
+            "universal": false,
+            "link": "shopify:\/\/products\/mindful-soul-box-monthly-subscription-cf",
+            "template": "s-black33",
+            "prioritized": false,
+            "exclusive": true,
+            "custom": true,
+            "font_size_mobile": 13,
+            "line_height_mobile": 123,
+            "font_size_tablet": 14,
+            "line_height_tablet": 114,
+            "font_size_desktop": 15,
+            "line_height_desktop": 106,
+            "text_color_mobile": "#2E2E30",
+            "text_color_tablet": "#2E2E30",
+            "text_color_desktop": "#2E2E30",
+            "background_color_mobile": "#CBF0FF",
+            "background_color_tablet": "#CBF0FF",
+            "background_color_desktop": "#CBF0FF",
+            "text_color_hover_mobile": "#2E2E30",
+            "text_color_hover_tablet": "#2E2E30",
+            "text_color_hover_desktop": "#2E2E30",
+            "background_color_hover_mobile": "#CBF0FF",
+            "background_color_hover_tablet": "#CBF0FF",
+            "background_color_hover_desktop": "#CBF0FF"
+          }
+        }
+      ],
+      "settings": {
+        "speed": 7,
+        "rest": 79,
+        "pause_on_hover": true,
+        "font_face": "lato_n4",
+        "google_font_face": "",
+        "font_size_mobile": 12,
+        "line_height_mobile": 160,
+        "font_size_tablet": 14,
+        "line_height_tablet": 140,
+        "font_size_desktop": 14,
+        "line_height_desktop": 140,
+        "text_color_mobile": "#000000",
+        "text_color_tablet": "#000000",
+        "text_color_desktop": "#000000",
+        "background_color_mobile": "rgb(233, 244, 235)",
+        "background_color_tablet": "rgb(233, 244, 235)",
+        "background_color_desktop": "rgb(233, 244, 235)",
+        "text_color_hover_mobile": "#18444a",
+        "text_color_hover_tablet": "#18444a",
+        "text_color_hover_desktop": "#18444a",
+        "background_color_hover_mobile": "rgb(233, 244, 235)",
+        "background_color_hover_tablet": "rgb(233, 244, 235)",
+        "background_color_hover_desktop": "rgb(233, 244, 235)",
+        "padding_top_mobile": 5,
+        "padding_bottom_mobile": 5,
+        "padding_inline_mobile": 13,
+        "padding_top_tablet": 5,
+        "padding_bottom_tablet": 5,
+        "padding_inline_tablet": 48,
+        "padding_top_desktop": 5,
+        "padding_bottom_desktop": 5,
+        "padding_inline_desktop": 0
+      }
+    }
+  ]
+}
+{% endschema %}

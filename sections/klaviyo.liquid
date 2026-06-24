@@ -1,0 +1,226 @@
+{% comment %}
+  ******************************************
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+      Info:
+        Integrate klaviyo.
+        Setup events.
+  ******************************************
+{% endcomment %}
+
+{% if section.settings.company_id != empty %}
+  <script defer src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id={{ section.settings.company_id }}"></script>
+  {% assign unavailable_variant_count = product.variants | where: 'available', false | size %}
+  {% if section.settings.notify_me and unavailable_variant_count > 0 %}
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        const notifyMeSettingsTag = document.querySelector(".notify_me_settings");
+        if(notifyMeSettingsTag) {
+          const script = document.createElement("script");
+          script.src = "https://a.klaviyo.com/media/js/onsite/onsite.js";
+          script.defer = true;
+          script.addEventListener("load", function() {
+            var klaviyo = window.klaviyo || [];
+            klaviyo.init({
+              account: "{{ section.settings.company_id }}",
+              platform: "shopify"
+            });
+
+            window.klaviyoDynamicNotifyMeEnable= function(){
+              const notifyMeSettings = JSON.parse(document.querySelector(".notify_me_settings").innerText);
+              window.klaviyo.enable("backinstock", {
+                trigger: {
+                  product_page_text: notifyMeSettings.settings.product_page_text,
+                  product_page_class: notifyMeSettings.settings.product_page_class,
+                  product_page_text_align: notifyMeSettings.settings.product_page_text_align,
+                  product_page_margin: notifyMeSettings.settings.product_page_margin,
+                  alternate_anchor: notifyMeSettings.anchor,
+                  replace_anchor: false,
+                },
+                modal: {
+                  headline: notifyMeSettings.settings.headline,
+                  body_content: notifyMeSettings.settings.body_content,
+                  email_field_label: notifyMeSettings.settings.email_field_label,
+                  button_label: notifyMeSettings.settings.button_label,
+                  subscription_success_label: notifyMeSettings.settings.subscription_success_label,
+                  footer_content: notifyMeSettings.settings.footer_content,
+                  additional_styles: notifyMeSettings.settings.additional_styles,
+                  drop_background_color: notifyMeSettings.settings.drop_background_color,
+                  background_color: notifyMeSettings.settings.background_color,
+                  text_color: notifyMeSettings.settings.text_color,
+                  button_text_color: notifyMeSettings.settings.button_text_color,
+                  button_background_color: notifyMeSettings.settings.button_background_color,
+                  close_button_color: notifyMeSettings.settings.close_button_color,
+                  error_background_color: notifyMeSettings.settings.error_background_color,
+                  error_text_color: notifyMeSettings.settings.error_text_color,
+                  success_background_color: notifyMeSettings.settings.success_background_color,
+                  success_text_color: notifyMeSettings.settings.success_text_color
+                }
+              });
+            }
+
+            {% unless product.selected_variant.available %}
+              window.klaviyoDynamicNotifyMeEnable();
+            {% endunless %}
+          });
+
+          document.body.appendChild(script);
+        }else{
+          console.debug('Klaviyo: Notify Me Settings Tag not found.');
+        }
+      });
+    </script>
+  {% endif %}
+
+  {% if request.design_mode == false and theme.role == 'main' %}
+    <script>
+      window.addEventListener('load', function() {
+        if (!window.klaviyo) { window._klOnsite = window._klOnsite || []; try { window.klaviyo = new Proxy({}, { get: function (n, i) { return "push" === i ? function () { var n; (n = window._klOnsite).push.apply(n, arguments) } : function () { for (var n = arguments.length, o = new Array(n), w = 0; w < n; w++)o[w] = arguments[w]; var t = "function" == typeof o[o.length - 1] ? o.pop() : void 0, e = new Promise((function (n) { window._klOnsite.push([i].concat(o, [function (i) { t && t(i), n(i) }])) })); return e } } }) } catch (n) { window.klaviyo = window.klaviyo || [], window.klaviyo.push = function () { var n; (n = window._klOnsite).push.apply(n, arguments) } } }
+
+        {% if section.settings.viewed_product and product %}
+          (function() {
+            console.debug('Klaviyo: Viewed Product');
+            var item = {
+              Name: {{ product.title | json }},
+              ProductID: "{{ product.id | json }}",
+              Categories: {{ product.tags | json }},
+              ImageURL: {{ product.featured_image | image_url: width: product.featured_image.width | json }},
+              URL: {{ product.url | json }},
+              Brand: {{ product.vendor | json }},
+              Price: {{ product.price | money_without_currency }},
+              CompareAtPrice: {{ product.compare_at_price_max | money_without_currency }}
+            };
+            klaviyo.push(['track', 'Viewed Product', item]);
+            klaviyo.push(['trackViewedItem', {
+              Title: item.Name,
+              ItemId: item.ProductID,
+              Categories: item.Categories,
+              ImageUrl: item.ImageURL,
+              Url: item.URL,
+              Metadata: {
+                Brand: item.Brand,
+                Price: item.Price,
+                CompareAtPrice: item.CompareAtPrice
+              }
+            }]);
+          })();
+        {% endif %}
+
+        {% if section.settings.added_to_cart and product %}
+          (function() {
+            var item = {
+              Name: {{ product.title | json }},
+              ProductID: "{{ product.id | json }}",
+              Categories: {{ product.tags | json }},
+              ImageURL: {{ product.featured_image | image_url: width: product.featured_image.width | json }},
+              URL: {{ product.url | json }},
+              Brand: {{ product.vendor | json }},
+              Price: {{ product.price | money_without_currency }},
+              CompareAtPrice: {{ product.compare_at_price_max | money_without_currency }}
+            };
+            function addedToCart() {
+              fetch(`${window.location.origin}/cart.js`)
+              .then(res => res.clone().json().then(data => {
+                var cart = {
+                  total_price: data.total_price/100,
+                  $value: data.total_price/100,
+                  total_discount: data.total_discount,
+                  original_total_price: data.original_total_price/100,
+                  items: data.items
+                }
+                if (item !== 'undefined') {
+                  cart = Object.assign(cart, item)
+                }
+                if (klAjax) {
+                  console.debug('Klaviyo: Added to Cart');
+                  klaviyo.push(['track', 'Added to Cart', cart]);
+                  klAjax = false;
+                }
+              }))
+            };
+            (function (ns, fetch) {
+              ns.fetch = function() {
+                const response = fetch.apply(this, arguments);
+                response.then(res => {
+                  if (`${window.location.origin}/cart/add.js`
+                    .includes(res?.url) && res?.url !== '') {
+                      addedToCart()
+                  }
+                });
+                return response
+              }
+            }(window, window.fetch));
+            var klAjax = true;
+            var atcButtons = document.querySelectorAll("form[action*='/cart/add'] button[type='submit']");
+            for (var i = 0; i < atcButtons.length; i++) {
+                atcButtons[i].addEventListener("click", function() {
+                  if (klAjax) {
+                    console.debug('Klaviyo: Added to Cart');
+                    klaviyo.push(['track', 'Added to Cart', item]);
+                    klAjax = false;
+                  }
+                })
+            }
+          })();
+        {% endif %}
+      });
+    </script>
+  {% else %}
+    <script>
+      console.debug('Klaviyo: ID not set or in development mode.');
+    </script>
+  {% endif %}
+{% endif %}
+
+
+{% schema %}
+{
+  "name": "Klaviyo",
+  "tag": "section",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["custom.apps"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content",
+      "info": "This section is used to integrate and conofigure Klaviyo."
+    },
+    {
+      "type": "header",
+      "content": "Developers",
+      "info": "Developers settings, please be advised before changing any."
+    },
+    {
+      "type": "text",
+      "id": "company_id",
+      "label": "Company ID",
+      "info": "This ID is used to integrate Klaviyo."
+    },
+    {
+      "type": "checkbox",
+      "id": "viewed_product",
+      "label": "Enable Viewed Product Event",
+      "default": true,
+      "info": "This event is used to track viewed products."
+    },
+    {
+      "type": "checkbox",
+      "id": "added_to_cart",
+      "label": "Enable Added to Cart Event",
+      "default": true,
+      "info": "This event is used to track added to cart products."
+    },
+    {
+      "type": "checkbox",
+      "id": "notify_me",
+      "label": "Enable Notify Me Event",
+      "default": true,
+      "info": "This event is necessary for notify me when out of stock option in product pages."
+    }
+  ],
+  "presets": [
+    {"name": "VGL Klaviyo"}
+  ]
+}
+{% endschema %}

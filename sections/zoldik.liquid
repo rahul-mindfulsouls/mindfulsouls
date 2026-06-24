@@ -1,0 +1,729 @@
+{% comment %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+      Info: exit intent popup 
+  ******************************************
+{% endcomment %}
+{% if request.page_type == 'cart' %}
+  {% liquid 
+    assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+    assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+
+    assign blocks = section.blocks | map: 'id'
+    if section.settings.type == 'discount'
+      assign discount = section.settings.discount 
+      assign discount_code = discount.discount_code
+      assign excluded_templates = section.settings.excluded_templates | split: ","
+      if discount.discount_type == 'Percentage'
+        assign discount_value = discount.discount_value | append: '%'
+      else
+        assign discount_value = discount.discount_value | times: 100.0 | money
+      endif
+    endif
+    
+
+    assign show_popup = true
+    if cart.empty?
+      assign  show_popup = false
+    endif
+    for item in cart.items
+      if excluded_templates contains item.properties['_source_template'] and section.settings.type == 'discount'
+        assign  show_popup = false
+      endif
+      if section.settings.type == 'gift' and item.product_id == section.settings.gift.id
+        assign  show_popup = false
+      endif
+    endfor
+  %}
+  
+  {% if show_popup %}
+    {% render 'utility-section-fonts'%}
+
+    {% style %}
+      #shopify-section-{{ section.id }}{
+        --padding-top: {{ section.settings.pt_m | default: 0 }}px;
+        --padding-bottom: {{ section.settings.pb_m | default: 0 }}px;
+        --padding-left: {{ section.settings.pl_m | default: 0 }}px;
+        --padding-right: {{ section.settings.pr__m | default: 0 }}px;
+        --background-color: {{ section.settings.bg_c_m }};
+        --background: {% if section.settings.bg_i_m %}url({{ section.settings.bg_i_m | image_url: width: section.settings.bg_i_m.width }}) center/cover {% endif %}{{ section.settings.bg_c_m }};
+        --min-height: {{ section.settings.min_h_m | default: 0 }}px;
+        --display: none;
+        min-height: var(--min-height);
+        isolation: isolate;
+        height: 100%;
+        width: 100%;
+        position: fixed;
+        z-index: 2147483647;
+        background-color: rgba(0, 0, 0, 0.8);
+        opacity: 1;
+        display: var(--display);
+      }
+      #shopify-section-{{ section.id }}.is-active {
+          display: block;
+      }
+      body.zoldik {
+        overflow: hidden;
+      }
+
+      #shopify-subsection-{{ section.id }}{
+        --max-width: {{ section.settings.max_w_m }}px;
+
+        z-index: 99999999999;
+        position: absolute;
+        left: 0;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        margin: auto;
+        height: fit-content;
+        padding: var(--padding-top) var(--padding-right) var(--padding-bottom) var(--padding-left);
+        border-radius: 7px;
+        width: 100%;
+        max-width: var(--max-width);
+        background-color: var(--background-color);
+        background: var(--background);
+        background-repeat: no-repeat;
+        background-size: 100%;
+        background-position: center;
+      }
+      #shopify-section-{{ section.id }} .zoldik-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 48px;
+        height: 48px;
+        border-radius: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: {{ section.settings.cl_bg_color }};
+        cursor: pointer;
+      }
+      #shopify-section-{{ section.id }} .zoldik-close svg{
+        color: {{ section.settings.cl_color }};
+        width: 20px;
+        height: 20px;
+      }
+      @media all and (min-width: {{ breakpoint_tablet }}px){
+        #shopify-section-{{ section.id }}{
+          --margin-top: {{ section.settings.mt_t | default: 0 }}px;
+          --margin-bottom: {{ section.settings.mb_t | default: 0 }}px;
+          --padding-top: {{ section.settings.pt_t | default: 0 }}px;
+          --padding-bottom: {{ section.settings.pb_t | default: 0 }}px;
+          --padding-left: {{ section.settings.pl_t | default: 0 }}px;
+          --padding-right: {{ section.settings.pr__t | default: 0 }}px;
+          --background-color: {{ section.settings.bg_c_t }};
+          --background: {% if section.settings.bg_i_t %}url({{ section.settings.bg_i_t | image_url: width: section.settings.bg_i_t.width }}) center/cover {% endif %}{{ section.settings.bg_c_t }};
+          --min-height: {{ section.settings.min_h_t | default: 0 }}px;
+        }
+        #shopify-subsection-{{ section.id }}{
+          --max-width: {{ section.settings.max_w_t }}px;
+        }
+      }
+
+      @media all and (min-width: {{ breakpoint_desktop }}px){
+        #shopify-section-{{ section.id }}{
+          --margin-top: {{ section.settings.mt_d | default: 0 }}px;
+          --margin-bottom: {{ section.settings.mb_d | default: 0 }}px;
+          --padding-top: {{ section.settings.pt_d | default: 0 }}px;
+          --padding-bottom: {{ section.settings.pb_d | default: 0 }}px;
+          --padding-left: {{ section.settings.pl_d | default: 0 }}px;
+          --padding-right: {{ section.settings.pr__d | default: 0 }}px;
+          --background-color: {{ section.settings.bg_c_d }};
+          --background: {% if section.settings.bg_i_d %}url({{ section.settings.bg_i_d | image_url: width: section.settings.bg_i_d.width }}) center/cover {% endif %}{{ section.settings.bg_c_d }};
+          --min-height: {{ section.settings.min_h_d | default: 0 }}px;
+        }
+
+        #shopify-subsection-{{ section.id }}{
+          --max-width: {{ section.settings.max_w_d }}px;
+        }
+      }
+    {% endstyle %}
+
+    <div id="shopify-subsection-{{ section.id }}">
+      <span class="zoldik-close">{% render 'icons-all', icon:"x_small" %}</span>
+      {% content_for 'blocks' %}
+    </div>
+    {% assign selector = '#shopify-subsection-' | append: section.id %}
+    {% render 'utility-section-width' selector: selector %}
+
+    <script>
+      (()=>{
+        {%- if section.settings.type == 'discount' -%}
+        const DISCOUNT_APPLIED_KEY = 'zoldik:DiscountApllied'
+        const discountApplied = JSON.parse(sessionStorage.getItem(DISCOUNT_APPLIED_KEY))
+        if(discountApplied) {return}
+        {%- endif -%}
+
+        const popup = document.querySelector("#shopify-section-{{ section.id }}")
+        if(!popup) return
+
+        const isMobile = () => window.innerWidth < {{ breakpoint_tablet }}
+        let popupShownByBackButton = false
+        let throttledScrollHandler = null
+        let popStateHandler = null
+        let historyStatePushed = false
+
+        const beforeUnload = (e) =>  {
+          e.preventDefault();
+          e.returnValue = "";
+        };
+        const showPopup = () =>{
+          popup.classList.add('is-active')
+          document.querySelector("body").classList.add("zoldik")
+          window.addEventListener("beforeunload", beforeUnload )
+        }
+        const hidePopup = (e) =>{
+          popup.classList.remove('is-active');
+          document.querySelector("body").classList.remove("zoldik")
+          window.removeEventListener("beforeunload", beforeUnload )
+
+          // Remove all exit intent listeners
+          document.removeEventListener('mousemove', onMouseOver)
+          document.removeEventListener('visibilitychange', onVisibilityChange)
+
+          if(throttledScrollHandler) {
+            window.removeEventListener('scroll', throttledScrollHandler)
+          }
+
+          if(popStateHandler) {
+            window.removeEventListener('popstate', popStateHandler)
+          }
+
+          // Clean up history state if it was added and user closed popup manually
+          if(historyStatePushed && isMobile()) {
+            historyStatePushed = false
+            history.back()
+          }
+        }
+        const onMouseOver = (e) => {
+          if (e.clientY < 5 && !popup.classList.contains('is-active')) {
+            showPopup();
+          }
+        }
+        const onVisibilityChange = (e) => {
+          if (document.visibilityState === "hidden") {
+            showPopup();
+          }
+        }
+
+        document.addEventListener("mousemove", onMouseOver);
+        document.addEventListener("visibilitychange", onVisibilityChange);
+
+        // Mobile-specific: Rapid Scroll-Up Detection
+        if(isMobile()) {
+          let lastScrollY = window.scrollY
+          let lastScrollTime = Date.now()
+          let scrollUpTriggered = false
+
+          const SCROLL_VELOCITY_THRESHOLD = 1
+          const MIN_SCROLL_DISTANCE = 20
+
+          const onScroll = () => {
+            if(scrollUpTriggered || popup.classList.contains('is-active')) return
+
+            const currentScrollY = window.scrollY
+            const currentTime = Date.now()
+            const timeDiff = currentTime - lastScrollTime
+
+            if(timeDiff > 0) {
+              const scrollDiff = currentScrollY - lastScrollY
+              const velocity = Math.abs(scrollDiff) / timeDiff
+
+              if(scrollDiff < 0 && Math.abs(scrollDiff) > MIN_SCROLL_DISTANCE && velocity > SCROLL_VELOCITY_THRESHOLD) {
+                scrollUpTriggered = true
+                showPopup()
+              }
+            }
+
+            lastScrollY = currentScrollY
+            lastScrollTime = currentTime
+          }
+
+          let scrollTimeout
+          throttledScrollHandler = () => {
+            if(!scrollTimeout) {
+              scrollTimeout = setTimeout(() => {
+                onScroll()
+                scrollTimeout = null
+              }, 100)
+            }
+          }
+
+          window.addEventListener('scroll', throttledScrollHandler)
+        }
+
+        // Mobile-specific: Back Button Interception
+        if(isMobile()) {
+          history.pushState(null, null, location.href)
+          historyStatePushed = true
+
+          popStateHandler = (e) => {
+            if(popup.classList.contains('is-active')) {
+              historyStatePushed = false
+              hidePopup()
+              history.back()
+              return
+            }
+
+            if(!popupShownByBackButton) {
+              history.pushState(null, null, location.href)
+              popupShownByBackButton = true
+              showPopup()
+            }
+          }
+
+          window.addEventListener('popstate', popStateHandler)
+        }
+
+        document.querySelector('#shopify-section-{{ section.id }} .zoldik-close').addEventListener('click',(event) => {
+            hidePopup()
+          })
+        document.querySelector('#shopify-section-{{ section.id }}').addEventListener('click',(event) => {
+          if(event.target !== event.currentTarget) return
+            hidePopup()
+          }
+        );
+        {%- if section.settings.type == 'discount' -%}
+        const blocksIds = {{blocks | json}}
+        for( blockId of blocksIds){
+          const block =  document.querySelector(`#shopify-block-${blockId}`)
+          block.innerHTML = block.innerHTML.replace("[zoldik:discount_code]",'{{ discount_code }}')
+          block.innerHTML = block.innerHTML.replace("[zoldik:discount_value]",'{{ discount_value }}')
+        }
+        {%- endif -%}
+
+        document.addEventListener('DOMContentLoaded', () => {
+          onPubSubReady(() => {
+            let pendingActionSource = null
+
+            // Subscribe to cartUpdate once to handle cleanup for both actions
+            subscribe(PUB_SUB_EVENTS.cartUpdate, () => {
+              if(pendingActionSource) {
+                hidePopup()
+                pendingActionSource = null
+              }
+            })
+
+            // Common handler for both discount and gift actions
+            const handleAction = async (event, actionConfig) => {
+              console.debug(`zoldik:${actionConfig.type}`)
+
+              const loadingTarget = event?.currentTarget?.parentElement
+              if(loadingTarget) {
+                loadingTarget.classList.add('is-loading')
+              }
+
+              // Track which action is pending
+              pendingActionSource = actionConfig.type
+
+              try {
+                await fetch(window.Shopify.routes.root + actionConfig.endpoint, {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json'
+                  },
+                  body: JSON.stringify(actionConfig.body)
+                })
+
+                // Handle post-fetch actions
+                if(actionConfig.onSuccess) {
+                  actionConfig.onSuccess()
+                }
+
+                publish(PUB_SUB_EVENTS.applyDiscount, {source: `zoldik:${actionConfig.type}`})
+              } catch(error) {
+                console.error(`Failed to ${actionConfig.type}:`, error)
+
+                // Clean up on error
+                if(loadingTarget) {
+                  loadingTarget.classList.remove('is-loading')
+                }
+                pendingActionSource = null
+
+                hidePopup()
+              }
+            }
+
+            {% if section.settings.type == 'discount' %}
+            subscribe('zoldik:apply_discount', (event) => {
+              handleAction(event, {
+                type: 'apply_discount',
+                endpoint: 'cart/update.js',
+                body: {
+                  discount: {{ discount_code | json}}
+                },
+                onSuccess: () => {
+                  sessionStorage.setItem(DISCOUNT_APPLIED_KEY, true)
+                }
+              })
+            })
+            {% endif %}
+
+            {% if section.settings.type == 'gift' %}
+            subscribe('zoldik:add_gift', (event) => {
+              handleAction(event, {
+                type: 'add_gift',
+                endpoint: 'cart/add.js',
+                body: {
+                  'items': [{
+                    'id': {{ section.settings.gift.first_available_variant.id }},
+                    'quantity': 1,
+                    'properties': {
+                      '__exit_intent_gift': '{{ section.settings.gift.id | base64_encode }}'
+                    }
+                  }]
+                }
+              })
+            })
+            {% endif %}
+          });
+        })
+        {% if request.design_mode == true %}
+          document.addEventListener('shopify:section:select',(event)=> {
+            if(event.detail.sectionId == "{{ section.id }}"){
+              showPopup()
+            }
+          })
+          document.addEventListener('shopify:section:deselect',()=> {
+            hidePopup()
+          })
+        {% endif %}
+        
+      })()
+    </script>
+  {% endif %}
+{% endif %}
+{% schema %}
+{
+  "name": "Zoldik",
+  "tag": "section",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Section created by Ahmed Ben Mahmoud. Please request developer from the manager for efficient & fast modifications."
+    },
+    {
+      "type": "select",
+      "id": "type",
+      "label": "Offer Type",
+      "options": [
+        {
+          "label": "Discount",
+          "value": "discount"
+        },
+        {
+          "label": "Free Gift",
+          "value": "gift"
+        }
+      ],
+      "default": "gift"
+    },
+    {
+      "type": "metaobject",
+      "metaobject_type": "discount",
+      "id": "discount",
+      "label": "Discount",
+      "info": "Needed Only if Offer Type is Discount"
+    },
+    {
+      "type": "textarea",
+      "id": "excluded_templates",
+      "label": "Excluded templates",
+      "info": "Separate templates by , example : template1,template2",
+      "visible_if": "{{ section.settings.type == 'discount' }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "Popup won't show if products with these templates are already in the cart.",
+      "visible_if": "{{ section.settings.type == 'discount' }}"
+    },
+    {
+      "type": "product",
+      "id": "gift",
+      "label": "Free Gift",
+      "info": "Needed Only if Offer Type is Free Gift"
+    },
+    {
+      "type": "paragraph",
+      "content": "You can use the following tags in any text block. They will be automatically replaced with the discount information",
+      "visible_if": "{{ section.settings.type == 'discount' }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "[zoldik:discount_code] — The discount code",
+      "visible_if": "{{ section.settings.type == 'discount' }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "[zoldik:discount_value] — Discount value(e.g. 20%, 5$)",
+      "visible_if": "{{ section.settings.type == 'discount' }}"
+    },
+    {
+      "type": "header",
+      "content": "Publish Events Available",
+      "info": "Events Available that can be used in blocks like button"
+    },
+    {
+      "type": "paragraph",
+      "content": "zoldik:apply_discount — Apply Discount Automatically",
+      "visible_if": "{{ section.settings.type == 'discount' }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "zoldik:add_gift — Add Free Gift and Redirect To Checkout",
+      "visible_if": "{{ section.settings.type == 'gift' }}"
+    },
+     {
+      "type": "header",
+      "content": "Close Button Settings"
+    },
+    {
+      "type": "color",
+      "id": "cl_color",
+      "label": "Icon Color"
+    },
+    {
+      "type": "color_background",
+      "id": "cl_bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "header",
+      "content": "General Settings"
+    },
+    {
+      "type": "header",
+      "content": "Padding Mobile"
+    },
+    {
+      "type": "range",
+      "id": "pt_m",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pb_m",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pl_m",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Left",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pr_m",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Right",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Padding Tablet"
+    },
+    {
+      "type": "range",
+      "id": "pt_t",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pb_t",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pl_t",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Left",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pr_t",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Right",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Padding Desktop"
+    },
+    {
+      "type": "range",
+      "id": "pt_d",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pb_d",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pl_d",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Left",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pr_d",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Right",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_c_m",
+      "label": "Background Color Mobile"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_i_m",
+      "label": "Background Image Mobile"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_c_t",
+      "label": "Background Color Tablet"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_i_t",
+      "label": "Background Image Tablet"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_c_d",
+      "label": "Background Color Desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_i_d",
+      "label": "Background Image Desktop"
+    },
+    {
+      "type": "header",
+      "content": "Min Height"
+    },
+    {
+      "type": "number",
+      "id": "min_h_m",
+      "label": "Min Height Mobile (px)"
+    },
+    {
+      "type": "number",
+      "id": "min_h_t",
+      "label": "Min Height Tablet (px)"
+    },
+    {
+      "type": "number",
+      "id": "min_h_d",
+      "label": "Min Height Desktop (px)"
+    },
+    {
+      "type": "header",
+      "content": "Max Width (px)"
+    },
+    {
+      "type": "text",
+      "id": "max_w_m",
+      "label": "Section Max Widths Mobile"
+    },
+    {
+      "type": "text",
+      "id": "max_w_t",
+      "label": "Section Max Widths Tablet"
+    },
+    {
+      "type": "text",
+      "id": "max_w_d",
+      "label": "Section Max Widths Desktop"
+    },
+    {
+      "type": "header",
+      "content": "Breakpoints"
+    },
+    {
+      "type": "number",
+      "id": "breakpoint_tablet",
+      "label": "Tablet Breakpoint (px)",
+      "placeholder": "768"
+    },
+    {
+      "type": "number",
+      "id": "breakpoint_desktop",
+      "label": "Desktop Breakpoint (px)",
+      "placeholder": "1280"
+    }
+  ],
+  "blocks": [{ "type": "button_custom" },{ "type": "text-custom" },{ "type": "image_custom" }, { "type": "@app" }],
+  "presets": [
+    {
+      "name": "VGL Zoldik - exit intent popup",
+      "settings": {},
+      "blocks": []
+    }
+  ]
+}
+{% endschema %}

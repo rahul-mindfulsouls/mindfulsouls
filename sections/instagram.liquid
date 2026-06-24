@@ -1,0 +1,409 @@
+{% comment %}
+******************************************
+Author: Brahim Benzarti
+TODO Refactor needed
+******************************************
+{% endcomment %}
+
+
+{% style %}
+    {{ section.settings.font | font_face }}
+    {{ section.settings.subheading_font | font_face }}
+    {% if section.settings.google_font != nil and section.settings.google_font != '' %} @import url('https://fonts.googleapis.com/css2?family={{ section.settings.google_font | strip | url_encode }}&display=swap');{% endif %}
+    {% capture icon_instagram %}{% render 'icon-instagram' %}{% endcapture %}
+    #section_{{ section.id }}{
+        padding: {{ section.settings.margin_top }}px 0px {{ section.settings.margin_bottom }}px;
+        background: {{ section.settings.background_color }};
+    }
+    #section_{{ section.id }} > h2, #section_{{ section.id }} > h3, #section_{{ section.id }} > h2 > p{ margin: 0px; }
+    #section_{{ section.id }} > h2{
+        font-family: {{ section.settings.google_font | default: section.settings.font.family | default: section.settings.font.fallback_families }};
+        font-style: {{ section.settings.font.style | default: 'inherit' }};
+        font-weight: {{ section.settings.font.weight }};
+        font-size: {{ section.settings.font_size }}px;
+        line-height: {{ section.settings.line_height }}%;
+        color: {{ section.settings.color }};
+        text-align: center;
+    }
+   #section_{{ section.id }} > h3{
+        font-family: {{ section.settings.subheading_font.family | default: section.settings.subheading_font.fallback_families }};
+        font-style: {{ section.settings.subheading_font.style | default: 'inherit' }};
+        font-weight: {{ section.settings.subheading_font.weight }};
+        font-size: {{ section.settings.subheading_font_size }}px;
+        color: {{ section.settings.subheading_color }};
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: {{ section.settings.gap }}px;
+    }
+    #section_{{ section.id }} > h3::before{
+        content: '';
+        background: url({{ icon_instagram | url_escape | prepend: 'data:image/svg+xml,' }}) center/contain no-repeat;
+        margin-right: 8px;
+        width: 24px;
+        height: 24px;
+    }
+    .{{ section.id }}-feed_container{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 1fr;
+        width: 100%;
+        margin: auto;
+        margin-top: {{ section.settings.gap }}px;
+    }
+    .{{ section.id }}-feed_container > *{
+        position: relative;
+    }
+    .{{ section.id }}-feed_container > span:nth-of-type(n+5){
+        display: none !important;
+    }
+    .{{ section.id }}-feed_container img{
+        object-fit: cover;
+        object-position: center;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        left: 0;
+        top: 0;
+    }
+    .{{ section.id }}-feed_container .instafeed-container{
+        width: 100% !important;height: unset !important;
+        padding: 100% 0px 0px !important;
+    }
+    {% comment %} Other styles {% endcomment %}
+    #insta-feed > h2{
+        display: none !important;
+    }
+    .{{ section.id }}-feed_container .instafeed-overlay {
+        opacity: 0;
+        position: absolute;
+        display: block;
+        background-color: transparent;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0 auto;
+        transition: .2s linear;
+    }
+    .{{ section.id }}-feed_container .instafeed-overlay::after{
+        content: ' ';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #000;
+        opacity: .5;
+    }
+    .{{ section.id }}-feed_container .instafeed-overlay::before{
+        content: ' ';
+        opacity: 1;
+        background: url({{ icon_instagram | replace_first: 'currentColor', 'white' | url_escape | prepend: 'data:image/svg+xml,' }}) center center/20px 20px no-repeat;
+        position: absolute;
+        z-index: 100;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+    }
+    .{{ section.id }}-feed_container .instafeed-container:hover .instafeed-overlay {
+        opacity: 1;
+    }
+
+    @media all and (min-width: 724px){
+            #section_{{ section.id }}{
+                padding: {{ section.settings.margin_top }}px 0px {{ section.settings.margin_bottom }}px;
+            }
+            #section_{{ section.id }} > h2{
+                font-size: {{ section.settings.font_size_bp }}px;
+                line-height: {{ section.settings.line_height_bp }}%;
+            }
+            #section_{{ section.id }} > h3{
+                font-size: {{ section.settings.subheading_font_size_bp }}px;
+                margin-top: {{ section.settings.gap_bp }}px;
+            }
+            .{{ section.id }}-feed_container{
+                grid-template-columns: repeat(4, 1fr);
+                margin-top: {{ section.settings.gap_bp }}px;
+                max-width: 770px;
+            }
+            .{{ section.id }}-feed_container > span:nth-of-type(n+{{ section.settings.dekstop_rows }}){
+                display: unset !important;
+            }
+            .{{ section.id }}-feed_container > span:nth-of-type(n+{{ section.settings.dekstop_rows | plus: 4 }}){
+                display: none !important;
+            }
+    }
+    {% liquid
+        if section.settings.grid_max_widths != nil
+            assign widths = section.settings.grid_max_widths | split: '|'
+            for width in widths
+                echo "@media all and (min-width: " | append: width | append: "px) {#section_" | append: section.id | append: " ." | append: section.id | append: "-feed_container{max-width: " | append: width | append: "px;}}"
+            endfor
+        endif
+    %}
+{% endstyle %}
+
+<div id="section_{{ section.id }}">
+    <h2>{{ section.settings.heading }}</h2>
+    <h3>{{ section.settings.subheading }}</h3>
+    <div id="insta-feed"></div>
+    <div class="{{ section.id }}-feed_container"></div>
+</div>
+
+<script re>
+  (() => {
+    const config = { attributes: true, childList: true, subtree: true };
+    const callback = function (mutationList, observer) {
+      for (const mutation of mutationList) {
+        if (mutation.type === 'childList' && mutation.addedNodes.length > 4) {
+          mutation.addedNodes[0].style.display = 'none';
+          const posts = mutation.addedNodes[0].children;
+          const targetLength = posts.length;
+          for (let index = 0; index < targetLength; index++) {
+            let post = posts[0];
+            if (post.className != 'slider-arrow') {
+              post.style.display = 'initial';
+              post.removeAttribute('data-slide-page');
+              post.removeAttribute('class');
+              post.querySelector('img').setAttribute('loading', 'lazy');
+              document.querySelector('.{{ section.id }}-feed_container').appendChild(post);
+            }
+          }
+        }
+      }
+    };
+    const instaObserver = new MutationObserver(callback);
+    instaObserver.observe(document.getElementById('insta-feed'), config);
+  })();
+</script>
+
+{% schema %}
+{
+    "name": "Instagram",
+    "tag": "section",
+    "disabled_on": {
+        "groups": ["header", "footer"]
+    },
+    "settings": [
+        {
+            "type": "header",
+            "content": "Content"
+        },
+        {
+            "type": "richtext",
+            "id": "heading",
+            "label": "Title"
+        },
+        {
+            "type": "inline_richtext",
+            "id": "subheading",
+            "label": "Subtitle"
+        },
+        {
+            "type": "header",
+            "content": "Typography"
+        },
+        {
+            "type": "paragraph",
+            "content": "Title"
+        },
+        {
+            "type": "font_picker",
+            "id": "font_face",
+            "label": "Font",
+            "default": "sans-serif"
+        },
+        {
+            "type": "text",
+            "id": "google_font_face",
+            "label": "Google font",
+            "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)"
+        },
+        {
+            "type": "range",
+            "id": "font_size",
+            "min": 1,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Font size (Mobile)",
+            "default": 22
+        },
+        {
+            "type": "range",
+            "id": "font_size_bp",
+            "min": 1,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Font size (Desktop)",
+            "default": 22
+        },
+        {
+            "type": "range",
+            "id": "line_height",
+            "min": 50,
+            "max": 150,
+            "step": 1,
+            "unit": "%",
+            "label": "Line height (Mobile)",
+            "default": 136
+        },
+        {
+            "type": "range",
+            "id": "line_height_bp",
+            "min": 50,
+            "max": 150,
+            "step": 1,
+            "unit": "%",
+            "label": "Line height (Desktop)",
+            "default": 136
+        },
+        {
+            "type": "paragraph",
+            "content": "Subtitle"
+        },
+        {
+            "type": "font_picker",
+            "id": "subheading_font",
+            "label": "Font",
+            "default": "sans-serif"
+        },
+        {
+            "type": "range",
+            "id": "subheading_font_size",
+            "min": 1,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Font size (Mobile)",
+            "default": 22
+        },
+        {
+            "type": "range",
+            "id": "subheading_font_size_bp",
+            "min": 1,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Font size (Desktop)",
+            "default": 22
+        },
+        {
+            "type": "header",
+            "content": "Design"
+        },
+        {
+            "type": "color",
+            "id": "color",
+            "label": "Title Color"
+        },
+        {
+            "type": "color",
+            "id": "subheading_color",
+            "label": "Subtitle Color"
+        },
+        {
+            "type": "color_background",
+            "id": "background_color",
+            "label": "Background color"
+        },
+        {
+            "type": "header",
+            "content": "Spacing"
+        },
+        {
+            "type": "range",
+            "id": "gap",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Gap (Mobile)",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "gap_bp",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Gap (Desktop)",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "margin_top",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Spacing top (Mobile)",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "margin_top_bp",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Spacing top (Desktop)",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Spacing bottom (Mobile)",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "margin_bottom_bp",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Spacing bottom (Desktop)",
+            "default": 0
+        },
+        {
+            "type": "header",
+            "content": "Additional"
+        },
+        {
+            "type": "text",
+            "id": "grid_max_widths",
+            "label": "Grid max widths",
+            "default": "690|1264",
+            "info": "Add '|' to specify different jumps."
+        },
+        {
+            "type": "select",
+            "id": "dekstop_rows",
+            "label": "Desktop rows",
+            "options": [
+                {
+                    "value": "1",
+                    "label": "1"
+                },
+                {
+                    "value": "5",
+                    "label": "2"
+                }
+            ],
+            "default": "5"
+        }
+  ]
+}
+{% endschema %}

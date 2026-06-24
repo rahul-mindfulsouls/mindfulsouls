@@ -1,0 +1,338 @@
+{% doc %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+  ******************************************
+  @param {number} breakpoint_desktop - The minimum width in pixels at which the desktop view should be activated.
+  @param {number} breakpoint_tablet - The minimum width in pixels at which the tablet view should be activated.
+{% enddoc %}
+
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+%}
+
+{% style %}
+  #shopify-block-{{ block.id }} {
+    --border-radius: 20px;
+    --border: 1px solid var(--main-color);
+    --padding: 24px 14.5px;
+  }
+  #shopify-block-{{ block.id }} label {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    align-self: stretch;
+    width: 100%;
+    cursor: pointer;
+  }
+  
+  #shopify-block-{{ block.id }} .zeintsu-box__container {
+    border: var(--border);
+    border-top: unset;
+    padding: var(--padding);
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    background-color: var(--background-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+  }
+  #shopify-block-{{ block.id }} .zeintsu-box__container img {
+    width: 100%;
+    height: auto;
+  }
+  #shopify-block-{{ block.id }} p {
+    margin: 0;
+  }
+  #shopify-block-{{ block.id }} input[type="radio"] {
+    display: none;
+  }
+  #shopify-block-{{ block.id }} .zeintsu-box__header {
+    --font-size: 20px;
+    --font-family: "Lato";
+    --line-height: 1;
+    --font-weight: 800;
+    --color: white;
+    --padding: 18px 0;
+
+    font-size: var(--font-size);
+    font-family: var(--font-family);
+    line-height: var(--line-height);
+    font-weight: var(--font-weight);
+    color: var(--color);
+    background-color: var(--main-color);
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+    padding: var(--padding);
+    width: 100%;
+    text-align: center;
+    position: relative;
+  }
+  #shopify-block-{{ block.id }} .zeintsu-box__header span {
+    position: absolute;
+    top: 0;
+    left: 5px;
+    bottom: 0;
+    background-color: green;
+    width: fit-content;
+    height: fit-content;
+    margin: auto;
+    font-size: 25px;
+    line-height: 1;
+    padding: 10px 12.5px;
+    border-radius: 50%;
+    display: none;
+  }
+  #shopify-block-{{ block.id }} input[type="radio"]:checked + label {
+    --border: 3px solid #0F6E12;
+  }
+  #shopify-block-{{ block.id }} input[type="radio"]:checked + label .zeintsu-box__header {
+    border: var(--border);
+    border-bottom: unset;
+  }
+  #shopify-block-{{ block.id }} input[type="radio"]:checked + label .zeintsu-box__header span {
+    display: block
+  }
+  #shopify-block-{{ block.id }} .zeintsu-box__review {
+    --font-size: 14px;
+    --font-family: "Lato";
+    --line-height: 1.3;
+    --font-weight: 400;
+    --color: #2E2E30;
+
+    font-size: var(--font-size);
+    font-family: var(--font-family);
+    line-height: var(--line-height);
+    font-weight: var(--font-weight);
+    color: var(--color);
+    text-align: center;
+  }
+  #shopify-block-{{ block.id }} .zeintsu-box__title {
+    --font-size: 28px;
+    --font-family: "Philosopher";
+    --line-height: 1;
+    --font-weight: 700;
+    --color: #2E2E30;
+    --margin: 0 0 12px 0;
+
+    font-size: var(--font-size);
+    font-family: var(--font-family);
+    line-height: var(--line-height);
+    font-weight: var(--font-weight);
+    color: var(--color);
+    margin: var(--margin);
+    text-align: center;
+  }
+  #shopify-block-{{ block.id }} .zeintsu-box__desc {
+    --font-size: 16px;
+    --font-family: "Lato";
+    --line-height: 1;
+    --font-weight: 400;
+    --color: #2E2E30;
+    --margin: 0 0 12px 0;
+
+    font-size: var(--font-size);
+    font-family: var(--font-family);
+    line-height: var(--line-height);
+    font-weight: var(--font-weight);
+    color: var(--color);
+    margin: var(--margin);
+    text-align: center;
+  }
+  #shopify-block-{{ block.id }} .zeintsu-box__price {
+    --font-size: 28px;
+    --font-family: "Lato";
+    --line-height: 1;
+    --font-weight: 800;
+    --color: #18444A;
+    --margin: 0 0 12px 0;
+
+    font-size: var(--font-size);
+    font-family: var(--font-family);
+    line-height: var(--line-height);
+    font-weight: var(--font-weight);
+    color: var(--color);
+    margin: var(--margin);
+  }
+  #shopify-block-{{ block.id }} .zeintsu-box__price span {
+    --font-size: 18px;
+    --line-height: 1.4;
+    --font-weight: 400;
+    --color: #2E2E30;
+
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    font-weight: var(--font-weight);
+    color: var(--color);
+  }
+  #shopify-block-{{ block.id }} .zeintsu-box__list {
+    width: 100%;
+  }
+  #shopify-block-{{ block.id }} .zeintsu-box__list ul{
+    margin: 0;
+    list-style-image: url({{ block.settings.list_icon | image_url: width: 15}})
+  }
+  #shopify-block-{{ block.id }} .zeintsu-box__list li {
+    --font-size: 16px;
+    --font-family: "Lato";
+    --line-height: 1;
+    --font-weight: 700;
+    --color: #2E2E30;
+
+    font-size: var(--font-size);
+    font-family: var(--font-family);
+    line-height: var(--line-height);
+    font-weight: var(--font-weight);
+    color: var(--color);
+    margin-bottom: 8px;
+  }
+  #shopify-block-{{ block.id }} .zeintsu-box__list li:last-of-type {
+    margin-bottom: 0;
+  }
+
+
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-block-{{ block.id }} {
+      --padding: 24px 14.5px;
+    }
+
+  }
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-block-{{ block.id }} {
+      --padding: 24px 27.5px;
+    }
+    #shopify-block-{{ block.id }} .zeintsu-box__review {
+      --font-size: 18px;
+    }
+    #shopify-block-{{ block.id }} .zeintsu-box__desc {
+      --font-size: 20px;
+      --margin: 0 0 16px 0;
+    }
+    #shopify-block-{{ block.id }} .zeintsu-box__price {
+      --margin: 0 0 16px 0;
+    }
+    #shopify-block-{{ block.id }} .zeintsu-box__list li {
+      --font-size: 20px;
+      --margin: 0 0 16px 0;
+    }
+  }
+{% endstyle %}
+
+{% if block.settings.prod %}
+  <div id="shopify-block-{{ block.id }}" style="--main-color:{{ block.settings.main_color }};--background-color:{{ block.settings.bg_color }};" {{ block.shopify_attributes }}>
+    <script type="application/json">
+      {
+        "variant_id": {{ block.settings.prod.variants[0].id }},
+        "title": {{ block.settings.prod.title | json}},
+        "image": {{ block.settings.prod.featured_image | image_url | json}},
+        "price": {{ block.settings.prod.price }},
+        "compare_at_price": null,
+        "selling_plan": {{ block.settings.prod.selected_or_first_available_selling_plan_allocation.selling_plan.id }},
+        "source_template": {{ template.suffix | json}}
+      }
+    </script>
+    <input type="radio" class="zeintsu__input-target" name="zeintsu-box" value="{{ block.settings.prod.variants[0].id }}" id="zeintsu-box-{{ block.settings.prod.variants[0].id }}" {% if block.settings.pre_select %}checked{% endif %}>
+    <label for="zeintsu-box-{{ block.settings.prod.variants[0].id }}">
+      <div class="zeintsu-box__header">
+        <span>✓</span>
+        {{ block.settings.header }}
+      </div>
+      <div class="zeintsu-box__container">
+        <div class="zeintsu-box__review">{{ block.settings.review }}</div>
+        {% if block.settings.prod_img %}
+          {{ block.settings.prod_img | image_url: width: 700 | image_tag: alt: block.settings.prod.title   }}
+        {% else %}
+          {{ block.settings.prod.featured_image | image_url: width: 700 | image_tag: alt: block.settings.prod.title  }}
+        {% endif %}
+        {% assign product_title = "" %}
+        {% if block.settings.prod_title != ""  and block.settings.prod_title %}
+          {% assign product_title = block.settings.prod_title %}
+        {% else %}
+          {% assign product_title = block.settings.prod.title %}
+        {% endif %}
+        
+        <div class="zeintsu-box__title">{{product_title}}</div>
+        <div class="zeintsu-box__desc">{{ block.settings.desc}}</div>
+        <div class="zeintsu-box__price">{{ block.settings.prod.price | money_with_currency}} <span>/mo</span></div>
+        <div class="zeintsu-box__list">{{ block.settings.list}}</div>
+      </div>
+    </label>
+  </div>
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Zeintsu Box",
+    "tag": null,
+    "blocks": [],
+    "settings": [
+      {
+        "type": "header",
+        "content": "Settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "pre_select",
+        "label": "Is Pre Selected ?"
+      },
+      {
+        "type": "richtext",
+        "id": "header",
+        "label": "Header"
+      },
+      {
+        "type": "richtext",
+        "id": "review",
+        "label": "Review"
+      },
+      {
+        "type": "product",
+        "id": "prod",
+        "label": "Product"
+      },
+      {
+        "type": "image_picker",
+        "id": "prod_img",
+        "label": "Product Image",
+        "info": "If empty -> Selected product default image will be used"
+      },
+      {
+        "type": "richtext",
+        "id": "prod_title",
+        "label": "Product Title",
+        "info": "If empty -> Selected product title will be used"
+      },
+      {
+        "type": "richtext",
+        "id": "desc",
+        "label": "Description"
+      },
+      {
+        "type": "richtext",
+        "id": "list",
+        "label": "List Info"
+      },
+      {
+        "type": "image_picker",
+        "id": "list_icon",
+        "label": "List Icon"
+      },
+      {
+        "type": "color",
+        "id": "main_color",
+        "label": "Main Color",
+        "info": "Color will be used for border and header background color"
+      },
+      {
+        "type": "color",
+        "id": "bg_color",
+        "label": "Container Background Color"
+      },
+    ],
+    "presets": [
+      { "name": "Zeintsu Box" }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,1034 @@
+{% comment %}
+  ******************************************
+      Author: Brahim Benzarti
+      TODO Refactor needed
+  ******************************************
+{% endcomment %}
+
+
+{% if section.settings.atc_selector != empty and section.settings.atc_selector != '' %}
+  {% style %}
+    {{ section.settings.title_font | font_face }}
+    {% if section.settings.google_font != nil and section.settings.google_font != '' %}
+      {% # Importing the same font more than once is not a problem. %}
+      @import url('https://fonts.googleapis.com/css2?family={{ section.settings.google_font | strip | url_encode }}&display=swap');
+    {% endif %}
+
+    #section_{{ section.id }}{
+      --padding-inline: {{ section.settings.padding_inline }}px;
+      --padding-top: {{ section.settings.padding_top }}px;
+      --padding-bottom: {{ section.settings.padding_bottom }}px;
+      --title-font-size: {{ section.settings.font_size }}px;
+      --title-line-height: {{ section.settings.line_height }}%;
+      --price-font-size: {{ section.settings.price_font_size }}px;
+      --button-font-size: {{ section.settings.button_font_size }}px;
+      --badge-width: {{ section.settings.badge_width }}%;
+      --price-margin-top: {{ section.settings.price_margin_top }}px;
+      --button-margin-top: {{ section.settings.button_margin_top }}px;
+      --botton-padding: {{ section.settings.button_padding }}px;
+
+      display: grid;
+      background-color: {{ section.settings.background_color }};
+    }
+    #section_{{ section.id }} .main{
+      grid-area: main;
+      padding: var(--padding-top) var(--padding-inline) var(--padding-bottom);
+      max-width: calc(calc(var(--padding-inline) * 2) + 490px);
+      width: 100%;
+      
+      {% if section.settings.background_image != nil %}
+        background-color: {{ section.settings.background_color }};
+        background-image: url({{ section.settings.background_image | image_url: width: section.settings.background_image.width }}) center/cover no-repeat overlay;
+      {% endif %}
+    }
+    #section_{{ section.id }} > img{
+      max-width: 100%; height: 100%;
+      object-fit: contain;
+    }
+    #section_{{ section.id }} .main > h2{
+      margin: 0 auto;
+      font-family: {{ section.settings.google_font | default: section.settings.title_font.family | default: section.settings.title_font.fallback_families }};
+      font-style: {{ section.settings.title_font.style | default: 'inherit' }};
+      font-size: var(--title-font-size);
+      line-height: var(--title-line-height);
+      color: {{ section.settings.title_color}};
+      text-align: center;
+    }
+    #section_{{ section.id }} .main > h2 > p{
+      margin: 0;
+    }
+    #section_{{ section.id }} .main > h3{
+      margin: var(--price-margin-top) 0 auto;
+      font-size: var(--price-font-size);
+      color: {{ section.settings.price_color}};
+      max-width: var(--inner-max-width);
+      line-height: 120%;
+      text-align: center;
+    }
+    #section_{{ section.id }} .main > button{
+      display: block;
+      max-width: var(--inner-max-width);
+      margin-top: var(--button-margin-top);
+      padding: var(--botton-padding) 0;
+      font-size: var(--button-font-size);
+      line-height: 120%;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+      width: 100%;
+      cursor: pointer;
+      color: {{ section.settings.button_color }};
+      background: {{ section.settings.button_background_color }};
+      border: {{ section.settings.button_border_size }}px solid {{ section.settings.button_border_color }};
+      border-radius: {{ section.settings.button_border_radius }}px;
+    }
+    #section_{{ section.id }} .main > button:hover{
+      color: {{ section.settings.button_hover_color }};
+      background: {{ section.settings.button_hover_color_background }};
+      border-color: {{ section.settings.button_hover_border_color }};
+    }
+
+    @media all and (min-width: 991px) {
+      #section_{{ section.id }}{
+        --padding-inline: {{ section.settings.padding_inline_bp }}px;
+        --padding-top: {{ section.settings.padding_top_bp }}px;
+        --padding-bottom: {{ section.settings.padding_bottom_bp }}px;
+        --title-font-size: {{ section.settings.font_size_bp }}px;
+        --title-line-height: {{ section.settings.line_height_bp }}%;
+        --price-font-size: {{ section.settings.price_font_size_bp }}px;
+        --button-font-size: {{ section.settings.button_font_size_bp }}px;
+        --badge-width: {{ section.settings.badge_width_bp }}%;
+        --price-margin-top: {{ section.settings.price_margin_top_bp }}px;
+        --button-margin-top: {{ section.settings.button_margin_top_bp }}px;
+        --botton-padding: {{ section.settings.button_padding_bp }}px;
+      }
+    }
+  {% endstyle %}
+
+  {% assign price = product.price | money %}
+  {% assign payment_badges = section.blocks | where: 'type', 'payment_badges' | first %}
+
+  <div id="section_{{ section.id }}">
+    <div class="main">
+      <h2>{{ section.settings.title }}</h2>
+      <h3>{{ section.settings.price | replace: '[price]', price }}</h3>
+      <button class="add-cart-btn-fake ab-fake-atc" onclick="document.querySelector(`{{ section.settings.atc_selector | strip }}`).click();">{{ section.settings.button_text }}</button>
+      {% render 'payment-badges', block: payment_badges %}
+    </div>
+
+    {% case section.settings.type %}
+      {% when 'block' %}
+        <style>
+          #section_{{ section.id }}{
+            align-items: center;
+            justify-items: center;
+            grid-template-areas: ". top ." "left main right" ". bottom .";
+          }
+        </style>
+        {% assign blocks = section.blocks | where: 'type', 'image_block' %}
+        {% for block in blocks %}
+          {{ block.settings.image | image_url: width: block.settings.image.width | image_tag: widths: "450,700,1200" }}
+          <style>
+            #section_{{ section.id }} > img:nth-of-type({{ forloop.index }}){
+              object-position: {{ block.settings.image_position }};
+              {% if block.settings.position == 'none' %}
+                display: none;
+              {% else %}
+                grid-area: {{ block.settings.position }};
+                max-height: {{ block.settings.max_height }}px;
+              {% endif %}
+            }
+            @media all and (min-width: 720px) {
+              #section_{{ section.id }} > img:nth-of-type({{ forloop.index }}){
+                {% if block.settings.position_bp == 'none' %}
+                  display: none;
+                {% else %}
+                  display: block;
+                  grid-area: {{ block.settings.position_bp }};
+                  max-height: {{ block.settings.max_height_bp }}px;
+                {% endif %}
+              }
+            }
+            @media all and (min-width: 991px) {
+              #section_{{ section.id }} > img:nth-of-type({{ forloop.index }}){
+                {% if block.settings.position_bp_bp == 'none' %}
+                  display: none;
+                {% else %}
+                  display: block;
+                  grid-area: {{ block.settings.position_bp_bp }};
+                  max-height: {{ block.settings.max_height_bp_bp }}px;
+                {% endif %}
+              }
+            }
+          </style>
+        {% endfor %}
+
+      {% when 'background' %}
+        {% assign blocks = section.blocks | where: 'type', 'image_background' %}
+        <style>
+          #section_{{ section.id }}{
+            place-items: center;
+          }
+          #section_{{ section.id }} .main{
+            grid-area: 1;
+          }
+        </style>
+        {% for block in blocks %}
+          <style>
+            #section_{{ section.id }}{
+              min-height: {{ block.settings.min_height }}px;
+              position: relative;
+            }
+            #section_{{ section.id }} .main{
+              align-self: {{ block.settings.position }};
+              max-width: {{ block.settings.atc_max_width }}px;
+            }
+            #section_{{ section.id }}::before{
+              content: '';
+              position: absolute;
+              pointer-events: none;
+              width: 100%;
+              height: 100%;
+              left: 0;
+              top: 0;
+              background-image: url('{{ block.settings.image | image_url: width: block.settings.image.width }}');
+              background-position: {{ block.settings.image.presentation.focal_point.x }}% {{ block.settings.image.presentation.focal_point.y }}%;
+              background-size: cover;
+              {% if block.settings.overflow %}
+                height: calc(100vw / {{ block.settings.image.aspect_ratio | round: 3 }});
+                overflow: visible;
+              {% endif %}
+            }
+            @media all and (min-width: 720px) {
+              #section_{{ section.id }}{
+                min-height: {{ block.settings.min_height_bp }}px;
+              }
+              #section_{{ section.id }} .main{
+                align-self: {{ block.settings.position_bp }};
+                max-width: {{ block.settings.atc_max_width_bp }}px;
+                margin: 0 15%;
+              }
+              #section_{{ section.id }}::before{
+                background-image: url('{{ block.settings.image_bp | image_url: width: block.settings.image_bp.width }}');
+                background-position: {{ block.settings.image_bp.presentation.focal_point.x }}% {{ block.settings.image_bp.presentation.focal_point.y }}%;
+                {% if block.settings.overflow %}
+                  height: calc(100vw / {{ block.settings.image_bp.aspect_ratio | round: 3 }});
+                {% endif %}
+              }
+            }
+            @media all and (min-width: 991px) {
+              #section_{{ section.id }}{
+                min-height: {{ block.settings.min_height_bp_bp }}px;
+              }
+              #section_{{ section.id }} .main{
+                align-self: {{ block.settings.position_bp_bp }};
+                max-width: {{ block.settings.atc_max_width_bp_bp }}px;
+              }
+              #section_{{ section.id }}::before{
+                background-image: url('{{ block.settings.image_bp_bp | image_url: width: block.settings.image_bp_bp.width }}');
+                background-position: {{ block.settings.image_bp_bp.presentation.focal_point.x }}% {{ block.settings.image_bp_bp.presentation.focal_point.y }}%;
+                {% if block.settings.overflow %}
+                  height: calc(100vw / {{ block.settings.image_bp_bp.aspect_ratio | round: 3 }});
+                {% endif %}
+              }
+            }
+          </style>
+        {% endfor %}
+    {% endcase %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Fake ATC & Image",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Genral"
+    },
+    {
+      "type": "select",
+      "id": "type",
+      "label": "Type",
+      "options": [
+        {
+          "value": "block",
+          "label": "Block"
+        },
+        {
+          "value": "background",
+          "label": "Background"
+        }
+      ],
+      "default": "block"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "richtext",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "price",
+      "label": "Price",
+      "info": "Tip: Use [price] to show the product price."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "button_text",
+      "label": "Button"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "title_font",
+      "label": "Font",
+      "default": "sans-serif"
+    },
+    {
+      "type": "text",
+      "id": "google_font",
+      "label": "Google font",
+      "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Font size (Mobile)",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "line_height",
+      "min": 50,
+      "max": 150,
+      "step": 1,
+      "unit": "%",
+      "label": "Title line height (Mobile)",
+      "default": 136
+    },
+    {
+      "type": "range",
+      "id": "font_size_bp",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Font size (Desktop)",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "line_height_bp",
+      "min": 50,
+      "max": 150,
+      "step": 1,
+      "unit": "%",
+      "label": "Title line height (Desktop)",
+      "default": 136
+    },
+    {
+      "type": "range",
+      "id": "price_font_size",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Price Font size (Mobile)",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "price_font_size_bp",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Price Font size (Desktop)",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Font size (Mobile)",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "buttonnt_size_bp",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Font size (Desktop)",
+      "default": 22
+    },
+    {
+      "type": "header",
+      "content": "Styles"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color"
+    },
+    {
+      "type": "color",
+      "id": "price_color",
+      "label": "Price color"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button Text color"
+    },
+    {
+      "type": "color_background",
+      "id": "button_background_color",
+      "label": "Button Background color"
+    },
+    {
+      "type": "range",
+      "id": "button_border_size",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Border size",
+      "default": 1
+    },
+    {
+      "type": "color_background",
+      "id": "button_border_color",
+      "label": "Button Border color"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Border radius",
+      "default": 10
+    },
+    {
+      "type": "color",
+      "id": "button_hover_color",
+      "label": "Button hover text color"
+    },
+    {
+      "type": "color_background",
+      "id": "button_hover_color_background",
+      "label": "Button hover background color"
+    },
+    {
+      "type": "color_background",
+      "id": "button_hover_border_color",
+      "label": "Button hover border color"
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "background_color",
+      "label": "Background color"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image",
+      "info": "A pattern background."
+    },
+    {
+      "type": "paragraph",
+      "content": "When used only the inner block will have this background. For backgrounds use the background block instead."
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "paragraph",
+      "content": "Section spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Top (Mobile)",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_top_bp",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Top (Desktop)",
+      "default": 55
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom (Mobile)",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_bp",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom (Desktop)",
+      "default": 55
+    },
+    {
+      "type": "range",
+      "id": "padding_inline",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Left & Right (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_inline_bp",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Left & Right (Desktop)",
+      "default": 0
+    },
+    {
+      "type": "paragraph",
+      "content": "Content spacing"
+    },
+    {
+      "type": "range",
+      "id": "price_margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Price margin top (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "price_margin_top_bp",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Price margin top (Desktop)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "button_margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Button margin top (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "button_margin_top_bp",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Button margin top (Desktop)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "button_padding",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Button padding (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "button_padding_bp",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Button padding (Desktop)",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Functionality"
+    },
+    {
+      "type": "text",
+      "label": "Main ATC selector",
+      "id": "atc_selector",
+      "default": "[action='/cart/add'] button",
+      "info": "Please be cautious changing this, an empty value will not render the section."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "payment_badges",
+      "name": "Payment badges",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "General"
+        },
+        {
+          "type": "checkbox",
+          "id": "shop_default",
+          "label": "Add shop default"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge text",
+          "default": "GUARANTEED SAFE CHECKOUT"
+        },
+        {
+          "type": "image_picker",
+          "id": "payment_badges",
+          "label": "Hardcoded image"
+        },
+        {
+          "type": "header",
+          "content": "Styling"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Top spacing",
+          "default": 20
+        },
+        {
+          "type": "range",
+          "id": "seperator",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Seperator",
+          "default": 8
+        },
+        {
+          "type": "range",
+          "id": "size",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Badges size",
+          "default": 12
+        },
+        {
+          "type": "range",
+          "id": "gap",
+          "min": 0,
+          "max": 25,
+          "step": 1,
+          "unit": "px",
+          "label": "Badges gap",
+          "default": 15
+        },
+        {
+          "type": "range",
+          "id": "max_width",
+          "min": 50,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Block width (Mobile)",
+          "default": 100
+        },
+        {
+          "type": "range",
+          "id": "max_width_bp",
+          "min": 50,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Block width (Tablet)",
+          "default": 70
+        },
+        {
+          "type": "range",
+          "id": "max_width_bp_bp",
+          "min": 50,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Block width (Desktop)",
+          "default": 90
+        }
+      ]
+    },
+    {
+      "type": "image_block",
+      "name": "Image Block",
+      "settings": [
+        {
+          "type": "header",
+          "content": "General"
+        },
+        {
+          "type": "paragraph",
+          "content": "Only the first block of each position is implemented;"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "select",
+          "id": "image_position",
+          "label": "Image Position",
+          "options": [
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "header",
+          "content": "Layout"
+        },
+        {
+          "type": "select",
+          "id": "position",
+          "label": "Position (Mobile)",
+          "options": [
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "range",
+          "id": "max_height",
+          "min": 200,
+          "max": 800,
+          "step": 10,
+          "unit": "px",
+          "label": "Max height (Mobile)",
+          "default": 300
+        },
+        {
+          "type": "select",
+          "id": "position_bp",
+          "label": "Position (Tablet)",
+          "options": [
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "range",
+          "id": "max_height_bp",
+          "min": 200,
+          "max": 800,
+          "step": 10,
+          "unit": "px",
+          "label": "Max height (Tablet)",
+          "default": 300
+        },
+        {
+          "type": "select",
+          "id": "position_bp_bp",
+          "label": "Position (Desktop)",
+          "options": [
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "range",
+          "id": "max_height_bp_bp",
+          "min": 200,
+          "max": 800,
+          "step": 10,
+          "unit": "px",
+          "label": "Max height (Desktop)",
+          "default": 300
+        }
+      ]
+    },
+    {
+      "type": "image_background",
+      "name": "Image Background",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "General"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image (Mobile)"
+        },
+        {
+          "type": "range",
+          "id": "min_height",
+          "min": 0,
+          "max": 900,
+          "step": 10,
+          "unit": "px",
+          "label": "Min height (Mobile)",
+          "default": 0
+        },
+        {
+          "type": "select",
+          "id": "position",
+          "label": "ATC Position (Mobile)",
+          "options": [
+            {
+              "value": "start",
+              "label": "Top"
+            },
+            {
+              "value": "end",
+              "label": "Bottom"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            }
+          ],
+          "default": "start"
+        },
+        {
+          "type": "range",
+          "id": "atc_max_width",
+          "min": 200,
+          "max": 800,
+          "step": 10,
+          "unit": "px",
+          "label": "ATC Max width (Mobile)",
+          "default": 450
+        },
+        {
+          "type": "image_picker",
+          "id": "image_bp",
+          "label": "Image (Tablet)"
+        },
+        {
+          "type": "range",
+          "id": "min_height_bp",
+          "min": 0,
+          "max": 900,
+          "step": 10,
+          "unit": "px",
+          "label": "Min height (Tablet)",
+          "default": 0
+        },
+        {
+          "type": "select",
+          "id": "position_bp",
+          "label": "ATC Position (Tablet)",
+          "options": [
+            {
+              "value": "start",
+              "label": "Top"
+            },
+            {
+              "value": "end",
+              "label": "Bottom"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            }
+          ],
+          "default": "start"
+        },
+        {
+          "type": "range",
+          "id": "atc_max_width_bp",
+          "min": 200,
+          "max": 800,
+          "step": 10,
+          "unit": "px",
+          "label": "ATC Max width (Tablet)",
+          "default": 450
+        },
+        {
+          "type": "image_picker",
+          "id": "image_bp_bp",
+          "label": "Image (Desktop)"
+        },
+        {
+          "type": "range",
+          "id": "min_height_bp_bp",
+          "min": 0,
+          "max": 900,
+          "step": 10,
+          "unit": "px",
+          "label": "Min height (Desktop)",
+          "default": 0
+        },
+        {
+          "type": "select",
+          "id": "position_bp_bp",
+          "label": "ATC Position (Desktop)",
+          "options": [
+            {
+              "value": "start",
+              "label": "Top"
+            },
+            {
+              "value": "end",
+              "label": "Bottom"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            }
+          ],
+          "default": "start"
+        },
+        {
+          "type": "range",
+          "id": "atc_max_width_bp_bp",
+          "min": 200,
+          "max": 800,
+          "step": 10,
+          "unit": "px",
+          "label": "ATC Max width (Desktop)",
+          "default": 450
+        },
+        {
+          "type": "header",
+          "content": "Additional"
+        },
+        {
+          "type": "checkbox",
+          "id": "overflow",
+          "label": "Overflow",
+          "default": false,
+          "info": "Images will overflow based on their position and height"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,184 @@
+{% comment %}
+  ******************************************
+    Author: OpenAI Codex
+      Info:
+        Integrate the Freshdesk web widget.
+  ******************************************
+{% endcomment %}
+
+{% comment %}TODO: improve this logic {% endcomment %}
+{% liquid
+  assign hide_freshdesk_widget = true
+  assign freshdesk_contact_form_enabled = false
+
+  if request.page_type == 'index'
+    assign hide_freshdesk_widget = false
+  elsif template.name == 'page' and template.suffix == 'contact'
+    assign hide_freshdesk_widget = false
+  endif
+
+  if section.settings.enable_contact_form and section.settings.host != blank and section.settings.api_key != blank
+    assign freshdesk_contact_form_enabled = true
+  endif
+%}
+
+<script>
+  window.freshdeskContactConfig = {
+      enabled: {{ freshdesk_contact_form_enabled | json }},
+      endpoint: {{ section.settings.host | append: '/api/v2/tickets' | json }},
+      authorization: {{ section.settings.api_key | base64_encode | prepend: 'Basic ' | json }},
+      status: "2",
+      priority: "3",
+      groupId: 1120000072572
+  };
+</script>
+
+{% if section.settings.enable_widget and section.settings.host != empty and section.settings.token != empty and section.settings.widget_id != empty %}
+{% comment %}and request.design_mode == false and theme.role == 'main'{% endcomment %}
+  <script>
+    function initFreshdesk() {
+        console.log("initFreshdesk called", window.fdWidget);
+
+        if (!window.fdWidget || typeof window.fdWidget.init !== "function") {
+            console.log("Freshdesk SDK not ready yet");
+            return;
+        }
+
+        window.fdWidget.init({
+            token: {{ section.settings.token | json }},
+            host: {{ section.settings.host | json }},
+            widgetId: {{ section.settings.widget_id | json }},
+            config: {
+                headerProperty: {
+                    hideChatButton: {{ hide_freshdesk_widget | json }}
+                }
+            }
+        });
+    }
+
+    window.openFreshdeskChat = function () {
+        if (!window.fdWidget || typeof window.fdWidget.open !== "function") {
+            console.log("Freshdesk open API not ready yet");
+            return false;
+        }
+
+        if (typeof window.fdWidget.show === "function") {
+            window.fdWidget.show();
+        }
+
+        window.fdWidget.open();
+        return false;
+    };
+
+    function initialize(doc, id) {
+        console.log("initialize called");
+
+        if (window.fdWidget && typeof window.fdWidget.init === "function") {
+            console.log("Freshdesk already loaded");
+            initFreshdesk();
+            return;
+        }
+
+        var existing = doc.getElementById(id);
+        if (existing) {
+            console.log("script tag already exists", existing);
+            return;
+        }
+
+        console.log("creating script tag");
+        var script = doc.createElement("script");
+        script.id = id;
+        script.async = true;
+        script.src = {{ section.settings.host | append: '/webchat/js/widget.js' | json }};
+
+        script.onload = function () {
+            console.log("widget.js loaded");
+            initFreshdesk();
+        };
+
+        script.onerror = function (err) {
+            console.log("widget.js failed to load", err);
+        };
+
+        doc.head.appendChild(script);
+        console.log("script appended", script);
+    }
+
+    function initiateCall() {
+        console.log("initiateCall called");
+        initialize(document, "Freshdesk-js-sdk");
+    }
+
+    if (document.readyState === "complete") {
+        console.log("page already loaded, calling immediately");
+        initiateCall();
+    } else if (window.addEventListener) {
+        window.addEventListener("load", initiateCall, false);
+    } else if (window.attachEvent) {
+        window.attachEvent("onload", initiateCall);
+    }
+  </script>
+{% else %}
+  <script>
+    console.debug('Freshdesk: Widget is disabled, incomplete, or running outside production.');
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Freshdesk",
+  "tag": "section",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["custom.apps"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content",
+      "info": "This section is used to integrate the Freshdesk widget."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_widget",
+      "label": "Enable widget",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_contact_form",
+      "label": "Enable contact form",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Developers",
+      "info": "Developers settings, please be advised before changing any."
+    },
+    {
+      "type": "text",
+      "id": "host",
+      "label": "Freshdesk host",
+      "default": "https://mfs-support.freshdesk.com"
+    },
+    {
+      "type": "text",
+      "id": "token",
+      "label": "Freshdesk token"
+    },
+    {
+      "type": "text",
+      "id": "widget_id",
+      "label": "Freshdesk widget ID"
+    },
+    {
+      "type": "text",
+      "id": "api_key",
+      "label": "Freshdesk API key"
+    }
+  ],
+  "presets": [
+    {"name": "VGL Freshdesk"}
+  ]
+}
+{% endschema %}

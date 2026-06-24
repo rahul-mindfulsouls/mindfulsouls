@@ -1,0 +1,20 @@
+{%- liquid
+  assign disabled_template_views = settings.content_for_header_loox_disabled_template_views | default: ''
+  assign disabled_template_views = disabled_template_views | replace: ' ', '' | prepend: ',' | append: ','
+  assign current_template_view = template.name
+
+  if template.suffix != blank
+    assign current_template_view = current_template_view | append: '.' | append: template.suffix
+  endif
+
+  assign current_template_view = current_template_view | prepend: ',' | append: ','
+  assign current_template_suffix = template.suffix | prepend: ',' | append: ','
+
+  if disabled_template_views contains current_template_view
+    echo true
+  elsif template.suffix != blank and disabled_template_views contains current_template_suffix
+    echo true
+  else
+    echo false
+  endif
+-%}

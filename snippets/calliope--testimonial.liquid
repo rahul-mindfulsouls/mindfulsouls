@@ -1,0 +1,500 @@
+{% comment %}
+******************************************
+
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+  Modified by Skaidrius Prascienis https://github.com/Skaidrius
+
+******************************************
+{% endcomment %}
+
+
+{% assign testimonials = section.blocks | where: 'type', 'testimonial' %}
+
+{% style %}
+  .{{ section.id }}-testimonials{
+    --testimonial-image-size: {{ section.settings.testimonials_image_size_mobile }}px;
+    --testimonial-border-color: {{ section.settings.testimonial_border_color }};
+    --testimonial-border-size: {{ section.settings.testimonial_border_size }}px;
+    --testimonial-background-color: {{ section.settings.testimonial_background_color }};
+    --testimonial-min-height: {{ section.settings.testimonials_min_height_mobile }}px;
+    --testimonial-shadows: {{ section.settings.testimonial_shadows }};
+    --testimonial-heading-font-size: {{ section.settings.testimonial_heading_font_size_mobile | default: 16 }}px;
+    --testimonial-review-details-font-size: {{ section.settings.testimonial_review_details_font_size_mobile | default: 14 }}px;
+    --testimonial-content-font-size: {{ section.settings.testimonial_content_font_size_mobile | default: 14 }}px;
+    --testimonial-purchased-product-font-size: {{ section.settings.testimonial_purchased_product_font_size_mobile | default: 13 }}px;
+
+    --testimonial-image-shadow: 20px;
+
+    display: grid;
+  }
+  .{{ section.id }}-testimonials .slick-track{
+    padding-bottom: var(--padding-bottom);
+  }
+  .{{ section.id }}-testimonials .slick-list{
+    height: auto !important;
+  }
+  .{{ section.id }}-testimonial{
+    border: var(--testimonial-border-size) solid var(--testimonial-border-color);
+    background-color: var(--testimonial-background-color);
+    {% if section.settings.slider_adaptive_height_enable %}
+    min-height: var(--testimonial-min-height) !important;
+    {% endif %}
+    height: 100%;
+  }
+  .{{ section.id }}-testimonial > img,
+  .{{ section.id }}-testimonial > video,
+  .{{ section.id }}-testimonial > svg{
+    object-fit: cover;
+    width: var(--testimonial-image-size);
+    height: var(--testimonial-image-size);
+  }
+
+  .{{ section.id }}-testimonial > video-preloader > img,
+  .{{ section.id }}-testimonial > video-preloader > video,
+  .{{ section.id }}-testimonial > video-preloader > svg{
+    object-fit: cover;
+    width: var(--testimonial-image-size);
+    height: var(--testimonial-image-size);
+  }
+  .{{ section.id }}-testimonial > p{
+    width: fit-content;
+    align-self: end;
+  }
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    .{{ section.id }}-testimonials{
+      --testimonial-image-size: {{ section.settings.testimonials_image_size_tablet }}px;
+      --testimonial-min-height: {{ section.settings.testimonials_min_height_tablet }}px;
+      --testimonial-heading-font-size: {{ section.settings.testimonial_heading_font_size_tablet | default: 16 }}px;
+      --testimonial-review-details-font-size: {{ section.settings.testimonial_review_details_font_size_tablet | default: 14 }}px;
+      --testimonial-content-font-size: {{ section.settings.testimonial_content_font_size_tablet | default: 14 }}px;
+      --testimonial-purchased-product-font-size: {{ section.settings.testimonial_purchased_product_font_size_tablet | default: 13 }}px;
+
+      display: grid;
+      grid-template-columns: repeat(var(--block-slides), 1fr);
+    }
+    .{{ section.id }}-testimonial{
+      margin-left: calc(var(--block-horizontal-gap)/2);
+      margin-right: calc(var(--block-horizontal-gap)/2);
+    }
+    .{{ section.id }}-testimonials > .{{ section.id }}-testimonial:nth-child(n+{{ section.settings.slides_tablet | plus: 2 }}){
+      display: none !important;
+    }
+
+  }
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    .{{ section.id }}-testimonials{
+      --testimonial-image-size: {{ section.settings.testimonials_image_size_desktop }}px;
+      --testimonial-min-height: {{ section.settings.testimonials_min_height_desktop }}px;
+      --testimonial-heading-font-size: {{ section.settings.testimonial_heading_font_size_desktop | default: 16 }}px;
+      --testimonial-review-details-font-size: {{ section.settings.testimonial_review_details_font_size_desktop | default: 14 }}px;
+      --testimonial-content-font-size: {{ section.settings.testimonial_content_font_size_desktop | default: 14 }}px;
+      --testimonial-purchased-product-font-size: {{ section.settings.testimonial_purchased_product_font_size_desktop | default: 13 }}px;
+    }
+    .{{ section.id }}-testimonials > .{{ section.id }}-testimonial:nth-child(n+{{ section.settings.slides_desktop | plus: 2 }}){
+      display: none !important;
+    }
+  }
+
+  {% case section.settings.testimonials_preset %}
+    {% when '1' %}
+      .{{ section.id }}-testimonial{
+        display: grid !important;
+        padding: 0px 16px 16px;
+        grid-template-rows: min-content auto 1fr;
+        justify-items: center;
+        margin: calc(26px - var(--testimonial-image-shadow)) auto 0px;
+        border-radius: 15px;
+        margin: calc(var(--testimonial-image-size)/2) calc(var(--block-horizontal-gap)/2) 0px;
+        {% if section.settings.testimonial_shadows %}box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);{% endif %}
+      }
+      .{{ section.id }}-testimonial > img,
+      .{{ section.id }}-testimonial > video,
+      .{{ section.id }}-testimonial > svg{
+        margin-top: calc(calc(var(--testimonial-image-size) / 2) * -1);
+        border-radius: 50%;
+      }
+
+      .{{ section.id }}-testimonial >  video-preloader >  img,
+      .{{ section.id }}-testimonial > video-preloader > video,
+      .{{ section.id }}-testimonial > video-preloader > svg{
+        margin-top: calc(calc(var(--testimonial-image-size) / 2) * -1);
+        border-radius: 50%;
+      }
+      @media all and (min-width: {{ breakpoint_tablet }}px){
+      }
+      @media all and (min-width: {{ breakpoint_desktop }}px){
+      }
+    {% when '2' %}
+      .{{ section.id }}-testimonial{
+        padding: 0px 16px 16px;
+        display: grid !important;
+        grid-template-rows: min-content auto 1fr;
+        justify-items: center;
+        margin: calc(26px - var(--testimonial-image-shadow)) auto 0px;
+        gap: 32px 16px;
+        {% if section.settings.testimonial_shadows %}-webkit-box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);{% endif %}
+      }
+      .{{ section.id }}-testimonial > img,
+      .{{ section.id }}-testimonial > video,
+      .{{ section.id }}-testimonial > svg{
+        margin-top: calc(calc(var(--testimonial-image-size) / 2) * -1);
+        border-radius: 50%;
+        {% if section.settings.testimonial_shadows %}-webkit-box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.3);box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.3);{% endif %}
+      }
+
+      .{{ section.id }}-testimonial >  video-preloader >  img,
+      .{{ section.id }}-testimonial > video-preloader > video,
+      .{{ section.id }}-testimonial > video-preloader > svg{
+        margin-top: calc(calc(var(--testimonial-image-size) / 2) * -1);
+        border-radius: 50%;
+        {% if section.settings.testimonial_shadows %}-webkit-box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.3);box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.3);{% endif %}
+      }
+      @media all and (min-width: {{ breakpoint_tablet }}px){
+        .{{ section.id }}-testimonial{
+          margin-right: calc(var(--block-horizontal-gap)/2);
+          margin-left: calc(calc(var(--testimonial-image-size)/2) + calc(var(--block-horizontal-gap)/2));
+          padding: 24px 24px 24px 0px;
+          grid-template: auto auto 1fr / auto 1fr;
+          grid-auto-flow: dense;
+          align-items: start;
+          justify-items: start;
+          gap: 16px 6px;
+        }
+        .{{ section.id }}-testimonial > img,
+        .{{ section.id }}-testimonial > video,
+        .{{ section.id }}-testimonial > svg{
+          margin-top: unset;
+          margin-left: calc(calc(var(--testimonial-image-size) / 2) * -1);
+          grid-row: span 3;
+          align-self: center;
+        }
+
+        .{{ section.id }}-testimonial > video-preloader >  img,
+        .{{ section.id }}-testimonial > video-preloader > video,
+        .{{ section.id }}-testimonial > video-preloader > svg{
+          margin-top: unset;
+          margin-left: calc(calc(var(--testimonial-image-size) / 2) * -1);
+          grid-row: span 3;
+          align-self: center;
+        }
+      }
+      @media all and (min-width: {{ breakpoint_desktop }}px){
+      }
+    {% when '3' %}
+      .{{ section.id }}-testimonials > .slick-list{
+        padding-top: 30px !important;
+        padding-bottom: 30px !important;
+        height: auto !important;
+      }
+      .{{ section.id }}-testimonials > .slick-list > .slick-track{
+        display: flex;
+        align-items: center;
+      }
+      .{{ section.id }}-testimonial{
+        padding: 20px;
+        border-radius: 30px;
+        -webkit-box-shadow: 8px 8px 30px 0px rgba(0,0,0,0.34);
+        box-shadow: 8px 8px 30px 0px rgba(0,0,0,0.34);
+        display: grid !important;
+        column-gap: 15px;
+        margin-left: calc(var(--block-horizontal-gap)/2);
+        margin-right: calc(var(--block-horizontal-gap)/2);
+        grid-template: auto 1fr / repeat(2, auto);
+      }
+      .{{ section.id }}-testimonial > img,
+      .{{ section.id }}-testimonial > video,
+      .{{ section.id }}-testimonial > svg{
+        border-radius: 50%;
+        grid-area: 1 / 2 / 4 / 3;
+        align-self: center;
+        box-shadow: 0px 0px 0px 5px white, 0px 0px 0px 6px gray;
+      }
+
+      .{{ section.id }}-testimonial > video-preloader >  img,
+      .{{ section.id }}-testimonial > video-preloader > video,
+      .{{ section.id }}-testimonial > video-preloader > svg{
+        border-radius: 50%;
+        grid-area: 1 / 2 / 4 / 3;
+        align-self: center;
+        box-shadow: 0px 0px 0px 5px white, 0px 0px 0px 6px gray;
+      }
+      .{{ section.id }}-testimonial--title{
+        margin-top: 0;
+        font-style: italic;
+      }
+    {% when '4' %}
+      .{{ section.id }}-testimonial{
+        margin-top: 20px !important;
+        margin-bottom: 20px !important;
+        margin-left: 20px;
+        margin-right: 20px;
+        display: grid !important;
+        padding: 12px 25px;
+        border-radius: 20px;
+        grid-template-rows: auto min-content 1fr;
+        {% if section.settings.testimonial_shadows %}-webkit-box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);{% endif %}
+      }
+      .{{ section.id }}-testimonial > img,
+      .{{ section.id }}-testimonial > video,
+      .{{ section.id }}-testimonial > svg{
+        height: auto;
+        min-height: 300px;
+        width: 100%;
+        border-radius: 20px;
+      }
+
+      .{{ section.id }}-testimonial > video-preloader > img,
+      .{{ section.id }}-testimonial > video-preloader > video,
+      .{{ section.id }}-testimonial > video-preloader > svg{
+        height: auto;
+        min-height: 300px;
+        width: 100%;
+        border-radius: 20px;
+      }
+      .{{ section.id }}-testimonial--title{
+        grid-row: 2;
+      }
+    {% when '5' %}
+      .{{ section.id }}-testimonial{
+        display: grid !important;
+        padding: 0px 16px 16px;
+        grid-template: repeat(2, min-content) 1fr / 1fr auto;
+        justify-items: center;
+        margin: calc(26px - var(--testimonial-image-shadow)) auto 0px;
+        border-radius: 15px;
+        margin: calc(var(--testimonial-image-size)/2) calc(var(--block-horizontal-gap)/2) 0px;
+        {% if section.settings.testimonial_shadows %}box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);{% endif %}
+      }
+      .{{ section.id }}-testimonial > img,
+      .{{ section.id }}-testimonial > video,
+      .{{ section.id }}-testimonial > svg{
+        grid-area: 1 / 2 / 2 / 3;
+        margin-top: calc(calc(var(--testimonial-image-size) / 2) * -1);
+        border-radius: 50%;
+      }
+
+      .{{ section.id }}-testimonial > video-preloader >  img,
+      .{{ section.id }}-testimonial > video-preloader > video,
+      .{{ section.id }}-testimonial > video-preloader > svg{
+        grid-area: 1 / 2 / 2 / 3;
+        margin-top: calc(calc(var(--testimonial-image-size) / 2) * -1);
+        border-radius: 50%;
+      }
+
+      .{{ section.id }}-testimonial > p{
+        grid-area: 1 / 1 / 2 / 2;
+      }
+      .{{ section.id }}-testimonial > div{
+        grid-column: span 2;
+      }
+      .{{ section.id }}-testimonial--description.testimonial--stars{
+        display: block;
+      }
+      @media all and (min-width: {{ breakpoint_tablet }}px){
+      }
+      @media all and (min-width: {{ breakpoint_desktop }}px){
+      }
+    {% when '6' %}
+      .{{ section.id }}-testimonials .slick-track{
+        display: flex;
+      }
+      #shopify-section-{{ section.id }} .{{ section.id }}-testimonial.review-card{
+        display: flex !important;
+        flex-direction: column;
+        height: auto;
+        min-height: 0 !important;
+        margin: 12px calc(var(--block-horizontal-gap) / 2) !important;
+        padding: 12px !important;
+        border: 1px solid #f7f1f9;
+        border-radius: 10px;
+        background: #ffffff;
+        box-shadow: 0 5px 10px 0 rgba(46, 46, 48, 0.15);
+        color: #2e2e30;
+        font-family: Lato, sans-serif;
+      }
+      .{{ section.id }}-testimonial.review-card > div{
+        width: auto;
+      }
+      .{{ section.id }}-testimonial.review-card .review-card__top{
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      #shopify-section-{{ section.id }} .{{ section.id }}-testimonial.review-card .review-card__avatar{
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex: 0 0 42px;
+      }
+      .{{ section.id }}-testimonial.review-card .review-card__meta{
+        flex: 1;
+        min-width: 0;
+      }
+      .{{ section.id }}-testimonial.review-card .review-card__name-row{
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 2px;
+      }
+      .{{ section.id }}-testimonial.review-card .review-card__name{
+        margin: 0;
+        color: #000000;
+        font-size: var(--testimonial-heading-font-size);
+        font-weight: 600;
+        line-height: 140%;
+      }
+      .{{ section.id }}-testimonial.review-card .review-card__verified{
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: #016b04;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 140%;
+      }
+      .{{ section.id }}-testimonial.review-card .review-card__verified svg{
+        width: 12px;
+        height: 12px;
+        flex: 0 0 12px;
+      }
+      .{{ section.id }}-testimonial.review-card .review-card__details{
+        margin-top: 2px;
+        color: #6e6e6e;
+        font-size: var(--testimonial-review-details-font-size);
+        line-height: 140%;
+      }
+      .{{ section.id }}-testimonial.review-card .review-card__stars{
+        display: flex;
+        gap: 2px;
+        margin: 14px 0 12px;
+      }
+      .{{ section.id }}-testimonial.review-card .review-card__stars svg{
+        width: 18px;
+        height: 18px;
+      }
+      .{{ section.id }}-testimonial.review-card .review-card__text{
+        margin: 0 0 14px;
+        color: #2e2e30;
+        font-size: var(--testimonial-content-font-size);
+        line-height: 140%;
+      }
+      .{{ section.id }}-testimonial.review-card .review-card__text > *{
+        margin: 0;
+      }
+      .{{ section.id }}-testimonial.review-card .review-card__purchased{
+        color: #6d6d6d;
+        font-size: var(--testimonial-purchased-product-font-size);
+        line-height: 140%;
+      }
+      @media all and (min-width: {{ breakpoint_tablet }}px){
+        #shopify-section-{{ section.id }} .{{ section.id }}-testimonial.review-card .review-card__avatar{
+          width: 44px;
+          height: 44px;
+          flex-basis: 44px;
+        }
+      }
+  {% endcase %}
+{% endstyle %}
+
+{% render 'utility-slick-controls' %}
+
+<slick-component
+  class="{{ section.id }}-testimonials"
+  breakpoints = "0-{{ section.settings.structure_mobile }}|{{ breakpoint_tablet }}-{{ section.settings.structure_tablet | split: '-' | first }}|{{ breakpoint_desktop }}-{{ section.settings.structure_desktop | split: '-' | first }}"
+  slick-adaptive_height="{{ section.settings.slider_adaptive_height_enable }}"
+  slick-dots="{{ section.settings.slider_enable_dots }}"
+  slick-arrows="{{ section.settings.slider_enable_arrows }}"
+  slick-slides_to_scroll="1"
+  slick-center_mode="{{ section.settings.slider_center_mode_enable }}"
+  slick-slides_to_show="{{ section.settings.slides_mobile }}|{{ section.settings.slides_tablet }}|{{ section.settings.slides_desktop }}"
+  slick-center-padding="100px"
+  {% if section.settings.thumbnail_mobile or section.settings.thumbnail_tablet or section.settings.thumbnail_desktop %}
+  slick-as_nav_for= "#shopify-section-{{section.id}} slick-component.thumbnails"
+  slick-infinite= "false"
+  {% endif %}
+>
+  {% for testimonial in testimonials %}
+    {% if section.settings.testimonials_preset == '6' %}
+      <div class="{{ section.id }}-testimonial testimonial-block-{{ testimonial.id }} review-card" {{ testimonial.shopify_attributes }}>
+        <div class="review-card__top">
+          {% if testimonial.settings.image %}
+            {{ testimonial.settings.image | image_url: width: 88 | image_tag: widths: '42, 44, 88', loading: 'lazy', class: 'review-card__avatar', alt: testimonial.settings.heading }}
+          {% else %}
+            {{ 'image' | placeholder_svg_tag: 'review-card__avatar' }}
+          {% endif %}
+          <div class="review-card__meta">
+            <div class="review-card__name-row">
+              <div class="review-card__name">{{ testimonial.settings.heading }}</div>
+              {% if testimonial.settings.verified_buyer %}
+                <div class="review-card__verified">
+                  <svg viewBox="0 0 12 12" aria-hidden="true">
+                    <rect width="12" height="12" rx="6" fill="#016B04"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M3.38351 5.62285L2.51135 6.50794L5.12784 9.16322L9.48865 4.73775L8.61649 3.85266L5.12784 7.39303L3.38351 5.62285Z" fill="white"/>
+                  </svg>
+                  <span>Verified Buyer</span>
+                </div>
+              {% endif %}
+            </div>
+            {% if testimonial.settings.review_details != blank %}
+              <div class="review-card__details">{{ testimonial.settings.review_details }}</div>
+            {% endif %}
+          </div>
+        </div>
+        <div class="review-card__stars" aria-label="{{ testimonial.settings.stars }} out of 5 stars">
+          {% for star in (1..testimonial.settings.stars) %}
+            {% render 'icons-all', icon: 'star', color: '#FF9D23' %}
+          {% endfor %}
+        </div>
+        <div class="review-card__text">{{ testimonial.settings.content }}</div>
+        {% if testimonial.settings.purchased_product != blank %}
+          <div class="review-card__purchased">Purchased: {{ testimonial.settings.purchased_product }}</div>
+        {% endif %}
+      </div>
+    {% else %}
+    <div class="{{ section.id }}-testimonial testimonial-block-{{ testimonial.id }}" {{ testimonial.shopify_attributes }}>
+      {% if testimonial.settings.image %}
+        {{ testimonial.settings.image | image_url: height: testimonial.settings.image.height | image_tag: widths: '1440, 1080, 920', loading: 'lazy' }}
+      {% elsif testimonial.settings.video %}
+        {% if testimonial.settings.lazyload_video %}
+          {% liquid
+            for video_source in testimonial.settings.video.sources
+            if video_source.mime_type == "video/mp4"
+              assign video_url = video_source.url
+            endif
+            endfor
+          %}
+          {% if video_url %}
+            <video-preloader data-src="{{ video_url }}">
+              <video id="shopify-video" class="lazy-video" preload="none" playsinline="playsinline" autoplay="autoplay" loop="loop" muted="muted"  poster="{{ testimonial.settings.video.preview_image | image_url}}" playsinline muted>
+                <source src="" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </video-preloader>
+          {% endif %}
+        {% else %}
+        {{ testimonial.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, image_size: "600x" }}
+        {% endif %}
+      {% else %}
+        {{ 'image' | placeholder_svg_tag }}
+      {% endif %}
+      <span class="{{ section.id }}-testimonial--description testimonial--stars">{% for star in (1..testimonial.settings.stars) %}{% render 'icons-all', icon: 'star', color: "#EFBD3F" %}{% endfor %}</span>
+      <div class="{{ section.id }}-testimonial--description testimonial--description">{{ testimonial.settings.content }}</div>
+      <p class="{{ section.id }}-testimonial--title testimonial--title">{{ testimonial.settings.heading }}</p>
+    </div>
+    {% endif %}
+  {% endfor %}
+</slick-component>
+
+{% assign as_for_nav = '.' | append: section.id | append: '-testimonials' %}
+{% render 'slider-thumbnails'
+  breakpoint_tablet: breakpoint_tablet,
+  breakpoint_desktop: breakpoint_desktop,
+  as_for_nav: as_for_nav,
+  snippet_settings: section.settings,
+  images: testimonials,
+  image_id: 'image'
+%}
+<script src="{{ 'slider-component.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'video-preloader.js' | asset_url }}" defer="defer"></script>

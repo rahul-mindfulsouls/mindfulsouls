@@ -1,0 +1,271 @@
+{% comment %}
+   ******************************************
+  Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+  Created at : 10/09/2025
+  Purpose: Digital Magazine subscription pdf viewer.
+  Temporary Solution ( need to be updated )
+  ******************************************
+{% endcomment %}
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+%}
+{% style %}
+  main{
+    background: #F6E8F5 !important;
+  }
+  #shopify-section-{{ section.id }}{
+
+  }
+
+  #shopify-subsection-{{ section.id }}{
+    --margin: {{ section.settings.m_m | default: 'auto' }};
+    --padding: {{ section.settings.p_m | default: 0 }};
+    --max-width: {{ section.settings.max_w_m }}px;
+    --background: {% if section.settings.bg_i_m %}url({{ section.settings.bg_i_m | image_url: width: section.settings.bg_i_m.width }}) center/cover {% endif %}{{ section.settings.bg_c_m | default:"white" }};
+    --min-height: {{ section.settings.min_h_m | default: 0 }}px;
+    --background-color: {{ section.settings.bg_c_m | default:"transparent" }};
+
+    background: var(--background);
+    margin: var(--margin);
+    padding: var(--padding);
+    min-height: var(--min-height);
+    max-width: var(--max-width);
+    width: 100%;
+    position: relative;
+    min-height: 100vh;
+    box-sizing: border-box;
+  }
+  #shopify-subsection-{{ section.id }} .back-to-magazines {
+    margin-right: auto;
+    margin-left: 10px;
+  }
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-subsection-{{ section.id }}{
+      --margin: {{ section.settings.m_t | default: 'auto' }};
+      --padding: {{ section.settings.p_t | default: 0 }};
+      --max-width: {{ section.settings.max_w_t }}px;
+      --background: {% if section.settings.bg_i_t %}url({{ section.settings.bg_i_t | image_url: width: section.settings.bg_i_t.width }}) center/cover {% endif %}{{ section.settings.bg_c_t | default:"white" }};
+      --min-height: {{ section.settings.min_h_t | default: 0 }}px;
+      --background-color: {{ section.settings.bg_c_t | default:"transparent" }};
+    }
+
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-subsection-{{ section.id }}{
+      --margin: {{ section.settings.m_d | default: 'auto' }};
+      --padding: {{ section.settings.p_d | default: 0 }};
+      --max-width: {{ section.settings.max_w_d }}px;
+      --background: {% if section.settings.bg_i_d %}url({{ section.settings.bg_i_d | image_url: width: section.settings.bg_i_d.width }}) center/cover {% endif %}{{ section.settings.bg_c_d | default:"white" }};
+      --min-height: {{ section.settings.min_h_d | default: 0 }}px;
+      --background-color: {{ section.settings.bg_c_d | default:"transparent" }};
+    }
+  }
+{% endstyle %}
+{% render 'utility-section-fonts'%}
+<div id="shopify-subsection-{{ section.id }}" class="is-loading">
+{% if customer or request.design_mode == true %}
+  {% content_for 'blocks' %}
+{% else %}
+  {% style %}
+    #shopify-subsection-{{ section.id }}{
+      max-width: 1200px;
+    }
+    #shopify-subsection-{{ section.id }} h1{
+      font-family: "Lato";
+      font-size:24px;
+      line-height: 110%;
+      font-weight: 400;
+      color: #2E2E30;
+      margin: 0;
+      margin-bottom: 20px;
+    }
+    #shopify-subsection-{{ section.id }} a{
+      font-family: "Lato";
+      font-size: 18px;
+      line-height: 110%;
+      font-weight: 400;
+      color: #2E2E30;
+      text-decoration: underline;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+  {% endstyle %}
+  <h1>Please Login to see your magazine</h1>
+  <a href="/account/login">
+    <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 18.965C4 17.9042 4.42143 16.8867 5.17157 16.1366C5.92172 15.3865 9.1365 13.465 12 13.465C14.8635 13.465 18.0783 15.3865 18.8284 16.1366C19.5786 16.8867 20 17.9042 20 18.965C20 19.4955 19.7893 20.0042 19.4142 20.3792C19.0391 20.7543 18.5304 20.965 18 20.965H6C5.46957 20.965 4.96086 20.7543 4.58579 20.3792C4.21071 20.0042 4 19.4955 4 18.965Z" stroke="#2E2E30" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M12 10.965C13.6569 10.965 15 9.62188 15 7.96503C15 6.30817 13.6569 4.96503 12 4.96503C10.3431 4.96503 9 6.30817 9 7.96503C9 9.62188 10.3431 10.965 12 10.965Z" stroke="#2E2E30" stroke-width="1.5"/>
+    </svg>
+    Login
+  </a>
+{% endif %}
+ </div>
+{% schema %}
+{ 
+  "name": "nezuko",
+  "tag": "section",
+
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Section created by Ahmed Ben Mahmoud. Please request developer from the manager for efficient & fast modifications."
+    },
+    {
+      "type": "metaobject",
+      "id": "digital_products",
+      "label": "Digital Product MetaObject",
+      "metaobject_type": "digital_products"
+    },
+    {
+      "type": "header",
+      "content": "General Settings"
+    },
+    {
+      "type": "header",
+      "content": "Margin",
+      "info": "Use CSS shorthand for margins - Top Right Bottom Left, ie: 12px 10px 15px 10px"
+    },
+    {
+      "type": "text",
+      "id": "m_m",
+      "label": "Mobile"
+    },
+    {
+      "type": "text",
+      "id": "m_t",
+      "label": "Tablet"
+    },
+    {
+      "type": "text",
+      "id": "m_d",
+      "label": "Desktop"
+    },
+    {
+      "type": "header",
+      "content": "Paddings",
+      "info": "Use CSS shorthand for Paddings - Top Right Bottom Left, ie: 12px 10px 15px 10px"
+    },
+    {
+      "type": "text",
+      "id": "p_m",
+      "label": "Mobile"
+    },
+    {
+      "type": "text",
+      "id": "p_t",
+      "label": "Tablet"
+    },
+    {
+      "type": "text",
+      "id": "p_d",
+      "label": "Desktop"
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color",
+      "id": "bg_c_m",
+      "label": "Background Color Mobile"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_i_m",
+      "label": "Background Image Mobile"
+    },
+    {
+      "type": "color",
+      "id": "bg_c_t",
+      "label": "Background Color Tablet"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_i_t",
+      "label": "Background Image Tablet"
+    },
+    {
+      "type": "color",
+      "id": "bg_c_d",
+      "label": "Background Color Desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_i_d",
+      "label": "Background Image Desktop"
+    },
+    {
+      "type": "header",
+      "content": "Min Height"
+    },
+    {
+      "type": "number",
+      "id": "min_h_m",
+      "label": "Min Height Mobile (px)"
+    },
+    {
+      "type": "number",
+      "id": "min_h_t",
+      "label": "Min Height Tablet (px)"
+    },
+    {
+      "type": "number",
+      "id": "min_h_d",
+      "label": "Min Height Desktop (px)"
+    },
+    {
+      "type": "header",
+      "content": "Max Width (px)"
+    },
+    {
+      "type": "number",
+      "id": "max_w_m",
+      "label": "Section Max Widths Mobile "
+    },
+    {
+      "type": "number",
+      "id": "max_w_t",
+      "label": "Section Max Widths Tablet "
+    },
+    {
+      "type": "number",
+      "id": "max_w_d",
+      "label": "Section Max Widths Desktop "
+    },
+    {
+      "type": "header",
+      "content": "Breakpoints"
+    },
+    {
+      "type": "number",
+      "id": "breakpoint_tablet",
+      "label": "Tablet Breakpoint (px)",
+      "placeholder": "768"
+    },
+    {
+      "type": "number",
+      "id": "breakpoint_desktop",
+      "label": "Desktop Breakpoint (px)",
+      "placeholder": "1280"
+    }
+  ],
+  "blocks": [
+    { "type": "button_custom" },{ "type": "text-custom" },{ "type": "image_custom" }, { "type": "@app" },{ "type": "_pdf_flipbook" },{ "type": "_all_magazines" }
+  ],
+  "presets": [
+    {
+      "name": "VGL nezuko",
+      "settings": {},
+      "blocks": []
+    },
+    {
+      "name": "nezuko - Digital Magazine subscription",
+      "settings": {},
+      "blocks": []
+    }
+  ]
+}
+{% endschema %}

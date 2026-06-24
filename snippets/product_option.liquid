@@ -1,0 +1,401 @@
+{% comment %}
+******************************************
+  Author: Yassine Boulila https://github.com/yassinebw0
+    Info:
+      Accepts:
+        blocks: {Object} passing the blocks information.
+        product_form_id: {String} product form id.
+
+******************************************
+{% endcomment %}
+
+
+<div class="product-option-section">
+    {% for block in blocks %}
+        {% style %}
+            #shopify-block-{{ block.id }}{
+              --font-weight: {{ block.settings.font_face.weight }};
+              --font-size: {{ block.settings.font_size_tablet }}px;
+              --option-font-size: {{ block.settings.option_font_size_tablet }}px;
+              --option-price-font-size: {{ block.settings.option_price_font_size_tablet }}px;
+              --line-height: {{ block.settings.line_height_tablet }}%;
+              --text-color: {{ block.settings.text_color_tablet }};
+              --text-color-hover: {{ block.settings.text_color_hover_tablet }};
+              --background-color: {{ block.settings.background_color_tablet }};
+              --background-color-hover: {{ block.settings.background_color_hover_tablet }};
+              --buy-border-color: {{ block.settings.border_color_tablet }};
+              --buy-border-color-hover: {{ block.settings.border_color_hover_tablet }};
+              --buy-border-radius: {{ block.settings.buy_border_radius }}px;
+              --option-text-color: {{ block.settings.option_text_color_tablet }};
+              --option-text-color-hover: {{ block.settings.option_text_color_hover_tablet }};
+              --option-background-color: {{ block.settings.option_background_color_tablet }};
+              --option-background-color-hover: {{ block.settings.option_background_color_hover_tablet }};
+              --option-border-color: {{ block.settings.option_border_color_tablet }};
+              --option-border-color-hover: {{ block.settings.option_border_color_hover_tablet }};
+              --option-saving-color: {{ block.settings.option_saving_color_tablet }};
+              --option-saving-background-color: {{ block.settings.option_saving_background_color_tablet }};
+              --option-border-radius: {{ block.settings.option_border_radius }}px;
+              --preview-image-size: {{ block.settings.preview_image_size }}px;
+              --option-preview-text-font-size: {{ block.settings.preview_text_font_size_mobile }}px;
+              --option-preview-text-color: {{ block.settings.option_preview_text_color }};
+              --padding: {{ block.settings.padding_vertical_tablet }}px {{ block.settings.padding_horizontal_tablet }}px;
+              --compare-at-price-color: {{ block.settings.option_text_compare_at_price_color }};
+              --buy-border: {{ block.settings.buy_border_width }}px {{ block.settings.buy_border_style }} var(--buy-border-color);
+              --option-border: {{ block.settings.option_border_width }}px {{ block.settings.option_border_style }} var(--option-border-color);
+              --quantity-border: {{ block.settings.quantity_border_width }}px {{ block.settings.quantity_border_style }} var(--quantity-border-color);
+              --margin-bottom: {{ block.settings.margin_bottom_mobile }}px;
+              --quantity-border-color: black;
+              --option-selected-border-color: {{ block.settings.option_border_color_selected }};
+              /* Badge*/
+              --option-badge-border: {{ block.settings.option_badge_border_width }} solid {{ block.settings.option_badge_border_color }};
+              --option-badge-text-color: {{ block.settings.option_badge_text_color }};
+              --option-badge-background-color: {{ block.settings.option_badge_background_color }};
+              --option-badge-font-size: {{ block.settings.option_badge_font_size }}px; 
+              --option-badge-padding: {{ block.settings.option_badge_padding_vertical }}px {{ block.settings.option_badge_padding_horizontal }}px;
+              --option-badge-border-radius: {{ block.settings.option_badge_border_radius }}px;
+              /* Free shipping */
+              --option-free-shipping-text-color: {{ block.settings.option_free_shipping_text_color }};
+              --option-free-shipping-icon-color: {{ block.settings.option_free_shipping_icon_color }};
+              --option-free-shipping-font-size: {{ block.settings.option_free_shipping_font_size }}px;
+              
+              display: flex;
+              gap: 5px 10px;
+              margin: 0px auto var(--margin-bottom);
+              color: {{ block.settings.option_text_color }};
+            }
+            
+            .product__info-container product-form.product-form {
+                margin: 0;
+            }
+
+            #shopify-block-{{ block.id }} .product-option-preview {
+                display:flex;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            #shopify-block-{{ block.id }} .product-option-preview--image {
+                min-width: var(--preview-image-size);
+                max-width: var(--preview-image-size);
+                margin-right: 5px
+            }
+
+            #shopify-block-{{ block.id }} .product-option-preview--image img {
+                border-radius: 5px;
+            }
+
+            #shopify-block-{{ block.id }} .product-option--discount-badge {
+                min-width: fit-content;
+                margin-left: auto;
+            }
+
+            #shopify-block-{{ block.id }} .product-option-preview--text {
+                font-size: var(--option-preview-text-font-size);
+                color: var(--option-preview-text-color);
+            }
+            
+            #shopify-block-{{ block.id }} .product-option {
+                display: flex;
+                border: var(--option-border) solid;
+                border-radius: var(--option-border-radius);
+                padding: var(--padding);
+                width: 100%;
+                gap: 4px;
+                flex-direction:column;
+            }
+
+            #shopify-block-{{ block.id }} .product-option-container {
+                display: flex;
+                justify-content: space-between;
+                width: 100%
+            }
+
+            #shopify-block-{{ block.id }} .product-option-name {
+                display: flex;
+                align-items:center;
+                gap: 8px;
+                font-size: var(--option-font-size);
+                font-weight: bold;
+            }
+
+            #shopify-block-{{ block.id }} .product-option:has(input:checked) {
+                border-color: var(--option-selected-border-color);
+            }
+
+            #shopify-block-{{ block.id }} .product-option:has(input:checked) .product-option-price {
+                color: {{ block.settings.option_text_selected_color }}
+            }
+
+            #shopify-block-{{ block.id }} .product-option .product-option-price {
+                font-size: var(--option-price-font-size);
+            }
+
+            #shopify-block-{{ block.id }} .product-option-extra {
+                display: flex;
+                width: 100%;
+                justify-content: space-between;
+                {% unless block.settings.show_product_image %}
+                align-items: center;
+                {% endunless %}
+            }
+
+            #shopify-block-{{ block.id }} .product-option--free-shipping {
+                display: flex;
+                gap: 4px;
+            }
+
+            #shopify-block-{{ block.id }} .free-shipping--icon {
+                width: 24px;
+                height: 24px;
+            }
+
+            #shopify-block-{{ block.id }} .free-shipping--icon svg {
+                fill: var(--option-free-shipping-icon-color);
+            }
+
+            #shopify-block-{{ block.id }} .free-shipping--text {
+                font-size: var(--option-free-shipping-font-size);
+                color: var(--option-free-shipping-text-color);
+            }
+
+            #shopify-block-{{ block.id }} .product-option-name input{
+                margin: 0;
+            }
+
+
+            #shopify-block-{{ block.id }} .product-option-compare-at-price{
+                color: var(--compare-at-price-color);
+                font-size: var(--option-price-font-size);
+            }
+            
+            #shopify-block-{{ block.id }} .product-option-pricing {
+                display: flex;
+                gap: 4px;
+                align-items:center;
+            }
+
+            #shopify-block-{{ block.id }} .discount-badge--container {
+                display:flex;
+                color: var(--option-badge-text-color);
+                font-size: var(--option-badge-font-size);
+                background-color: var(--option-badge-background-color);
+                padding: var(--option-badge-padding);
+                border-radius: var(--option-badge-border-radius);
+                border: var(--option-badge-border)
+            }
+
+            @media all and (min-width:{{breakpoint_tablet}}px) {
+                #shopify-block-{{ block.id }} {
+                --font-weight: {{ block.settings.font_face.weight }};
+                --font-size: {{ block.settings.font_size_tablet }}px;
+                --option-font-size: {{ block.settings.option_font_size_tablet }}px;
+                --option-price-font-size: {{ block.settings.option_price_font_size_tablet }}px;
+                --line-height: {{ block.settings.line_height_tablet }}%;
+                --text-color: {{ block.settings.text_color_tablet }};
+                --text-color-hover: {{ block.settings.text_color_hover_tablet }};
+                --background-color: {{ block.settings.background_color_tablet }};
+                --background-color-hover: {{ block.settings.background_color_hover_tablet }};
+                --buy-border-color: {{ block.settings.border_color_tablet }};
+                --buy-border-color-hover: {{ block.settings.border_color_hover_tablet }};
+                --buy-border-radius: {{ block.settings.buy_border_radius }}px;
+                --option-text-color: {{ block.settings.option_text_color_tablet }};
+                --option-text-color-hover: {{ block.settings.option_text_color_hover_tablet }};
+                --option-background-color: {{ block.settings.option_background_color_tablet }};
+                --option-background-color-hover: {{ block.settings.option_background_color_hover_tablet }};
+                --option-border-color: {{ block.settings.option_border_color_tablet }};
+                --option-border-color-hover: {{ block.settings.option_border_color_hover_tablet }};
+                --option-saving-color: {{ block.settings.option_saving_color_tablet }};
+                --option-saving-background-color: {{ block.settings.option_saving_background_color_tablet }};
+                --option-border-radius: {{ block.settings.option_border_radius }}px;
+                --padding: {{ block.settings.padding_vertical_tablet }}px {{ block.settings.padding_horizontal_tablet }}px;
+                --margin-bottom: {{ block.settings.margin_bottom_tablet }}px;
+                
+                --buy-border: {{ block.settings.buy_border_width }}px {{ block.settings.buy_border_style }} var(--buy-border-color);
+                --option-border: {{ block.settings.option_border_width }}px {{ block.settings.option_border_style }} var(--option-border-color);
+                --quantity-border: {{ block.settings.quantity_border_width }}px {{ block.settings.quantity_border_style }} var(--quantity-border-color);
+                
+                --quantity-border-color: black;
+                --option-selected-border-color: {{ block.settings.option_border_color_selected }};
+                /* Badge*/
+                --option-badge-border: {{ block.settings.option_badge_border_width }} solid {{ block.settings.option_badge_border_color }};
+                --option-badge-text-color: {{ block.settings.option_badge_text_color }};
+                --option-badge-background-color: {{ block.settings.option_badge_background_color }};
+                --option-badge-font-size: {{ block.settings.option_badge_font_size }}px; 
+                --option-badge-padding: {{ block.settings.option_badge_padding_vertical }}px {{ block.settings.option_badge_padding_horizontal }}px;
+                --option-badge-border-radius: {{ block.settings.option_badge_border_radius }}px;
+                /* Free shipping */
+                --option-free-shipping-text-color: {{ block.settings.option_free_shipping_text_color }};
+                --option-free-shipping-icon-color: {{ block.settings.option_free_shipping_icon_color }};
+                --option-free-shipping-font-size: {{ block.settings.option_free_shipping_font_size }}px;
+                
+                display: flex;
+                gap: 5px 10px;
+                margin: 0px auto var(--margin-bottom);
+                color: {{ block.settings.option_text_color }};
+                }
+            }
+
+            @media all and (min-width:{{breakpoint_desktop}}px) {
+                #shopify-block-{{ block.id }} {
+                --font-weight: {{ block.settings.font_face.weight }};
+                --font-size: {{ block.settings.font_size_desktop }}px;
+                --option-font-size: {{ block.settings.option_font_size_desktop }}px;
+                --option-price-font-size: {{ block.settings.option_price_font_size_desktop }}px;
+                --line-height: {{ block.settings.line_height_desktop }}%;
+                --text-color: {{ block.settings.text_color_desktop }};
+                --text-color-hover: {{ block.settings.text_color_hover_desktop }};
+                --background-color: {{ block.settings.background_color_desktop }};
+                --background-color-hover: {{ block.settings.background_color_hover_desktop }};
+                --buy-border-color: {{ block.settings.border_color_desktop }};
+                --buy-border-color-hover: {{ block.settings.border_color_hover_desktop }};
+                --buy-border-radius: {{ block.settings.buy_border_radius }}px;
+                --option-text-color: {{ block.settings.option_text_color_desktop }};
+                --option-text-color-hover: {{ block.settings.option_text_color_hover_desktop }};
+                --option-background-color: {{ block.settings.option_background_color_desktop }};
+                --option-background-color-hover: {{ block.settings.option_background_color_hover_desktop }};
+                --option-border-color: {{ block.settings.option_border_color_desktop }};
+                --option-border-color-hover: {{ block.settings.option_border_color_hover_desktop }};
+                --option-saving-color: {{ block.settings.option_saving_color_desktop }};
+                --option-saving-background-color: {{ block.settings.option_saving_background_color_desktop }};
+                --option-border-radius: {{ block.settings.option_border_radius }}px;
+                --option-preview-text-font-size: {{ block.settings.preview_text_font_size }}px;
+                --padding: {{ block.settings.padding_vertical_desktop }}px {{ block.settings.padding_horizontal_desktop }}px;
+                --margin-bottom: {{ block.settings.margin_bottom_desktop }}px;
+                
+                --buy-border: {{ block.settings.buy_border_width }}px {{ block.settings.buy_border_style }} var(--buy-border-color);
+                --option-border: {{ block.settings.option_border_width }}px {{ block.settings.option_border_style }} var(--option-border-color);
+                --quantity-border: {{ block.settings.quantity_border_width }}px {{ block.settings.quantity_border_style }} var(--quantity-border-color);
+                
+                --quantity-border-color: black;
+                --option-selected-border-color: {{ block.settings.option_border_color_selected }};
+                /* Badge*/
+                --option-badge-border: {{ block.settings.option_badge_border_width }} solid {{ block.settings.option_badge_border_color }};
+                --option-badge-text-color: {{ block.settings.option_badge_text_color }};
+                --option-badge-background-color: {{ block.settings.option_badge_background_color }};
+                --option-badge-font-size: {{ block.settings.option_badge_font_size }}px; 
+                --option-badge-padding: {{ block.settings.option_badge_padding_vertical }}px {{ block.settings.option_badge_padding_horizontal }}px;
+                --option-badge-border-radius: {{ block.settings.option_badge_border_radius }}px;
+                /* Free shipping */
+                --option-free-shipping-text-color: {{ block.settings.option_free_shipping_text_color }};
+                --option-free-shipping-icon-color: {{ block.settings.option_free_shipping_icon_color }};
+                --option-free-shipping-font-size: {{ block.settings.option_free_shipping_font_size }}px;
+                
+                display: flex;
+                gap: 5px 10px;
+                margin: 0px auto var(--margin-bottom);
+                color: {{ block.settings.option_text_color }};
+                }
+            }
+        
+          
+          {% endstyle %}
+
+        {% liquid
+            assign selected_product = block.settings.secondary_product | default: product
+            assign show_discount_badge = block.settings.show_discount_badge
+            assign show_free_shipping = block.settings.show_free_shipping
+            assign show_product_image = block.settings.show_product_image
+            assign free_shipping_icon = block.settings.option_free_shipping_icon
+            assign free_shipping_text = block.settings.option_free_shipping_text
+            assign option_name = block.settings.option_name
+            assign discounts = block.settings.discounts
+            assign default_selected = block.settings.default_selected
+            assign preview_image_size = block.settings.preview_image_size
+            assign compare_at_price = selected_product.selected_or_first_available_variant.compare_at_price | times: 1.0
+            assign compare_at_price_text = block.settings.compare_at_price | default: compare_at_price
+            if compare_at_price_text > 0 
+                assign compare_at_price_text = compare_at_price_text | money_with_currency
+            else
+                assign compare_at_price_text = ''
+            endif
+            assign price = selected_product.selected_or_first_available_variant.price
+            assign price_text = block.settings.price | default: price | money
+            if show_discount_badge 
+            assign sale_diff_m = compare_at_price | minus: price
+            assign sale_diff_money = sale_diff_m | money
+            assign sale_diff_p = compare_at_price | minus: price | abs | times: 100 | divided_by: compare_at_price | round
+            assign sale_diff_percent = sale_diff_p | append: '%'
+            assign discount_badge_text = block.settings.option_badge_text | replace: "[sale_diff_money]", sale_diff_money | replace: "[sale_diff_percent]", sale_diff_percent
+            endif
+            if section.settings.return_to_checkout
+            assign add_bundle_items = routes.cart_add_url | append: '?'
+
+            # Add the main product to the cart
+            assign add_bundle_items = add_bundle_items | append: 'items[1][id]=' | append: selected_product.selected_or_first_available_variant.id | append: '&items[1][quantity]=' | append: "1"
+            if selected_product.selling_plan_groups.size > 0
+            assign add_bundle_items = add_bundle_items | append: '&items[1][selling_plan]=' | append: selected_product.selected_or_first_available_selling_plan_allocation.selling_plan.id
+            else
+            assign add_bundle_items = add_bundle_items | append: '&properties[shipping_interval_frequency]=' | append: selected_product.metafields.subscriptions.shipping_interval_frequency | default: 1
+            assign add_bundle_items = add_bundle_items | append: '&properties[shipping_interval_unit_type]=' | append: selected_product.metafields.subscriptions.shipping_interval_unit_type | default: 'month'
+            endif
+
+            if template.suffix != nil
+            assign add_bundle_items = add_bundle_items | append: '&properties[_source_template]=' | append: source_template
+            assign add_bundle_items = add_bundle_items | append: '&attributes[Source Template]=' | append: template.suffix
+            endif
+            if show_free_shipping
+                assign add_bundle_items = add_bundle_items | append: '&return_to=/pages/redirect-to-checkout'
+            else 
+                assign add_bundle_items = add_bundle_items | append: '&return_to=/checkout'
+            endif
+            endif
+        %}
+        <div id="shopify-block-{{ block.id }}" {{ block.shopify_attributes }}>
+          <label for="product-option-{{ block.id }}" class="product-option">
+              <div class="product-option-container">
+                  <div class="product-option-name">
+                        <input class="product-variant-id" id="product-option-{{ block.id }}" data-discounts="{{discounts}}" name="id" type="radio" form="{{product_form_id}}" value="{{ selected_product.selected_or_first_available_variant.id }}" {% if default_selected %}checked{% endif %} >
+                    <div class="product-option--name">
+                        {{ option_name }}
+                    </div>
+                  </div>
+                  <div class="product-option-pricing">
+                    {% if compare_at_price != blank %}
+                        <div class="product-option-compare-at-price">
+                            <s>
+                                {{ compare_at_price_text }}
+                            </s>
+                        </div>
+                    {% endif %}
+                    <div class="product-option-price">
+                        {{ price_text }}
+                    </div>
+                  </div>
+              </div>
+              {% if show_discount_badge or show_free_shipping %}
+                <div class="product-option-extra">
+                        {% if show_product_image %}
+                            <div class="product-option-preview--image">
+                                {{ selected_product.featured_image | image_url: width: 256 | image_tag }}
+                            </div>
+                        {% endif %}
+                        <div class="product-option-preview">
+                            {% if block.settings.option_preview_text %}
+                                <div class="product-option-preview--text">
+                                    {{ block.settings.option_preview_text }}
+                                </div>
+                            {% endif %}
+                            {% if show_free_shipping %}
+                                <div class="product-option--free-shipping">
+                                    <div class="free-shipping--icon">
+                                        {% render 'icons-all', icon:free_shipping_icon %}
+                                    </div>
+                                    <span class="free-shipping--text">
+                                        {{ free_shipping_text }}
+                                    </span>
+                                </div>
+                            {% endif %}
+                        </div>
+                  {% if show_discount_badge %}
+                    <div class="product-option--discount-badge">
+                        <div class="discount-badge--container">
+                            {{ discount_badge_text }}
+                        </div>
+                    </div>
+                  {% endif %}
+                </div>
+              {% endif %}
+          </label>
+        </div>
+    {% endfor %}
+</div>

@@ -1,0 +1,373 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+******************************************
+{% endcomment %}
+
+{% assign type = type | default: 'payment_badges' %}
+{% if block.type == type and block %}
+  {% style %}
+    #shopify-block-{{ block.id }}{
+      --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+      --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.font_face.weight }};
+      --font-size: {{ block.settings.font_size_mobile }}px;
+      --line-height: {{ block.settings.line_height_mobile }}%;
+      --text-color: {{ block.settings.text_color_mobile }};
+      --max-width: {{ block.settings.max_width_mobile }}px;
+      --margin-bottom: {{ block.settings.margin_bottom_mobile }}px;
+      --seperator: {{ block.settings.seperator }}px;
+
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: var(--text-color);
+      max-width: var(--max-width);
+      margin-bottom: var(--margin-bottom);
+
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+    }
+    #shopify-block-{{ block.id }} * {
+      color: inherit;
+      font-family: inherit;
+      font-style: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      text-align: inherit;
+    }
+    #shopify-block-{{ block.id }} .main_badges-title{
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      position: relative;
+      z-index: 0;
+      margin-bottom: var(--seperator);
+    }
+    #shopify-block-{{ block.id }} .main_badges-title::before,
+    #shopify-block-{{ block.id }} .main_badges-title::after{
+      content: "";
+      flex: 1 1;
+      border-bottom: 1px solid currentColor;
+      margin: auto;
+    }
+    #shopify-block-{{ block.id }} .main_badges-title::before {
+      margin-right: 4px
+    }
+    #shopify-block-{{ block.id }} .main_badges-title::after {
+      margin-left: 4px
+    }
+    #shopify-block-{{ block.id }} .main_badges-badges {
+      min-height: 38px;
+      display: flex;
+      gap: {{ block.settings.gap }}px;
+      flex-wrap: wrap;
+      justify-content: center;
+      z-index: 1;
+    }
+    #shopify-block-{{ block.id }} svg {
+      height: 100%;
+      width: 100%;
+      flex-basis: {{ block.settings.size }}%;
+      max-height: {{ block.settings.max_height }}px;
+    }
+    #shopify-block-{{ block.id }} .main_badges-image{
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    @media all and (min-width: {{ breakpoint_tablet }}px){
+      #shopify-block-{{ block.id }}{
+        --font-size: {{ block.settings.font_size_tablet }}px;
+        --line-height: {{ block.settings.line_height_tablet }}%;
+        --text-color: {{ block.settings.text_color_tablet }};
+        --max-width: {{ block.settings.max_width_tablet }}px;
+        --margin-bottom: {{ block.settings.margin_bottom_tablet }}px;
+      }
+    }
+
+    @media all and (min-width: {{ breakpoint_desktop }}px){
+      #shopify-block-{{ block.id }}{
+        --font-size: {{ block.settings.font_size_desktop }}px;
+        --line-height: {{ block.settings.line_height_desktop }}%;
+        --text-color: {{ block.settings.text_color_desktop }};
+        --max-width: {{ block.settings.max_width_desktop }}px;
+        --margin-bottom: {{ block.settings.margin_bottom_desktop }}px;
+      }
+    }
+  {% endstyle %}
+
+  <div id="shopify-block-{{ block.id }}" {{ block.shopify_attributes }}>
+    {% if block.settings.enable_badge_text %}
+      <div class="main_badges-title">{{ block.settings.badge_text }}</div>
+    {% endif %}
+    {% if block.settings.shop_default %}
+      <div class="main_badges-badges">{% render 'custom-payment-badge', use_custom: true %}</div>
+    {% elsif block.settings.payment_badges != nil %}
+      {{ block.settings.payment_badges | image_url: width: block.settings.payment_badges.width | image_tag: widths: "450,700,1200", class: 'main_badges-image', loading: 'lazy' }}
+    {% endif %}
+  </div>
+{% endif %}
+
+{% comment %}
+  ? Needs to be present in the blocks section.
+
+  "blocks":[
+    .
+    .
+    {
+      "type": "payment_badges",
+      "name": "Payment badges",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "checkbox",
+          "id": "shop_default",
+          "label": "Add shop default"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_badge_text",
+          "label": "Enable badge text",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge text",
+          "default": "GUARANTEED SAFE CHECKOUT"
+        },
+        {
+          "type": "image_picker",
+          "id": "payment_badges",
+          "label": "Hardcoded image"
+        },
+        {
+          "type": "header",
+          "content": "General"
+        },
+        {
+          "type": "range",
+          "id": "seperator",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Seperator",
+          "default": 8
+        },
+        {
+          "type": "range",
+          "id": "size",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Badges size",
+          "default": 12
+        },
+        {
+          "type": "range",
+          "id": "gap",
+          "min": 0,
+          "max": 25,
+          "step": 1,
+          "unit": "px",
+          "label": "Badges gap",
+          "default": 15
+        },
+        {
+          "type": "range",
+          "id": "max_height",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Badge max height",
+          "default": 32
+        },
+        {
+          "type": "header",
+          "content": "Typography"
+        },
+        {
+          "type": "font_picker",
+          "id": "font_face",
+          "label": "Font",
+          "default": "sans-serif"
+        },
+        {
+          "type": "text",
+          "id": "google_font_face",
+          "label": "Google font",
+          "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)"
+        },
+        {
+          "type": "header",
+          "content": "Font size & Line height Mobile"
+        },
+        {
+          "type": "range",
+          "id": "font_size_mobile",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "line_height_mobile",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150
+        },
+        {
+          "type": "header",
+          "content": "Font size & Line height Tablet"
+        },
+        {
+          "type": "range",
+          "id": "font_size_tablet",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "line_height_tablet",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150
+        },
+        {
+          "type": "header",
+          "content": "Font size & Line height Desktop"
+        },
+        {
+          "type": "range",
+          "id": "font_size_desktop",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "line_height_desktop",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150
+        },
+        {
+          "type": "header",
+          "content": "Design"
+        },
+        {
+          "type": "color",
+          "id": "text_color_mobile",
+          "label": "Text Color Mobile",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "text_color_tablet",
+          "label": "Text Color Tablet",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "text_color_desktop",
+          "label": "Text Color Desktop",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Max Width"
+        },
+        {
+          "type": "number",
+          "id": "max_width_mobile",
+          "label": "Max Width Mobile (px)"
+        },
+        {
+          "type": "number",
+          "id": "max_width_tablet",
+          "label": "Max Width Tablet (px)"
+        },
+        {
+          "type": "number",
+          "id": "max_width_desktop",
+          "label": "Max Width Desktop (px)"
+        },
+        {
+          "type": "header",
+          "content": "Spacing Mobile"
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Bottom",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Spacing Tablet"
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_tablet",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Bottom",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Spacing Desktop"
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom_desktop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Spacing Bottom",
+          "default": 0
+        }
+      ]
+    }
+    .
+    .
+  ]
+{% endcomment %}

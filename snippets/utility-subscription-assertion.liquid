@@ -1,0 +1,29 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+      A snippet to make sure all subscription products only accessible through a subscription template,
+      Also makes it visible which templates are in use, or used.
+
+******************************************
+{% endcomment %}
+
+{% liquid
+  if product and theme.role == 'main'
+    if product.metafields.subscriptions.has_subscription or product.selling_plan_groups.size > 0 and product.requires_selling_plan
+      echo '<!-- Begin: Subscription assertion -->'
+      if product.template_suffix
+        if product.metafields.custom.subscription.value.templates.value
+          unless product.metafields.custom.subscription.value.templates.value contains template.suffix
+            echo product.url | append : '?view=' | append: product.template_suffix | prepend: '<script>window.location.href = "' | append: '"</script>'
+          endunless
+        else
+          echo shop.url | prepend: '<script>window.location.href = "' | append: '"</script>'
+        endif
+      else
+        echo product.url | append : '?view=s' | prepend: '<script>window.location.href = "' | append: '"</script>'
+      endif
+      echo '<!-- End: Subscription assertion -->'
+    endif
+  endif
+%}

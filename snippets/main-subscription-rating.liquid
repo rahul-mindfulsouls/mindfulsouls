@@ -1,0 +1,71 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+      Refactored block, maintaining the original content
+
+******************************************
+{% endcomment %}
+
+
+{% if block.settings.static %}
+  {% style %}
+    #block_{{ block.id }}{
+      display: flex;
+      gap: {{ block.settings.gap }}px;
+      justify-content: center;
+      margin-top: {{ block.settings.margin_top }}px;
+    }
+    #block_{{ block.id }} > svg{
+      width: {{ block.settings.size }}px;
+      height: {{ block.settings.size | minus: 2 }}px;
+    }
+    @media all and (min-width: 991px){
+      #block_{{ block.id }}{
+        margin-top: {{ block.settings.margin_top_bp }}px;
+      }
+    }
+  {% endstyle %}
+
+  <div id="block_{{ block.id }}" class="rating">
+    {% for star in (1..block.settings.number) %}
+      <svg width="24" height="22" viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M11.0986 0.876263C11.4618 0.120306 12.5382 0.120306 12.9014 0.876262L15.5259 6.33938C15.6717 6.64282 15.9604 6.85255 16.294 6.89742L22.3008 7.70531C23.1319 7.81711 23.4646 8.84084 22.8578 9.41984L18.4731 13.6041C18.2296 13.8365 18.1193 14.1759 18.1798 14.5071L19.2676 20.4695C19.4181 21.2945 18.5473 21.9272 17.8091 21.5291L12.4747 18.652C12.1784 18.4922 11.8216 18.4922 11.5253 18.652L6.19086 21.5291C5.45271 21.9272 4.58187 21.2945 4.7324 20.4695L5.82024 14.5071C5.88066 14.1759 5.7704 13.8365 5.52686 13.6041L1.14216 9.41984C0.535425 8.84084 0.868055 7.81711 1.69924 7.70531L7.706 6.89742C8.03963 6.85255 8.3283 6.64282 8.47408 6.33938L11.0986 0.876263Z" fill="{{ block.settings.color }}"/>
+      </svg>
+    {% endfor %}
+  </div>
+{% elsif product.metafields.reviews.rating.value != blank %}
+  {% liquid
+    assign rating_decimal = 0
+    assign decimal = product.metafields.reviews.rating.value.rating | modulo: 1
+    if decimal >= 0.3 and decimal <= 0.7
+      assign rating_decimal = 0.5
+    elsif decimal > 0.7
+      assign rating_decimal = 1
+    endif
+  %}
+  <div
+    class="rating"
+    role="img"
+    aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: product.metafields.reviews.rating.value, rating_max: product.metafields.reviews.rating.value.scale_max }}"
+  >
+    <span
+      aria-hidden="true"
+      class="rating-star color-icon-{{ settings.accent_icons }}"
+      style="--rating: {{ product.metafields.reviews.rating.value.rating | floor }}; --rating-max: {{ product.metafields.reviews.rating.value.scale_max }}; --rating-decimal: {{ rating_decimal }};"
+    ></span>
+  </div>
+  <p class="rating-text caption">
+    <span aria-hidden="true">
+      {{- product.metafields.reviews.rating.value }} /
+      {{ product.metafields.reviews.rating.value.scale_max -}}
+    </span>
+  </p>
+  <p class="rating-count caption">
+    <span aria-hidden="true">({{ product.metafields.reviews.rating_count }})</span>
+    <span class="visually-hidden">
+      {{- product.metafields.reviews.rating_count }}
+      {{ 'accessibility.total_reviews' | t -}}
+    </span>
+  </p>
+{% endif %}

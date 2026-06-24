@@ -1,0 +1,247 @@
+<style>
+    .sitemap {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 60px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .sitemap h1 {
+        font-weight: bold;
+        font-size: 36px;
+        font-family: 'Philosopher';
+        color: #18444a;
+        margin: 0;
+    }
+
+    .sitemap-container {
+        display: grid;
+        grid-template-columns: repeat({{ section.blocks.size }}, 1fr );
+        gap: 30px;
+    }
+
+    .subblock-container {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .subblock-items {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+    }
+
+    .pagination {
+        display: flex;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        gap: 5px
+    }
+
+    .pagination [aria-current] {
+        font-weight: bold;
+        color: #18444a;
+    }
+
+    .subblock-container h2 {
+        font-weight: bold;
+        font-size: 26px;
+        font-family: 'Philosopher';
+        color: #18444a;
+        margin: 0;
+    }
+
+    .subblock-items a {
+        font-weight: 400;
+        font-size: 15px;
+        font-family: 'Lato';
+        color: #2e2e30;
+        text-decoration: none;
+        width: fit-content;
+    }
+
+    @media screen and (max-width: 768px) {
+        .sitemap {
+            padding: 30px 20px;
+        }
+
+    .sitemap-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr );
+        gap: 30px;
+    }
+    }
+</style>
+
+<div class="sitemap">
+    <h1>{{ section.settings.title }}</h1>
+    <article class="sitemap-container">
+        {% for block in section.blocks %}
+            <div class="subblock-container subblock-{{ block.type }}">
+                <h2>{{ block.type |  capitalize }}</h2>
+                <ul class="subblock-items">
+                    {% case block.type %}
+                        {% when "collections" %}
+                            {% for collection in collections %}
+                                <li>
+                                    <a href="{{collection.url}}"> {{ collection.title }}</a>
+                                </li>
+                            {% endfor %}
+                        {% when "products" %}
+                            {% assign all_products_collection = block.settings.all_products_collection %}
+                                {% paginate all_products_collection.products by 50 %}
+                                    {% for product in all_products_collection.products %}
+                                        <li>
+                                            <a href="{{product.url}}"> {{ product.title }}</a>
+                                        </li>
+                                    {% endfor %}
+                                    <ul class="pagination">
+                                        {%- for part in paginate.parts -%}
+                                            <li>
+                                              {%- if part.is_link -%}
+                                                <a href="{{ part.url }}" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
+                                                  {{- part.title -}}
+                                                </a>
+                                              {%- else -%}
+                                                {%- if part.title == paginate.current_page -%}
+                                                  <span aria-current="page" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
+                                                    {{- part.title -}}
+                                                  </span>
+                                                {%- else -%}
+                                                  <span>{{ part.title }}</span>
+                                                {%- endif -%}
+                                              {%- endif -%}
+                                            </li>
+                                          {%- endfor -%}
+                                    </ul>
+                                {% endpaginate %}
+                        {% when "blogs" %}
+                            {% assign blogs_handle = block.settings.blogs_handle | split: ',' %}
+                            {% for handle in blogs_handle %}
+                                {% assign blog = blogs[handle] %}
+                                <li>
+                                    <a href="{{blog.url}}"> {{ blog.title }}</a>
+                                </li>
+                            {% endfor %}
+                        {% when "pages" %}
+                            {% for page in pages %}
+                                <li>
+                                    {{ page.title | link_to: page.handle }}
+                                </li>
+                            {% endfor %}
+                    {% endcase %}
+                </ul>
+            </div>
+        {% endfor %}
+    </article>
+</div>
+
+
+{% schema %}
+{
+    "name": "Sitemap",
+    "settings": [
+            {
+                "type": "inline_richtext",
+                "id": "title",
+                "label": "Title",
+                "default": "Sitemap"
+            },
+            {
+                "type": "checkbox",
+                "id": "show_all_collections",
+                "label": "Show All Collections",
+                "default": true,
+                "info": "Collections with seo.hidden won't be shown"
+            },
+            {
+                "type": "checkbox",
+                "id": "show_all_products",
+                "label": "Show All Products",
+                "default": true,
+                "info": "Products with seo.hidden won't be shown"
+            },
+            {
+                "type": "checkbox",
+                "id": "show_all_blogs",
+                "label": "Show All Blogs",
+                "default": true
+            },
+            {
+                "type": "checkbox",
+                "id": "show_all_pages",
+                "label": "Show all pages",
+                "default": true
+            }
+        ],
+        "blocks": [
+            {
+                "name": "Collections",
+                "type": "collections",
+                "limit": 1
+            },
+            {
+                "name": "Products",
+                "type": "products",
+                "limit": 1,
+                "settings": [
+                    {
+                        "type": "collection",
+                        "id": "all_products_collection",
+                        "label": "All products collection"
+                    }
+                ]
+            },
+            {
+                "name": "Blogs",
+                "type": "blogs",
+                "limit": 1,
+                "settings": [
+                    {
+                        "type": "text",
+                        "id": "blogs_handle",
+                        "label": "Blogs Handle",
+                        "default": "crystals,zodiac,meditation,spirituality,yoga"
+                    }
+                ]
+            },
+            {
+                "name": "Pages",
+                "type": "pages",
+                "limit": 1,
+                "settings": [
+                    
+                ]
+            }
+        ],
+        "presets": [
+            {
+                "name": "Sitemap",
+                "blocks": [
+                    {
+                        "type": "collections"
+                    },
+                    {
+                        "type": "products"
+                    },
+                    {
+                        "type": "blogs"
+                    },
+                    {
+                        "type": "pages"
+                    }
+                ]
+            }
+        ]
+}
+{% endschema %}

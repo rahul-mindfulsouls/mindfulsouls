@@ -1,0 +1,84 @@
+<script>
+  (()=>{
+    const params  = new URLSearchParams(document.location.search);
+    const param = params.get({{ param | json }});
+    fetch('https://mindfulsouls.myshopify.com/api/2026-01/graphql.json', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        query: `{
+          cart(id: "gid://shopify/Cart/${param}") {
+            id
+            createdAt
+            updatedAt
+            lines(first: 100) {
+              edges {
+                node {
+                  id
+                  quantity
+                  merchandise {
+                    ... on ProductVariant {
+                      id
+                    }
+                  }
+                  sellingPlanAllocation {
+                    sellingPlan {
+                      id
+                    }
+                  }
+                  attributes {
+                    key
+                    value
+                  }
+                }
+              }
+            }
+          }
+        }`
+      })
+    })
+    .then(res => res.json())
+    .then(response => {
+      const cart = response.data.cart;
+      if (!cart) return location.href='/cart';
+
+      const addParams = [];
+      
+      cart.lines.edges.forEach((edge, index) => {
+        const node = edge.node;
+        const variantId = node.merchandise.id.split('/').pop();
+        const qty = node.quantity;
+
+        addParams.push(`items[${index}][id]=${variantId}`);
+        addParams.push(`items[${index}][quantity]=${qty}`);
+
+        if (node.sellingPlanAllocation) {
+          const planId = node.sellingPlanAllocation.sellingPlan.id.split('/').pop();
+          addParams.push(`items[${index}][selling_plan]=${planId}`);
+        }
+
+        if (node.attributes && node.attributes.length > 0) {
+          node.attributes.forEach(attr => {
+            const key = encodeURIComponent(attr.key);
+            const val = encodeURIComponent(attr.value);
+            addParams.push(`items[${index}][properties][${key}]=${val}`);
+          });
+        }
+      });
+
+      addParams.push('return_to=/cart');
+
+      const addToCartPath = `/cart/add?${addParams.join('&')}`;
+      const finalClearAndAddUrl = `https://mindfulsouls.myshopify.com/cart/clear?return_to=${encodeURIComponent(addToCartPath)}`;
+
+      console.log("Clear and Rebuild Link:", finalClearAndAddUrl);
+      location.href = finalClearAndAddUrl;
+      return finalClearAndAddUrl;
+    }).catch(err => {
+      location.href='/cart';
+    });
+  })()
+  
+</script>

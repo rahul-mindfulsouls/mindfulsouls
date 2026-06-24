@@ -1,0 +1,71 @@
+{% comment %}
+******************************************
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+
+    Params:
+        breakpoint_tablet (inherited)
+        breakpoint_desktop (inherited)
+        block (block): The custom block in /sections/universal-header.liquid
+        class (string): Class string
+
+******************************************
+{% endcomment %}
+
+{% assign id = block.id | prepend: 'shopify-block-' %}
+
+{{ "" | link_to: url.destination, id: id, class: class }}
+
+<style>
+    #{{ id }}::before{
+        content: '';
+        background-image: url({{ block.settings.url_icon }});
+        background-position: center;
+        background-size: contain;
+        background-repeat: no-repeat;
+        width: var(--header-icon-size);
+        height: var(--header-icon-size);
+    }
+
+    @media all and (max-width: {{ breakpoint_tablet }}px){    
+        {% case block.settings.on_mobile %}
+            {% when "nil" %}
+                #{{ id }}{
+                    display: none;
+                }
+            {% when "left" %}
+                .right_container > #{{ id }}{
+                    display: none;
+                }
+            {% when "right" %}
+                .left_container > #{{ id }}{
+                    display: none;
+                }
+        {% endcase %}
+    }
+
+    @media all and (min-width: {{ breakpoint_tablet }}px) {
+        {% case block.settings.on_tablet %}
+            {% when "nil" %}
+                #{{ id }}{
+                    display: none;
+                }
+            {% when "left" %}
+                .right_container > #{{ id }}{
+                    display: none;
+                }
+            {% when "right" %}
+                .left_container > #{{ id }}{
+                    display: none;
+                }
+        {% endcase %}
+    }
+
+    @media all and (min-width: {{ breakpoint_desktop }}px) {
+        {% case block.settings.on_desktop %}
+            {% when "nil" %}
+                #{{ id }}{
+                    display: none;
+                }
+        {% endcase %}
+    }
+</style>

@@ -1,0 +1,52 @@
+{% comment %}
+******************************************
+Author: Brahim Benzarti
+******************************************
+{% endcomment %}
+
+
+{% style %}
+  {{ block.settings.font | font_face }}
+  {% if block.settings.google_font != nil and block.settings.google_font != '' %}
+      @import url('https://fonts.googleapis.com/css2?family={{ block.settings.google_font | strip | url_encode }}&display=swap');
+  {% endif %}
+
+  #block_{{ block.id }}{
+    font-family: {{ block.settings.google_font | default: block.settings.font.family | default: block.settings.font.fallback_families }};
+    font-style: {{ block.settings.font.style | default: 'inherit' }};
+    font-weight: {{ block.settings.font.weight }};
+    font-size: {{ block.settings.font_size }}px;
+    line-height: {{ block.settings.line_height }}%;
+    color: {{ block.settings.color }};
+    background-color: {{ block.settings.background_color }};
+    border: {{ block.settings.border }}px solid {{ block.settings.border_color }};
+    border-radius: {{ block.settings.radius }}px;
+    width: {% if block.settings.auto_width %}fit-content{% else %}{{ block.settings.width }}%{% endif %};
+    margin: {{ block.settings.margin_top }}px auto {{ block.settings.margin_bottom }}px;
+    padding: {{ block.settings.padding }}px {{ block.settings.padding_inline }}px;
+
+    display: block;
+    text-align: center;
+    height: fit-content;
+    text-decoration: none;
+    font-weight: 800;
+    transition: opacity 0.3s ease-in-out;
+    -webkit-transition: opacity 0.3s ease-in-out;
+  }
+  @media all and (min-width: 991px){
+    #block_{{ block.id }}{
+      font-size: {{ block.settings.font_size_bp }}px;
+      line-height: {{ block.settings.line_height_bp }}%;
+      margin: {{ block.settings.margin_top_bp }}px auto {{ block.settings.margin_bottom_bp }}px;
+      padding: {{ block.settings.padding_bp }}px {{ block.settings.padding_inline_bp }}px;
+    }
+  }
+  @media all and (min-width: {{ 100 | minus: block.settings.width | divided_by: 100 | times: block.settings.max_width }}px){
+    #block_{{ block.id }}{
+      max-width: {{ block.settings.max_width }}px;
+    }
+  }
+{% endstyle %}
+
+
+<a id="block_{{ block.id }}" href="{{ block.settings.url }}">{{ block.settings.header }}</a>

@@ -1,0 +1,1501 @@
+{{ 'section-blog-post.css' | asset_url | stylesheet_tag }}
+{{ 'component-table-of-contents.css' | asset_url | stylesheet_tag }}
+
+<article class="article-template" itemscope itemtype="http://schema.org/BlogPosting">
+  {% style %}
+    .page-width--narrow {
+      {% if section.settings.max_w != "" %}
+        max-width: {{ section.settings.max_w }} !important;
+      {% endif %}
+    }
+    .article-template__faq-item {
+      padding: 8px 0;
+      font-size: 18px;
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      font-weight: var(--font-body-weight);
+      line-height: 1.6;
+    }
+    .article-template__faq-item--expandable {
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .article-template__faq-heading {
+      margin: 0 0 1.6rem;
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: 1.2;
+    }
+    .article-template__faq-richtext h2 {
+      margin: 0 0 1.6rem;
+      font-family: var(--font-heading-family);
+      font-style: var(--font-heading-style);
+      font-weight: var(--font-heading-weight);
+      line-height: 1.2;
+    }
+    .article-template__faq-richtext h3 {
+      font-size: var(--h3-fs, 2.2rem);
+      font-family: var(--head-ff, var(--font-heading-family));
+      font-weight: var(--head-fw, var(--font-heading-weight));
+      line-height: var(--head-lh, 1.35);
+      color: #2E2E30;
+    }
+    .article-template__faq-richtext p,
+    .article-template__faq-richtext li,
+    .article-template__faq-richtext span {
+      font-size: 18px;
+      font-family: var(--font-body-family);
+      font-style: var(--font-body-style);
+      font-weight: var(--font-body-weight);
+      line-height: 1.6;
+    }
+    .article-template__faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .article-template__faq-item--expandable .article-template__faq-question {
+      cursor: pointer;
+      list-style: none;
+    }
+    .article-template__faq-item--expandable .article-template__faq-question::-webkit-details-marker {
+      display: none;
+    }
+    .article-template__faq-question-title {
+      margin: 0;
+      font-size: var(--h3-fs, 2.2rem);
+      font-family: var(--head-ff, var(--font-heading-family));
+      font-weight: var(--head-fw, var(--font-heading-weight));
+      line-height: var(--head-lh, 1.35);
+      color: #2E2E30;
+    }
+    .article-template__faq-icon {
+      flex-shrink: 0;
+      margin-left: 1em;
+      transition: transform 0.3s ease;
+    }
+    .article-template__faq-item[open] .article-template__faq-icon {
+      transform: rotate(180deg);
+    }
+    .article-template__faq-answer {
+      padding-top: 0.5em;
+      font-size: var(--main-fs, 1.6rem);
+      line-height: var(--main-lh, 1.5);
+      font-weight: var(--main-fw, var(--font-body-weight));
+      font-family: var(--main-ff, var(--font-body-family));
+      color: #2E2E30;
+    }
+    .article-template__faq-answer p,
+    .article-template__faq-answer li,
+    .article-template__faq-answer span {
+      font-size: inherit;
+      line-height: inherit;
+      font-weight: inherit;
+      font-family: inherit;
+      color: inherit;
+    }
+    .article-template__faq-section {
+      margin-bottom: 40px;
+    }
+    @media screen and (min-width: 750px) {
+      .article-template__faq-section {
+        margin-bottom: 64px;
+      }
+    }
+  {% endstyle %}
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- when '@app' -%}
+        <div class="page-width page-width--narrow">
+          {% render block %}
+        </div>
+      {%- when 'featured_image' -%}
+        {%- if article.image -%}
+          <div class="article-template__hero-container" {{ block.shopify_attributes }}>
+            <div
+              class="article-template__hero-{{ block.settings.image_height }} media"
+              itemprop="image"
+              {% if block.settings.image_height == 'adapt' and article.image %}
+                style="padding-bottom: {{ 1 | divided_by: article.image.aspect_ratio | times: 100 }}%;"
+              {% endif %}
+            >
+              <img
+                srcset="
+                  {% if article.image.width >= 350 %}{{ article.image | image_url: width: 350 }} 350w,{% endif %}
+                  {% if article.image.width >= 750 %}{{ article.image | image_url: width: 750 }} 750w,{% endif %}
+                  {% if article.image.width >= 1100 %}{{ article.image | image_url: width: 1100 }} 1100w,{% endif %}
+                  {% if article.image.width >= 1500 %}{{ article.image | image_url: width: 1500 }} 1500w,{% endif %}
+                  {% if article.image.width >= 2200 %}{{ article.image | image_url: width: 2200 }} 2200w,{% endif %}
+                  {% if article.image.width >= 3000 %}{{ article.image | image_url: width: 3000 }} 3000w,{% endif %}
+                  {{ article.image | image_url }} {{ article.image.width }}w
+                "
+                sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 }}px, (min-width: 750px) calc(100vw - 10rem), 100vw"
+                src="{{ article.image | image_url: width: 1100 }}"
+                loading="eager"
+                fetchpriority="high"
+                width="{{ article.image.width }}"
+                height="{{ article.image.height }}"
+                alt="{{ article.image.alt | escape }}"
+              >
+            </div>
+          </div>
+        {%- endif -%}
+
+      {%- when 'title' -%}
+        <header class="page-width page-width--narrow" {{ block.shopify_attributes }}>
+          <h1 class="article-template__title" itemprop="headline">{{ article.title | escape }}</h1>
+          {%- if block.settings.blog_show_date -%}
+            <span class="circle-divider caption-with-letter-spacing" itemprop="dateCreated datePublished">
+              {{- article.published_at | time_tag: format: 'date' -}}
+            </span>
+          {%- endif -%}
+          {%- if block.settings.blog_show_author -%}
+            <span class="caption-with-letter-spacing" itemprop="author" itemscope itemtype="http://schema.org/Person">
+              <span itemprop="name">{{ article.author }}</span>
+            </span>
+          {%- endif -%}
+        </header>
+
+      {%- when 'table_of_contents' -%}
+        {% render 'article-toc', block: block %}
+      {%- when 'link_pills' -%}
+        <div class="page-width page-width--narrow" {{ block.shopify_attributes }}>
+          {% render 'dynamic-link-pills', block: block, section: section %}
+        </div>
+      {%- when 'content' -%}
+        <div
+          class="article-template__content page-width page-width--narrow rte"
+          itemprop="articleBody"
+          {{ block.shopify_attributes }}
+        >
+          {% capture article_content %}
+            {% render 'article-content', section: section, article: article, block: block %}
+          {% endcapture %}
+        {{ article_content }}
+
+        {%- comment -%} Article FAQ content from custom.faq_content_text metafield {%- endcomment -%}
+        {%- if section.settings.show_faq and article.metafields.custom.faq_content_text != blank -%}
+          <div class="article-template__faq-section article-template__faq-richtext rte">
+            {{ article.metafields.custom.faq_content_text | metafield_tag }}
+          </div>
+        {%- endif -%}
+
+        {% for custom_metafields in article.metafields.custom %}
+          {% if custom_metafields contains 'blog_author' %}
+            {% render 'blog-author' with author: article.metafields.custom.blog_author, author_role: "Written", card_bg: "#F8F4EB" %}
+          {% endif %}
+          {% if custom_metafields contains 'blog_reviewer' %}
+            {% render 'blog-author' with author: article.metafields.custom.blog_reviewer, author_role: "Reviewed", card_bg: "#EDEDED" %}
+          {% endif %}
+        {% endfor %}
+
+        </div> 
+
+      {%- when 'share' -%}
+        <div class="article-template__social-sharing page-width page-width--narrow" {{ block.shopify_attributes }}>
+          {% assign share_url = request.origin | append: article.url %}
+          {% render 'share-button', block: block, share_link: share_url %}
+        </div>
+    {%- endcase -%}
+  {%- endfor -%}
+
+  <div class="article-template__back element-margin-top center">
+    <a href="{{ blog.url }}" class="article-template__link link animate-arrow">
+      <span class="icon-wrap">{% render 'icon-arrow' %}</span>
+      {{ 'blogs.article.back_to_blog' | t: title: blog.title }}
+    </a>
+  </div>
+  {%- if blog.comments_enabled? -%}
+    <div class="article-template__comment-wrapper background-secondary">
+      <div id="comments" class="page-width page-width--narrow">
+        {%- if article.comments_count > 0 -%}
+          {%- assign anchor_id = '#Comments-' | append: article.id -%}
+
+          <div class="h2" id="Comments-{{ article.id }}" tabindex="-1">
+            {{ 'blogs.article.comments' | t: count: article.comments_count }}
+          </div>
+          {% paginate article.comments by 5 %}
+            <div class="article-template__comments">
+              {%- if comment.status == 'pending' and comment.content -%}
+                <article id="{{ comment.id }}" class="article-template__comments-comment">
+                  {{ comment.content }}
+                  <footer class="right">
+                    <span class="circle-divider caption-with-letter-spacing">{{ comment.author }}</span>
+                  </footer>
+                </article>
+              {%- endif -%}
+
+              {%- for comment in article.comments -%}
+                <article id="{{ comment.id }}" class="article-template__comments-comment">
+                  {{ comment.content }}
+                  <footer class="right">
+                    <span class="circle-divider caption-with-letter-spacing">{{ comment.author }}</span
+                    ><span class="caption-with-letter-spacing">
+                      {{- comment.created_at | time_tag: format: 'date' -}}
+                    </span>
+                  </footer>
+                </article>
+              {%- endfor -%}
+              {% render 'pagination', paginate: paginate, anchor: anchor_id %}
+            </div>
+          {% endpaginate %}
+        {%- endif -%}
+        {% form 'new_comment', article %}
+          {%- liquid
+            assign post_message = 'blogs.article.success'
+            if blog.moderated? and comment.status == 'unapproved'
+              assign post_message = 'blogs.article.success_moderated'
+            endif
+          -%}
+          <div class="h2">{{ 'blogs.article.comment_form_title' | t }}</div>
+          {%- if form.errors -%}
+            <div class="form__message" role="alert">
+              <h3 class="form-status caption-large text-body" tabindex="-1" autofocus>
+                {% render 'icon-error' %}
+                {{ 'templates.contact.form.error_heading' | t }}
+              </h3>
+            </div>
+            <ul class="form-status-list caption-large">
+              {%- for field in form.errors -%}
+                <li>
+                  <a href="#CommentForm-{{ field }}" class="link">
+                    {%- if form.errors.translated_fields[field] contains 'author' -%}
+                      {{ 'blogs.article.name' | t }}
+                    {%- elsif form.errors.translated_fields[field] contains 'body' -%}
+                      {{ 'blogs.article.message' | t }}
+                    {%- else -%}
+                      {{ form.errors.translated_fields[field] }}
+                    {%- endif -%}
+                    {{ form.errors.messages[field] }}
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- elsif form.posted_successfully? -%}
+            <div class="form-status-list form__message" role="status">
+              <h3 class="form-status" tabindex="-1" autofocus>
+                {% render 'icon-success' %}
+                {{ post_message | t }}
+              </h3>
+            </div>
+          {%- endif -%}
+
+          <div
+            {% if blog.moderated? == false %}
+              class="article-template__comments-fields"
+            {% endif %}
+          >
+            <div class="article-template__comment-fields">
+              <div class="field field--with-error">
+                <input
+                  type="text"
+                  name="comment[author]"
+                  id="CommentForm-author"
+                  class="field__input"
+                  autocomplete="name"
+                  value="{{ form.author }}"
+                  aria-required="true"
+                  required
+                  {% if form.errors contains 'author' %}
+                    aria-invalid="true"
+                    aria-describedby="CommentForm-author-error"
+                  {% endif %}
+                  placeholder="{{ 'blogs.article.name' | t }}"
+                >
+                <label class="field__label" for="CommentForm-author">
+                  {{- 'blogs.article.name' | t }}
+                  <span aria-hidden="true">*</span></label
+                >
+                {%- if form.errors contains 'author' -%}
+                  <small id="CommentForm-author-error">
+                    <span class="form__message">
+                      {%- render 'icon-error' -%}
+                      {{- 'blogs.article.name' | t }}
+                      {{ form.errors.messages.author }}.</span
+                    >
+                  </small>
+                {%- endif -%}
+              </div>
+              <div class="field field--with-error">
+                <input
+                  type="email"
+                  name="comment[email]"
+                  id="CommentForm-email"
+                  autocomplete="email"
+                  class="field__input"
+                  value="{{ form.email }}"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  aria-required="true"
+                  required
+                  {% if form.errors contains 'email' %}
+                    aria-invalid="true"
+                    aria-describedby="CommentForm-email-error"
+                  {% endif %}
+                  placeholder="{{ 'blogs.article.email' | t }}"
+                >
+                <label class="field__label" for="CommentForm-email">
+                  {{- 'blogs.article.email' | t }}
+                  <span aria-hidden="true">*</span></label
+                >
+                {%- if form.errors contains 'email' -%}
+                  <small id="CommentForm-email-error">
+                    <span class="form__message">
+                      {%- render 'icon-error' -%}
+                      {{- 'blogs.article.email' | t }}
+                      {{ form.errors.messages.email }}.</span
+                    >
+                  </small>
+                {%- endif -%}
+              </div>
+            </div>
+            <div class="field field--with-error">
+              <textarea
+                rows="5"
+                name="comment[body]"
+                id="CommentForm-body"
+                class="text-area field__input"
+                aria-required="true"
+                required
+                {% if form.errors contains 'body' %}
+                  aria-invalid="true"
+                  aria-describedby="CommentForm-body-error"
+                {% endif %}
+                placeholder="{{ 'blogs.article.message' | t }}"
+              >{{ form.body }}</textarea>
+              <label class="form__label field__label" for="CommentForm-body">
+                {{- 'blogs.article.message' | t }}
+                <span aria-hidden="true">*</span></label
+              >
+            </div>
+            {%- if form.errors contains 'body' -%}
+              <small id="CommentForm-body-error">
+                <span class="form__message">
+                  {%- render 'icon-error' -%}
+                  {{- 'blogs.article.message' | t }}
+                  {{ form.errors.messages.body }}.</span
+                >
+              </small>
+            {%- endif -%}
+          </div>
+          {%- if blog.moderated? -%}
+            <p class="article-template__comment-warning caption">{{ 'blogs.article.moderated' | t }}</p>
+          {%- endif -%}
+          <input type="submit" class="button" value="{{ 'blogs.article.post' | t }}">
+        {% endform %}
+      </div>
+    </div>
+  {%- endif -%}
+</article>
+
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "articleBody": {{ article_content | strip_html | json }},
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": {{ request.origin | append: page.url | json }}
+    },
+    "headline": {{ article.title | json }},
+    {% if article.excerpt != blank %}
+      "description": {{ article.excerpt | strip_html | json }},
+    {% endif %}
+    {% if article.image %}
+      "image": [
+        {{ article | image_url: width: 1920 | prepend: "https:" | json }}
+      ],
+    {% endif %}
+    "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+    "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+    "author": {
+      "@type": "Person",
+      "name": {{ article.author | json }}
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": {{ shop.name | json }}
+    }
+  }
+</script>
+
+{%- if section.settings.show_faq and article.metafields.custom.faq_content != blank -%}
+  {%- assign faq_schema_data = article.metafields.custom.faq_content.value -%}
+  {%- comment -%} Support both simple format ({faqs}) and full schema format ({mainEntity}) {%- endcomment -%}
+  {%- if faq_schema_data.mainEntity.size > 0 -%}
+    {%- assign faq_schema_list = faq_schema_data.mainEntity -%}
+    {%- assign faq_schema_format = 'schema' -%}
+  {%- elsif faq_schema_data.faqs.size > 0 -%}
+    {%- assign faq_schema_list = faq_schema_data.faqs -%}
+    {%- assign faq_schema_format = 'simple' -%}
+  {%- endif -%}
+  {%- if faq_schema_list.size > 0 -%}
+    {%- assign faq_schema_items = '' -%}
+    {%- for faq in faq_schema_list -%}
+      {%- if faq_schema_format == 'schema' -%}
+        {%- assign q = faq.name | strip_html | strip | json -%}
+        {%- assign a = faq.acceptedAnswer.text | strip_html | strip | json -%}
+      {%- else -%}
+        {%- assign q = faq.question | strip_html | strip | json -%}
+        {%- assign a = faq.answer | strip_html | strip | json -%}
+      {%- endif -%}
+      {%- if q != '""' and a != '""' -%}
+        {%- capture faq_entry -%}{"@type":"Question","name":{{ q }},"acceptedAnswer":{"@type":"Answer","text":{{ a }}}}{%- endcapture -%}
+        {%- if faq_schema_items != '' -%}
+          {%- assign faq_schema_items = faq_schema_items | append: ',' -%}
+        {%- endif -%}
+        {%- assign faq_schema_items = faq_schema_items | append: faq_entry -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if faq_schema_items != '' -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{ faq_schema_items }}]}
+</script>
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.main-article.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "max_w",
+      "label": "Max Width",
+      "default": "1000px",
+      "info": "Enter the max width of the section. you can use px, %, or rem."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_faq",
+      "label": "Show FAQ section",
+      "default": false,
+      "info": "Display FAQ accordion from custom.faq_content metafield. Enable per article as needed."
+    },
+    {
+      "type": "checkbox",
+      "id": "faq_expandable",
+      "label": "Show FAQ as expandable sections",
+      "default": false,
+      "info": "When disabled, FAQ answers are always visible and cannot be collapsed."
+    },
+    {
+      "type": "checkbox",
+      "id": "expand_faq",
+      "label": "Expand all FAQ questions",
+      "default": true,
+      "info": "When enabled, all FAQ questions are open by default. When disabled, they are collapsed."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "featured_image",
+      "name": "t:sections.main-article.blocks.featured_image.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "image_height",
+          "options": [
+            {
+              "value": "adapt",
+              "label": "t:sections.main-article.blocks.featured_image.settings.image_height.options__1.label"
+            },
+            {
+              "value": "small",
+              "label": "t:sections.main-article.blocks.featured_image.settings.image_height.options__2.label"
+            },
+            {
+              "value": "medium",
+              "label": "t:sections.main-article.blocks.featured_image.settings.image_height.options__3.label"
+            },
+            {
+              "value": "large",
+              "label": "t:sections.main-article.blocks.featured_image.settings.image_height.options__4.label"
+            }
+          ],
+          "default": "adapt",
+          "label": "t:sections.main-article.blocks.featured_image.settings.image_height.label",
+          "info": "t:sections.main-article.blocks.featured_image.settings.image_height.info"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "t:sections.main-article.blocks.title.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "blog_show_date",
+          "default": true,
+          "label": "t:sections.main-article.blocks.title.settings.blog_show_date.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "blog_show_author",
+          "default": false,
+          "label": "t:sections.main-article.blocks.title.settings.blog_show_author.label"
+        }
+      ]
+    },
+    {
+      "type": "table_of_contents",
+      "name": "Table of Contents",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "In This Article:",
+          "label": "Heading"
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Heading Color",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Heading Typography [Mobile]"
+        },
+        {
+          "type": "range",
+          "id": "heading_fs_m",
+          "min": 10,
+          "max": 60,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size",
+          "default": 20
+        },
+        {
+          "type": "range",
+          "id": "heading_mb_m",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "unit": "px",
+          "label": "Margin Bottom",
+          "default": 10
+        },
+        {
+          "type": "header",
+          "content": "Heading Typography [Tablet]"
+        },
+        {
+          "type": "range",
+          "id": "heading_fs_t",
+          "min": 10,
+          "max": 60,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size",
+          "default": 22
+        },
+        {
+          "type": "range",
+          "id": "heading_mb_t",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "unit": "px",
+          "label": "Margin Bottom",
+          "default": 12
+        },
+        {
+          "type": "header",
+          "content": "Heading Typography [Desktop]"
+        },
+        {
+          "type": "range",
+          "id": "heading_fs_d",
+          "min": 10,
+          "max": 60,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size",
+          "default": 24
+        },
+        {
+          "type": "range",
+          "id": "heading_mb_d",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "unit": "px",
+          "label": "Margin Bottom",
+          "default": 15
+        },
+        {
+          "type": "header",
+          "content": "Content Links"
+        },
+        {
+          "type": "select",
+          "id": "link_decoration",
+          "label": "Link Decoration",
+          "options": [
+            { "value": "underline", "label": "Underline" },
+            { "value": "none", "label": "None" }
+          ],
+          "default": "underline"
+        },
+        {
+          "type": "color",
+          "id": "link_color",
+          "label": "Link Color",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Content Typography [Mobile]"
+        },
+        {
+          "type": "range",
+          "id": "link_fs_m",
+          "min": 10,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size",
+          "default": 14
+        },
+        {
+          "type": "range",
+          "id": "link_gap_m",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "label": "Gap Between Links",
+          "default": 6
+        },
+        {
+          "type": "header",
+          "content": "Content Typography [Tablet]"
+        },
+        {
+          "type": "range",
+          "id": "link_fs_t",
+          "min": 10,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size",
+          "default": 15
+        },
+        {
+          "type": "range",
+          "id": "link_gap_t",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "label": "Gap Between Links",
+          "default": 7
+        },
+        {
+          "type": "header",
+          "content": "Content Typography [Desktop]"
+        },
+        {
+          "type": "range",
+          "id": "link_fs_d",
+          "min": 10,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size",
+          "default": 16
+        },
+        {
+          "type": "range",
+          "id": "link_gap_d",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "label": "Gap Between Links",
+          "default": 8
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "name": "t:sections.main-article.blocks.content.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Featured products Settings"
+        },
+        {
+          "type": "checkbox",
+          "id": "fp_active",
+          "label": "Show Featured Products ?",
+          "default": true,
+          "info": "You need to add feature products in the article metafields"
+        },
+        {
+          "type": "color_background",
+          "id": "fp_bg_c",
+          "label": "Background Color",
+          "default": "#fff7f6",
+          "visible_if": "{{ block.settings.fp_active  }}"
+        },
+        {
+          "type": "paragraph",
+          "content": "Featured Products Border Settings",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "checkbox",
+          "id": "fp_br_enable",
+          "label": "Enable Border",
+          "default": false,
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "color",
+          "id": "fp_br_c",
+          "label": "Border Color",
+          "visible_if": "{{ block.settings.fp_br_enable and block.settings.fp_active }}"
+        },
+        {
+          "type": "select",
+          "id": "fp_br_style",
+          "label": "Border Style",
+          "options": [
+            {
+              "value": "solid",
+              "label": "Solid"
+            },
+            {
+              "value": "dashed",
+              "label": "Dashed"
+            },
+            {
+              "value": "dotted",
+              "label": "Dotted"
+            },
+            {
+              "value": "double",
+              "label": "Double"
+            },
+            {
+              "value": "groove",
+              "label": "Groove"
+            },
+            {
+              "value": "ridge",
+              "label": "Ridge"
+            },
+            {
+              "value": "inset",
+              "label": "Inset"
+            },
+            {
+              "value": "outset",
+              "label": "Outset"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ],
+          "default": "none",
+          "visible_if": "{{ block.settings.fp_br_enable and block.settings.fp_active }}"
+        },
+        {
+          "type": "range",
+          "id": "fp_br_w",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "unit": "px",
+          "label": "Border Width",
+          "default": 1,
+          "visible_if": "{{ block.settings.fp_br_enable and block.settings.fp_active }}"
+        },
+        {
+          "type": "range",
+          "id": "fp_br_r",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Border Radius",
+          "default": 0,
+          "visible_if": "{{ block.settings.fp_br_enable and block.settings.fp_active }}"
+        },
+        {
+          "type": "paragraph",
+          "content": "Featured Products Spacing Settings",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "text",
+          "id": "fp_p_m",
+          "label": "Padding Mobile",
+          "info": "Use CSS shorthand for Paddings and Margins - Top Right Bottom Left, ie: 12px 10px 15px 10px",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "text",
+          "id": "fp_p_t",
+          "label": "Padding Tablet",
+          "info": "Use CSS shorthand for Paddings and Margins - Top Right Bottom Left, ie: 12px 10px 15px 10px",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "text",
+          "id": "fp_p_d",
+          "label": "Padding Desktop",
+          "info": "Use CSS shorthand for Paddings and Margins - Top Right Bottom Left, ie: 12px 10px 15px 10px",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "paragraph",
+          "content": "Featured Products Title Settings",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "font_picker",
+          "id": "fp_title_font_face",
+          "label": "Font",
+          "default": "lato_n4",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "text",
+          "id": "fp_title_google_font_face",
+          "label": "Google font",
+          "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "range",
+          "id": "fp_title_fs_m",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size Mobile",
+          "default": 10,
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "range",
+          "id": "fp_title_lh_m",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height Mobile",
+          "default": 150,
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "range",
+          "id": "fp_title_fs_t",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size Tablet",
+          "default": 10,
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "range",
+          "id": "fp_title_lh_t",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height Tablet",
+          "default": 150,
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "range",
+          "id": "fp_title_fs_d",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size Desktop",
+          "default": 10,
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "range",
+          "id": "fp_title_lh_d",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height Desktop",
+          "default": 150,
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "color",
+          "id": "fp_title_c",
+          "label": "Text Color",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "paragraph",
+          "content": "Featured Products Description Settings",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "font_picker",
+          "id": "fp_desc_font_face",
+          "label": "Font",
+          "default": "lato_n4",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "text",
+          "id": "fp_desc_google_font_face",
+          "label": "Google font",
+          "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "range",
+          "id": "fp_desc_fs_m",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10,
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "range",
+          "id": "fp_desc_lh_m",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150,
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "range",
+          "id": "fp_desc_fs_t",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10,
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "range",
+          "id": "fp_desc_lh_t",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150,
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "range",
+          "id": "fp_desc_fs_d",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10,
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "range",
+          "id": "fp_desc_lh_d",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150,
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "color",
+          "id": "fp_desc_c",
+          "label": "Text Color",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "paragraph",
+          "content": "Featured Products Button Settings",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "text",
+          "id": "fp_btn_text",
+          "label": "Button Text",
+          "default": "Shop Now",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "color_background",
+          "id": "fp_btn_c",
+          "label": "Button Color",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "color_background",
+          "id": "fp_btn_c_h",
+          "label": "Button Color Hover",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "color",
+          "id": "fp_btn_c_t",
+          "label": "Button Text Color",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "color",
+          "id": "fp_btn_c_t_h",
+          "label": "Button Text Color Hover",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "font_picker",
+          "id": "fp_btn_font_face",
+          "label": "Font",
+          "default": "lato_n4",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "text",
+          "id": "fp_btn_google_font_face",
+          "label": "Google font",
+          "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)",
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "range",
+          "id": "fp_btn_fs_m",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10,
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "range",
+          "id": "fp_btn_lh_m",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150,
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "range",
+          "id": "fp_btn_fs_t",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10,
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "range",
+          "id": "fp_btn_lh_t",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150,
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "range",
+          "id": "fp_btn_fs_d",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 10,
+          "visible_if": "{{ block.settings.fp_active }}"
+        },
+        {
+          "type": "range",
+          "id": "fp_btn_lh_d",
+          "min": 90,
+          "max": 190,
+          "step": 1,
+          "unit": "%",
+          "label": "Line height",
+          "default": 150,
+          "visible_if": "{{ block.settings.fp_active }}"
+        }
+      ]
+    },
+    {
+      "type": "link_pills",
+      "name": "Dynamic Link Pills",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "This block automatically generates pill links from metafield data. The pills are dynamically created based on the metafield value of the current article."
+        },
+        {
+          "type": "header",
+          "content": "Data Source"
+        },
+        {
+          "type": "select",
+          "id": "resource_type",
+          "label": "Resource Type",
+          "options": [
+            { "value": "auto", "label": "Auto-detect (Current Article)" },
+            { "value": "article", "label": "Article" },
+            { "value": "collection", "label": "Collection" },
+            { "value": "product", "label": "Product" },
+            { "value": "page", "label": "Page" },
+            { "value": "blog", "label": "Blog" }
+          ],
+          "default": "auto",
+          "info": "Select which resource type to get metafield from"
+        },
+        {
+          "type": "text",
+          "id": "metafield_key",
+          "label": "Metafield Key",
+          "default": "pills_links_main",
+          "info": "The metafield key (e.g., pills_links_main)"
+        },
+        {
+          "type": "header",
+          "content": "Container Settings"
+        },
+        {
+          "type": "color",
+          "id": "lp_bg_c",
+          "label": "Background Color",
+          "default": "transparent"
+        },
+        {
+          "type": "header",
+          "content": "Layout - Mobile"
+        },
+        {
+          "type": "select",
+          "id": "lp_layout_m",
+          "label": "Layout",
+          "options": [
+            { "value": "nowrap", "label": "Single Row (Scrollable)" },
+            { "value": "wrap", "label": "Multi Row (Wrap)" }
+          ],
+          "default": "nowrap"
+        },
+        {
+          "type": "select",
+          "id": "lp_align_m",
+          "label": "Alignment",
+          "options": [
+            { "value": "flex-start", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "flex-end", "label": "Right" }
+          ],
+          "default": "flex-start"
+        },
+        {
+          "type": "text",
+          "id": "lp_p_m",
+          "label": "Padding",
+          "default": "10px 0",
+          "info": "Format: top/bottom left/right (e.g., 10px 0)"
+        },
+        {
+          "type": "range",
+          "id": "lp_gap_m",
+          "label": "Gap",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "default": 10
+        },
+        {
+          "type": "header",
+          "content": "Layout - Tablet"
+        },
+        {
+          "type": "select",
+          "id": "lp_layout_t",
+          "label": "Layout",
+          "options": [
+            { "value": "nowrap", "label": "Single Row (Scrollable)" },
+            { "value": "wrap", "label": "Multi Row (Wrap)" }
+          ],
+          "default": "nowrap"
+        },
+        {
+          "type": "select",
+          "id": "lp_align_t",
+          "label": "Alignment",
+          "options": [
+            { "value": "flex-start", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "flex-end", "label": "Right" }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "text",
+          "id": "lp_p_t",
+          "label": "Padding",
+          "default": "15px 0"
+        },
+        {
+          "type": "range",
+          "id": "lp_gap_t",
+          "label": "Gap",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "default": 15
+        },
+        {
+          "type": "header",
+          "content": "Layout - Desktop"
+        },
+        {
+          "type": "select",
+          "id": "lp_layout_d",
+          "label": "Layout",
+          "options": [
+            { "value": "nowrap", "label": "Single Row (Scrollable)" },
+            { "value": "wrap", "label": "Multi Row (Wrap)" }
+          ],
+          "default": "nowrap"
+        },
+        {
+          "type": "select",
+          "id": "lp_align_d",
+          "label": "Alignment",
+          "options": [
+            { "value": "flex-start", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "flex-end", "label": "Right" }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "text",
+          "id": "lp_p_d",
+          "label": "Padding",
+          "default": "20px 0"
+        },
+        {
+          "type": "range",
+          "id": "lp_gap_d",
+          "label": "Gap",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "header",
+          "content": "Pill Styling"
+        },
+        {
+          "type": "color",
+          "id": "lp_p_bg_c",
+          "label": "Background Color",
+          "default": "transparent"
+        },
+        {
+          "type": "color",
+          "id": "lp_p_bg_c_h",
+          "label": "Background Color (Hover)",
+          "default": "transparent"
+        },
+        {
+          "type": "color",
+          "id": "lp_p_br_c",
+          "label": "Border Color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "lp_p_br_c_h",
+          "label": "Border Color (Hover)",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "lp_p_br_w",
+          "label": "Border Width",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "unit": "px",
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "lp_p_br_r",
+          "label": "Border Radius",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "default": 30
+        },
+        {
+          "type": "text",
+          "id": "lp_p_p",
+          "label": "Padding",
+          "default": "8px 24px",
+          "info": "Format: top/bottom left/right (e.g., 8px 24px)"
+        },
+        {
+          "type": "header",
+          "content": "Pill Typography"
+        },
+        {
+          "type": "font_picker",
+          "id": "lp_p_font_face",
+          "label": "Font",
+          "default": "lato_n4"
+        },
+        {
+          "type": "text",
+          "id": "lp_p_google_font_face",
+          "label": "Google font",
+          "info": "Just copy the name (case sensitive) from Google Fonts"
+        },
+        {
+          "type": "color",
+          "id": "lp_p_c",
+          "label": "Text Color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "lp_p_c_h",
+          "label": "Text Color (Hover)",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "lp_p_fs_m",
+          "label": "Font Size (Mobile)",
+          "min": 8,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        },
+        {
+          "type": "range",
+          "id": "lp_p_lh_m",
+          "label": "Line Height (Mobile)",
+          "min": 80,
+          "max": 200,
+          "step": 5,
+          "unit": "%",
+          "default": 120
+        },
+        {
+          "type": "range",
+          "id": "lp_p_fs_t",
+          "label": "Font Size (Tablet)",
+          "min": 8,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "range",
+          "id": "lp_p_lh_t",
+          "label": "Line Height (Tablet)",
+          "min": 80,
+          "max": 200,
+          "step": 5,
+          "unit": "%",
+          "default": 120
+        },
+        {
+          "type": "range",
+          "id": "lp_p_fs_d",
+          "label": "Font Size (Desktop)",
+          "min": 8,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "range",
+          "id": "lp_p_lh_d",
+          "label": "Line Height (Desktop)",
+          "min": 80,
+          "max": 200,
+          "step": 5,
+          "unit": "%",
+          "default": 120
+        }
+      ]
+    },
+    {
+      "type": "share",
+      "name": "t:sections.main-article.blocks.share.name",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "text",
+          "id": "share_label",
+          "label": "t:sections.main-article.blocks.share.settings.text.label",
+          "default": "Share"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-article.blocks.share.settings.featured_image_info.content"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-article.blocks.share.settings.title_info.content"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,76 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+
+    Params:
+      css (boolean): if true, will output the css background-image for the icon
+      class (string): class to be added to the svg
+      color (string): color of the icon, defaulted to currentColor (ONLY FOR CSS)
+
+    Note:
+      Please describe the icon in the case statement to be easily identified in the select settings.
+******************************************
+{% endcomment %}
+
+{% capture svg %}
+  {% case icon %}
+    {% when 'out' %}
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g clip-path="url(#clip0_601_25)">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M0 7C0 5.14348 0.737498 3.36301 2.05025 2.05025C3.36301 0.737498 5.14348 0 7 0C8.85652 0 10.637 0.737498 11.9497 2.05025C13.2625 3.36301 14 5.14348 14 7C14 8.85652 13.2625 10.637 11.9497 11.9497C10.637 13.2625 8.85652 14 7 14C5.14348 14 3.36301 13.2625 2.05025 11.9497C0.737498 10.637 0 8.85652 0 7Z" fill="currentColor"></path>
+          <path d="M6.0975 9.24L5.8575 3.24H8.0175L7.7775 9.24H6.0975ZM6.9375 12.12C6.5935 12.12 6.3175 12.024 6.1095 11.832C5.9015 11.64 5.7975 11.376 5.7975 11.04C5.7975 10.704 5.9015 10.44 6.1095 10.248C6.3175 10.056 6.5935 9.96 6.9375 9.96C7.2895 9.96 7.5655 10.056 7.7655 10.248C7.9735 10.4 8 10.6475 8 10.9C8 11.1525 7.9735 11.4 7.7655 11.592C7.5655 11.784 7.2895 11.88 6.9375 11.88Z" fill="white"></path>
+        </g>
+        <defs>
+          <clipPath id="clip0_601_25">
+            <rect width="14" height="14" fill="white"></rect>
+          </clipPath>
+        </defs>
+      </svg>
+    {% when 'available' %}
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g clip-path="url(#clip0_509_401)">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M0 7C0 5.14348 0.737498 3.36301 2.05025 2.05025C3.36301 0.737498 5.14348 0 7 0C8.85652 0 10.637 0.737498 11.9497 2.05025C13.2625 3.36301 14 5.14348 14 7C14 8.85652 13.2625 10.637 11.9497 11.9497C10.637 13.2625 8.85652 14 7 14C5.14348 14 3.36301 13.2625 2.05025 11.9497C0.737498 10.637 0 8.85652 0 7H0ZM6.60053 9.996L10.6307 4.95787L9.90267 4.37547L6.46613 8.66973L4.032 6.6416L3.43467 7.3584L6.60053 9.99693V9.996Z" fill="currentColor"></path>
+        </g>
+        <defs>
+          <clipPath id="clip0_509_401">
+            <rect width="14" height="14" fill="white"></rect>
+          </clipPath>
+        </defs>
+      </svg>
+  {% endcase %}
+{% endcapture %}
+
+{% if svg %}
+  {% if css %}
+    {% assign color = color | url_encode %}
+    url("{{ svg | url_escape | replace: 'currentColor', color | prepend: 'data:image/svg+xml,' }}")
+  {% else %}
+    {{ svg }}
+  {% endif %}
+{% endif %}
+
+{% comment %}
+
+  {
+    "type": "select",
+    "id": "icon",
+    "label": "Icon",
+    "options": [
+      {
+        "value": "none",
+        "label": "None"
+      },
+      {
+        "value": "cart",
+        "label": "Cart"
+      },
+      {
+        "value": "secure",
+        "label": "Secure"
+      }
+    ],
+    "default": "none",
+    "info": "Request developers to add any number of icons."
+  },
+
+{% endcomment %}

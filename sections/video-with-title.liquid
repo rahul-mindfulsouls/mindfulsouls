@@ -1,0 +1,471 @@
+{% comment %}
+  ******************************************
+      Author: Brahim Benzarti
+      TODO Refactor needed
+  ******************************************
+{% endcomment %}
+
+
+{% style %}
+  {{ block.settings.font | font_face }}
+  {% if block.settings.google_font != nil and block.settings.google_font != '' %}
+      @import url('https://fonts.googleapis.com/css2?family={{ block.settings.google_font | strip | url_encode }}&display=swap');
+  {% endif %}
+
+  #section_{{ section.id }}{
+    position: relative;
+  }
+  #section_{{ section.id }}::before{
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    z-index: -1;
+    background: {{ section.settings.background_color }};
+  }
+  #section_{{ section.id }} > *{
+    position: relative;
+    z-index: 1;
+  }
+  #section_{{ section.id }} > h2:empty, #section_{{ section.id }} > h3:empty{
+    display: none;
+  }
+  #section_{{ section.id }} > h2{
+    font-family: {{ section.settings.google_font | default: section.settings.font.family | default: section.settings.font.fallback_families }};
+    font-style: {{ section.settings.font.style | default: 'inherit' }};
+    font-weight: {{ section.settings.font.weight }};
+    font-size: {{ section.settings.font_size }}px;
+    line-height: {{ section.settings.line_height }}%;
+    padding: {{ section.settings.margin_top }}px {{ section.settings.padding_inline }}px {{ section.settings.margin_bottom }}px;
+    color: {{ section.settings.color }};
+    margin: 0 auto;
+    text-align: center;
+    width: fit-content;
+  }
+  #section_{{ section.id }} > h3{
+    font-family: {{ section.settings.subtitle_google_font | default: section.settings.subtitle_font.family | default: section.settings.subtitle_font.fallback_families }};
+    font-style: {{ section.settings.subtitle_font.style | default: 'inherit' }};
+    font-weight: {{ section.settings.subtitle_font.weight }};
+    font-size: {{ section.settings.subtitle_font_size }}px;
+    line-height: {{ section.settings.subtitle_line_height }}%;
+    padding-left: {{ section.settings.padding_inline }}px;
+    padding-right: {{ section.settings.padding_inline }}px;
+    color: {{ section.settings._subtitle_color }};
+
+    text-align: center;
+    width: fit-content;
+    margin: auto;
+  }
+  #section_{{ section.id }} video{
+    display: block;
+  }
+  #section_{{ section.id }} video-responser{
+    display: block;
+    position: relative;
+    min-height: {{ section.settings.video_min_height }}px;
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+    margin: 0px auto;
+  }
+  #section_{{ section.id }} button{
+    border: unset;
+    padding: unset;
+    margin: unset;
+  }
+  {% capture sound_off %}{% render 'icon-sound', fill: 'white', size: 50, sound: "off" %}{% endcapture %}
+  {% capture sound_on %}{% render 'icon-sound', fill: 'white', size: 50, sound: "on" %}{% endcapture %}
+  #section_{{ section.id }} button#sound{
+    content: '';
+    width: 50px;height: 50px;
+    position: absolute;
+    bottom: 10px; right: 10px;
+    border: unset;
+    background: url("{{ sound_on | url_escape | prepend: 'data:image/svg+xml;utf8,' }}") center/cover no-repeat;
+  }
+  #section_{{ section.id }} button#sound[muted]{
+    background: url("{{ sound_off | url_escape | prepend: 'data:image/svg+xml;utf8,' }}") center/cover no-repeat;
+  }
+  #section_{{ section.id }} button#play{
+    --color: #000;
+    --background-color: #fff;
+    --size: 75px;
+
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+  }
+  #section_{{ section.id }} button#play::before{
+    content: '';
+    position: absolute;
+    width: var(--size);height: var(--size);
+    top: 50%; right: 50%;
+    border-radius: 50%;
+    transform: translateX(50%) translateY(-50%);
+    background-color: var(--background-color);
+    border: unset;
+  }
+  #section_{{ section.id }} button#play::after{
+    content: '';
+    position: absolute;
+    width: 1px;height: 1px;
+    top: 50%; right: 50%;
+    border-left: calc(var(--size) / 2.6) solid var(--color);
+    border-top: calc(var(--size) / 6) solid var(--background-color);
+    border-bottom: calc(var(--size) / 6) solid var(--background-color);
+    transform: translateX(60%) translateY(-50%);
+    background-color: var(--background-color);
+    transition: border 0.1s ease-in-out;
+    -webkit-transition: border 0.1s ease-in-out;
+  }
+  #section_{{ section.id }} button#play[playing='true']:hover::after{
+    border: unset;
+    transform: translateX(50%) translateY(-50%);
+    border-left: calc(var(--size) / 6) solid var(--color);
+    border-right: calc(var(--size) / 6) solid var(--color);
+    width: calc(var(--size) / 8 );
+    height: calc(var(--size) / 3);
+    box-sizing: content-box;
+  }
+  #section_{{ section.id }} button#play:hover{
+    animation: playButtonFade 5s linear;
+  }
+  @keyframes playButtonFade {
+    0% {opacity: 0;}
+    5% {opacity: 1;}
+    95% {opacity: 1;}
+    100% {opacity: 0;}
+  }
+  {% liquid
+    if section.settings.video_max_widths != nil
+      assign widths = section.settings.video_max_widths | split: '|'
+      for width in widths
+        echo "@media all and (min-width: " | append: width | append: "px) {#section_" | append: section.id | append: " video-responser{max-width: " | append: width | append: "px;}}"
+      endfor
+    endif
+  %}
+
+  @media all and (min-width: 991px){
+    #section_{{ section.id }} > h2{
+      font-size: {{ section.settings.font_size_bp }}px;
+      line-height: {{ section.settings.line_height_bp }}%;
+      padding: {{ section.settings.margin_top_bp }}px 0 {{ section.settings.margin_bottom_bp }}px; 
+    }
+
+    #section_{{ section.id }} > h3{
+      font-size: {{ section.settings.subtitle_font_size_bp }}px;
+      line-height: {{ section.settings.subtitle_line_height_bp }}%;
+      margin: {{ section.settings.subtitle_margin_top_bp }}px auto {{ section.settings.subtitle_margin_bottom_bp }}px;
+      padding-left: unset;
+      padding-right: unset;
+    }
+  }
+{% endstyle %}
+
+<div id="section_{{ section.id }}">
+  <h2>{{ section.settings.title }}</h2>
+  <h3>{{ section.settings.subtitle }}</h3>
+  {% render 'video',
+    xxl: section.settings.xxl,
+    xl: section.settings.xl,
+    lg: section.settings.lg,
+    md: section.settings.md,
+    sm: section.settings.sm,
+    play_pause: section.settings.play_pause,
+    mute_unmute: section.settings.mute_unmute,
+    auto_play: section.settings.auto_play,
+    visible_play: section.settings.visible_play,
+    custom_poster: section.settings.custom_poster
+  %}
+</div>
+
+{% schema %}
+{
+  "name": "Video & Title",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "header",
+      "content": "Video versions",
+      "info": "The 'Extra Extra Large' version is required, and shall be used as a fallback."
+    },
+    {
+      "type": "video",
+      "id": "sm",
+      "label": "Small",
+      "info": "Up to 576px screens."
+    },
+    {
+      "type": "video",
+      "id": "md",
+      "label": "Medium",
+      "info": "Up to 768px screens."
+    },
+    {
+      "type": "video",
+      "id": "lg",
+      "label": "Large",
+      "info": "Up to 992px screens."
+    },
+    {
+      "type": "video",
+      "id": "xl",
+      "label": "Extra Large",
+      "info": "Up to 1200px screens."
+    },
+    {
+      "type": "video",
+      "id": "xxl",
+      "label": "Extra Extra Large",
+      "info": "Up to 1400px screens."
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "paragraph",
+      "content": "Title typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "font",
+      "label": "Font",
+      "default": "sans-serif"
+    },
+    {
+      "type": "text",
+      "id": "google_font",
+      "label": "Google font",
+      "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size (Mobile)",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "font_size_bp",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size (Desktop)",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "line_height",
+      "min": 50,
+      "max": 150,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height (Mobile)",
+      "default": 136
+    },
+    {
+      "type": "range",
+      "id": "line_height_bp",
+      "min": 50,
+      "max": 150,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height (Desktop)",
+      "default": 136
+    },
+    {
+      "type": "paragraph",
+      "content": "Subtitle typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "subtitle_font",
+      "label": "Font",
+      "default": "sans-serif"
+    },
+    {
+      "type": "text",
+      "id": "subtitle_google_font",
+      "label": "Google font",
+      "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_font_size",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size (Mobile)",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "subtitle_font_size_bp",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size (Desktop)",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "subtitle_line_height",
+      "min": 50,
+      "max": 150,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height (Mobile)",
+      "default": 136
+    },
+    {
+      "type": "range",
+      "id": "subtitle_line_height_bp",
+      "min": 50,
+      "max": 150,
+      "step": 1,
+      "unit": "%",
+      "label": "Line height (Desktop)",
+      "default": 136
+    },
+    {
+      "type": "header",
+      "content": "Design"
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "Title Color"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Color"
+    },
+    {
+      "type": "color_background",
+      "id": "background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_poster",
+      "label": "Custom poster",
+      "info": "Leave empty for default shopify generated."
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_inline",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing top (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_top_bp",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing top (Desktop)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing bottom (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_bp",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing bottom (Desktop)",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "video_max_widths",
+      "label": "Video max widths",
+      "default": "690|1264",
+      "info": "Add '|' to specify different jumps."
+    },
+    {
+      "type": "number",
+      "id": "video_min_height",
+      "label": "Video min height",
+      "default": 240
+    },
+    {
+      "type": "header",
+      "content": "Functionality"
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_play",
+      "label": "Play when first viewed",
+      "default": false,
+      "info": "Video will be muted."
+    },
+    {
+      "type": "checkbox",
+      "id": "visible_play",
+      "label": "Play when visible",
+      "default": false,
+      "info": "Also pause when invisible again."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,84 @@
+{% comment %}
+  ******************************************
+    Author: AUTHOR_NAME
+      Info:
+        This is a template for a new section
+  ******************************************
+{% endcomment %}
+
+{% liquid
+  assign check_against_inventory = true
+  if product.selected_or_first_available_variant.inventory_management != 'shopify' or  product.selected_or_first_available_variant.inventory_policy == 'continue'
+    assign check_against_inventory = false
+  endif
+  if product.selected_or_first_available_variant.quantity_rule.min > product.selected_or_first_available_variant.inventory_quantity and check_against_inventory
+    assign quantity_rule_soldout = true
+  endif
+
+  assign product_form_id = 'quick-add-' | append: section.id | append: product.id
+  assign qty_rules = false
+  if product.selected_or_first_available_variant.quantity_rule.min > 1 or product.selected_or_first_available_variant.quantity_rule.max != null or product.selected_or_first_available_variant.quantity_rule.increment > 1
+    assign qty_rules = true
+  endif
+
+  assign product_variant_id = product.selected_or_first_available_variant.id | append: ""
+  assign product_variant_id = product.metafields.subscriptions.original_to_hidden_variant_map[product_variant_id].discount_variant_id | default: product_variant_id
+%}
+
+<div class="shopify-subblock-{{ block.id }} product">
+  {{ product.featured_image | image_url: width: 450 | image_tag: loading: 'lazy', alt: product.title | link_to: product.url, class: 'product-card__image' }}
+  <div class="product-card__info">
+    {{ product.title | link_to: product.url }}
+    {% if product.metafields.loox.avg_rating.value %}
+      <div class="loox-rating" data-id="{{ product.id }}" data-rating="{{ product.metafields.loox.avg_rating }}" data-raters="{{ product.metafields.loox.num_reviews }}"></div>
+    {% endif %}
+    {% render 'price', snippet_settings: block.settings, product: product, render_style: render_price_style %}
+  </div>
+  <div class="product-card__atc no-js-hidden">
+    {%- if product.variants.size > 1 or qty_rules -%}
+      <modal-opener data-modal="#QuickAdd-{{ product.id }}">
+        <button id="{{ product_form_id }}-submit" type="submit" name="add" aria-haspopup="dialog" aria-label="{{ block.settings.buy_button_options_text_desktop | strip_html }}" data-product-url="{{ shop.url | append: product.url }}">
+          {% render 'icons-all', icon: block.settings.buy_button_options_icon %}
+          <span>{{ block.settings.buy_button_options_text_mobile }}</span>
+          <span>{{ block.settings.buy_button_options_text_desktop }}</span>
+
+          {% render 'loading-spinner' %}
+        </button>
+      </modal-opener>
+      <quick-add-modal id="QuickAdd-{{ product.id }}" class="quick-add-modal">
+        <div role="dialog" aria-label="{{ 'products.product.choose_product_options' | t: product_name: product.title | escape }}" aria-modal="true" class="quick-add-modal__content global-settings-popup" tabindex="-1">
+          <button id="ModalClose-{{ product.id }}" type="button" class="quick-add-modal__toggle" aria-label="{{ 'accessibility.close' | t }}">{% render 'icon-close' %}</button>
+          <div id="QuickAddInfo-{{ product.id }}" class="quick-add-modal__content-info"></div>
+        </div>
+      </quick-add-modal>
+    {%- else -%}
+      <product-form>
+        {%- form 'product', product, data-productid: product.id, id: product_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+          <input type="hidden" name="id" data-productid="{{ product.id }}" value="{{ product_variant_id }}" disabled>
+          <input type="hidden" name="properties[_source_template]" value="cart">
+
+          {% if product.selling_plan_groups.size > 0 %}
+            {% # TODO, Fix after checkout migration %}
+            <input type="hidden" name="selling_plan" value="{{ product.selected_or_first_available_selling_plan_allocation.selling_plan.id }}">
+          {% elsif product.metafields.subscriptions.has_subscription %}
+            <input type="hidden" name="properties[shipping_interval_frequency]" value="{{ product.metafields.subscriptions.shipping_interval_frequency | default: 1 }}">
+            <input type="hidden" name="properties[shipping_interval_unit_type]" value="{{ product.metafields.subscriptions.shipping_interval_unit_type | default: 'month' }}">
+          {% endif %}
+
+          <button id="{{ product_form_id }}-submit" type="submit" name="add" aria-haspopup="dialog" aria-label="{%- if product.selected_or_first_available_variant.available -%}{{ block.settings.buy_button_text }}{%- else -%}{{ block.settings.atc_sold_out_text }}{%- endif -%}" aria-live="polite" data-sold-out-message="true" {% if product.selected_or_first_available_variant.available == false %}disabled class="sold-out" {% endif %}>
+            {%- if product.selected_or_first_available_variant.available -%}
+              {% render 'icons-all', icon: block.settings.buy_button_icon %}
+              <span>{{ block.settings.buy_button_text_mobile }}</span>
+              <span>{{ block.settings.buy_button_text_desktop }}</span>
+            {%- else -%}
+              {% render 'icons-all', icon: block.settings.buy_button_disabled_icon %}
+              <span>{{ block.settings.buy_button_disabled_text_mobile }}</span>
+              <span>{{ block.settings.buy_button_disabled_text_desktop }}</span>
+            {%- endif -%}
+            {% render 'loading-spinner' %}
+          </button>
+        {%- endform -%}
+      </product-form>
+    {% endif %}
+  </div>
+</div>

@@ -1,0 +1,231 @@
+{% comment %}
+  Renders product variant-picker
+
+  Accepts:
+  - product: {Object} product object.
+  - block: {Object} passing the block information.
+  - product_form_id: {String} Id of the product form to which the variant picker is associated.
+  - update_url: {Boolean} whether or not to update url when changing variants. If false, the url isn't updated. Default: true (optional).
+  Usage:
+  {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
+{% endcomment %}
+
+
+{%- unless product.has_only_default_variant -%}
+  {% style %}
+    #shopify-block-{{ block.id }}{
+      --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+      --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.font_face.weight }};
+      --font-size: {{ block.settings.font_size_mobile }}px;
+      --line-height: {{ block.settings.line_height_mobile }}%;
+      --text-color: {{ block.settings.text_color_mobile }};
+      --text-color-selected: {{ block.settings.text_color_selected_mobile }};
+      --background-color: {{ block.settings.background_color_mobile }};
+      --background-color-selected: {{ block.settings.background_color_selected_mobile }};
+      --max-width: {{ block.settings.max_width_mobile }}px;
+      --margin-bottom: {{ block.settings.margin_bottom_mobile }}px;
+      --border: {{ block.settings.border_width }}px {{ block.settings.border_style }} {{ block.settings.border_color }};
+      --border-color-selected: {{ block.settings.border_color_selected }};
+      --border-radius: {{ block.settings.border_radius }}px;
+      --padding: {{ block.settings.button_padding_vertical }}px {{ block.settings.button_padding_horizontal }}px;
+      --margin: 0px {{ block.settings.space_between }}px {{ block.settings.space_between | divided_by: 1.5 }}px 0px;
+
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: var(--text-color);
+      max-width: var(--max-width);
+      margin-bottom: var(--margin-bottom);
+    }
+    #shopify-block-{{ block.id }} * {
+      font-family: inherit;
+      font-style: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      text-align: inherit;
+    }
+    .product-form__input input[type='radio'] + label {
+      border: var(--border);
+      border-radius: var(--border-radius);
+      background-color: var(--background-color);
+      margin: var(--margin);
+      padding: var(--padding);
+      color: var(--text-color);
+      display: inline-block;
+      text-align: center;
+      transition: border var(--duration-short) ease;
+      cursor: pointer;
+      position: relative;
+      min-width: 30px;
+      display: flex;
+      justify-content: center;
+    }
+    .product-form__input input[type='radio'] + label:hover,
+    .product-form__input input[type='radio']:checked + label {
+      background-color: var(--background-color-selected);
+      color: var(--text-color-selected);
+      border-color: var(--border-color-selected);
+    }
+
+    variant-radios fieldset{
+      display: flex;
+      flex-wrap: wrap;
+      /* gap: 9px; */
+    }
+
+
+    @media all and (min-width: {{ breakpoint_tablet }}px){
+      #shopify-block-{{ block.id }}{
+        --font-size: {{ block.settings.font_size_tablet }}px;
+        --line-height: {{ block.settings.line_height_tablet }}%;
+        --text-color: {{ block.settings.text_color_tablet }};
+        --text-color-selected: {{ block.settings.text_color_selected_tablet }};
+        --background-color: {{ block.settings.background_color_tablet }};
+        --background-color-selected: {{ block.settings.background_color_selected_tablet }};
+        --max-width: {{ block.settings.max_width_tablet }}px;
+        --margin-bottom: {{ block.settings.margin_bottom_tablet }}px;
+      }
+    }
+
+    @media all and (min-width: {{ breakpoint_desktop }}px){
+      #shopify-block-{{ block.id }}{
+        --font-size: {{ block.settings.font_size_desktop }}px;
+        --line-height: {{ block.settings.line_height_desktop }}%;
+        --text-color: {{ block.settings.text_color_desktop }};
+        --text-color-selected: {{ block.settings.text_color_selected_desktop }};
+        --background-color: {{ block.settings.background_color_desktop }};
+        --background-color-selected: {{ block.settings.background_color_selected_desktop }};
+        --max-width: {{ block.settings.max_width_desktop }}px;
+        --margin-bottom: {{ block.settings.margin_bottom_desktop }}px;
+      }
+    }
+  {% endstyle %}
+
+  {% liquid
+    assign original_variants = product.variants | json
+    if product.metafields.subscriptions.has_subscription and product.selling_plan_groups.size == 0
+      for variant in product.variants
+        assign variant_id_str = "" | append: variant.id
+        assign mutated_id = product.metafields.subscriptions.original_to_hidden_variant_map[variant_id_str].discount_variant_id | append: ', "original_id": ' | append: variant.id
+        assign original_variants = original_variants | replace: variant.id, mutated_id
+      endfor
+    endif
+  %}
+
+  <div id="shopify-block-{{ block.id }}" {{ block.shopify_attributes }}>
+    {%- for option in product.options_with_values -%}
+      {% if block.settings.picker_type == 'dropdown' or option.values.size > block.settings.dropdown_threshold %}
+        {% if forloop.first %}
+        <variant-selects
+          id="variant-selects-{{ section.id }}"
+          class="no-js-hidden"
+          data-section="{{ section.id }}"
+          data-url="{{ product.url }}"
+          {% if update_url == false %}
+            data-update-url="false"
+          {% endif %}
+            {{ block.shopify_attributes }}
+          >
+        {% endif %}
+          <div class="product-form__input product-form__input--dropdown">
+            <label class="form__label" for="Option-{{ section.id }}-{{ forloop.index0 }}">
+              {{ option.name }}
+            </label>
+            <div class="select">
+              <select
+                id="Option-{{ section.id }}-{{ forloop.index0 }}"
+                class="select__select"
+                name="options[{{ option.name | escape }}]"
+                form="{{ product_form_id }}"
+              >
+                {% render 'product-variant-options', product: product, option: option, block: block %}
+              </select>
+              {% render 'icon-caret' %}
+            </div>
+          </div>
+        {% if forloop.last %}
+          <script type="application/json">
+            {{ original_variants }}
+          </script>
+        </variant-selects>
+        {% endif %}
+      {% elsif block.settings.picker_type == 'button' %}
+        {% if forloop.first %}
+        <variant-radios
+          id="variant-radios-{{ section.id }}"
+          class="no-js-hidden"
+          data-section="{{ section.id }}"
+          data-url="{{ product.url }}"
+          {% if update_url == false %}
+            data-update-url="false"
+          {% endif %}
+          {{ block.shopify_attributes }}
+        >
+        {% endif %}
+          <fieldset class="js product-form__input">
+            <legend class="form__label">{{ option.name }}</legend>
+            {% render 'product-variant-options', product: product, option: option, block: block %}
+          </fieldset>
+        {% if forloop.last %}
+          <script type="application/json">
+            {{ original_variants }}
+          </script>
+        </variant-radios>
+        {% endif %}
+      {% endif %}
+    {%- endfor -%}
+  </div>
+{%- endunless -%}
+
+<noscript class="product-form__noscript-wrapper-{{ section.id }}">
+  <div class="product-form__input{% if product.has_only_default_variant %} hidden{% endif %}">
+    <label class="form__label" for="Variants-{{ section.id }}">
+      {{- 'products.product.product_variants' | t -}}
+    </label>
+    <div class="select">
+      <select
+        name="id" data-productid="{{ product.id }}"
+        id="Variants-{{ section.id }}"
+        class="select__select"
+        form="{{ product_form_id }}"
+      >
+        {%- for variant in product.variants -%}
+          <option
+            {% if variant == product.selected_or_first_available_variant %}
+              selected="selected"
+            {% endif %}
+            {% if variant.available == false %}
+              disabled
+            {% endif %}
+            value="{{ variant.id }}"
+          >
+            {%- liquid
+              echo variant.title
+              echo variant.price | money | strip_html | prepend: ' - '
+              if variant.available == false
+                echo 'products.product.sold_out' | t | prepend: ' - '
+              endif
+              if variant.quantity_rule.increment > 1
+                echo 'products.product.quantity.multiples_of' | t: quantity: variant.quantity_rule.increment | prepend: ' - '
+              endif
+              if variant.quantity_rule.min > 1
+                echo 'products.product.quantity.minimum_of' | t: quantity: variant.quantity_rule.min | prepend: ' - '
+              endif
+              if variant.quantity_rule.max != null
+                echo 'products.product.quantity.maximum_of' | t: quantity: variant.quantity_rule.max | prepend: ' - '
+              endif
+              assign cart_quantity = cart | item_count_for_variant: variant.id
+              if cart_quantity > 0
+                echo 'products.product.quantity.in_cart_html' | t: quantity: cart_quantity | prepend: ' - '
+              endif
+            -%}
+          </option>
+        {%- endfor -%}
+      </select>
+      {% render 'icon-caret' %}
+    </div>
+  </div>
+</noscript>

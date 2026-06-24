@@ -1,0 +1,90 @@
+{% comment %}
+******************************************
+  Params:
+    icons: The four_icons block of advertorial section.
+
+    Behaviour:
+      bp: To desktop breakpoint
+
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+  Date created: 2022-09-20
+
+******************************************
+{% endcomment %}
+
+<div class="block-{{ discount.id }}__four_icons" {{ discount.shopify_attributes }}>
+  <div class="block-{{ discount.id }}__four_icons_icon">
+    {% if icons.settings.icon1 != nil %}
+      {{ icons.settings.icon1 | image_url: width: icons.settings.icon1.width | image_tag: widths: "420, 360, 240", loading:"lazy" }}
+    {% endif %}
+    {{ icons.settings.description1}}
+  </div>
+  <div class="block-{{ discount.id }}__four_icons_icon">
+    {% if icons.settings.icon2 != nil %}
+      {{ icons.settings.icon2 | image_url: width: icons.settings.icon2.width | image_tag: widths: "420, 360, 240", loading:"lazy" }}
+    {% endif %}
+    {{ icons.settings.description2}}
+  </div>
+  <div class="block-{{ discount.id }}__four_icons_icon">
+    {% if icons.settings.icon3 != nil %}
+      {{ icons.settings.icon3 | image_url: width: icons.settings.icon3.width | image_tag: widths: "420, 360, 240", loading:"lazy" }}
+    {% endif %}
+    {{ icons.settings.description3}}
+  </div>
+  <div class="block-{{ discount.id }}__four_icons_icon">
+    {% if icons.settings.icon4 != nil %}
+      {{ icons.settings.icon4 | image_url: width: icons.settings.icon4.width | image_tag: widths: "420, 360, 240", loading:"lazy" }}
+    {% endif %}
+    {{ icons.settings.description4}}
+  </div>
+</div>
+
+<style>
+  .block-{{ discount.id }}__four_icons{
+    margin-top: {{ icons.settings.margin_top }}px;
+    padding: 0px 19px;
+  }
+  .block-{{ discount.id }}__four_icons_icon{
+    margin-top: {{ icons.settings.space_between_icons }}px;
+  }
+  .block-{{ discount.id }}__four_icons_icon:first-of-type{
+    margin-top: unset;
+  }
+  .block-{{ discount.id }}__four_icons_icon>*:first-of-type{
+    margin-top: {{ icons.settings.space_inside_icons }}px;
+  }
+  .block-{{ discount.id }}__four_icons_icon>p{
+    margin: 0;
+    font-family: var(--font-family);
+    font-style: normal;
+    font-weight: 900;
+    font-size: 18px;
+    line-height: 22px;
+    text-align: center;
+    color: #2E2E30;
+  }
+  .block-{{ discount.id }}__four_icons_icon>img{
+    width: 150px;
+    height: 120px;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+  }
+  
+
+  @media screen and (min-width: {{ bp }}) {
+    .block-{{ discount.id }}__four_icons{
+      margin-top: {{ icons.settings.margin_top_bp }}px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: {{ icons.settings.space_between_icons_bp }}px 60px;
+      padding: 0px;
+    }
+    .block-{{ discount.id }}__four_icons_icon{
+      margin-top: unset;
+    }
+    .block-{{ discount.id }}__four_icons_icon>*:first-of-type{
+      margin-top: {{ icons.settings.space_inside_icons_bp }}px;
+    }
+  }
+</style>

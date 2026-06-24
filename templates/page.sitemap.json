@@ -1,0 +1,55 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "sitemap",
+      "blocks": {
+        "collections_GJ4WjG": {
+          "type": "collections",
+          "settings": {
+          }
+        },
+        "products_KERedk": {
+          "type": "products",
+          "settings": {
+            "all_products_collection": "shop-all"
+          }
+        },
+        "blogs_zXXmgk": {
+          "type": "blogs",
+          "settings": {
+            "blogs_handle": "crystals,zodiac,meditation,spirituality,yoga"
+          }
+        },
+        "pages_46GLcQ": {
+          "type": "pages",
+          "settings": {
+          }
+        }
+      },
+      "block_order": [
+        "collections_GJ4WjG",
+        "products_KERedk",
+        "blogs_zXXmgk",
+        "pages_46GLcQ"
+      ],
+      "settings": {
+        "show_all_collections": true,
+        "show_all_products": true,
+        "show_all_blogs": true,
+        "show_all_pages": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

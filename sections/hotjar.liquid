@@ -1,0 +1,62 @@
+{% comment %}
+  ******************************************
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+      Info:
+        Integrate the hotjar app.
+  ******************************************
+{% endcomment %}
+
+{% if section.settings.id != empty and request.design_mode == false and theme.role == 'main' %}
+  <script>
+    (function(h,o,t,j,a,r){
+      h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+      h._hjSettings={hjid:{{ section.settings.id }},hjsv:{{ section.settings.version | default: 6 }}};
+      a=o.getElementsByTagName('head')[0];
+      r=o.createElement('script');
+      r.defer=true;
+      r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+      a.appendChild(r);
+    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+  </script>
+{% else %}
+  <script>
+    console.debug('Hotjar: ID not set or in development mode.');
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Hotjar",
+  "tag": "section",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["custom.apps","custom.content_only_apps"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content",
+      "info":"This section is used to integrate the Hotjar app."
+    },
+    {
+      "type": "header",
+      "content": "Developers",
+      "info": "Developers settings, please be advised before changing any."
+    },
+    {
+      "type": "text",
+      "id": "id",
+      "label": "Hotjar ID"
+    },
+    {
+      "type": "number",
+      "id": "version",
+      "label": "Hotjar Version",
+      "default": 6
+    }
+  ],
+  "presets": [
+    {"name": "VGL Hotjar"}
+  ]
+}
+{% endschema %}

@@ -1,0 +1,51 @@
+{% doc %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+  ******************************************
+  This snippet generates the CSS font-face rules for the theme.
+  It handles:
+  1. Default typography settings from the theme editor (settings.type_body_font, settings.type_header_font).
+  2. Custom fonts defined in the `shop.metafields.theme.custom_fonts` metaobject.
+     - Supports conditional loading based on template suffixes.
+     - Supports font subsets (unicode-range) for performance optimization.
+{% enddoc %}
+{% style %}
+{%- liquid
+  echo settings.type_body_font | font_face: font_display: 'swap'
+  assign body_font_url = settings.type_body_font | font_url
+  assign header_font_url = settings.type_header_font | font_url
+  if header_font_url != body_font_url
+    echo settings.type_header_font | font_face: font_display: 'swap'
+  endif
+  assign font_rules = shop.metafields.theme.custom_fonts.value
+-%}
+
+  {%- if font_rules != blank -%}
+    {%- for rule in font_rules -%}
+      {%- liquid
+        assign load_font = true
+        if rule.templates != blank
+          assign load_font = false
+          if rule.templates.value contains template.suffix
+            assign load_font = true
+          endif
+        endif
+      -%}
+
+      {% if load_font and rule.font_family != blank and rule.subsets != blank %} 
+        {% for subset in rule.subsets.value %}
+          @font-face {
+            font-family: '{{ rule.font_family }}';
+            font-style: {{ rule.font_style | default: 'normal' }};
+            font-weight: {{ rule.font_weight | default: 400 }};
+            font-display: {{ rule.font_display | default: 'swap' }};
+            src: url({{ subset.url }}) format('woff2');
+            {% if subset.text != blank %}
+            unicode-range: {{ subset.text }};
+            {% endif %}
+          }
+        {% endfor %}
+      {% endif %}
+    {%- endfor -%}
+  {%- endif -%}
+{% endstyle %}

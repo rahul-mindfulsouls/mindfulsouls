@@ -1,0 +1,38 @@
+{% comment %}
+  Renders a collection card
+
+  Accepts:
+  - card_collection: {Object} Collection Liquid object
+  - settings_ : {array} block settings
+
+  Usage:
+  {% render 'card-collection' %}
+{% endcomment %}
+{% liquid
+  if card_collection.image
+    assign collection_image = card_collection.image
+  elsif card_collection.products.first and card_collection.products.first.images != empty
+    assign collection_image = card_collection.products.first.featured_image
+  else
+    assign collection_image = blank
+  endif 
+%}
+<div class="collection-card">
+  <div class="collection-card__top">
+    {% assign size_mobile = 90 | divided_by: settings_.number_columns_mobile %}
+    {% assign size_tablet = 90 | divided_by: settings_.number_columns_tablet %}
+    {% assign size_desktop = 90 | divided_by: settings_.number_columns_desktop %}
+    {% assign sizes = '(min-width: ' | append: breakpoint_desktop | append: 'px) ' | append : size_desktop | append: 'vw , (min-width:' | append: breakpoint_tablet | append: 'px) ' | append : size_tablet | append: 'vw, ' | append : size_mobile | append: 'vw' %}
+
+    <a href="{{card_collection.url}}" class="collection-card__media">
+      {% if collection_image %}
+      {{ collection_image | image_url: width: collection_image.width | image_tag: widths: '160, 220, 360, 450, 560', sizes: sizes, loading: 'lazy'}}
+      {% else %}
+        {{ 'collection-1' | placeholder_svg_tag }}
+      {% endif %}
+    </a>
+  </div>
+  <div class="collection-card__content">
+    <a href="{{card_collection.url}}" class="collection-card__content-title">{{card_collection.title | default: "Collection"}}</a>
+  </div>
+</div>

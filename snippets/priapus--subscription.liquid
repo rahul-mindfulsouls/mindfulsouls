@@ -1,0 +1,57 @@
+{% comment %}
+  ******************************************
+    Author: Brahim Benzarti
+      Info:
+        This is a template for a new section
+  ******************************************
+{% endcomment %}
+
+{% liquid
+  assign mapped_selected_or_first_available_variant= subscription.selected_or_first_available_variant.id
+
+  unless subscription.selling_plan_groups.size > 0
+    for original_to_hidden_variant in subscription.metafields.subscriptions.original_to_hidden_variant_map
+      assign original_to_hidden_variant_id = original_to_hidden_variant.first | plus: 0
+      if original_to_hidden_variant_id == subscription.selected_or_first_available_variant.id
+        assign mapped_selected_or_first_available_variant= original_to_hidden_variant.last.discount_variant_id | default: mapped_selected_or_first_available_variant
+        break
+      endif
+    endfor
+  endunless
+%}
+
+<div class="shopify-subblock-{{ block.id }} subscription">
+  {{ subscription.featured_image | image_url: width: 450 | image_tag: loading: 'lazy', alt: subscription.title, srcset: nil | link_to: subscription.url, class: 'product-card__image subscription-card__image', data-product-handle: subscription.handle }}
+  <div class="product-card__info">
+    {{ subscription.title | link_to: subscription.url }}
+    {% if subscription.metafields.loox.avg_rating.value %}
+      <div class="loox-rating" data-id="{{ subscription.id }}" data-rating="{{ subscription.metafields.loox.avg_rating }}" data-raters="{{ subscription.metafields.loox.num_reviews }}"></div>
+    {% endif %}
+    {% render 'price', snippet_settings: block.settings, product: subscription, render_style: render_price_style %}
+  </div>
+  <div class="product-card__atc">
+    {% form 'product', subscription, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' %}
+
+      <input type="hidden" name="id" value="{{ mapped_selected_or_first_available_variant }}" class="product-variant-id" data-productid="{{ subscription.id }}">
+      <input type="hidden" name="properties[_source_template]" value="cart">
+
+      {% if subscription.selling_plan_groups.size > 0 %}
+        <input type="hidden" name="selling_plan" value="{{ subscription.selected_or_first_available_selling_plan_allocation.selling_plan.id }}">
+      {% else %}
+        <input type="hidden" name="properties[shipping_interval_frequency]" value="{{ subscription.metafields.subscriptions.shipping_interval_frequency | default: 1 }}">
+        <input type="hidden" name="properties[shipping_interval_unit_type]" value="{{ subscription.metafields.subscriptions.shipping_interval_unit_type | default: 'month' }}">
+      {% endif %}
+
+      <div class="subscription-form__buttons">
+        <button type="submit" name="add">
+          {% render 'icons-all', icon: block.settings.buy_button_icon %}
+          <span>{{ block.settings.buy_button_text_mobile }}</span>
+          <span>{{ block.settings.buy_button_text_desktop }}</span>
+
+          {% render 'loading-spinner' %}
+        </button>
+      </div>
+
+    {% endform %}
+  </div>
+</div>

@@ -1,0 +1,128 @@
+{% liquid
+  assign breakpoint_tablet = section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+  assign breakpoint_desktop = section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign all_pills = article.metafields.custom.blog_link_pills.value
+  
+  assign layout_m = block.settings.lp_layout_m | default: 'nowrap'
+  assign layout_t = block.settings.lp_layout_t | default: 'nowrap'
+  assign layout_d = block.settings.lp_layout_d | default: 'nowrap'
+
+  assign align_m = block.settings.lp_align_m | default: 'flex-start'
+  assign align_t = block.settings.lp_align_t | default: 'center'
+  assign align_d = block.settings.lp_align_d | default: 'center'
+%}
+{% if all_pills != blank %}
+  {% style %}
+    #shopify-section-{{ section.id }} .link-pills-container {
+      --padding: {{ block.settings.lp_p_m | default: '10px 0' }};
+      --gap: {{ block.settings.lp_gap_m | default: 10 }}px;
+      --bg: {{ block.settings.lp_bg_c | default: 'transparent' }};
+      --flex-wrap: {{ layout_m }};
+      --overflow-x: {% if layout_m == 'nowrap' %}auto{% else %}visible{% endif %};
+      --justify-content: {{ align_m }};
+      
+      padding: var(--padding);
+      background: var(--bg);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: var(--flex-wrap);
+      overflow-x: var(--overflow-x);
+      width: fit-content;
+      max-width: 100%;
+      gap: var(--gap);
+      justify-content: var(--justify-content);
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    #shopify-section-{{ section.id }} .link-pills-container::-webkit-scrollbar {
+      height: {% if layout_m == 'nowrap' %}4px{% else %}0px{% endif %};
+    }
+    #shopify-section-{{ section.id }} .link-pills-container::-webkit-scrollbar-track {
+      background: rgba(0,0,0,0.05);
+    }
+    #shopify-section-{{ section.id }} .link-pills-container::-webkit-scrollbar-thumb {
+      background: rgba(0,0,0,0.2);
+      border-radius: 10px;
+    }
+
+    #shopify-section-{{ section.id }} .lp-pill {
+      --pill-bg: {{ block.settings.lp_p_bg_c | default: 'transparent' }};
+      --pill-br-c: {{ block.settings.lp_p_br_c | default: '#000' }};
+      --pill-br-w: {{ block.settings.lp_p_br_w | default: 1 }}px;
+      --pill-br-r: {{ block.settings.lp_p_br_r | default: 30 }}px;
+      --pill-p: {{ block.settings.lp_p_p | default: '8px 24px' }};
+      
+      --font-family: {{ block.settings.lp_p_google_font_face | default: block.settings.lp_p_font_face.family | default: block.settings.lp_p_font_face.fallback_families }};
+      --font-style: {{ block.settings.lp_p_font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.lp_p_font_face.weight | default: 'inherit' }};
+      --font-size: {{ block.settings.lp_p_fs_m }}px;
+      --line-height: {{ block.settings.lp_p_lh_m }}%;
+      --color: {{ block.settings.lp_p_c }};
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--pill-p);
+      background: var(--pill-bg);
+      border: var(--pill-br-w) solid var(--pill-br-c);
+      border-radius: var(--pill-br-r);
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: var(--color);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+    }
+
+    #shopify-section-{{ section.id }} .lp-pill:hover {
+        background: {{ block.settings.lp_p_bg_c_h | default: 'transparent' }};
+        color: {{ block.settings.lp_p_c_h | default: block.settings.lp_p_c }};
+        border-color: {{ block.settings.lp_p_br_c_h | default: block.settings.lp_p_br_c }};
+    }
+
+    @media (min-width: {{ breakpoint_tablet }}px) {
+      #shopify-section-{{ section.id }} .link-pills-container {
+        --padding: {{ block.settings.lp_p_t | default: '15px 0' }};
+        --gap: {{ block.settings.lp_gap_t | default: 15 }}px;
+        --flex-wrap: {{ layout_t }};
+        --overflow-x: {% if layout_t == 'nowrap' %}auto{% else %}visible{% endif %};
+        --justify-content: {{ align_t }};
+      }
+      #shopify-section-{{ section.id }} .link-pills-container::-webkit-scrollbar {
+        height: {% if layout_t == 'nowrap' %}4px{% else %}0px{% endif %};
+      }
+      #shopify-section-{{ section.id }} .lp-pill {
+        --font-size: {{ block.settings.lp_p_fs_t }}px;
+        --line-height: {{ block.settings.lp_p_lh_t }}%;
+      }
+    }
+    @media (min-width: {{ breakpoint_desktop }}px) {
+      #shopify-section-{{ section.id }} .link-pills-container {
+        --padding: {{ block.settings.lp_p_d | default: '20px 0' }};
+        --gap: {{ block.settings.lp_gap_d | default: 20 }}px;
+        --flex-wrap: {{ layout_d }};
+        --overflow-x: {% if layout_d == 'nowrap' %}auto{% else %}visible{% endif %};
+        --justify-content: {{ align_d }};
+      }
+      #shopify-section-{{ section.id }} .link-pills-container::-webkit-scrollbar {
+        height: {% if layout_d == 'nowrap' %}4px{% else %}0px{% endif %};
+      }
+      #shopify-section-{{ section.id }} .lp-pill {
+        --font-size: {{ block.settings.lp_p_fs_d }}px;
+        --line-height: {{ block.settings.lp_p_lh_d }}%;
+      }
+    }
+  {% endstyle %}
+
+  <div class="link-pills-container">
+    {% for pill in all_pills %}
+      <a href="{{ pill.url }}" class="lp-pill">
+        {{ pill.text }}
+      </a>
+    {% endfor %}
+  </div>
+{% endif %}

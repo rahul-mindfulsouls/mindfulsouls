@@ -1,0 +1,615 @@
+{% doc %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+    Temporary Solution ( need to be updated )
+  ******************************************
+  @param {number} breakpoint_desktop - The minimum width in pixels at which the desktop view should be activated.
+  @param {number} breakpoint_tablet - The minimum width in pixels at which the tablet view should be activated.
+{% enddoc %}
+
+{% liquid
+    assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+    assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+    assign paid_orders = customer.orders | where: "financial_status", "paid" | where: "cancelled", false | where: "fulfillment_status","fulfilled" | sort:  "created_at"
+    assign variant_id = section.settings.digital_products.digital_product.value.first_available_variant.id
+    assign pdfs_links = section.settings.digital_products.file_link.value
+    assign magazine_orders_date = ""
+    for order in paid_orders
+      assign magazine_items = order | map: "line_items"  | where: "variant_id", variant_id
+      if magazine_items.size > 0
+        assign magazine_orders_date = magazine_orders_date  | append: order.created_at | date:"%Y-%m" | append: ","
+      endif
+    endfor
+    assign magazine_orders_date = magazine_orders_date | split: "," | compact
+    if magazine_orders_date.size > 0
+      assign magazine_orders_date_string = magazine_orders_date | join: ","
+      #assign magazine_orders_date_string = "2025-09,2025-08,2024-02,2024-03"
+      assign verified_pdfs_links = "" | split:"," | compact
+      for pdf_link in pdfs_links
+        if magazine_orders_date_string contains pdf_link.text
+          assign pdf_link_array = pdfs_links | where: "text",pdf_link.text | uniq
+          assign verified_pdfs_links = verified_pdfs_links | concat: pdf_link_array
+        endif
+      endfor
+    endif
+
+
+    assign verified_pdfs_links = verified_pdfs_links | compact | uniq
+  %}
+  <script>
+    (()=>{
+      window.vglNezuko = {
+        global_vars: {
+          verified_magazines_map: new Map(),
+          EDITION_PARAM_KEY: "vgledition"  // vgl Edition url params key
+        },
+        DOMs: {},
+        helpers: {
+          getRawEdition: () => {
+            const params = new URLSearchParams(document.location.search);
+            return params.get(window.vglNezuko.global_vars.EDITION_PARAM_KEY) || null
+          },
+          getEditionWithLink: (edition) => {
+            const verified_magazines_map = window.vglNezuko.global_vars.verified_magazines_map
+            if(edition){
+              if(!verified_magazines_map.has(edition)){
+                return null
+              }
+              return {
+                text: edition,
+                url: verified_magazines_map.get(edition)
+              }
+            }
+
+            const latestDate = [...verified_magazines_map.keys()].reduce((max, current) => {
+              return current > max ? current : max;
+            });
+            if(!verified_magazines_map.has(latestDate)){
+              return null
+            }
+            return {
+              text: latestDate,
+              url: verified_magazines_map.get(latestDate)
+            }
+            
+          },
+          formatEditionYearMonth: (edition) => {
+            const [year, month] = edition.split('-');
+            const date = new Date(year, month - 1); // month is 0-indexed
+            return new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(date);
+          }
+        }
+      }
+      
+    })()
+  </script>
+{% if  verified_pdfs_links.size > 0%}
+  {% style %}
+    #shopify-subsection-{{ section.id }} .flipbook__controlls{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: white;
+      max-width: 300px;
+      border-radius: 20px;
+      padding: 10px;
+      width: 100%;
+      margin: auto;
+      grid-column: 1/3;
+      grid-row: 1;
+    } 
+    #shopify-subsection-{{ section.id }} .flipbook__next,
+    #shopify-subsection-{{ section.id }} .flipbook__prev {
+      cursor: pointer;
+      display: flex;
+      padding: 7px 10px;
+      border-radius: 50%;
+    }
+    #shopify-subsection-{{ section.id }} .flipbook__next:hover,
+    #shopify-subsection-{{ section.id }} .flipbook__prev:hover {
+      background: #F6E8F5;
+    }
+    #shopify-subsection-{{ section.id }} .flipbook__prev {
+      transform: rotate(180deg);
+    }
+    #shopify-subsection-{{ section.id }} #flipbook {
+      width: 100%;
+      margin-right: auto;
+      margin-left: auto;
+    }
+    #shopify-subsection-{{ section.id }}.is-loading  #flipbook{
+      display: block !important;
+    }
+    #shopify-subsection-{{ section.id }}.is-loading  #flipbook:before{
+      width: 100%;
+      height: 100%;
+      content: attr(data-before);
+      display: block;
+      text-align: center;
+      font-family: "Lato";
+      font-size:16px;
+      line-height: 110%;
+      font-weight: 400;
+    }
+    #shopify-subsection-{{ section.id }} .flipbook__pages-numbers {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #shopify-subsection-{{ section.id }} .flipbook__pages-numbers div {
+      font-family: "Lato";
+      font-size:16px;
+      line-height: 110%;
+      font-weight: 400;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      color: #9A9A9A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+
+    }
+    #shopify-subsection-{{ section.id }} .flipbook__pages-numbers div.is-active {
+      font-weight: 800;
+      color: black;
+      background-color:#F6E8F5;
+    }
+    #shopify-subsection-{{ section.id }} .flipbook__action-btn{
+      background-color: white;
+      font-family: "Lato";
+      font-size:16px;
+      line-height: 110%;
+      font-weight: 400;
+      padding: 12px 24px;
+      border-radius: 20px;
+      color: #2E2E30;
+      cursor: pointer;
+      width: max-content;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    #shopify-subsection-{{ section.id }} .flipbook__actions-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      justify-content: center;
+      margin-top: 30px;
+      margin-bottom: 13px;
+      gap: 20px;
+    }
+    #shopify-subsection-{{ section.id }} .flipbook__pdf-info {
+      font-family: "Lato";
+      font-size:16px;
+      line-height: 110%;
+      font-weight: 400;
+      grid-column: 1/3;
+      text-align: center;
+      grid-row: 3;
+    }
+
+    #shopify-subsection-{{ section.id }}.is-loading .flipbook__actions-container{
+      display: none;
+    }
+    #shopify-subsection-{{ section.id }} .flipbook__full-screen{
+      grid-column: 1/2;
+      grid-row: 2;
+      margin-left: auto;
+    }
+    #shopify-subsection-{{ section.id }} .flipbook__download{
+      grid-column: 2/3;
+      grid-row: 2;
+    }
+    @media all and (min-width: {{ breakpoint_tablet }}px){
+
+    }
+
+    @media all and (min-width: {{ breakpoint_desktop }}px){
+      #shopify-subsection-{{ section.id }} .flipbook__actions-container {
+        grid-template-columns: max-content 1fr max-content max-content;
+        gap: 10px;
+      }
+      #shopify-subsection-{{ section.id }} .flipbook__pdf-info {
+        grid-column: 1;
+        grid-row: 1;
+      }
+      #shopify-subsection-{{ section.id }} .flipbook__controlls{
+        grid-column: 2;
+        grid-row: 1;
+      }
+      #shopify-subsection-{{ section.id }} .flipbook__full-screen{
+        grid-column: 3;
+        grid-row: 1;
+        margin-left: unset;
+      }
+      #shopify-subsection-{{ section.id }} .flipbook__download{
+        grid-column: 4;
+        grid-row: 1;
+      }
+       #shopify-subsection-{{ section.id }}.is-loading  #flipbook:before{
+        font-size:32px;
+      }
+    }
+    .flip-book {
+      box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.5);
+      margin: 0 auto;
+      display: none;
+    }
+    .page {
+      padding: 20px;
+      background-color: #fdfaf7;
+      color: #785e3a;
+      border: solid 1px #c2b5a3;
+      overflow: hidden;
+    }
+    .page .page-content {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: stretch;
+    }
+    .page .page-content .page-header {
+      height: 30px;
+      font-size: 100%;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .page .page-content .page-image {
+      height: 100%;
+      background-size: contain;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+    .page .page-content .page-text {
+      height: 100%;
+      flex-grow: 1;
+      font-size: 80%;
+      text-align: justify;
+      margin-top: 10px;
+      padding-top: 10px;
+      box-sizing: border-box;
+      border-top: solid 1px #f4e8d7;
+    }
+    .page .page-content .page-footer {
+      height: 30px;
+      border-top: solid 1px #f4e8d7;
+      font-size: 80%;
+      color: #998466;
+    }
+    .page.--left {
+      border-right: 0;
+      box-shadow: inset -7px 0 30px -7px rgba(0, 0, 0, 0.4);
+    }
+    .page.--right {
+      border-left: 0;
+      box-shadow: inset 7px 0 30px -7px rgba(0, 0, 0, 0.4);
+    }
+    .page.--right .page-footer {
+      text-align: right;
+    }
+
+  {% endstyle %}
+    <script src='{{ "pdf.min.js" | asset_url  }}'></script>
+    <script>
+      pdfjsLib.GlobalWorkerOptions.workerSrc = '{{ "pdf.worker.min.js" | asset_url }}';
+    </script>
+    <script src='{{ "StPageFlip.js" | asset_url  }}' defer ></script>
+    <div id="flipbook" data-before="Loading your Magazine 0%"></div>
+    <div class="flipbook__actions-container">
+      <div class="flipbook__pdf-info">Currently viewing: {{ section.settings.digital_products.product_name }}, <strong class="flipbook__product-name">September 2025</strong> Edition.</div>
+      <div class="flipbook__controlls">
+        <div class="flipbook__prev">
+          <svg width="7" height="13" viewBox="0 0 7 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1.04663 1.6543L6.04663 6.6543L1.04663 11.6543" stroke="#2E2E30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="flipbook__pages-numbers"></div>
+        <div class="flipbook__next">
+          <svg width="7" height="13" viewBox="0 0 7 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1.04663 1.6543L6.04663 6.6543L1.04663 11.6543" stroke="#2E2E30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="flipbook__full-screen flipbook__action-btn">
+        <svg width="24" height="24" viewBox="0 0 18 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 18.6543V13.6543H2V16.6543H5V18.6543H0ZM13 18.6543V16.6543H16V13.6543H18V18.6543H13ZM0 5.6543V0.654297H5V2.6543H2V5.6543H0ZM16 5.6543V2.6543H13V0.654297H18V5.6543H16Z" fill="#2E2E30"/>
+        </svg> 
+        Full screen
+      </div>
+      <div class="flipbook__download flipbook__action-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12.5535 16.5061C12.4114 16.6615 12.2106 16.75 12 16.75C11.7894 16.75 11.5886 16.6615 11.4465 16.5061L7.44648 12.1311C7.16698 11.8254 7.18822 11.351 7.49392 11.0715C7.79963 10.792 8.27402 10.8132 8.55352 11.1189L11.25 14.0682V3C11.25 2.58579 11.5858 2.25 12 2.25C12.4142 2.25 12.75 2.58579 12.75 3V14.0682L15.4465 11.1189C15.726 10.8132 16.2004 10.792 16.5061 11.0715C16.8118 11.351 16.833 11.8254 16.5535 12.1311L12.5535 16.5061Z" fill="#2E2E30"/>
+          <path d="M3.75 15C3.75 14.5858 3.41422 14.25 3 14.25C2.58579 14.25 2.25 14.5858 2.25 15V15.0549C2.24998 16.4225 2.24996 17.5248 2.36652 18.3918C2.48754 19.2919 2.74643 20.0497 3.34835 20.6516C3.95027 21.2536 4.70814 21.5125 5.60825 21.6335C6.47522 21.75 7.57754 21.75 8.94513 21.75H15.0549C16.4225 21.75 17.5248 21.75 18.3918 21.6335C19.2919 21.5125 20.0497 21.2536 20.6517 20.6516C21.2536 20.0497 21.5125 19.2919 21.6335 18.3918C21.75 17.5248 21.75 16.4225 21.75 15.0549V15C21.75 14.5858 21.4142 14.25 21 14.25C20.5858 14.25 20.25 14.5858 20.25 15C20.25 16.4354 20.2484 17.4365 20.1469 18.1919C20.0482 18.9257 19.8678 19.3142 19.591 19.591C19.3142 19.8678 18.9257 20.0482 18.1919 20.1469C17.4365 20.2484 16.4354 20.25 15 20.25H9C7.56459 20.25 6.56347 20.2484 5.80812 20.1469C5.07435 20.0482 4.68577 19.8678 4.40901 19.591C4.13225 19.3142 3.9518 18.9257 3.85315 18.1919C3.75159 17.4365 3.75 16.4354 3.75 15Z" fill="#2E2E30"/>
+        </svg>
+        Download
+      </div>
+    </div>
+    <script>
+      (()=>{
+        if(!window.vglNezuko) return
+        window.vglNezuko.DOMs.flipbook_container = document.getElementById('flipbook');
+        window.vglNezuko.DOMs.subsection = document.querySelector("#shopify-subsection-{{ section.id }}")
+
+        const verified_magazines_map =  window.vglNezuko.global_vars.verified_magazines_map;
+        const edition = window.vglNezuko.helpers.getRawEdition()
+        const container = window.vglNezuko.DOMs.flipbook_container
+        const subsectionDom = window.vglNezuko.DOMs.subsection
+        let blobUrl = null
+        let pdfDoc = null;
+
+        {% for verified in verified_pdfs_links %}
+          {% assign link_ =  verified.url | base64_encode %}
+          verified_magazines_map.set("{{ verified.text }}","{{ link_}}")
+        {% endfor %}
+        const pdfLink= window.vglNezuko.helpers.getEditionWithLink(edition)
+        if(!pdfLink) {
+          container.setAttribute('data-before',`You Don't Have access to ${window.vglNezuko.helpers.formatEditionYearMonth(edition)} edition`) 
+          return
+        }
+
+        subsectionDom.querySelector(".flipbook__product-name").innerHTML = window.vglNezuko.helpers.formatEditionYearMonth(pdfLink.text)
+        const loadingTask = pdfjsLib.getDocument({
+          url: window.atob(pdfLink.url),
+          disableRange: false,
+          onProgress: function(progress) {
+            if (progress.total) {
+              const percent = Math.round((progress.loaded / progress.total) * 100);
+            }
+          }
+        });
+        loadingTask.onProgress = function(progressData) {
+          const percent = progressData.total 
+            ? Math.round((progressData.loaded / progressData.total) * 100)
+            : 0;
+          container.setAttribute('data-before',`Downloading the magazine ${percent}%`)
+        };
+        document.addEventListener("DOMContentLoaded", () =>{
+          const showCover = true
+          const pageFlip = new St.PageFlip(container, {
+            width: 550,
+            height: 700,
+            size: "stretch",
+            minWidth: 300,
+            maxWidth: 550,
+            minHeight: 450,
+            maxHeight: 700,
+            showCover:showCover
+          });
+
+          let numberOfPages = 0
+
+          const renderPDFPagesToImages = async () => {
+            const pdf = await loadingTask.promise
+            const pageElements = [];
+
+            for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+              container.setAttribute('data-before',`Loading Pages ${pageNum}/${pdf.numPages}`)
+              const page = await pdf.getPage(pageNum);
+              const viewport = page.getViewport({ scale: 4 });
+
+              const canvas = document.createElement('canvas');
+              const context = canvas.getContext('2d');
+              console.log(viewport.width)
+              canvas.width = viewport.width;
+              canvas.height = viewport.height;
+
+              await page.render({ canvasContext: context, viewport }).promise;
+
+              // Wrap canvas in a page div
+              const pageDiv = document.createElement('div');
+              pageDiv.appendChild(canvas);
+
+              pageElements.push(pageDiv);
+            }
+
+            pdfDoc = await pdf.getData();
+
+            return pageElements;
+          }
+          const getActualPage = (reportedPage, totalPages) => {
+            if (reportedPage === 0) return 0; // Cover page      
+            const isLastPageSingle = totalPages % 2 === 1;  
+            if (isLastPageSingle && reportedPage === totalPages - 1) {
+                return totalPages - 1;
+            }
+            return Math.floor((reportedPage + 1) / 2);
+          }
+          const getReverseOfActualPage = (actualPage, totalPages) => {
+            if (actualPage === 0) return 0; // Cover page
+            const isLastPageSingle = totalPages % 2 === 1;
+            if (isLastPageSingle && actualPage === totalPages - 1) {
+                return totalPages - 1;
+            }
+            return (actualPage * 2) - 1;
+          }
+          const createFlipbook = async () => {
+            const pages = await renderPDFPagesToImages();
+            pageFlip.loadFromHTML(pages);
+            numberOfPages = pageFlip.getPageCount()
+            createPaginationHTML(1,numberOfPages)
+            subsectionDom.classList.remove('is-loading')
+            subsectionDom.querySelector(".flipbook__next").addEventListener("click",()=>nextPage())
+            subsectionDom.querySelector(".flipbook__prev").addEventListener("click",()=>prevPage())
+            subsectionDom.querySelector(".flipbook__full-screen").addEventListener("click",()=>fullScreen())
+            subsectionDom.querySelector(".flipbook__download").addEventListener("click",()=>downloadPdf())
+            pageFlip.on('flip', (e) => {
+              const currentPageIndex = window.innerWidth > 600 ? getActualPage(e.data,numberOfPages) : e.data
+              subsectionDom.querySelectorAll(".flipbook__pages-numbers div").forEach(el => el.classList.remove('is-active'))
+              const index = createPaginationHTML((currentPageIndex + 1),numberOfPages)
+              console.log(index)
+              subsectionDom.querySelectorAll(".flipbook__pages-numbers div")[index].classList.add('is-active')
+
+            });
+          }
+          const nextPage = () => {
+            pageFlip.flipNext()
+          }
+          const prevPage = () =>{
+            pageFlip.flipPrev()
+          }
+          const goToPage = (event) =>{
+            const clickedPageIndex = Number(event.currentTarget.innerText) - 1
+            const number = window.innerWidth > 600 ? getReverseOfActualPage(clickedPageIndex,numberOfPages) : clickedPageIndex
+            console.log("clickedPageIndex")
+            console.log(clickedPageIndex)
+            console.log("number")
+            console.log(number)
+            pageFlip.flip(number,'top')
+          }
+          const fullScreen = () => {
+            if (!pdfDoc) throw new Error('PDF data not available');
+          
+            const blob = new Blob([pdfDoc], { type: 'application/pdf' });
+            const blobUrl = URL.createObjectURL(blob);
+            const newTab = window.open(blobUrl, '_blank');
+            
+            setTimeout(() => {
+                URL.revokeObjectURL(blobUrl);
+            }, 2000);
+          }
+          const downloadPdf = () => {
+            if (!pdfDoc) throw new Error('PDF data not available');
+          
+            const blob = new Blob([pdfDoc], { type: 'application/pdf' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = "Digital Magazine";
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            URL.revokeObjectURL(link.href);
+          }
+
+          const getActualTotalPages = (totalPages) => {
+            if(showCover){
+              return Math.ceil((totalPages - 1 ) / 2) + 1
+            }
+
+            return Math.ceil(totalPages / 2)
+
+            
+          }
+          function generatePagination(currentPage, totalPages) {
+            const pages = [];
+            
+            // If 7 pages or less, show all pages
+            if (totalPages <= 7) {
+              for (let i = 1; i <= totalPages; i++) {
+                pages.push(i);
+              }
+              return pages;
+            }
+            
+            // Always show first page
+            pages.push(1);
+            
+            // Determine the range around current page
+            let startRange, endRange;
+            
+            if (currentPage <= 4) {
+              // Near the beginning: 1 2 3 4 5 ... last
+              startRange = 2;
+              endRange = 5;
+            } else if (currentPage >= totalPages - 3) {
+              // Near the end: 1 ... (last-4) (last-3) (last-2) (last-1) last
+              startRange = totalPages - 4;
+              endRange = totalPages - 1;
+            } else {
+              // In the middle: 1 ... (current-1) current (current+1) ... last
+              startRange = currentPage - 1;
+              endRange = currentPage + 1;
+            }
+            
+            // Add ellipsis after 1 if needed
+            if (startRange > 2) {
+              pages.push('...');
+            }
+            
+            // Add the range of pages
+            for (let i = startRange; i <= endRange; i++) {
+              if (i > 1 && i < totalPages) {
+                pages.push(i);
+              }
+            }
+            
+            // Add ellipsis before last if needed
+            if (endRange < totalPages - 1) {
+              pages.push('...');
+            }
+            
+            // Always show last page (if more than 1 page total)
+            if (totalPages > 1) {
+              pages.push(totalPages);
+            }
+            
+            return pages;
+          }
+
+          function createPaginationHTML(currentPage, totalPages) {
+            if(window.innerWidth > 600 ) {
+              totalPages = getActualTotalPages(totalPages)
+            }
+            const pages = generatePagination(currentPage, totalPages);
+            const container = document.querySelector(".flipbook__pages-numbers")
+
+            container.innerHTML = '';
+            let currentPageIndex = 0
+            pages.forEach((page,index) => {
+              const div = document.createElement('div');
+              div.textContent = page;
+              if (page === '...'){
+                div.className = 'pagination-dots';
+              }else{
+                if(currentPage === page) {
+                  currentPageIndex = index
+                }
+                div.className = currentPage === page ? 'pagination-item is-active' : 'pagination-item';
+                div.addEventListener('click', (e) => goToPage(e));
+              }
+              container.appendChild(div);
+            });
+
+            return currentPageIndex
+          }
+
+          createFlipbook();
+        })
+      })()
+    </script>
+{% else %}
+  {% style %}
+    #shopify-subsection-{{ section.id }} h1{
+      font-family: "Lato";
+      font-size:24px;
+      line-height: 110%;
+      font-weight: 400;
+      color: #2E2E30;
+    }
+  {% endstyle %}
+  <div id="shopify-subsection-{{ section.id }}" class="is-loading">
+    <h1>You don't have access to {{ section.settings.digital_products.product_name }}</h1>
+  </div>
+  <script>
+
+  </script>
+{% endif %}
+
+{% schema %}
+  {
+    "name": "PDF Viwer FLip Book",
+    "blocks": [],
+    "settings": [
+      
+    ],
+    "presets": [
+      { "name": "PDF Viewer Flip Book" }
+    ]
+  }
+{% endschema %}

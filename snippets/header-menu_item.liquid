@@ -1,0 +1,167 @@
+{% comment %}
+  ******************************************
+
+      Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+
+      Params:
+          breakpoint_desktop (inherited)
+          block (block): The menu_item block in /sections/universal-header.liquid
+          class (string): Class name.
+
+  ******************************************
+{% endcomment %}
+{% if block.settings.title != empty %}
+  {% if block.settings.type == 'url' and block.settings.url != null %}
+    {% if block.settings.url_preview %}
+      <details
+        class="{{class}} {{ block.settings.custom_classname }} mobile"
+        {% if block.settings.expanded %}
+          open
+        {% endif %}
+        {{ block.shopify_attributes }}
+      >
+        <summary id="shopify-block-{{ block.id }}">
+          {% render 'header-drawer-icons', icon: block.settings.icon %}
+          <span>{{ block.settings.title }}</span>
+          {% render 'icons-all', icon: 'arrow-v2', class: 'arrowhead' %}
+        </summary>
+        {{
+          block.settings.url_preview_image
+          | default: block.settings.url.object
+          | image_url: width: 600
+          | image_tag: widths: '450,700,1200', loading: 'lazy'
+          | link_to: block.settings.url.url,
+            class: 'menu_drawer-body-main-item-preview',
+            data-title: block.settings.link_title
+        }}
+      </details>
+      <a
+        href="{{ block.settings.url }}"
+        class="{{ class }} {{ block.settings.custom_classname }} desktop-flex"
+        {% if block.settings.redirect %}
+          target="_blank"
+        {% endif %}
+      >
+        {{- block.settings.title -}}
+      </a>
+    {% else %}
+      <a
+        href="{{ block.settings.url }}"
+        id="shopify-block-{{ block.id }}"
+        class="{{ class }} {{ block.settings.custom_classname }}"
+        {% if block.settings.redirect %}
+          target="_blank"
+        {% endif %}
+        {{ block.shopify_attributes }}
+      >
+        {% render 'header-drawer-icons', icon: block.settings.icon %}
+        {{ block.settings.title }}
+      </a>
+    {% endif %}
+  {% elsif block.settings.type == 'list' %}
+    <details id="shopify-block-{{ block.id }}-parent" class="{{ class }} {{ block.settings.custom_classname }}" {{ block.shopify_attributes }}>
+      <summary id="shopify-block-{{ block.id }}">
+        {% render 'header-drawer-icons', icon: block.settings.icon %}
+        {{ block.settings.title }}
+        {% render 'icons-all', icon: 'arrow-v2', class: 'arrowhead' %}
+      </summary>
+      <div class="menu_drawer-body-main-item-body-container">
+        <div class="menu_drawer-body-main-item-body">
+          <div class="menu_drawer-body-main-item-body-main">
+            {% if block.settings.list_title != empty %}
+              <p class="desktop">{{ block.settings.list_title }}</p>
+            {% endif %}
+            {% for link in block.settings.list.links %}
+              {% if link.levels > 0 %}
+                <details class="menu_drawer-body-main-item-sub">
+                  <summary>
+                    {{ link.title | link_to: link.url }}
+                    {% render 'icon-plus' %}
+                  </summary>
+                  <ul>
+                    {% for sublink in link.links %}
+                      <li>{{ sublink.title | link_to: sublink.url }}</li>
+                    {% endfor %}
+                  </ul>
+                </details>
+              {% else %}
+                {% liquid
+                  assign extra_icon = block.settings.extra_icon
+                  assign link_handle = link.handle
+                  assign selected = false
+                  assign selected_handles = block.settings.selected_handles | split: ','
+                  if selected_handles contains link_handle
+                    assign selected = true
+                  endif
+                %}
+                {% if selected %}
+                  <li class="menu_drawer-body-main-item-sub-special">
+                    {{ link.title | link_to: link.url, class: 'menu_drawer-body-main-item-sub' }}
+                    {% render 'header-drawer-icons', icon: extra_icon %}
+                  </li>
+                {% else %}
+                  {{ link.title | link_to: link.url, class: 'menu_drawer-body-main-item-sub' }}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+          </div>
+          {% liquid
+            assign list = block.settings.link_list.links | map: 'object' | reverse | reverse
+            assign list = block.settings.collection_list | reverse | reverse | concat: list
+            assign list = block.settings.product_list | reverse | reverse | concat: list
+            assign secondary_list = list | size
+            for list_item in list
+              if list_item.articles
+                echo list_item.articles.first.image | image_url: width: 600 | image_tag: widths: '450,700,1200', loading: 'lazy' | link_to: list_item.url, class: 'desktop', data-title: list_item.title
+              else
+                echo list_item | image_url: width: 600 | image_tag: widths: '450,700,1200', loading: 'lazy' | link_to: list_item.url, class: 'desktop', data-title: list_item.title
+              endif
+            endfor
+          %}
+        </div>
+      </div>
+      {% liquid
+        if block.settings.url_preview
+          echo block.settings.url.object | image_url: width: 600 | image_tag: widths: '450,700,1200', style: 'margin-top: 0px;', loading: 'lazy' | link_to: block.settings.url.url, class: 'menu_drawer-body-main-item-preview mobile', data-title: block.settings.link_title
+        endif
+      %}
+    </details>
+  {% endif %}
+
+  {% if block.settings.devided_list %}
+    <style>
+      @media all and (max-width: {{ breakpoint_desktop }}px) {
+          #shopify-block-{{ block.id }} ~ * .menu_drawer-body-main-item-body-main{
+              columns: 2;
+          }
+      }
+    </style>
+  {% endif %}
+
+  {% if block.settings.url_preview %}
+    <style>
+      #shopify-block-{{ block.id }} ~ .menu_drawer-body-main-item-preview::after{
+          {% if block.settings.link_title == "" %}
+              content: unset;
+          {% else %}
+              font-size: {{ block.settings.link_title_font_size }}px;
+              color: {{ block.settings.link_title_color}};
+              background: {{ block.settings.link_title_background_color}};
+          {% endif %}
+      }
+    </style>
+  {% endif %}
+
+  {% if secondary_list == 0 %}
+    <style>
+      @media all and (min-width: {{ breakpoint_desktop }}px){
+          #shopify-block-{{ block.id }} ~ .menu_drawer-body-main-item-body-container{
+              width: max-content;
+          }
+          #shopify-block-{{ block.id }}-parent{
+              position: relative;
+          }
+      }
+    </style>
+  {% endif %}
+{% endif %}

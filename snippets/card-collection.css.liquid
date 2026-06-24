@@ -1,0 +1,110 @@
+{% comment %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+      Info:
+        collection card css
+    Accept:
+
+      - settings_: {array} Array of settings.
+      - breakpoint_desktop: breakpoint_desktop,
+      - breakpoint_tablet: breakpoint_tablet
+
+  ******************************************
+{% endcomment %}
+{%- liquid
+  assign ratio = 1
+  if settings_.media_aspect_ratio == 'portrait'
+    assign ratio = 0.8
+  endif
+  if ratio == 0 or ratio == null
+    assign ratio = 1
+  endif
+-%}
+
+{% style %}
+#shopify-section-{{section.id}} p{
+    margin:0;
+  }
+  #shopify-section-{{section.id}} li {
+    list-style-type: none;
+  }
+  #shopify-section-{{section.id}} .collection-card{
+    --font-family: {{ settings_.google_font | default: settings_.font.family | default: settings_.font.fallback_families }};
+    --font-style: {{ settings_.font.style | default: 'inherit' }};
+
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    width: 100%;
+    height:100%;
+    display: flex;
+    flex-direction: column;
+  }
+  #shopify-section-{{section.id}} .collection-card__media{
+    position: relative;
+    padding-top: {{ 1 | divided_by: ratio | times: 100 }}%;
+    height:0;
+    width:100%;
+    display:block;
+    overflow:hidden;
+  }
+  #shopify-section-{{section.id}} .collection-card__media img, #shopify-section-{{section.id}} .collection-card__media svg{
+    position: absolute;
+    top:0;
+    left:0;
+    height:100%;
+    width:100%;
+    object-fit: cover;
+    transition: all .7s cubic-bezier(.19,1,.22,1);
+  }
+  #shopify-section-{{section.id}} .collection-card__media img:hover, #shopify-section-{{section.id}} .collection-card__media svg:hover{
+    transform: scale(1.1);
+  }
+  #shopify-section-{{section.id}} .collection-card__content{
+    height: 100%;
+  }
+  #shopify-section-{{section.id}} .collection-card__content-title{
+    --font-size: {{settings_.font_size_mobile | default: 0 }}px;
+    --line-height: {{settings_.line_height_mobile | default: 100 }}%;
+    --text-transform: {{ settings_.text_transform | default: 'none'}};
+    --color: {{settings_.text_color}};
+    --background-color: {{settings_.bg_color}};
+    --padding-top: {{settings_.title_padding_top_mobile | default: 0 }}px;
+    --padding-bottom: {{settings_.title_padding_bottom_mobile | default: 0}}px;
+    --padding-left: {{settings_.title_padding_left_mobile | default: 0}}px;
+    --padding-right: {{settings_.title_padding_right_mobile | default: 0}}px;
+
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    text-transform: var(--text-transform);
+    color: var(--color);
+    background-color: var(--background-color);
+    padding: var(--padding-top) var(--padding-bottom) var(--padding-left) var(--padding-right);
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  @media all and (min-width:{{breakpoint_tablet}}px){
+    #shopify-section-{{section.id}} .collection-card__content-title{
+      --font-size: {{settings_.font_size_tablet| default: 0 }}px;
+      --line-height: {{settings_.line_height_tablet | default: 100 }}%;
+      --padding-top: {{settings_.title_padding_top_tablet | default: 0 }}px;
+      --padding-bottom: {{settings_.title_padding_bottom_tablet | default: 0}}px;
+      --padding-left: {{settings_.title_padding_left_tablet | default: 0}}px;
+      --padding-right: {{settings_.title_padding_right_tablet | default: 0}}px;
+    }
+  }
+  @media all and (min-width:{{breakpoint_desktop}}px){
+    #shopify-section-{{section.id}} .collection-card__content-title{
+      --font-size: {{settings_.font_size_desktop| default: 0 }}px;
+      --line-height: {{settings_.line_height_desktop | default: 100 }}%;
+      --padding-top: {{settings_.title_padding_top_desktop | default: 0 }}px;
+      --padding-bottom: {{settings_.title_padding_bottom_desktop | default: 0}}px;
+      --padding-left: {{settings_.title_padding_left_desktop | default: 0}}px;
+      --padding-right: {{settings_.title_padding_right_desktop | default: 0}}px;
+    }
+  }
+{% endstyle %}

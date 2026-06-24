@@ -1,0 +1,654 @@
+{% comment %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+      Info:
+        Renders read more snippet
+    Accepts:
+    - block: {object} the block settings
+    - breakpoint_desktop: breakpoint_desktop,
+    - breakpoint_tablet: breakpoint_tablet
+    Usage:
+    {% render 'read-more', 
+      block: block,
+      breakpoint_desktop: breakpoint_desktop,
+      breakpoint_tablet: breakpoint_tablet
+    %}
+  ******************************************
+{% endcomment %}
+{% liquid 
+  assign description = block.settings.description
+  if description == "" or description == nil or description == empty
+    assign description = collection.description
+  endif
+  
+  assign shortDescription = description | strip_html | truncatewords: block.settings.description_length
+%}
+{% style %}
+  .short-description,.full-description,input[name="read-more-less"],input[name="read-more-less"] ~ label{
+    display:none;
+  }
+  #read-more:checked ~ .full-description, #read-more:checked ~ .read-less-label {
+    display: block;
+  }
+  #read-less:checked ~ .short-description, #read-less:checked ~ .read-more-label {
+    display: block;
+  }
+  #shopify-block-{{ block.id }} {
+    --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+    --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+    --font-weight: {{ block.settings.font_face.weight | default: 'inherit' }};
+    {% if block.settings.max_width_mobile and block.settings.max_width_mobile > 0 %}
+    --max-width: {{block.settings.max_width_mobile}}px;
+    {% else %}
+    --max-width: 100%;
+    {% endif %}
+    --margin-bottom: {{block.settings.margin_bottom_mobile}}px;
+    --margin-top: {{block.settings.margin_top_mobile}}px;
+
+    width: 100%;
+    max-width: var(--max-width);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: var(--margin-bottom);
+    margin-top: var(--margin-top);
+    text-align: center;
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+  }
+  #shopify-block-{{ block.id }} .full-description, #shopify-block-{{ block.id }} .short-description{
+    --font-size: {{block.settings.description_font_size_mobile}}px;
+    --line-height: {{block.settings.description_line_height_mobile}}%;
+    --color : {{block.settings.description_text_color_mobile}};
+  }
+  #shopify-block-{{ block.id }} .full-description *,#shopify-block-{{ block.id }} .full-description, #shopify-block-{{ block.id }} .short-description *,#shopify-block-{{ block.id }} .short-description {
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    color: var(--color)
+  }
+  #shopify-block-{{ block.id }} label {
+    --color: {{block.settings.btn_text_color_mobile}};
+    --background-color: {{block.settings.btn_background_color_mobile}};
+    --border: 1px solid {{block.settings.btn_border_color_mobile}};
+    --border-radius: {{block.settings.btn_border_radius_mobile}}px;
+    --horizontal-padding: {{block.settings.btn_padding_horizontal_mobile}}px;
+    --vertical-padding: {{block.settings.btn_padding_vertical_mobile}}px;
+    --font-size: {{block.settings.button_font_size_mobile}}px;
+    --line-height: {{block.settings.button_fline_height_mobile}}%;
+
+    color: var(--color);
+    background-color: var(--backround-color);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    padding: var(--vertical-padding) var(--horizontal-padding);
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    font-weight:700;
+    width: max-content;
+    margin: 0 auto;
+    cursor: pointer;
+    margin-top: 20px;
+    
+  }
+  @media all and (min-width:{{breakpoint_tablet}}px){
+    #shopify-block-{{ block.id }} {
+      {% if block.settings.max_width_tablet and block.settings.max_width_tablet > 0 %}
+      --max-width: {{block.settings.max_width_tablet}}px;
+      {% else %}
+      --max-width: 100%;
+      {% endif %}
+      --margin-bottom: {{block.settings.margin_bottom_tablet}}px;
+      --margin-top: {{block.settings.margin_top_tablet}}px;
+    }
+    #shopify-block-{{ block.id }} .full-description, #shopify-block-{{ block.id }} .short-description{
+      --font-size: {{block.settings.description_font_size_tablet}}px;
+      --line-height: {{block.settings.description_line_height_tablet}}%;
+      --color : {{block.settings.description_text_color_tablet}};
+    }
+    #shopify-block-{{ block.id }} label {
+      --color: {{block.settings.btn_text_color_tablet}};
+      --background-color: {{block.settings.btn_background_color_tablet}};
+      --border: 1px solid {{block.settings.btn_border_color_tablet}};
+      --border-radius: {{block.settings.btn_border_radius_tablet}}px;
+      --horizontal-padding: {{block.settings.btn_padding_horizontal_tablet}}px;
+      --vertical-padding: {{block.settings.btn_padding_vertical_tablet}}px;
+      --font-size: {{block.settings.button_font_size_tablet}}px;
+      --line-height: {{block.settings.button_fline_height_tablet}}%;
+    }
+  }
+  @media all and (min-width:{{breakpoint_desktop}}px){
+    #shopify-block-{{ block.id }} {
+      {% if block.settings.max_width_desktop and block.settings.max_width_desktop > 0 %}
+      --max-width: {{block.settings.max_width_desktop}}px;
+      {% else %}
+      --max-width: 100%;
+      {% endif %}
+      --margin-bottom: {{block.settings.margin_bottom_desktop}}px;
+      --margin-top: {{block.settings.margin_top_desktop}}px;
+    }
+    #shopify-block-{{ block.id }} .full-description, #shopify-block-{{ block.id }} .short-description{
+      --font-size: {{block.settings.description_font_size_desktop}}px;
+      --line-height: {{block.settings.description_line_height_desktop}}%;
+      --color : {{block.settings.description_text_color_desktop}};
+    }
+    #shopify-block-{{ block.id }} label {
+      --color: {{block.settings.btn_text_color_desktop}};
+      --background-color: {{block.settings.btn_background_color_desktop}};
+      --border: 1px solid {{block.settings.btn_border_color_desktop}};
+      --border-radius: {{block.settings.btn_border_radius_desktop}}px;
+      --horizontal-padding: {{block.settings.btn_padding_horizontal_desktop}}px;
+      --vertical-padding: {{block.settings.btn_padding_vertical_desktop}}px;
+      --font-size: {{block.settings.button_font_size_desktop}}px;
+      --line-height: {{block.settings.button_fline_height_desktop}}%;
+    }
+  }
+{% endstyle %}
+<div id="shopify-block-{{ block.id }}">
+{% if block.settings.enable_short_description == true and description.size > block.settings.description_length %}
+<input type="radio" name="read-more-less" id="read-more" />
+<input type="radio" name="read-more-less" id="read-less" checked />
+{{shortDescription | prepend:'<div class="short-description">' | append: '...</div>' }}
+{{description | prepend:'<div class="full-description">' | append: '</div>'}}
+
+<label for="read-more" class="read-more-label">{{block.settings.read_more_btn_text}}</label>
+<label for="read-less" class="read-less-label">{{block.settings.read_less_btn_text}}</label>
+{% else %}
+{{description}}
+{% endif %}
+</div>
+
+{%- comment -%}
+.
+.
+"blocks":[
+  {
+    "type":"read-more",
+    "name":"Read more",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Content"
+      },
+      {
+        "type": "richtext",
+        "id": "description",
+        "label":"Description"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_short_description",
+        "label":"Enable shorter description?",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "description_length",
+        "label": "Mobile",
+        "info": "Number of words to show if short description is enabled",
+        "default": 25
+      },
+      {
+        "type": "header",
+        "content": "General"
+      },
+      {
+        "type": "header",
+        "content": "Typography"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_face",
+        "label": "Font",
+        "default": "sans-serif"
+      },
+      {
+        "type": "text",
+        "id": "google_font_face",
+        "label": "Google font",
+        "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)"
+      },
+      {
+        "type": "header",
+        "content": "Max Width"
+      },
+      {
+        "type": "number",
+        "id": "max_width_mobile",
+        "label": "Max Width Mobile (px)"
+      },
+      {
+        "type": "number",
+        "id": "max_width_tablet",
+        "label": "Max Width Tablet (px)"
+      },
+      {
+        "type": "number",
+        "id": "max_width_desktop",
+        "label": "Max Width Desktop (px)"
+      },
+      {
+        "type": "header",
+        "content": "Spacing Mobile"
+      },
+      {
+        "type": "range",
+        "id": "margin_bottom_mobile",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Spacing Bottom",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "margin_top_mobile",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Spacing Top",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Spacing Tablet"
+      },
+      {
+        "type": "range",
+        "id": "margin_bottom_tablet",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Spacing Bottom",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "margin_top_tablet",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Spacing Top",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Spacing Desktop"
+      },
+      {
+        "type": "range",
+        "id": "margin_bottom_desktop",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Spacing Bottom",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "margin_top_desktop",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Spacing Top",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Description Settings"
+      },
+      {
+        "type": "paragraph",
+        "content": "Font size & Line height Mobile"
+      },
+      {
+        "type": "range",
+        "id": "description_font_size_mobile",
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font size",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "description_line_height_mobile",
+        "min": 90,
+        "max": 190,
+        "step": 1,
+        "unit": "%",
+        "label": "Line height",
+        "default": 150
+      },
+      {
+        "type": "paragraph",
+        "content": "Font size & Line height Tablet"
+      },
+      {
+        "type": "range",
+        "id": "description_font_size_tablet",
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font size",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "description_line_height_tablet",
+        "min": 90,
+        "max": 190,
+        "step": 1,
+        "unit": "%",
+        "label": "Line height",
+        "default": 150
+      },
+      {
+        "type": "paragraph",
+        "content": "Font size & Line height Desktop"
+      },
+      {
+        "type": "range",
+        "id": "description_font_size_desktop",
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font size",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "description_line_height_desktop",
+        "min": 90,
+        "max": 190,
+        "step": 1,
+        "unit": "%",
+        "label": "Line height",
+        "default": 150
+      },
+      {
+        "type": "paragraph",
+        "content": "Description Text Color"
+      },
+      {
+        "type": "color",
+        "id": "description_text_color_mobile",
+        "label": "Mobile"
+      },
+      {
+        "type": "color",
+        "id": "description_text_color_tablet",
+        "label": "Tablet"
+      },
+      {
+        "type": "color",
+        "id": "description_text_color_desktop",
+        "label": "Desktop"
+      },
+      {
+        "type": "header",
+        "content": "Button settings"
+      },
+      {
+        "type": "text",
+        "id": "read_more_btn_text",
+        "label": "Read More Button Text",
+        "default": "Read More"
+      },
+      {
+        "type": "text",
+        "id": "read_less_btn_text",
+        "label": "Read Less Button Text",
+        "default": "Read Less"
+      },
+      {
+        "type": "paragraph",
+        "content": "Font size & Line height Mobile"
+      },
+      {
+        "type": "range",
+        "id": "button_font_size_mobile",
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font size",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "button_line_height_mobile",
+        "min": 90,
+        "max": 190,
+        "step": 1,
+        "unit": "%",
+        "label": "Line height",
+        "default": 150
+      },
+      {
+        "type": "paragraph",
+        "content": "Font size & Line height Tablet"
+      },
+      {
+        "type": "range",
+        "id": "button_font_size_tablet",
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font size",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "button_line_height_tablet",
+        "min": 90,
+        "max": 190,
+        "step": 1,
+        "unit": "%",
+        "label": "Line height",
+        "default": 150
+      },
+      {
+        "type": "paragraph",
+        "content": "Font size & Line height Desktop"
+      },
+      {
+        "type": "range",
+        "id": "button_font_size_desktop",
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font size",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "button_line_height_desktop",
+        "min": 90,
+        "max": 190,
+        "step": 1,
+        "unit": "%",
+        "label": "Line height",
+        "default": 150
+      },
+      {
+        "type": "paragraph",
+        "content": "Button colors mobile"
+      },
+      {
+        "type": "color",
+        "id": "btn_text_color_mobile",
+        "label": "Button text color"
+      },
+      {
+        "type": "color",
+        "id": "btn_background_color_mobile",
+        "label": "Button background color"
+      },
+      {
+        "type": "color",
+        "id": "btn_border_color_mobile",
+        "label": "Button border color"
+      },
+      {
+        "type": "paragraph",
+        "content": "Button colors tablet"
+      },
+      {
+        "type": "color",
+        "id": "btn_text_color_tablet",
+        "label": "Button text color"
+      },
+      {
+        "type": "color",
+        "id": "btn_background_color_tablet",
+        "label": "Button background color"
+      },
+      {
+        "type": "color",
+        "id": "btn_border_color_tablet",
+        "label": "Button border color"
+      },
+      {
+        "type": "paragraph",
+        "content": "Button colors desktop"
+      },
+      {
+        "type": "color",
+        "id": "btn_text_color_desktop",
+        "label": "Button text color"
+      },
+      {
+        "type": "color",
+        "id": "btn_background_color_desktop",
+        "label": "Button background color"
+      },
+      {
+        "type": "color",
+        "id": "btn_border_color_desktop",
+        "label": "Button border color"
+      },
+      {
+        "type": "paragraph",
+        "content": "Button border radius"
+      },
+      {
+        "type": "range",
+        "id": "btn_border_radius_mobile",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Button Border Radius Mobile",
+        "default": 8
+      },
+      {
+        "type": "range",
+        "id": "btn_border_radius_tablet",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Button Border Radius Tablet",
+        "default": 8
+      },
+      {
+        "type": "range",
+        "id": "btn_border_radius_desktop",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Button Border Radius Desktop",
+        "default": 8
+      },
+      {
+        "type": "paragraph",
+        "content": "Button padding Mobile"
+      },
+      {
+        "type": "range",
+        "id": "btn_padding_horizontal_mobile",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Button Horizontal Padding Mobile",
+        "default": 12
+      },
+      {
+        "type": "range",
+        "id": "btn_padding_vertical_mobile",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Button vertical Padding Mobile",
+        "default": 8
+      },
+      {
+        "type": "paragraph",
+        "content": "Button padding Tablet"
+      },
+      {
+        "type": "range",
+        "id": "btn_padding_horizontal_tablet",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Button Horizontal Padding Tablet",
+        "default": 12
+      },
+      {
+        "type": "range",
+        "id": "btn_padding_vertical_tablet",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Button vertical Padding Tablet",
+        "default": 8
+      },
+      {
+        "type": "paragraph",
+        "content": "Button padding Desktop"
+      },
+      {
+        "type": "range",
+        "id": "btn_padding_horizontal_desktop",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Button Horizontal Padding Desktop",
+        "default": 12
+      },
+      {
+        "type": "range",
+        "id": "btn_padding_vertical_desktop",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Button vertical Padding Desktop",
+        "default": 8
+      }
+    ]
+  }
+]
+.
+.
+.
+{%- endcomment -%}

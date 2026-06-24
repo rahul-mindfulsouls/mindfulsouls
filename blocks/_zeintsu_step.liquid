@@ -1,0 +1,259 @@
+{% doc %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+  ******************************************
+  @param {number} breakpoint_desktop - The minimum width in pixels at which the desktop view should be activated.
+  @param {number} breakpoint_tablet - The minimum width in pixels at which the tablet view should be activated.
+{% enddoc %}
+
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+%}
+
+{% style %}
+  #shopify-block-{{ block.id }} {
+    --background: {% if block.settings.bg_i_m %}url({{ block.settings.bg_i_m | image_url: width: block.settings.bg_i_m.width }}) center/cover {% endif %}{{ block.settings.bg_c_m | default:"white" }};
+    --background-color: {{ block.settings.bg_c_m | default:"transparent" }};
+    --flex-direction: {{ block.settings.dir_m }};
+    --padding: 0;
+
+    background: var(--background);
+    background-color: var(--background-color);
+    flex-direction: var(--flex-direction);
+    padding: var(--padding);
+    justify-content: flex-start;
+    align-items: center;
+    display: flex;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: opacity 0.3s ease, max-height 0.4s ease;
+  }
+  #shopify-block-{{ block.id }}.is-active {
+    --padding: {{ block.settings.p_m | default: 0 }};
+
+    opacity: 1;
+    max-height: 100vh;
+    height: 100vh;
+    visibility: visible;
+    overflow: scroll;
+  }
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-block-{{ block.id }} {
+      --background: {% if block.settings.bg_i_t %}url({{ block.settings.bg_i_t | image_url: width: block.settings.bg_i_t.width }}) center/cover {% endif %}{{ block.settings.bg_c_t | default:"white" }};
+      --background-color: {{ block.settings.bg_c_t | default:"transparent" }};
+      --flex-direction: {{ block.settings.dir_t }};
+      --padding: 0;
+    }
+    #shopify-block-{{ block.id }}.is-active {
+      --padding: {{ block.settings.p_t | default: 0 }};
+    }
+
+  }
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-block-{{ block.id }} {
+      --background: {% if block.settings.bg_i_d %}url({{ block.settings.bg_i_d | image_url: width: block.settings.bg_i_d.width }}) center/cover {% endif %}{{ block.settings.bg_c_d | default:"white" }};
+      --background-color: {{ block.settings.bg_c_d | default:"transparent" }};
+      --flex-direction: {{ block.settings.dir_d }};
+      --padding: 0;
+    }
+    #shopify-block-{{ block.id }}.is-active {
+      --padding: {{ block.settings.p_d | default: 0 }};
+      
+      overflow: auto;
+
+    }
+  }
+{% endstyle %}
+
+<div id="shopify-block-{{ block.id }}" data-type="{{ block.settings.type }}" class="step {% if request.design_mode == true %}is-active{% endif %}" {{ block.shopify_attributes }}>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+  {
+    "name": "Step",
+    "tag": null,
+    "blocks": [
+      { "type": "@theme" },
+      {"type": "_zeintsu_free_gift"},
+      { "type": "_zeintsu_box" },
+      {"type": "_zeintsu_summary"},
+      {"type": "_zeintsu_addon"},
+      {"type": "_zeintsu_build_summary"}
+    ],
+    "settings": [
+      {
+        "type": "select",
+        "id": "type",
+        "label": "Step Type",
+        "options": [
+          {
+            "label": "None",
+            "value": "none"
+          },
+          {
+            "label": "Box",
+            "value": "main-box"
+          },
+          {
+            "label": "Free Gift",
+            "value": "free-gift"
+          },
+          {
+            "label": "Addons",
+            "value": "addons"
+          },
+          {
+            "label": "Summary",
+            "value": "summary"
+          },
+        ],
+        "default": "none"
+      },
+      {
+        "type": "header",
+        "content": "Background"
+      },
+      {
+        "type": "color",
+        "id": "bg_c_m",
+        "label": "Background Color Mobile"
+      },
+      {
+        "type": "image_picker",
+        "id": "bg_i_m",
+        "label": "Background Image Mobile"
+      },
+      {
+        "type": "color",
+        "id": "bg_c_t",
+        "label": "Background Color Tablet"
+      },
+      {
+        "type": "image_picker",
+        "id": "bg_i_t",
+        "label": "Background Image Tablet"
+      },
+      {
+        "type": "color",
+        "id": "bg_c_d",
+        "label": "Background Color Desktop"
+      },
+      {
+        "type": "image_picker",
+        "id": "bg_i_d",
+        "label": "Background Image Desktop"
+      },
+      {
+        "type": "header",
+        "content": "Layout Mobile"
+      },
+      {
+        "type": "select",
+        "id": "dir_m",
+        "label": "Direcion",
+        "options": [
+          {
+            "label": "Vertical ‖",
+            "value": "column"
+          },
+          {
+            "label": "Vertical Reverse ‖",
+            "value": "column-reverse"
+          },
+          {
+            "label": "Horizontal ═",
+            "value": "row"
+          },
+          {
+            "label": "Horizontal Reverse ═",
+            "value": "row-reverse"
+          }
+        ],
+        "default": "column"
+      },
+      {
+        "type": "header",
+        "content": "Layout Tablet"
+      },
+      {
+        "type": "select",
+        "id": "dir_t",
+        "label": "Direcion",
+        "options": [
+          {
+            "label": "Vertical ‖",
+            "value": "column"
+          },
+          {
+            "label": "Vertical Reverse ‖",
+            "value": "column-reverse"
+          },
+          {
+            "label": "Horizontal ═",
+            "value": "row"
+          },
+          {
+            "label": "Horizontal Reverse ═",
+            "value": "row-reverse"
+          }
+        ],
+        "default": "column"
+      },
+      {
+        "type": "header",
+        "content": "Layout Desktop"
+      },
+      {
+        "type": "select",
+        "id": "dir_d",
+        "label": "Direcion",
+        "options": [
+          {
+            "label": "Vertical ‖",
+            "value": "column"
+          },
+          {
+            "label": "Vertical Reverse ‖",
+            "value": "column-reverse"
+          },
+          {
+            "label": "Horizontal ═",
+            "value": "row"
+          },
+          {
+            "label": "Horizontal Reverse ═",
+            "value": "row-reverse"
+          }
+        ],
+        "default": "row"
+      },
+      {
+        "type": "header",
+        "content": "Paddings",
+        "info": "Use CSS shorthand for Paddings - Top Right Bottom Left, ie: 12px 10px 15px 10px"
+      },
+      {
+        "type": "text",
+        "id": "p_m",
+        "label": "Mobile"
+      },
+      {
+        "type": "text",
+        "id": "p_t",
+        "label": "Tablet"
+      },
+      {
+        "type": "text",
+        "id": "p_d",
+        "label": "Desktop"
+      },
+    ],
+    "presets": [
+      { "name": "Step" }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,42 @@
+{% if request.path contains 'return_prime' %}
+<script>
+    var detailsData;
+
+    //Hide refund mode 
+  function hideRefundMode() {
+     console.log("detailsData",detailsData);
+    if(detailsData.order.product_tags.includes('subox')) {
+       if (document.getElementById('refund_mode_heading')) {
+         const storeCreditElement = document.getElementById('store_credit');
+        document.querySelector('.select__reasons .action__card').style.display = "none";
+          if(storeCreditElement) {
+            storeCreditElement.closest('.refund__list').style.display = 'none';
+          } 
+         
+      }
+          if (document.getElementById('verify_address_heading')) {
+            document.querySelector('.select__reasons> :nth-child(3)').style.display = "none";
+            clearInterval(intervalTwo);
+          }
+    } else {
+         clearInterval(intervalTwo);
+    }
+     
+  }
+    
+    if (window.location.href.includes('return_prime')) {
+      var intervalTwo = setInterval(hideRefundMode, 50);
+      document.addEventListener('click', function (e) {
+        if (e.target.classList.contains('back__btn')) {
+          intervalTwo = setInterval(hideRefundMode, 50);
+        }
+      });
+
+      document.addEventListener('returnprime_return_page', function (e) {
+      detailsData = e.detail;
+    });
+    }
+
+</script>
+
+{% endif %}

@@ -1,0 +1,68 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "theme_content_only",
+  "sections": {
+    "main": {
+      "type": "comment",
+      "disabled": true,
+      "settings": {
+        "comment": "<p>Please search for Fox Advertorial to start a new Advertorial page or add an existing one by searching for it's title. Contact developer if one is missing.</p>"
+      }
+    },
+    "advertorial_CFDGXc": {
+      "type": "advertorial",
+      "blocks": {
+        "section_renderer_geggyt": {
+          "type": "section_renderer",
+          "settings": {
+            "section_id": "template--23011633725765__main-advertorial",
+            "product": "mindful-soul-box-monthly-subscription-cf"
+          }
+        }
+      },
+      "block_order": [
+        "section_renderer_geggyt"
+      ],
+      "settings": {
+        "font_face": "lato_n4",
+        "google_font_face": "",
+        "title": "{{ page.title }}",
+        "subtitle": "",
+        "rtc_margin_top": 17,
+        "rtc_margin_top_bp": 15,
+        "title_seperator": true,
+        "title_seperator_margin_top": 17,
+        "rte_seperator": false,
+        "rte_seperator_margin_top": 17,
+        "global_picture_destination": "",
+        "global_alternative_template": "",
+        "global_animate_picture_click": true,
+        "margin_top": 63,
+        "margin_bottom": 80,
+        "bp_margin_top": 25,
+        "bp_margin_bottom": 60,
+        "header_color": "#18444a",
+        "show_policy": false,
+        "policy": "",
+        "enable_seperator": true,
+        "show_links": false,
+        "privacy_policy": "",
+        "terms_of_service": "",
+        "enable_seperator_links": true,
+        "policy_color": "#2e2e309c"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "advertorial_CFDGXc"
+  ]
+}

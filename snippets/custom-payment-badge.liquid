@@ -1,0 +1,65 @@
+{% liquid 
+  for type in shop.enabled_payment_types
+    if use_custom
+      capture badge
+        case type
+          when 'afterpay'
+            render 'afterpay'
+          when 'american_express'
+            render 'american_express'
+          when 'apple_pay'
+            render 'apple_pay'
+          when 'bitcoin'
+            render 'bitcoin'
+          when 'dankort'
+            render 'dankort'
+          when 'diners_club'
+            render 'diners_club'
+          when 'discover'
+            render 'discover'
+          when 'dogecoin'
+            render 'dogecoin'
+          when 'dwolla'
+            render 'dwolla'
+          when 'facebook_pay'
+            render 'facebook_pay'
+          when 'forbrugsforeningen'
+            render 'forbrugsforeningen'
+          when 'google_pay'
+            render 'google_pay'
+          when 'ideal'
+            render 'ideal'
+          when 'jcb'
+            render 'jcb'
+          when 'klarna'
+            render 'klarna'
+          when 'klarna-pay-later'
+            render 'klarna-pay-later'
+          when 'litecoin'
+            render 'litecoin'
+          when 'maestro'
+            render 'maestro'
+          when 'master'
+            render 'master'
+          when 'paypal'
+            render 'paypal'
+          when 'shopify_pay'
+            render 'shopify_pay'
+          when 'sofort'
+            render 'sofort'
+          when 'visa'
+            render 'visa'
+          else
+            echo type | payment_type_svg_tag
+        endcase
+      endcapture
+      if badge contains 'Liquid error'
+        echo type | payment_type_svg_tag
+      else
+        echo badge
+      endif
+    else
+      echo type | payment_type_svg_tag
+    endif
+  endfor
+%}

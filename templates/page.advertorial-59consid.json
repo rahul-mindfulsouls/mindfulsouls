@@ -1,0 +1,635 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "theme_content_only",
+  "sections": {
+    "main": {
+      "type": "comment",
+      "settings": {
+        "comment": "<p>Please search for Fox Advertorial to start a new Advertorial page or add an existing one by searching for it's title. Contact developer if one is missing.</p>"
+      }
+    },
+    "section_custom_rfkwrp": {
+      "type": "section-custom",
+      "name": "VGL Custom Section",
+      "settings": {
+        "above_fold": false,
+        "liquid_custom": "<style>\n@media screen and (min-width: 768px) {\nbody [class$=\"__list_item\"] h3 {\nmargin-top: 20px;\n}\n}\n</style>",
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 0,
+        "padding_right_tablet": 0,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": ""
+      }
+    },
+    "19368941-ad76-4ff9-82d8-bb0ba68c5760": {
+      "type": "advertorial",
+      "blocks": {
+        "template--19460833214789__19368941-ad76-4ff9-82d8-bb0ba68c5760-paragraph-1": {
+          "type": "paragraph",
+          "settings": {
+            "title": "",
+            "picture": "shopify://shop_images/MS_adv_59-1.webp",
+            "video": "",
+            "video_height": 600,
+            "video_visplay": false,
+            "clickable_picture_product_destination": "",
+            "clickable_picture_product_alternative_template": "",
+            "subtitle": "",
+            "paragraph": "<p>“I’d love to be more mindful, but I just do not have the time.” It is one of the biggest reasons women put self-care off, even when they know they need it. The Mindful Box was not designed for women with extra time. It was designed for women who are already stretched thin.</p>",
+            "secondary_video": "",
+            "secondary_video_height": 600,
+            "secondary_video_visplay": false,
+            "clickable_secondary_picture_product_destination": "",
+            "clickable_secondary_picture_product_alternative_template": "",
+            "accent_color": "#2e2e30",
+            "paragraph_color": "#2e2e30",
+            "link_color": "#334fb4",
+            "animate_picture_click": true,
+            "margin_top": 23,
+            "margin_top_bp": 35,
+            "title_font_size": 20,
+            "title_font_size_bp": 29,
+            "paragraph_line_height": 24,
+            "paragraph_line_height_bp": 22
+          }
+        },
+        "list_pVYyVm": {
+          "type": "list",
+          "settings": {
+            "color": "#2e2e30",
+            "paragraph_color": "#2e2e30",
+            "margin_top": 78,
+            "bp_margin_top": 15,
+            "clickable_list_pictures": "",
+            "alternative_template": "",
+            "animate_picture_click": true,
+            "title_style": "second",
+            "paragraph_line_height": 24,
+            "paragraph_line_height_bp": 28,
+            "direction": "r2l",
+            "enable_enumeration": true,
+            "list_id": 1,
+            "more_title": "Read more...",
+            "more_color": "",
+            "more_margin_top": 0,
+            "order_mobile": "title_image_paragraph"
+          }
+        },
+        "list_item_hTXqd3": {
+          "type": "list_item",
+          "settings": {
+            "title": "It Works In As Little As Five Minutes",
+            "description": "<p>Mindfulness doesn’t require a 45-minute meditation session or a weekend retreat. Research consistently shows that even brief, intentional pauses can meaningfully reduce stress and improve focus. The Mindful Box is built with this in mind. A quick journal prompt, or a two-minute breathing exercise can be enough to help you reset.</p>",
+            "more": "",
+            "enable_more": false,
+            "picture": "shopify://shop_images/box_1_1.gif",
+            "parent_id": 1
+          }
+        },
+        "update_GFWcY8": {
+          "type": "update",
+          "settings": {
+            "title": "",
+            "update": "<p>✅  Step-by-step ritual guides make it easy to begin<br/><br/>✅ Mindful challenges and exercises designed for real lives<br/><br/>✅ No experience needed, just a few quiet minutes</p>",
+            "background_color": "#fdf6ff",
+            "accent": "#fdf6ff",
+            "margin_top": 10
+          }
+        },
+        "paragraph_MnDfJL": {
+          "type": "paragraph",
+          "settings": {
+            "title": "",
+            "picture": "shopify://shop_images/feedback-1_f2b20ec0-ef8e-45a9-b752-80d88ce292a5.svg",
+            "video": "",
+            "video_height": 600,
+            "video_visplay": false,
+            "clickable_picture_product_destination": "",
+            "clickable_picture_product_alternative_template": "",
+            "subtitle": "",
+            "paragraph": "",
+            "secondary_video": "",
+            "secondary_video_height": 600,
+            "secondary_video_visplay": false,
+            "clickable_secondary_picture_product_destination": "",
+            "clickable_secondary_picture_product_alternative_template": "",
+            "accent_color": "#18444a",
+            "paragraph_color": "#000000",
+            "link_color": "#1c1c1c",
+            "animate_picture_click": true,
+            "margin_top": 10,
+            "margin_top_bp": 35,
+            "title_font_size": 20,
+            "title_font_size_bp": 29,
+            "paragraph_line_height": 19,
+            "paragraph_line_height_bp": 22
+          }
+        },
+        "paragraph_GmhrTK": {
+          "type": "paragraph",
+          "disabled": true,
+          "settings": {
+            "title": "",
+            "picture": "shopify://shop_images/feedback.svg",
+            "video": "",
+            "video_height": 600,
+            "video_visplay": false,
+            "clickable_picture_product_destination": "",
+            "clickable_picture_product_alternative_template": "",
+            "subtitle": "",
+            "paragraph": "",
+            "secondary_video": "",
+            "secondary_video_height": 600,
+            "secondary_video_visplay": false,
+            "clickable_secondary_picture_product_destination": "",
+            "clickable_secondary_picture_product_alternative_template": "",
+            "accent_color": "#18444a",
+            "paragraph_color": "#000000",
+            "link_color": "#1c1c1c",
+            "animate_picture_click": true,
+            "margin_top": 23,
+            "margin_top_bp": 35,
+            "title_font_size": 20,
+            "title_font_size_bp": 29,
+            "paragraph_line_height": 19,
+            "paragraph_line_height_bp": 22
+          }
+        },
+        "paragraph_hbDBeG": {
+          "type": "paragraph",
+          "disabled": true,
+          "settings": {
+            "title": "",
+            "picture": "shopify://shop_images/feedback.jpg",
+            "video": "",
+            "video_height": 600,
+            "video_visplay": false,
+            "clickable_picture_product_destination": "",
+            "clickable_picture_product_alternative_template": "",
+            "subtitle": "",
+            "paragraph": "",
+            "secondary_video": "",
+            "secondary_video_height": 600,
+            "secondary_video_visplay": false,
+            "clickable_secondary_picture_product_destination": "",
+            "clickable_secondary_picture_product_alternative_template": "",
+            "accent_color": "#18444a",
+            "paragraph_color": "#000000",
+            "link_color": "#1c1c1c",
+            "animate_picture_click": true,
+            "margin_top": 23,
+            "margin_top_bp": 35,
+            "title_font_size": 20,
+            "title_font_size_bp": 29,
+            "paragraph_line_height": 19,
+            "paragraph_line_height_bp": 22
+          }
+        },
+        "review_eb6tjK": {
+          "type": "review",
+          "disabled": true,
+          "settings": {
+            "title": "",
+            "name": "",
+            "review": ""
+          }
+        },
+        "update_N8hYVC": {
+          "type": "update",
+          "disabled": true,
+          "settings": {
+            "title": "",
+            "update": "<p>✅ Each box contains 6–8 carefully curated  self-care items — so there’s always something to reach for.</p><p><br/>✅ Developed with input from mental wellness professionals</p><p><br/>✅ Crystal work, journalling, and aromatherapy are all proven tools for breaking anxious scroll cycles.</p>",
+            "background_color": "#fdf6ff",
+            "accent": "#f2d6fa",
+            "margin_top": 20
+          }
+        },
+        "list_Un4CAL": {
+          "type": "list",
+          "settings": {
+            "color": "#2e2e30",
+            "paragraph_color": "#2e2e30",
+            "margin_top": 56,
+            "bp_margin_top": 15,
+            "clickable_list_pictures": "",
+            "alternative_template": "",
+            "animate_picture_click": true,
+            "title_style": "second",
+            "paragraph_line_height": 24,
+            "paragraph_line_height_bp": 28,
+            "direction": "r2l",
+            "enable_enumeration": false,
+            "list_id": 2,
+            "more_title": "Read more...",
+            "more_color": "",
+            "more_margin_top": 0,
+            "order_mobile": "image_title_paragraph"
+          }
+        },
+        "list_item_zQzmAY": {
+          "type": "list_item",
+          "settings": {
+            "title": "2. It Takes the Research Out of Self-Care",
+            "description": "<p>One reason busy people abandon wellness habits is the friction involved in setting them up. You have to buy the products, research the practice, figure out where to start. The Mindful Box works because it is not just curated, it is structured. Each month is built around a clear intention, with a ritual and a set of tools designed to help you actually practice it.</p>",
+            "more": "",
+            "enable_more": false,
+            "picture": "shopify://shop_images/rituals_1.gif",
+            "parent_id": 2
+          }
+        },
+        "paragraph_gDy7qr": {
+          "type": "paragraph",
+          "settings": {
+            "title": "",
+            "video": "",
+            "video_height": 600,
+            "video_visplay": false,
+            "clickable_picture_product_destination": "",
+            "clickable_picture_product_alternative_template": "",
+            "subtitle": "",
+            "paragraph": "",
+            "secondary_video": "",
+            "secondary_video_height": 600,
+            "secondary_video_visplay": false,
+            "clickable_secondary_picture_product_destination": "",
+            "clickable_secondary_picture_product_alternative_template": "",
+            "accent_color": "#18444a",
+            "paragraph_color": "#000000",
+            "link_color": "#1c1c1c",
+            "animate_picture_click": true,
+            "margin_top": 23,
+            "margin_top_bp": 35,
+            "title_font_size": 20,
+            "title_font_size_bp": 29,
+            "paragraph_line_height": 19,
+            "paragraph_line_height_bp": 22
+          }
+        },
+        "update_BxDMRV": {
+          "type": "update",
+          "settings": {
+            "title": "",
+            "update": "<p>✅  You get a guided practice, not random items<br/><br/>✅  You do not have to research what to buy or how to use it<br/><br/>✅ Your first box arrives in 4–7 days</p>",
+            "background_color": "#fdf6ff",
+            "accent": "#fdf6ff",
+            "margin_top": 10
+          }
+        },
+        "paragraph_hjdbaC": {
+          "type": "paragraph",
+          "settings": {
+            "title": "",
+            "video": "",
+            "video_height": 600,
+            "video_visplay": false,
+            "clickable_picture_product_destination": "",
+            "clickable_picture_product_alternative_template": "",
+            "subtitle": "",
+            "paragraph": "",
+            "secondary_picture": "shopify://shop_images/feedback-2_85c7851e-1072-4d4a-acec-fa34c319542e.svg",
+            "secondary_video": "",
+            "secondary_video_height": 600,
+            "secondary_video_visplay": false,
+            "clickable_secondary_picture_product_destination": "",
+            "clickable_secondary_picture_product_alternative_template": "",
+            "accent_color": "#18444a",
+            "paragraph_color": "#000000",
+            "link_color": "#1c1c1c",
+            "animate_picture_click": true,
+            "margin_top": 10,
+            "margin_top_bp": 35,
+            "title_font_size": 20,
+            "title_font_size_bp": 29,
+            "paragraph_line_height": 19,
+            "paragraph_line_height_bp": 22
+          }
+        },
+        "list_NjKRNJ": {
+          "type": "list",
+          "settings": {
+            "color": "#2e2e30",
+            "paragraph_color": "#2e2e30",
+            "margin_top": 56,
+            "bp_margin_top": 15,
+            "clickable_list_pictures": "",
+            "alternative_template": "",
+            "animate_picture_click": true,
+            "title_style": "second",
+            "paragraph_line_height": 24,
+            "paragraph_line_height_bp": 28,
+            "direction": "r2l",
+            "enable_enumeration": false,
+            "list_id": 3,
+            "more_title": "Read more...",
+            "more_color": "",
+            "more_margin_top": 0,
+            "order_mobile": "image_title_paragraph"
+          }
+        },
+        "list_item_ANrMiy": {
+          "type": "list_item",
+          "settings": {
+            "title": "3. It Helps Most When Life Feels Nonstop",
+            "description": "<p>Here’s the counterintuitive truth: the busier you are, the more essential regular pauses become. People who take intentional rest breaks are more focused, more creative, and more resilient under pressure. Mindful Box isn’t a retreat from a busy life,  but simply a tool for sustaining one.</p>",
+            "more": "",
+            "enable_more": false,
+            "picture": "shopify://shop_images/Bez_nazwy_4.gif",
+            "parent_id": 3
+          }
+        },
+        "update_xCDDry": {
+          "type": "update",
+          "settings": {
+            "title": "",
+            "update": "<p>✅  Regular pauses can help you feel calmer, steadier, and less depleted<br/><br/>✅ A monthly delivery creates a built-in reminder to slow down<br/><br/>✅ Sensory rituals help ease stress and support nervous system regulation</p>",
+            "background_color": "#fdf6ff",
+            "accent": "#fdf6ff",
+            "margin_top": 10
+          }
+        },
+        "paragraph_zxDk69": {
+          "type": "paragraph",
+          "settings": {
+            "title": "",
+            "picture": "shopify://shop_images/feedback-3_eb680c22-5b1e-40af-b8c5-c2883727d1ed.svg",
+            "video": "",
+            "video_height": 600,
+            "video_visplay": false,
+            "clickable_picture_product_destination": "",
+            "clickable_picture_product_alternative_template": "",
+            "subtitle": "",
+            "paragraph": "",
+            "secondary_video": "",
+            "secondary_video_height": 600,
+            "secondary_video_visplay": false,
+            "clickable_secondary_picture_product_destination": "",
+            "clickable_secondary_picture_product_alternative_template": "",
+            "accent_color": "#18444a",
+            "paragraph_color": "#000000",
+            "link_color": "#1c1c1c",
+            "animate_picture_click": true,
+            "margin_top": 10,
+            "margin_top_bp": 35,
+            "title_font_size": 20,
+            "title_font_size_bp": 29,
+            "paragraph_line_height": 19,
+            "paragraph_line_height_bp": 22
+          }
+        },
+        "list_geeVV8": {
+          "type": "list",
+          "settings": {
+            "color": "#2e2e30",
+            "paragraph_color": "#2e2e30",
+            "margin_top": 56,
+            "bp_margin_top": 15,
+            "clickable_list_pictures": "",
+            "alternative_template": "",
+            "animate_picture_click": true,
+            "title_style": "second",
+            "paragraph_line_height": 24,
+            "paragraph_line_height_bp": 28,
+            "direction": "r2l",
+            "enable_enumeration": false,
+            "list_id": 4,
+            "more_title": "Read more...",
+            "more_color": "",
+            "more_margin_top": 0,
+            "order_mobile": "image_title_paragraph"
+          }
+        },
+        "list_item_P4DPKb": {
+          "type": "list_item",
+          "settings": {
+            "title": "4. It Gives You a Ritual, Not Another Task",
+            "description": "<p>There is a big difference between something you should do and something you genuinely look forward to. Mindful Box becomes the latter. Subscribers often describe a subtle shift in how they relate to the box over time: it stops feeling like something they should do and becomes something they actually want to do.</p>",
+            "more": "",
+            "enable_more": false,
+            "picture": "shopify://shop_images/3._It_reconnects_you_with_the_physical_world_1.gif",
+            "parent_id": 4
+          }
+        },
+        "update_y3R7aR": {
+          "type": "update",
+          "settings": {
+            "title": "",
+            "update": "<p>✅ Each box creates a monthly moment you actually anticipate<br/><br/>✅ Community support adds inspiration, accountability, and shared meaning<br/><br/>✅ Repetition deepens the ritual, so it feels more natural with time</p>",
+            "background_color": "#fdf6ff",
+            "accent": "#fdf6ff",
+            "margin_top": 10
+          }
+        },
+        "paragraph_tG6hwc": {
+          "type": "paragraph",
+          "settings": {
+            "title": "",
+            "picture": "shopify://shop_images/feedback-4_87ec452e-e3ea-4833-9410-fd14d62373b4.svg",
+            "video": "",
+            "video_height": 600,
+            "video_visplay": false,
+            "clickable_picture_product_destination": "",
+            "clickable_picture_product_alternative_template": "",
+            "subtitle": "",
+            "paragraph": "",
+            "secondary_video": "",
+            "secondary_video_height": 600,
+            "secondary_video_visplay": false,
+            "clickable_secondary_picture_product_destination": "",
+            "clickable_secondary_picture_product_alternative_template": "",
+            "accent_color": "#18444a",
+            "paragraph_color": "#000000",
+            "link_color": "#1c1c1c",
+            "animate_picture_click": true,
+            "margin_top": 10,
+            "margin_top_bp": 35,
+            "title_font_size": 20,
+            "title_font_size_bp": 29,
+            "paragraph_line_height": 19,
+            "paragraph_line_height_bp": 22
+          }
+        },
+        "list_9AENin": {
+          "type": "list",
+          "settings": {
+            "color": "#2e2e30",
+            "paragraph_color": "#2e2e30",
+            "margin_top": 56,
+            "bp_margin_top": 15,
+            "clickable_list_pictures": "",
+            "alternative_template": "",
+            "animate_picture_click": true,
+            "title_style": "second",
+            "paragraph_line_height": 24,
+            "paragraph_line_height_bp": 28,
+            "direction": "r2l",
+            "enable_enumeration": false,
+            "list_id": 5,
+            "more_title": "Read more...",
+            "more_color": "",
+            "more_margin_top": 0,
+            "order_mobile": "image_title_paragraph"
+          }
+        },
+        "list_item_K8yDza": {
+          "type": "list_item",
+          "settings": {
+            "title": "5. It Works with Your Life, Not Against It",
+            "description": "<p>Some months, you will use everything in the box. Other months, you will light one candle, use one oil, or spend five quiet minutes with a single ritual and call that enough. Either way, it still works. That is what makes the Mindful Box different from routines that fall apart the second life gets busy.</p>",
+            "more": "",
+            "enable_more": false,
+            "picture": "shopify://shop_images/Bez_nazwy_2.gif",
+            "parent_id": 5
+          }
+        },
+        "update_Uf9GLL": {
+          "type": "update",
+          "settings": {
+            "title": "",
+            "update": "<p>✅ Pause your subscription at any time<br/><br/>✅ Cancel with just a few clicks, no questions asked</p>",
+            "background_color": "#fdf6ff",
+            "accent": "#fdf6ff",
+            "margin_top": 10
+          }
+        },
+        "paragraph_Nh3kRF": {
+          "type": "paragraph",
+          "settings": {
+            "title": "",
+            "picture": "shopify://shop_images/feedback-4_20327431-8a21-4100-9fc1-0ed9427deb00.svg",
+            "video": "",
+            "video_height": 600,
+            "video_visplay": false,
+            "clickable_picture_product_destination": "",
+            "clickable_picture_product_alternative_template": "",
+            "subtitle": "",
+            "paragraph": "",
+            "secondary_video": "",
+            "secondary_video_height": 600,
+            "secondary_video_visplay": false,
+            "clickable_secondary_picture_product_destination": "",
+            "clickable_secondary_picture_product_alternative_template": "",
+            "accent_color": "#18444a",
+            "paragraph_color": "#000000",
+            "link_color": "#1c1c1c",
+            "animate_picture_click": true,
+            "margin_top": 10,
+            "margin_top_bp": 35,
+            "title_font_size": 20,
+            "title_font_size_bp": 29,
+            "paragraph_line_height": 19,
+            "paragraph_line_height_bp": 22
+          }
+        },
+        "discount_zNP4mB": {
+          "type": "discount",
+          "settings": {
+            "title": "<p>Your Reset Is Waiting —  Get 35% Off Your First Box</p>",
+            "text": "<p>⏸️Pause anytime<br/>❌Cancel anytime  <br/>📝No commitment <br/>❤️100% happiness guarantee</p>",
+            "headline": "Add discount code:",
+            "code": "",
+            "button_text": "START ON YOUR OWN TERMS",
+            "link": "mindful-soul-box-monthly-subscription-cf",
+            "alternative_template": "s-mb-main-rede-spring-c",
+            "picture": "shopify://shop_images/MS_advertorial_cta-box.jpg",
+            "accent": "#184442",
+            "paragraph_color": "#000000",
+            "color": "#ffffff",
+            "button_color": "#ffffff",
+            "background_color": "#eefcea",
+            "padding_top": 50,
+            "padding_bottom": 50,
+            "margin_top": 30
+          }
+        }
+      },
+      "block_order": [
+        "template--19460833214789__19368941-ad76-4ff9-82d8-bb0ba68c5760-paragraph-1",
+        "list_pVYyVm",
+        "list_item_hTXqd3",
+        "update_GFWcY8",
+        "paragraph_MnDfJL",
+        "paragraph_GmhrTK",
+        "paragraph_hbDBeG",
+        "review_eb6tjK",
+        "update_N8hYVC",
+        "list_Un4CAL",
+        "list_item_zQzmAY",
+        "paragraph_gDy7qr",
+        "update_BxDMRV",
+        "paragraph_hjdbaC",
+        "list_NjKRNJ",
+        "list_item_ANrMiy",
+        "update_xCDDry",
+        "paragraph_zxDk69",
+        "list_geeVV8",
+        "list_item_P4DPKb",
+        "update_y3R7aR",
+        "paragraph_tG6hwc",
+        "list_9AENin",
+        "list_item_K8yDza",
+        "update_Uf9GLL",
+        "paragraph_Nh3kRF",
+        "discount_zNP4mB"
+      ],
+      "settings": {
+        "font_face": "lato_n4",
+        "google_font_face": "",
+        "title": "Top 5 Reasons to Try Mindful Box,  Even If You Think You’re ‘Too Busy’ to Be Mindful",
+        "subtitle": "_______",
+        "rtc_margin_top": 4,
+        "rtc_margin_top_bp": 5,
+        "title_seperator": false,
+        "title_seperator_margin_top": 15,
+        "rte_seperator": false,
+        "rte_seperator_margin_top": 15,
+        "global_picture_destination": "",
+        "global_alternative_template": "",
+        "global_animate_picture_click": false,
+        "margin_top": 63,
+        "margin_bottom": 80,
+        "bp_margin_top": 25,
+        "bp_margin_bottom": 70,
+        "header_color": "#2e2e30",
+        "show_policy": true,
+        "policy": "<p>THIS IS AN ADVERTISEMENT AND NOT AN ACTUAL NEWS ARTICLE, BLOG, OR CONSUMER PROTECTION UPDATE<br/>MARKETING DISCLOSURE: <br/>This website is a market place. As such you should know that the owner has a monetary connection to the product and services advertised on the site. The owner receives payment whenever a qualified lead is referred but that is the extent of it.<br/>ADVERTISING DISCLOSURE: <br/>This website and the products & services referred to on the site are advertising marketplaces. This website is an advertisement and not a news publication. Any photographs of persons used on this site are models. The owner of this site and of the products and services referred to on this site only provides a service where consumers can obtain and compare.</p>",
+        "enable_seperator": true,
+        "show_links": true,
+        "privacy_policy": "",
+        "terms_of_service": "",
+        "enable_seperator_links": true,
+        "policy_color": "#2e2e309c"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "section_custom_rfkwrp",
+    "19368941-ad76-4ff9-82d8-bb0ba68c5760"
+  ]
+}

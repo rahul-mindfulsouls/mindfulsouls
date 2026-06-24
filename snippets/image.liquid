@@ -1,0 +1,320 @@
+{% doc %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+    Info: Image Custom
+    Version: 1.0.0
+  ******************************************
+  @param {block} block - Block settings
+  @param {section} section - Section settings
+{% enddoc %}
+
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+%}
+
+{% style %}
+  #shopify-block-{{ block.id }}{
+    max-width: {% if block.settings.m_w_i_m != "" %} {{ block.settings.m_w_i_m }}{% else %}unset{% endif %};
+    margin-bottom: {{ block.settings.mb_m }}px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    overflow: hidden;
+    display: {% if block.settings.im_m_hide == true %}none{% else %}block{% endif %}
+  }
+  #shopify-block-{{ block.id }} img{
+    width: 100%;
+    height: 100%;
+    border-radius: {{ block.settings.br_r }}px;
+  }
+  #shopify-block-{{ block.id }} .image-mobile{
+    display: block;
+  }
+  #shopify-block-{{ block.id }} .image-tablet,
+  #shopify-block-{{ block.id }} .image-desktop{
+    display: none;
+  }
+  @media (min-width: {{breakpoint_tablet }}px){
+
+    #shopify-block-{{ block.id }}{      
+      max-width: {% if block.settings.m_w_i_t != "" %} {{ block.settings.m_w_i_t }}{% else %}unset{% endif %};
+      margin-bottom: {{ block.settings.mb_t }}px;
+      display: {% if block.settings.im_t_hide == true %}none{% else %}block{% endif %}
+    }
+    #shopify-block-{{ block.id }} .image-mobile,
+    #shopify-block-{{ block.id }} .image-desktop{
+      display: none;
+    }
+    #shopify-block-{{ block.id }} .image-tablet{
+      display: block;
+    }
+  }
+  @media (min-width: {{breakpoint_desktop }}px){
+    #shopify-block-{{ block.id }}{      
+      max-width: {% if block.settings.m_w_i_d != "" %} {{ block.settings.m_w_i_d }}{% else %}unset{% endif %};
+      margin-bottom: {{ block.settings.mb_d }}px;
+      display: {% if block.settings.im_d_hide == true %}none{% else %}block{% endif %}
+    }
+    #shopify-block-{{ block.id }} .image-mobile,
+    #shopify-block-{{ block.id }} .image-tablet{
+      display: none;
+    }
+    #shopify-block-{{ block.id }} .image-desktop{
+      display: block;
+    }
+  }
+{% endstyle %}
+<div id="shopify-block-{{ block.id }}" {{ block.shopify_attributes }}> 
+  {% liquid
+    if block.settings.im_m
+      assign img_m = block.settings.im_m
+      assign alt_m = block.settings.im_m.alt | default: shop.name | escape
+    endif
+    if block.settings.im_t
+      assign img_t = block.settings.im_t
+      assign alt_t = block.settings.im_t.alt | default: shop.name | escape
+    endif
+    if block.settings.im_d
+      assign img_d = block.settings.im_d
+      assign alt_d = block.settings.im_d.alt | default: shop.name | escape
+    endif
+    assign is_lcp = false
+    if section.settings.above_fold and block.settings.is_lcp
+      assign is_lcp = true
+    endif
+    if is_lcp
+      if img_m
+        assign image_width = 720
+        echo img_m | image_url: width: image_width | preload_tag: as: 'image' , fetchpriority:"high"
+        echo img_m | image_url: width: image_width | image_tag: class: 'image-mobile', loading: 'eager', fetchpriority: 'high', alt: alt_m
+      endif
+      if img_t
+        assign image_width = 900
+        echo img_t | image_url: width: image_width | image_tag: class: 'image-tablet', loading: 'eager', fetchpriority: 'high', alt: alt_t
+      endif
+      if img_d
+        assign image_width = 1000
+        echo img_d | image_url: width: image_width | image_tag: class: 'image-desktop', loading: 'eager', fetchpriority: 'high', alt: alt_d
+      endif
+    else
+      if img_m
+        echo img_m | image_url: width: img_m.width | image_tag: widths: "450,720", class: 'image-mobile', loading: 'lazy', alt: alt_m
+      endif
+      if img_t
+        echo img_t | image_url: width: img_t.width | image_tag: widths: "450,720,1200", class: 'image-tablet', loading: 'lazy', alt: alt_t
+      endif
+      if img_d
+        echo img_d | image_url: width: img_d.width | image_tag: widths: "450,720,1200", class: 'image-desktop', loading: 'lazy', alt: alt_d
+      endif
+    endif
+  %}
+</div>
+
+{% comment %}
+  "blocks":[
+    .
+    .
+    {
+      "type":"image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "is_lcp",
+          "label": "Is image LCP ?",
+          "info": "This is important for performance of the website ( please ask a developer if you don't know)",
+          "default": false,
+        },
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "header",
+          "content": "Image Mobile"
+        },
+        {
+          "type": "checkbox",
+          "id": "im_m_hide",
+          "label": "Hide",
+          "default": false,
+        },
+        {
+          "type": "image_picker",
+          "id": "im_m",
+          "label": "Image",
+          "visible_if": "{{ block.settings.im_m_hide == false }}"
+        },
+        {
+          "type": "header",
+          "content": "Image Tablet"
+        },
+        {
+          "type": "checkbox",
+          "id": "im_t_hide",
+          "label": "Hide",
+          "default": false,
+        },  
+        {
+          "type": "image_picker",
+          "id": "im_t",
+          "label": "Image",
+          "visible_if": "{{ block.settings.im_t_hide == false }}"
+        },  
+        {
+          "type": "header",
+          "content": "Image Desktop"
+        },
+        {
+          "type": "checkbox",
+          "id": "im_d_hide",
+          "label": "Hide",
+          "default": false,
+        },  
+        {
+          "type": "image_picker",
+          "id": "im_d",
+          "label": "Image",
+          "visible_if": "{{ block.settings.im_d_hide == false }}"
+        },
+        {
+          "type": "header",
+          "content": "Border Settings"
+        },
+        {
+          "type": "select",
+          "id": "br_style",
+          "label": "Border Style",
+          "options": [
+            {
+              "value": "solid",
+              "label": "Solid"
+            },
+            {
+              "value": "dashed",
+              "label": "Dashed"
+            },
+            {
+              "value": "dotted",
+              "label": "Dotted"
+            },
+            {
+              "value": "double",
+              "label": "Double"
+            },
+            {
+              "value": "groove",
+              "label": "Groove"
+            },
+            {
+              "value": "ridge",
+              "label": "Ridge"
+            },
+            {
+              "value": "inset",
+              "label": "Inset"
+            },
+            {
+              "value": "outset",
+              "label": "Outset"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ],
+          "default": "none",
+        },   
+        {
+          "type": "range",
+          "id": "br_w",
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Border Width",
+          "default": 1,
+          "visible_if": "{{ block.settings.br_style != 'none' }}"
+        },
+        {
+          "type": "range",
+          "id": "br_r",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Border Radius",
+          "default": 0
+        },
+        {
+          "type": "color",
+          "id": "br_c",
+          "label": "Border Color",
+          "visible_if": "{{ block.settings.br_style != 'none' }}"
+        },
+        {
+          "type": "header",
+          "content": "Size"
+        },
+        {
+          "type": "text",
+          "id": "m_w_i_m",
+          "label": "max Width Mobile",
+          "info": "example: 400px"
+        },
+        {
+          "type": "text",
+          "id": "m_w_i_t",
+          "label": "max Width Tablet",
+          "info": "example: 1000px"
+        },
+        {
+          "type": "text",
+          "id": "m_w_i_d",
+          "label": "max Width Desktop",
+          "info": "example: 1200px"
+        },
+        {
+          "type": "header",
+          "content": "Spacing"
+        },
+        {
+          "type": "paragraph",
+          "content": "Margins",
+        },
+        {
+          "type": "range",
+          "id": "mb_m",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Margin Bottom Mobile",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "mb_t",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Margin Bottom Tablet",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "mb_d",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Margin Bottom Desktop",
+          "default": 0
+        }
+      ]
+    }
+    .
+    .
+{% endcomment %}

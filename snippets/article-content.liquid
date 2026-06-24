@@ -1,0 +1,48 @@
+{% doc %}
+  @description Processes and renders the article content with support for dynamic placeholders (MS-DIVIDER, FEATURED-PRODUCTS) and automatic anchor IDs for H2 headings.
+  @param {section} section - The section object used to check for the presence of a Table of Contents block.
+  @param {article} article - The article object to render.
+  @param {block} block     - The block object.
+  @example
+    {% render 'article-content', section: section, article: article, block: block %}
+{% enddoc %}
+{% liquid
+  # Determine if the current section includes a Table of Contents block
+  assign has_toc = section.blocks | has: 'type','table_of_contents'
+  assign ms_divider_url = 'MS_divider.png' | asset_img_url: 'grande'
+  assign ms_divider = '<img src="'|append: ms_divider_url |append:'" alt="Mindful Souls" style="display: block; margin:auto; max-width: 440px; height: auto; width: 100%;">'
+  capture featured_products
+    render 'main-article-feat-products', article: article, block:block
+  endcapture
+  capture link_pills
+    render 'dynamic-link-pills', block: block
+  endcapture
+  assign content = article.content | replace: "MS-DIVIDER", ms_divider | replace: "FEATURED-PRODUCTS", featured_products | replace: "LINK-PILLS", link_pills
+%}
+{% if has_toc %}
+  {% assign content_parts = content | split: '<h2' %}
+  {%- for part in content_parts -%}
+    {%- if forloop.first -%}
+      {{ part }}
+    {%- else -%}
+      {%- assign h2_end_parts = part | split: '</h2>' -%}
+      {%- assign h2_full_tag_content = h2_end_parts | first -%}
+      {%- assign remaining_content = part | remove_first: h2_full_tag_content | remove_first: '</h2>' -%}
+      
+      {%- assign h2_split_on_gt = h2_full_tag_content | split: '>' -%}
+      {%- assign h2_attrs = h2_split_on_gt | first -%}
+      {%- assign h2_inner_html = h2_full_tag_content | remove_first: h2_attrs | remove_first: '>' -%}
+      {%- assign h2_clean_text = h2_inner_html | strip_html -%}
+      
+      {%- if h2_clean_text != blank -%}
+        <h2 id="{{ h2_clean_text | handleize }}"{{ h2_attrs }}>{{ h2_inner_html }}</h2>
+      {%- else -%}
+        <h2{{ h2_attrs }}>{{ h2_inner_html }}</h2>
+      {%- endif -%}
+      
+      {{ remaining_content }}
+    {%- endif -%}
+  {%- endfor -%}
+{% else %}
+  {{content}}
+{% endif %}

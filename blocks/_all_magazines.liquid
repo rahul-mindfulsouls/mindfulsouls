@@ -1,0 +1,164 @@
+{% doc %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+    Temporary Solution ( need to be updated )
+  ******************************************
+  @param {number} breakpoint_desktop - The minimum width in pixels at which the desktop view should be activated.
+  @param {number} breakpoint_tablet - The minimum width in pixels at which the tablet view should be activated.
+{% enddoc %}
+
+{% liquid
+    assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+    assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+    assign paid_orders = customer.orders | where: "financial_status", "paid" | where: "cancelled", false | where: "fulfillment_status","fulfilled" | sort:  "created_at"
+    assign variant_id = section.settings.digital_products.digital_product.value.first_available_variant.id
+    assign pdfs_links = section.settings.digital_products.file_link.value
+    assign magazine_orders_date = ""
+    for order in paid_orders
+      assign magazine_items = order | map: "line_items"  | where: "variant_id", variant_id
+      if magazine_items.size > 0
+        assign magazine_orders_date = magazine_orders_date  | append: order.created_at | date:"%Y-%m" | append: ","
+      endif
+    endfor
+    assign magazine_orders_date = magazine_orders_date | split: "," | compact
+    if magazine_orders_date.size > 0
+      assign magazine_orders_date_string = magazine_orders_date | join: ","
+      #assign magazine_orders_date_string = "2025-09,2025-08,2024-02,2024-03"
+      assign verified_pdfs_links = "" | split:"," | compact
+      for pdf_link in pdfs_links
+        if magazine_orders_date_string contains pdf_link.text
+          assign pdf_link_array = pdfs_links | where: "text",pdf_link.text | uniq
+          assign verified_pdfs_links = verified_pdfs_links | concat: pdf_link_array 
+        endif
+      endfor
+    endif
+
+
+    assign verified_pdfs_links = verified_pdfs_links | compact | uniq
+  %}
+  {% if  verified_pdfs_links.size > 0%}
+    {% style %}
+      #shopify-subsection-{{ section.id }} ul {
+        list-style-type: none;
+      }
+      #shopify-subsection-{{ section.id }} li {
+        display: grid;
+        grid-template-columns: 1fr max-content;
+        padding: 17px 0;
+        border-bottom: 1px solid #ACB7B2;
+        color: #2E2E30;
+        font-family: "Lato";
+        font-size:16px;
+        line-height: 110%;
+        font-weight: 400;
+      }
+      #shopify-subsection-{{ section.id }} li span {
+        margin: 0;
+
+      }
+      #shopify-subsection-{{ section.id }} li span:first-of-type{
+        grid-row: 1;
+        grid-column: 1;
+      }
+      #shopify-subsection-{{ section.id }} li span:last-of-type{
+        grid-row: 2;
+        grid-column: 1;
+      }
+      #shopify-subsection-{{ section.id }} li a {
+        grid-row: 1;
+        grid-column: 2;
+        text-decoration: none;
+        background-color: #0F6E12;
+        color: white;
+        font-family: "Lato";
+        font-size:17px;
+        line-height: 110%;
+        font-weight: 700;
+        padding: 9.5px 60px;
+        border-radius: 20px;
+      }
+      @media all and (min-width: {{ breakpoint_tablet }}px){
+        #shopify-subsection-{{ section.id }} li {
+          grid-template-columns: max-content 1fr  max-content;
+          padding: 26px 0;
+        }
+        #shopify-subsection-{{ section.id }} li span:first-of-type{
+          grid-row: 1;
+          grid-column: 1;
+        }
+        #shopify-subsection-{{ section.id }} li span:last-of-type{
+          grid-row: 1;
+          grid-column: 2;
+          margin-right: auto;
+        }
+        #shopify-subsection-{{ section.id }} li a {
+          grid-row: 1;
+          grid-column: 3;
+        }
+      } 
+    {% endstyle %}
+    <ul>
+      {% for verified_pdf in verified_pdfs_links %}
+        <li>
+          <span>{{ verified_pdf.text | append: "-01" | date: "%B %Y" }}:</span> <span>{{ section.settings.digital_products.product_name }}</span>
+          <a href="/pages/magazine?vgledition={{verified_pdf.text}}">View</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    {% style %}
+      #shopify-subsection-{{ section.id }}{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      #shopify-subsection-{{ section.id }} h1{
+        font-family: "Lato";
+        font-size:20px;
+        line-height: 110%;
+        font-weight: 600;
+        color: #2E2E30;
+        text-align: center;
+      }
+      #shopify-subsection-{{ section.id }} a {
+        text-decoration: none;
+        background-color: #0F6E12;
+        color: white;
+        font-family: "Lato";
+        font-size:17px;
+        line-height: 110%;
+        font-weight: 700;
+        padding: 9.5px 60px;
+        border-radius: 20px;
+      }
+
+      @media all and (min-width: {{ breakpoint_tablet }}){
+        #shopify-subsection-{{ section.id }} h1{
+          font-size:24px;
+        }
+      }
+    {% endstyle %}
+    <div id="shopify-subsection-{{ section.id }}" class="is-loading">
+      {{ block.settings.desc }}
+    </div>
+    <script>
+
+    </script>
+  {% endif %}
+
+{% schema %}
+  {
+    "name": "All Magazines",
+    "blocks": [],
+    "settings": [
+      {
+        "type": "richtext",
+        "id": "desc",
+        "label": "Text when customer have have no magazine",
+      }
+    ],
+    "presets": [
+      { "name": "All Magazines" }
+    ]
+  }
+{% endschema %}

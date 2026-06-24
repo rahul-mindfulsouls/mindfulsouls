@@ -1,0 +1,100 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+      
+
+    Params:
+      
+
+******************************************
+{% endcomment %}
+
+
+{% style %}
+  #shopify-block-{{ block.id }}{
+    --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+    --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+    --font-weight: {{ block.settings.font_face.weight }};
+    --font-size: {{ block.settings.font_size_mobile }}px;
+    --line-height: {{ block.settings.line_height_mobile }}%;
+    --text-color: {{ block.settings.text_color_mobile }};
+    --max-width: {{ block.settings.max_width_mobile }}px;
+    --margin-bottom: {{ block.settings.margin_bottom_mobile }}px;
+    --background: {{ block.settings.background }};
+    --border-width: {{ block.settings.border_width }}px;
+    --border-style: {{ block.settings.border_style }};
+    --border-color: {{ block.settings.border_color }};
+    --border-radius: {{ block.settings.border_radius }}px;
+
+    background: var(--background);
+    border-radius: var(--border-radius);
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    color: var(--text-color);
+    max-width: var(--max-width);
+    margin-bottom: var(--margin-bottom);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.25);
+    padding: 9px 11px;
+  }
+  #shopify-block-{{ block.id }} * {
+    color: inherit;
+    font-family: inherit;
+    font-style: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    text-align: inherit;
+    margin: 0;
+  }
+  #shopify-block-{{ block.id }} > a {
+    text-decoration: none;
+    padding: 10px;
+    background-color: white;
+    border: var(--border-width) var(--border-style) var(--border-color);
+    border-radius: var(--border-radius);
+    flex-shrink: 0;
+  }
+  #shopify-block-{{ block.id }} > div {
+    margin-left: 5px;
+    margin-right: 5px;
+  }
+
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-block-{{ block.id }}{
+      --font-size: {{ block.settings.font_size_tablet }}px;
+      --line-height: {{ block.settings.line_height_tablet }}%;
+      --text-color: {{ block.settings.text_color_tablet }};
+      --max-width: {{ block.settings.max_width_tablet }}px;
+      --margin-bottom: {{ block.settings.margin_bottom_tablet }}px;
+    }
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-block-{{ block.id }}{
+      --font-size: {{ block.settings.font_size_desktop }}px;
+      --line-height: {{ block.settings.line_height_desktop }}%;
+      --text-color: {{ block.settings.text_color_desktop }};
+      --max-width: {{ block.settings.max_width_desktop }}px;
+      --margin-bottom: {{ block.settings.margin_bottom_desktop }}px;
+    }
+  }
+{% endstyle %}
+
+{% assign points = product.price | times: 1.0 | times: block.settings.points_per_money_spent | divided_by: 100 | ceil %}
+
+<div id="shopify-block-{{ block.id }}" {{ block.shopify_attributes }}>
+  <svg width="34" height="33" viewBox="0 0 34 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M23.7083 17.0218C25.7827 15.3489 27.8905 13.6174 28.8942 12.7391C29.898 11.8609 29.9231 11.8191 28.6015 11.4176C27.2799 11.0161 24.6952 10.3804 22.0604 9.64429C20.8476 7.18513 19.8272 4.84308 19.1998 3.6135C18.5725 2.38392 18.5139 2.3839 17.8448 3.56329C17.1756 4.74269 16.038 7.16005 14.7415 9.51883C12.0565 9.63593 9.36312 9.74466 8.0499 9.81994C6.73668 9.89522 6.6782 9.93704 7.49792 11.0495C8.31764 12.162 10.0073 14.3953 11.6802 16.545C11.1281 19.1798 10.5844 21.8146 10.3251 23.1446C10.0658 24.4745 10.1076 24.508 11.3791 23.981C12.6505 23.4541 15.1765 22.375 17.6942 21.3044C20.145 22.534 22.3866 23.8137 23.6329 24.4243C24.8792 25.0349 24.9128 24.9931 24.7371 23.6464C24.5615 22.2998 24.1599 19.6733 23.7752 17.0134" fill="#F2AF5C"/>
+    <path d="M23.7718 12.2289L20.0162 11.2084L19.6398 11.0997L19.4725 10.7484C18.7867 9.36823 18.2178 8.147 17.7327 7.10144C17.3312 6.26499 16.9799 5.47037 16.7039 4.90995C16.4027 5.45364 16.043 6.16463 15.6332 6.98435C15.0728 8.09683 14.412 9.39332 13.7094 10.6647L13.4752 11.0997H12.7223C10.2548 11.2 7.81243 11.3004 6.48248 11.3757C7.31892 12.4547 8.76601 14.412 10.2716 16.3944L10.7567 17.0301L9.92027 21.2123C9.71952 22.1826 9.54386 23.0692 9.3933 23.8053L11.9026 22.7514L15.9009 21.0785L16.2689 21.2625C17.5236 21.8898 18.7782 22.5841 19.899 23.1696C20.7355 23.6129 21.4381 24.0061 22.0069 24.2821C21.8898 23.3955 21.7142 22.2161 21.5218 20.8861L21.0032 17.3898L24.349 14.6211L26.3732 12.9482C25.7292 12.7558 24.8257 12.5216 23.7885 12.2456L23.7718 12.2289ZM15.2401 32.2284L15.0226 26.5071L16.6202 26.4485L16.8377 32.1698L15.2401 32.2284ZM10.2883 7.61169L5.53728 0.920099L6.84209 0L11.5932 6.69159L10.2883 7.61169ZM0 18.1593L5.67115 17.3228L5.8969 18.9037L0.23423 19.7402L0 18.1593ZM20.9112 9.61916L24.257 10.5225C25.4113 10.832 26.3983 11.0913 27.0842 11.3004C28.0712 11.5932 28.5814 11.7855 28.7571 12.4296C28.9328 13.0737 28.5229 13.4668 27.7283 14.1025C27.2599 14.5124 26.4652 15.1648 25.5201 15.9427L22.9187 18.0756L23.2783 20.585C23.5125 22.1408 23.7133 23.4958 23.8137 24.2403C23.9391 25.2607 23.9726 25.8044 23.4206 26.1892C22.8685 26.574 22.375 26.3648 21.4466 25.9132C20.8778 25.6455 20.058 25.2022 19.0877 24.6752C18.1174 24.1483 17.0635 23.5878 15.859 23.0023L12.5467 24.3825C11.5095 24.8342 10.5644 25.2189 9.84501 25.52C8.89146 25.9132 8.37287 26.0805 7.86264 25.6706C7.3524 25.2607 7.39417 24.717 7.59492 23.6966C7.69529 23.1445 7.90445 22.1241 8.16375 20.8778L8.86633 17.4818C7.28545 15.4074 5.7297 13.3581 4.94344 12.2958C4.33283 11.4593 4.04007 10.9993 4.3161 10.397C4.59213 9.79481 5.15251 9.71952 6.15625 9.66097C7.46111 9.58569 9.90351 9.48533 12.4045 9.38495C13.0067 8.26411 13.5672 7.15163 14.0774 6.18971C14.5709 5.21943 14.9975 4.383 15.2986 3.84767C15.8088 2.95267 16.135 2.50934 16.7875 2.53444C17.4399 2.55953 17.7243 3.01957 18.1928 3.93967C18.5022 4.53354 18.8954 5.37835 19.3471 6.36536C19.7987 7.35237 20.3424 8.48995 20.8777 9.61916H20.9112Z" fill="#1A454B"/>
+    <line x1="25.3742" y1="7.62669" x2="30.145" y2="1.66312" stroke="#18444A" stroke-width="1.5"/>
+    <line x1="27.431" y1="18.1334" x2="33.3946" y2="20.5188" stroke="#18444A" stroke-width="1.5"/>
+  </svg>
+  <div>{{ block.settings.content | replace: '[points]', points }}</div>
+  {{ block.settings.link_text | link_to: block.settings.link_url, target: "_blank" }}
+</div>

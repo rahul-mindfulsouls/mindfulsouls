@@ -1,0 +1,57 @@
+{% comment %}
+  ******************************************
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+      Info:
+        Integrate the Talkable app.
+  ******************************************
+{% endcomment %}
+
+{% if section.settings.site_id != empty %}
+  <script type="text/javascript">
+    window._talkableq = [['init', {site_id: '{{ section.settings.site_id }}'}]];
+    {% if customer %}
+      _talkableq.push(['authenticate_customer', {
+        email:        '{{ customer.email }}',
+        phone_number: '{{ customer.phone }}',
+        first_name:   '{{ customer.first_name }}',
+        last_name:    '{{ customer.last_name }}'
+      }]);
+    {% endif %}
+  </script>
+  <script src="https://d2jjzw81hqbuqv.cloudfront.net/integration/clients/{{ section.settings.site_id }}.min.js" type="text/javascript" defer="defer"></script>
+{% else %}
+  <script>
+    console.debug('Talkable: Site ID is not set.');
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Talkable",
+  "tag": "section",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["custom.apps"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content",
+      "info":"This section is used to integrate the Talkable app."
+    },
+    {
+      "type": "header",
+      "content": "Developers",
+      "info": "Developers settings, please be advised before changing any."
+    },
+    {
+      "type": "text",
+      "id": "site_id",
+      "label": "Talkable Site ID"
+    }
+  ],
+  "presets": [
+    {"name": "VGL Talkable"}
+  ]
+}
+{% endschema %}

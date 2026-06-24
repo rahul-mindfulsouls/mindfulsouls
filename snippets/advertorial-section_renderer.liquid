@@ -1,0 +1,92 @@
+{% comment %}
+******************************************
+    Info:
+      section_renderer: Section renderer for Advertorial.
+    Params:
+        bp: To desktop breakpoint
+
+
+    Author: Yassine Boulila https://github.com/yassinebw0
+    Date created: 2024-07-11
+
+******************************************
+{% endcomment %}
+
+{% assign to_render_section_id = section_renderer.settings.section_id %}
+{% assign product =  section_renderer.settings.product %}
+{% assign url = '' %}
+{% if product != blank %}
+    {% assign url = product.url %}
+    {% render 'theme_css' %}
+    <script src="{{ 'global.js' | asset_url }}" async></script>
+    <script src="{{ 'product-modal.js' | asset_url }}" async></script>
+    <script src="{{ 'subscription-media-gallery.js' | asset_url }}" async></script>
+    <style>
+        #shopify-section-{{ to_render_section_id }} {
+            --layout-gap: 24px
+        }
+        
+        #shopify-section-{{ to_render_section_id }} #shopify-subblock-e9a6bed4-a99c-4052-9676-538fe5daba99 {
+            width: 100%
+        }
+
+        #shopify-section-{{ to_render_section_id }} #shopify-block-4df40957-4a90-4813-8a78-809142607c55::before {
+            height: 16px;
+        }
+
+        #shopify-section-{{ to_render_section_id }} #shopify-block-4df40957-4a90-4813-8a78-809142607c55 {
+            --font-size: 15px
+        }
+
+        @media (min-width: 1280px) {
+            #shopify-section-{{ to_render_section_id }} #shopify-block-e9a6bed4-a99c-4052-9676-538fe5daba99 {
+                --font-size: 16px;
+            }
+        }
+        
+        @media screen and (min-width: 768px) {
+            #shopify-section-{{ to_render_section_id }} #shopify-block-f9e31c5e-fa78-4bcb-acb4-6724f243abdd {
+                --font-size:32px;
+            }
+            #shopify-section-{{ to_render_section_id }} #shopify-block-716858a8-e150-4cb8-bbda-e61fe1c13fcb {
+                --padding: 14px 0;
+            }
+        }
+
+        @media screen and (min-width:320px) {
+            #shopify-subsection-{{ section_renderer.id }} #shopify-section-{{ to_render_section_id }} .product__media-wrapper {
+                max-width:100%;
+            }
+        }
+
+        #shopify-subsection-{{ section_renderer.id }} #shopify-section-{{ to_render_section_id }} slider-component > ul {
+            height: 100%;
+        }
+        
+    </style>
+{% endif %}
+
+
+<div id="shopify-subsection-{{ section_renderer.id }}" class="block-{{ section_renderer.id }}__section_renderer" {{ section_renderer.shopify_attributes }}>
+    <div id="section-to-render"></div>
+</div>
+
+<script>
+    (() => {
+    const section_id = "{{ to_render_section_id }}"
+    fetch(`{{url}}/?section_id=${section_id}`)
+        .then((response) => response.text())
+        .then((responseText) => {
+        const html = new DOMParser().parseFromString(responseText, 'text/html');
+        const targetElement = document.querySelector("#shopify-subsection-{{ section_renderer.id }} #section-to-render");
+        const sourceElement = html.querySelector(`#shopify-section-${section_id}`);
+        if (targetElement && sourceElement) {
+            targetElement.replaceWith(sourceElement);
+        }
+        })
+        .catch((e) => {
+        console.error(e);
+        });
+    })()
+</script>
+

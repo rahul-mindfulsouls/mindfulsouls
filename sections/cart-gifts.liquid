@@ -1,0 +1,103 @@
+{% comment %}
+    Metaobject variable:
+    - minimum_cart_order_value { Float }
+    - gifted_products { ArrayProducts }
+    - discount_precentage { Int }
+    - conditional_products { ArrayProducts }
+{% endcomment %}
+
+{% liquid
+    assign gifts_metaobject = section.settings.offers
+    assign cart_total = cart.items_subtotal_price | money_without_currency | times: 1
+%}
+
+
+{% assign products_to_add = "," | split:',' %}
+{%  capture products_to_add %} 
+    {% for offer in gifts_metaobject %}
+    {% assign conditional_products = offer.conditional_products.value %}
+    {% assign conditional_product_found = true %}
+    {% if conditional_products.count > 0 %}
+        {% assign conditional_product_found = false %}
+    {% endif %}
+    {% if offer.minimum_cart_order_value < cart_total  %}
+        {% unless conditional_product_found %}
+            {% for product in conditional_products %}
+                {% for item in cart.items %}
+                    {% if product.id == item.product_id %}
+                        {% assign conditional_product_found = true %}
+                    {% endif %}
+                {% endfor %}
+            {% endfor %}
+        {% endunless %}
+        
+        {% if conditional_product_found %}
+            {% for product in offer.gifted_products.value %}
+                {% assign gift_in_cart = false %}
+    
+                {% for item in cart.items %}
+                    {% if product.id == item.product_id %}
+                        {% assign gift_in_cart = true %}
+                        {% break %}
+                    {% endif %}
+                {% endfor %}
+                {% unless gift_in_cart %}
+                    {% assign id = product |  map: 'selected_or_first_available_variant' | map:'id' %}
+                    {% assign products_to_add = products_to_add | concat: id %}
+                    {
+                        id: {{ product.selected_or_first_available_variant.id }},
+                        quantity: 1,
+                        properties: {
+                            gift_id: "__{{ offer.uid }}"
+                        }
+                    },
+                {% endunless %}
+            {% endfor %}
+        {% endif %}
+    {% endif %}
+{% endfor %}
+{% endcapture %}
+
+<script>
+    const body = [{{products_to_add | lstrip}}]
+    console.log(body)
+    if (body.length > 0) {
+        (async function() {
+            const response = await fetch('/cart/add', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {'Content-Type': 'application/json'},
+            body: {items: body}
+            })
+            const cart_item = document.querySelector('cart-items')
+            cart_item.onCartUpdate()
+        })()
+    }
+</script>
+
+
+
+{% schema %}
+{
+    "name": "Cart Gifts",
+    "settings": [
+        {
+        "type": "metaobject_list",
+        "id": "offers",
+        "label": "Cart Offers",
+        "metaobject_type": "cart_gifts",
+        "limit": 12
+        }
+    ],
+    "enabled_on": {
+        "templates": [
+            "cart"
+        ]
+    },
+    "presets": [
+        {
+            "name": "Cart Gifts"
+        }
+    ]
+}
+{% endschema %}

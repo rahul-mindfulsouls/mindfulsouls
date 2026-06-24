@@ -1,0 +1,39 @@
+{% comment %}
+******************************************
+
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+
+    Params:
+        block (block): The button block in /sections/universal-header.liquid
+
+******************************************
+{% endcomment %}
+
+{% assign id = id | prepend: 'shopify-block-' %}
+
+{{ block.settings.text | link_to: block.settings.url.url, id: id }}
+
+<style>
+    #{{ id }}{
+        display: block;
+        text-align: center;
+        font-size: {{ block.settings.font_size }}px;
+        color: {{ block.settings.color }} !important;
+        background-color: {{ block.settings.color_background }};
+        border: {{ block.settings.border_size }}px solid {{ block.settings.border_color }};
+        border-radius: {{ block.settings.border_radius }}px;
+        padding: {{ block.settings.top_bottom }}px {{ block.settings.left_right }}px;
+        margin: {{ block.settings.margin_top }}px {{ block.settings.position }} 0;
+        {% if block.settings.position == "0" %}
+        width: 100%;
+        {% else %}
+        width: fit-content;
+        {% endif %}
+    }
+
+    #{{ id }}:hover{
+        color: {{ block.settings.hover_color }} !important;
+        background-color: {{ block.settings.hover_color_background }};
+        border-color: {{ block.settings.hover_border_color }};
+    }
+</style>

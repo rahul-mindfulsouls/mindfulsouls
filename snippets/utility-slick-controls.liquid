@@ -1,0 +1,568 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+      This is not a plug and play utility, it's a template to be used in all sections that will use the slider-componenet.
+******************************************
+{% endcomment %}
+{% liquid
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+  assign default_selector = '#shopify-section-' | append: section.id | append: ' slick-component'
+%}
+
+{% style %}
+  {{ default_selector }}{{ selector }}{
+    --slick-arrow-icon: {% render 'icons-all', icon: section.settings.slider_arrow_icon, color: section.settings.slider_arrow_color, css: true %};
+    --slick-arrow-icon-hover: {% render 'icons-all', icon: section.settings.slider_arrow_icon, color: section.settings.slider_arrow_color_hover, css: true %};
+    --slick-arrow-size: {{ section.settings.slider_arrow_size }}px;
+    --slick-arrow-offset: {{ section.settings.slider_arrow_offset_mobile }}px;
+    --slick-arrow-vertical-position: {{ section.settings.slider_arrow_vertical_position }}%;
+    --slick-arrow-color: {{ section.settings.slider_arrow_color }};
+    --slick-arrow-background-color: {{ section.settings.slider_arrow_background_color | default: "none" }};
+    --slick-arrow-color-hover: {{ section.settings.slider_arrow_color_hover }};
+    --slick-arrow-background-color-hover: {{ section.settings.slider_arrow_background_color_hover | default: "none" }};
+    --slick-arrow-border-color: {{ section.settings.slider_arrow_border_color }};
+    --slick-arrow-border-style: {{ section.settings.slider_arrow_border_style }};
+    --slick-arrow-border-width: {{ section.settings.slider_arrow_border_width }}px;
+    --slick-arrow-border-radius: {{ section.settings.slider_arrow_border_radius }}px;
+    --slick-dots-border-color: {{ section.settings.slider_dots_border_color }};
+    --slick-dots-border-color-active: {{ section.settings.slider_dots_border_color_active }};
+    --slick-dots-background-color: {{ section.settings.slider_dots_background_color | default: "none" }};
+    --slick-dots-background-color-active: {{ section.settings.slider_dots_background_color_active | default: "none" }};
+    --slick-dots-border-width: {{ section.settings.slider_dots_border_width }}px;
+    --slick-dots-border-radius: {{ section.settings.slider_dots_border_radius }}%;
+    --slick-dots-size: {{ section.settings.slider_dots_size }}px;
+    --slick-dots-size-active: {{ section.settings.slider_dots_size_active }}px;
+    --slick-dots-gap: {{ section.settings.slider_dots_gap }}px;
+    --slick-dots-offset: {{ section.settings.slider_dots_offset }}px;
+  }
+
+  {{ default_selector }}{{ selector }} > ul.slick-dots{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(100%);
+    bottom: calc(var(--slick-dots-offset) * -1);
+  }
+  {{ default_selector }}{{ selector }} > ul.slick-dots > li{
+    width: var(--slick-dots-size);
+    height: var(--slick-dots-size);
+    margin: 0 calc(var(--slick-dots-gap) / 2);
+    border-radius: var(--slick-dots-border-radius);
+    border: var(--slick-dots-border-width) solid var(--slick-dots-border-color);
+    background: var(--slick-dots-background-color);
+  }
+  {{ default_selector }}{{ selector }} > ul.slick-dots > li.slick-active{
+    width: var(--slick-dots-size-active);
+    height: var(--slick-dots-size-active);
+    border-color: var(--slick-dots-border-color-active);
+    background: var(--slick-dots-background-color-active);
+  }
+  {{ default_selector }}{{ selector }} > button.slick-prev::before,
+  {{ default_selector }}{{ selector }} > button.slick-next::before{
+    content: unset;
+  }
+  {{ default_selector }}{{ selector }} > button.slick-prev,
+  {{ default_selector }}{{ selector }} > button.slick-next{
+    top: var(--slick-arrow-vertical-position);
+    background: var(--slick-arrow-icon) center/contain no-repeat,var(--slick-arrow-background-color);
+    width: var(--slick-arrow-size);
+    height: var(--slick-arrow-size);
+    border: var(--slick-arrow-border-width) var(--slick-arrow-border-style) var(--slick-arrow-border-color);
+    border-radius: var(--slick-arrow-border-radius);
+    transform: translate(-50%, -50%);
+  }
+  {{ default_selector }}{{ selector }} > button.slick-prev:hover,
+  {{ default_selector }}{{ selector }} > button.slick-next:hover{
+    background: var(--slick-arrow-icon-hover) center/contain no-repeat, var(--slick-arrow-background-color-hover);
+  }
+  {{ default_selector }}{{ selector }} > button.slick-prev{
+    left: var(--slick-arrow-offset);
+    transform: translate(50%, -50%) rotate(180deg);
+  }
+  {{ default_selector }}{{ selector }} > button.slick-next{
+    right: var(--slick-arrow-offset);
+  }
+  {{ default_selector }}{{ selector }} > button.slick-arrow { z-index: 1; }
+  {{ default_selector }}{{ selector }} > ul.slick-dots li *, {{ default_selector }}{{ selector }} > ul.slick-dots li *::before { width: 100%; height: 100%; }
+  {{ default_selector }}{{ selector }} > ul.slick-dots li button::before{ content: unset; }
+  {{ default_selector }}{{ selector }} > ul.slick-dots li button::before { opacity: unset; background: unset; }
+
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    {{ default_selector }}{{ selector }}{
+      --slick-arrow-offset: {{ section.settings.slider_arrow_offset_tablet }}px;
+    }
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    {{ default_selector }}{{ selector }}{
+      --slick-arrow-offset: {{ section.settings.slider_arrow_offset_desktop }}px;
+    }
+  }
+{% endstyle %}
+
+<script type="application/json" class="{{ section.id }}-clicks">
+  {
+    "desktop": {
+      "breakpoint": {{ breakpoint_desktop }},
+      "enable": {{section.settings.touch_click_desktop | json}},
+      "area_left": {{section.settings.touch_click_area_left_desktop | default: 0}},
+      "area_right": {{section.settings.touch_click_area_right_desktop | default: 0}},
+      "offset_left": {{section.settings.touch_click_offset_left_desktop | default: 0}},
+      "offset_right": {{section.settings.touch_click_offset_right_desktop | default: 0}}
+    },
+    "tablet": {
+      "breakpoint": {{ breakpoint_tablet }},
+      "enable": {{section.settings.touch_click_tablet | json}},
+      "area_left": {{section.settings.touch_click_area_left_tablet | default: 0}},
+      "area_right": {{section.settings.touch_click_area_right_tablet | default: 0}},
+      "offset_left": {{section.settings.touch_click_offset_left_tablet | default: 0}},
+      "offset_right": {{section.settings.touch_click_offset_right_tablet | default: 0}}
+    },
+    "mobile": {
+      "enable": {{section.settings.touch_click_mobile | json}},
+      "area_left": {{section.settings.touch_click_area_left_mobile | default: 0}},
+      "area_right": {{section.settings.touch_click_area_right_mobile | default: 0}},
+      "offset_left": {{section.settings.touch_click_offset_left_mobile | default: 0}},
+      "offset_right": {{section.settings.touch_click_offset_right_mobile | default: 0}}
+    }
+  }
+</script>
+
+{% comment %} 
+  ? These settings are to be added to the section settings.
+
+  .
+  .
+  .
+  {
+    "type": "header",
+    "content": "Slider Settings",
+    "info": "Any control over the sliders please contact developers"
+  },
+  {
+    "type": "checkbox",
+    "id": "slider_adaptive_height_enable",
+    "label": "Adaptive height",
+    "default": false
+  },
+  {
+    "type": "checkbox",
+    "id": "slider_center_mode_enable",
+    "label": "Center Mode",
+    "default": false
+  },
+  {
+    "type": "header",
+    "content": "Touch/click Slide Settings",
+    "info": "Clicking/touching right/left part of the slider will move to the next/prev slide"
+  },
+  {
+    "type": "paragraph",
+    "content": "Activate touch/click slide feature"
+  },
+  {
+    "type": "checkbox",
+    "id": "touch_click_mobile",
+    "label": "Touch/click mobile",
+    "default": false
+  },
+  {
+    "type": "checkbox",
+    "id": "touch_click_tablet",
+    "label": "Touch/click tablet",
+    "default": false
+  },
+  {
+    "type": "checkbox",
+    "id": "touch_click_desktop",
+    "label": "Touch/click desktop",
+    "default": false
+  },
+  {
+    "type": "header",
+    "content": "Touch/click slide Clickable Area"
+  },
+  {
+    "type": "paragraph",
+    "content": "clickable area starts from the offset left/right. If clickable area is 30px and offset is 20px so clickable area start from 20px and end in 50px ( 30px + 20px)"
+  },
+  {
+    "type": "paragraph",
+    "content": "mobile"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_area_left_mobile",
+    "label": "Clickable area left (px)",
+    "default": "0"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_offset_left_mobile",
+    "label": "Offset left (px)",
+    "default": "0"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_area_right_mobile",
+    "label": "Clickable area right (px)",
+    "default": "0"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_offset_right_mobile",
+    "label": "Offset right (px)",
+    "default": "0"
+  },
+  {
+    "type": "paragraph",
+    "content": "tablet"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_area_left_tablet",
+    "label": "Clickable area left (px)",
+    "default": "0"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_offset_left_tablet",
+    "label": "Offset left (px)",
+    "default": "0"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_area_right_tablet",
+    "label": "Clickable area right (px)",
+    "default": "0"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_offset_right_tablet",
+    "label": "Offset right (px)",
+    "default": "0"
+  },
+  {
+    "type": "paragraph",
+    "content": "desktop"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_area_left_desktop",
+    "label": "Clickable area left (px)",
+    "default": "0"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_offset_left_desktop",
+    "label": "Offset left (px)",
+    "default": "0"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_area_right_desktop",
+    "label": "Clickable area right (px)",
+    "default": "0"
+  },
+  {
+    "type": "text",
+    "id": "touch_click_offset_right_desktop",
+    "label": "Offset right (px)",
+    "default": "0"
+  },
+  {
+    "type": "header",
+    "content": "Arrows"
+  },
+  {
+    "type": "checkbox",
+    "id": "slider_enable_arrows",
+    "label": "Enable Arrows",
+    "default": false
+  },
+  {
+    "type": "select",
+    "id": "slider_arrow_icon",
+    "label": "Arrow Icon",
+    "options": [
+      {
+        "value": "arrow-v1",
+        "label": "Simple"
+      },
+      {
+        "value": "arrow-v2",
+        "label": "Arrow Head"
+      },
+      {
+        "value": "arrow-v3",
+        "label": "Circled Arrow Head"
+      },
+      {
+        "value": "arrow-v4",
+        "label": "Arrow Head v2"
+      },
+      {
+        "value": "arrow-v5",
+        "label": "Arrow Head v3 with padding"
+      }
+    ],
+    "default": "arrow-v3",
+    "info": "Reachout for developers to add more icons"
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_size",
+    "min": 10,
+    "max": 50,
+    "step": 1,
+    "unit": "px",
+    "label": "Size",
+    "default": 20
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_offset_mobile",
+    "min": -50,
+    "max": 50,
+    "step": 1,
+    "unit": "px",
+    "label": "Offset Mobile",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_offset_tablet",
+    "min": -50,
+    "max": 50,
+    "step": 1,
+    "unit": "px",
+    "label": "Offset Tablet",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_offset_desktop",
+    "min": -50,
+    "max": 50,
+    "step": 1,
+    "unit": "px",
+    "label": "Offset Desktop",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_vertical_position",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "%",
+    "label": "Vertical Position",
+    "default": 50
+  },
+  {
+    "type": "paragraph",
+    "content": "Normal state"
+  },
+  {
+    "type": "color",
+    "id": "slider_arrow_color",
+    "label": "Arrow Color"
+  },
+  {
+    "type": "color_background",
+    "id": "slider_arrow_background_color",
+    "label": "Arrow Background Color"
+  },
+  {
+    "type": "paragraph",
+    "content": "Hover state"
+  },
+  {
+    "type": "color",
+    "id": "slider_arrow_color_hover",
+    "label": "Arrow Color"
+  },
+  {
+    "type": "color_background",
+    "id": "slider_arrow_background_color_hover",
+    "label": "Arrow Background Color"
+  },
+  {
+    "type": "paragraph",
+    "content": "Border"
+  },
+  {
+    "type": "color",
+    "id": "slider_arrow_border_color",
+    "label": "Color"
+  },
+  {
+    "type": "select",
+    "id": "slider_arrow_border_style",
+    "label": "Style",
+    "options": [
+      {
+        "value": "solid",
+        "label": "Solid"
+      },
+      {
+        "value": "dashed",
+        "label": "Dashed"
+      },
+      {
+        "value": "dotted",
+        "label": "Dotted"
+      },
+      {
+        "value": "double",
+        "label": "Double"
+      },
+      {
+        "value": "groove",
+        "label": "Groove"
+      },
+      {
+        "value": "ridge",
+        "label": "Ridge"
+      },
+      {
+        "value": "inset",
+        "label": "Inset"
+      },
+      {
+        "value": "outset",
+        "label": "Outset"
+      },
+      {
+        "value": "none",
+        "label": "None"
+      }
+    ],
+    "default": "none"
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_border_width",
+    "min": 1,
+    "max": 10,
+    "step": 1,
+    "unit": "px",
+    "label": "Width",
+    "default": 1
+  },
+  {
+    "type": "range",
+    "id": "slider_arrow_border_radius",
+    "min": 0,
+    "max": 50,
+    "step": 1,
+    "unit": "%",
+    "label": "Radius",
+    "default": 0
+  },
+  {
+    "type": "header",
+    "content": "Dots"
+  },
+  {
+    "type": "checkbox",
+    "id": "slider_enable_dots",
+    "label": "Enable Dots",
+    "default": false
+  },
+  {
+    "type": "range",
+    "id": "slider_dots_border_width",
+    "min": 1,
+    "max": 10,
+    "step": 1,
+    "unit": "px",
+    "label": "Width",
+    "default": 1
+  },
+  {
+    "type": "range",
+    "id": "slider_dots_border_radius",
+    "min": 0,
+    "max": 50,
+    "step": 1,
+    "unit": "%",
+    "label": "Radius",
+    "default": 0
+  },
+  {
+    "type": "paragraph",
+    "content": "Normal state"
+  },
+  {
+    "type": "range",
+    "id": "slider_dots_size",
+    "min": 10,
+    "max": 50,
+    "step": 1,
+    "unit": "px",
+    "label": "Size",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "slider_dots_gap",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Gap",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "slider_dots_offset",
+    "min": 0,
+    "max": 200,
+    "step": 2,
+    "unit": "px",
+    "label": "Offset",
+    "default": 50,
+    "info": "Offset from the bottom of the slider"
+  },
+  {
+    "type": "color",
+    "id": "slider_dots_border_color",
+    "label": "Border Color"
+  },
+  {
+    "type": "color_background",
+    "id": "slider_dots_background_color",
+    "label": "Color"
+  },
+  {
+    "type": "paragraph",
+    "content": "Active state"
+  },
+  {
+    "type": "range",
+    "id": "slider_dots_size_active",
+    "min": 10,
+    "max": 50,
+    "step": 1,
+    "unit": "px",
+    "label": "Size",
+    "default": 10
+  },
+  {
+    "type": "color",
+    "id": "slider_dots_border_color_active",
+    "label": "Border Color"
+  },
+  {
+    "type": "color_background",
+    "id": "slider_dots_background_color_active",
+    "label": "Color"
+  },
+  .
+  .
+  .
+
+{% endcomment %}

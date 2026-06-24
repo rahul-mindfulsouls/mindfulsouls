@@ -1,0 +1,542 @@
+{% doc %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+  ******************************************
+  @param {number} breakpoint_desktop - The minimum width in pixels at which the desktop view should be activated.
+  @param {number} breakpoint_tablet - The minimum width in pixels at which the tablet view should be activated.
+{% enddoc %}
+
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+%}
+
+{% style %}
+  #shopify-block-{{ block.id }} {
+    margin: {{ block.settings.m_m | default: '0px' }};
+    padding: {{ block.settings.p_m | default: '0px'}};
+    background: {{ block.settings.bg_c | default: 'transparent'}};
+    max-width: {% if block.settings.max_w_m != '' %}{{block.settings.max_w_m}}{% else %}unset{% endif %};
+    max-height:{% if block.settings.max_h_m != '' %}{{block.settings.max_h_m}}{% else %}unset{% endif %};
+    border-radius: {{ block.settings.br_m | default: 0}}px;
+    
+    {% if block.settings.dir_m != "none" %}
+      flex-direction: {{ block.settings.dir_m }};
+      row-gap: {{block.settings.r_gap_m | default: 0 }}px;
+      column-gap: {{block.settings.c_gap_m | default: 0 }}px;
+      justify-content: {% if block.settings.dir_m == 'row' %} {{  block.settings.hori_m }} {% else %}{{  block.settings.vert_m }}{% endif %};
+      align-items: {% if block.settings.dir_m == 'row' %} {{  block.settings.vert_m }} {% else %}{{  block.settings.hori_m }}{% endif %};
+      align-self: stretch;
+    {% endif %}
+    overflow: {% if block.settings.scroll_m %}auto{% else %}unset{% endif %};
+    display: none;
+    width: 100%;
+  }
+  #shopify-block-{{ block.id }}.is-active {
+    {% if block.settings.dir_m == "none" %}
+      display: block;
+    {% else %}
+      display: flex;
+    {% endif %}
+  }
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-block-{{ block.id }} {
+      margin: {{ block.settings.m_t | default: '0px' }};
+      padding: {{ block.settings.p_t | default: '0px'}};
+      background: {{ block.settings.bg_c | default: 'transparent'}};
+      max-width: {% if block.settings.max_w_t != '' %}{{block.settings.max_w_t}}{% else %}unset{% endif %};
+      max-height:{% if block.settings.max_h_t != '' %}{{block.settings.max_h_t}}{% else %}unset{% endif %};
+      border-radius: {{ block.settings.br_t | default: 0}}px;
+      overflow: {% if block.settings.scroll_t %}auto{% else %}unset{% endif %};
+      {% if block.settings.dir_t != "none" %}
+      flex-direction: {{ block.settings.dir_t }};
+      row-gap: {{block.settings.r_gap_t | default: 0 }}px;
+      column-gap: {{block.settings.c_gap_t | default: 0 }}px;
+      justify-content: {% if block.settings.dir_t == 'row' %} {{  block.settings.hori_t }} {% else %}{{  block.settings.vert_t }}{% endif %};
+      align-items: {% if block.settings.dir_t == 'row' %} {{  block.settings.vert_t }} {% else %}{{  block.settings.hori_t }}{% endif %};
+    {% endif %}
+    } 
+  }
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-block-{{ block.id }} {
+      margin: {{ block.settings.m_d | default: '0px' }};
+      padding: {{ block.settings.p_d | default: '0px'}};
+      background: {{ block.settings.bg_c | default: 'transparent'}};
+      max-width: {% if block.settings.max_w_d != '' %}{{block.settings.max_w_d}}{% else %}unset{% endif %};
+      max-height:{% if block.settings.max_h_d != '' %}{{block.settings.max_h_d}}{% else %}unset{% endif %};
+      border-radius: {{ block.settings.br_d | default: 0}}px;
+      overflow: {% if block.settings.scroll_d %}auto{% else %}unset{% endif %};
+      {% if block.settings.dir_d != "none" %}
+        flex-direction: {{ block.settings.dir_d }};
+        row-gap: {{block.settings.r_gap_d | default: 0 }}px;
+        column-gap: {{block.settings.c_gap_d | default: 0 }}px;
+        justify-content: {% if block.settings.dir_d == 'row' %} {{  block.settings.hori_d }} {% else %}{{  block.settings.vert_d }}{% endif %};
+        align-items: {% if block.settings.dir_d == 'row' %} {{  block.settings.vert_d }} {% else %}{{  block.settings.hori_d }}{% endif %};
+      {% endif %}
+    }
+  }
+{% endstyle %}
+
+<div id="shopify-block-{{ block.id }}" class="group {{ block.settings.name | handleize }} {%- if block.settings.active == true-%}is-active{%- endif -%}" {{ block.shopify_attributes }}>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+  {
+    "name": "Group",
+    "tag": null,
+    "blocks": [
+      { "type": "@theme" },
+      { "type": "_countries_selector" },
+      {"type": "_zeintsu_free_gift"},
+      { "type": "_zeintsu_box" },
+      {"type": "_zeintsu_summary"},
+      {"type": "_zeintsu_addon"},
+      {"type": "_zeintsu_build_summary"}
+    ],
+    "settings": [
+      {
+        "type": "text",
+        "id": "name",
+        "label": "Group Name"
+      },
+      {
+        "type": "checkbox",
+        "id": "active",
+        "label": "Show Group",
+        "info": "If set to true, it will make sure that the group and it's content is visible on init"
+      },
+      {
+        "type": "header",
+        "content": "Layout Mobile"
+      },
+      {
+        "type": "select",
+        "id": "dir_m",
+        "label": "Direcion",
+        "options": [
+          {
+            "label": "None",
+            "value": "none"
+          },
+          {
+            "label": "Vertical ‖",
+            "value": "column"
+          },
+          {
+            "label": "Vertical Reverse‖",
+            "value": "column-reverse"
+          },
+          {
+            "label": "Horizontal ═",
+            "value": "row"
+          },
+          {
+            "label": "Horizontal Reverse ═",
+            "value": "row-reverse"
+          },
+        ],
+        "default": "none"
+      },
+      {
+        "type": "select",
+        "id": "vert_m",
+        "label": "Vertical Alignement",
+        "options": [
+          {
+            "label": "Top",
+            "value": "flex-start"
+          },
+          {
+            "label": "Center",
+            "value": "center"
+          },
+          {
+            "label": "Bottom",
+            "value": "flex-end"
+          }
+        ],
+        "default": "center"
+      },
+      {
+        "type": "select",
+        "id": "hori_m",
+        "label": "Horizontal Alignement",
+        "options": [
+          {
+            "label": "Left",
+            "value": "flex-start"
+          },
+          {
+            "label": "Center",
+            "value": "center"
+          },
+          {
+            "label": "Right",
+            "value": "flex-end"
+          }
+        ],
+        "default": "center"
+      },
+      {
+        "type": "number",
+        "id": "r_gap_m",
+        "label": "Row Gap (px)",
+        "info": "Controls the vertical spacing between items in the layout."
+      },
+      {
+        "type": "number",
+        "id": "c_gap_m",
+        "label": "Column Gap (px)",
+        "info": "Controls the horizontal spacing between items in the layout."
+      },
+      {
+        "type": "color_background",
+        "id": "bg_m",
+        "label": "Background Color"
+      },
+      {
+        "type": "checkbox",
+        "id": "scroll_m",
+        "label": "Enable Scroll ?",
+        "info": "Enable scrolling if the content exceeds the fixed height of the container."
+      },
+      {
+        "type": "header",
+        "content": "Layout Tablet"
+      },
+      {
+        "type": "select",
+        "id": "dir_t",
+        "label": "Direcion",
+        "options": [
+          {
+            "label": "None",
+            "value": "none"
+          },
+          {
+            "label": "Vertical ‖",
+            "value": "column"
+          },
+          {
+            "label": "Vertical Reverse‖",
+            "value": "column-reverse"
+          },
+          {
+            "label": "Horizontal ═",
+            "value": "row"
+          },
+          {
+            "label": "Horizontal Reverse ═",
+            "value": "row-reverse"
+          },
+        ],
+        "default": "none"
+      },
+      {
+        "type": "select",
+        "id": "vert_t",
+        "label": "Vertical Alignement",
+        "options": [
+          {
+            "label": "Top",
+            "value": "flex-start"
+          },
+          {
+            "label": "Center",
+            "value": "center"
+          },
+          {
+            "label": "Bottom",
+            "value": "flex-end"
+          }
+        ],
+        "default": "center"
+      },
+      {
+        "type": "select",
+        "id": "hori_t",
+        "label": "Horizontal Alignement",
+        "options": [
+          {
+            "label": "Left",
+            "value": "flex-start"
+          },
+          {
+            "label": "Center",
+            "value": "center"
+          },
+          {
+            "label": "Right",
+            "value": "flex-end"
+          }
+        ],
+        "default": "center"
+      },
+      {
+        "type": "number",
+        "id": "r_gap_t",
+        "label": "Row Gap (px)",
+        "info": "Controls the vertical spacing between items in the layout."
+      },
+      {
+        "type": "number",
+        "id": "c_gap_t",
+        "label": "Column Gap (px)",
+        "info": "Controls the horizontal spacing between items in the layout."
+      },
+      {
+        "type": "color_background",
+        "id": "bg_t",
+        "label": "Background Color"
+      },
+      {
+        "type": "checkbox",
+        "id": "scroll_t",
+        "label": "Enable Scroll ?",
+        "info": "Enable scrolling if the content exceeds the fixed height of the container."
+      },
+      {
+        "type": "header",
+        "content": "Layout Desktop"
+      },
+      {
+        "type": "select",
+        "id": "dir_d",
+        "label": "Direcion",
+        "options": [
+          {
+            "label": "None",
+            "value": "none"
+          },
+          {
+            "label": "Vertical ‖",
+            "value": "column"
+          },
+          {
+            "label": "Vertical Reverse‖",
+            "value": "column-reverse"
+          },
+          {
+            "label": "Horizontal ═",
+            "value": "row"
+          },
+          {
+            "label": "Horizontal Reverse ═",
+            "value": "row-reverse"
+          },
+        ],
+        "default": "none"
+      },
+      {
+        "type": "select",
+        "id": "vert_d",
+        "label": "Vertical Alignement",
+        "options": [
+          {
+            "label": "Top",
+            "value": "flex-start"
+          },
+          {
+            "label": "Center",
+            "value": "center"
+          },
+          {
+            "label": "Bottom",
+            "value": "flex-end"
+          }
+        ],
+        "default": "center"
+      },
+      {
+        "type": "select",
+        "id": "hori_d",
+        "label": "Horizontal Alignement",
+        "options": [
+          {
+            "label": "Left",
+            "value": "flex-start"
+          },
+          {
+            "label": "Center",
+            "value": "center"
+          },
+          {
+            "label": "Right",
+            "value": "flex-end"
+          }
+        ],
+        "default": "center"
+      },
+      {
+        "type": "number",
+        "id": "r_gap_d",
+        "label": "Row Gap (px)",
+        "info": "Controls the vertical spacing between items in the layout."
+      },
+      {
+        "type": "number",
+        "id": "c_gap_d",
+        "label": "Column Gap (px)",
+        "info": "Controls the horizontal spacing between items in the layout."
+      },
+      {
+        "type": "color_background",
+        "id": "bg_c",
+        "label": "Background Color"
+      },
+      {
+        "type": "checkbox",
+        "id": "scroll_d",
+        "label": "Enable Scroll ?",
+        "info": "Enable scrolling if the content exceeds the fixed height of the container."
+      },
+      {
+        "type": "header",
+        "content": "Border Radius"
+      },
+      {
+        "type": "range",
+        "id": "br_m",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Mobile",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "br_t",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Tablet",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "br_d",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Desktop",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Spacing"
+      },
+      {
+        "type": "paragraph",
+        "content": "Margins",
+      },
+      {
+        "type": "paragraph",
+        "content": "Add space values in this order: top → right → bottom → left. e.g. 10px 10px 10px 10px",
+      },
+      {
+        "type": "text",
+        "id": "m_m",
+        "label": "Margin Mobile",
+        "placeholder": "10px 10px 10px 10px",
+      },
+      {
+        "type": "text",
+        "id": "m_t",
+        "label": "Margin Tablet",
+        "placeholder": "10px 10px 10px 10px",
+      },
+      {
+        "type": "text",
+        "id": "m_d",
+        "label": "Margin Desktop",
+        "placeholder": "10px 10px 10px 10px",
+      },
+      {
+        "type": "paragraph",
+        "content": "Paddings",
+      },
+      {
+        "type": "paragraph",
+        "content": "Add space values in this order: top → right → bottom → left. e.g. 10px 10px 10px 10px",
+      },
+      {
+        "type": "text",
+        "id": "p_m",
+        "label": "Padding Mobile",
+        "placeholder": "10px 10px 10px 10px",
+      },
+      {
+        "type": "text",
+        "id": "p_t",
+        "label": "Padding Tablet",
+        "placeholder": "10px 10px 10px 10px",
+      },
+      {
+        "type": "text",
+        "id": "p_d",
+        "label": "Padding Desktop",
+        "placeholder": "10px 10px 10px 10px",
+      },
+      {
+        "type": "header",
+        "content": "Max Width"
+      },
+      {
+        "type": "text",
+        "id": "max_w_m",
+        "label": "Max Width Mobile",
+        "placeholder": "400px"
+      },
+      {
+        "type": "text",
+        "id": "max_w_t",
+        "label": "Max Width Tablet",
+        "placeholder": "400px"
+      },
+      {
+        "type": "text",
+        "id": "max_w_d",
+        "label": "Max Width Desktop",
+        "placeholder": "400px"
+      },
+      {
+        "type": "header",
+        "content": "Max Height"
+      },
+      {
+        "type": "text",
+        "id": "max_h_m",
+        "label": "Max Height Mobile",
+        "placeholder": "400px"
+      },
+      {
+        "type": "text",
+        "id": "max_h_t",
+        "label": "Max Height Tablet",
+        "placeholder": "400px"
+      },
+      {
+        "type": "text",
+        "id": "max_h_d",
+        "label": "Max Height Desktop",
+        "placeholder": "400px"
+      },
+      {
+        "type": "header",
+        "content": "Developers"
+      },
+      {
+        "type": "text",
+        "id": "class",
+        "label": "Class"
+      }
+    ],
+    "presets": [
+      { "name": "Group" }
+    ]
+  }
+{% endschema %}

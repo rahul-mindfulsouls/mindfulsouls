@@ -1,0 +1,17 @@
+{%- comment -%}
+  ******************************************
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+      Info:
+        Render the required hreflangs entries
+
+  ******************************************
+{%- endcomment -%}
+
+{% liquid
+  if shop.metaobjects.hreflang_tags['hreflang-tags-main']
+    assign tags = shop.metaobjects.hreflang_tags['hreflang-tags-main'].tags.value
+    for tag in tags
+      echo tag.lang | prepend: '<link rel="alternate" hreflang="' | append: '" href="' | append: tag.href | append: '"/>'
+    endfor
+  endif
+%}

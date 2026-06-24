@@ -1,0 +1,106 @@
+{% comment %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+      Info:
+        Renders compare block snippet
+      Accept:
+        - block: {object} block object.
+        - breakpoint_desktop: {number} break point desktop.
+        - breakpoint_tablet: {number} break point tablet.
+      Usage:
+      {% render "compare-block" 
+        block: block,
+        breakpoint_desktop: breakpoint_desktop,
+        breakpoint_tablet: breakpoint_tablet
+      %}
+  ******************************************
+{% endcomment %}
+
+{% liquid
+  assign compare_cards = section.blocks | where: 'type', 'card'
+  assign compare_text = block.settings.compare-text
+%}
+{% style %}
+  #shopify-block-{{ block.id }}{
+    --width: 100%;
+    {% if block.settings.max_width_mobile and block.settings.max_width_mobile != 0 %}
+    --max-width: {{block.settings.max_width_mobile | default: 0}}px;
+    {% else %}
+    --max-width: 100%;
+    {% endif %}
+    --margin-bottom: {{block.settings.margin_bottom_mobile | default: 0 }}px;
+
+    width: var(--width);
+    max-width: var(--max-width);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: var(--margin-bottom);
+    display:grid;
+    {% if compare_cards.size > 1 %}
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    {% endif %}
+  }
+  #shopify-block-{{ block.id }} .compare-block__vs{
+    --margin-vertical: 10px;
+    --font-size: 18px;
+
+    color: black;
+    margin-right: var(--margin-vertical);
+    margin-left: var(--margin-vertical);
+    font-size: var(--font-size);
+    line-height: 150%;
+    font-weight: 700;
+    margin-top: auto;
+    margin-bottom: 30px;
+  }
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-block-{{ block.id }}{
+      --width: 100%;
+      {% if block.settings.max_width_tablet and block.settings.max_width_tablet != 0 %}
+        --max-width: {{block.settings.max_width_tablet | default: 0}}px;
+      {% else %}
+      --max-width: 100%;
+      {% endif %}
+      --margin-bottom: {{block.settings.margin_bottom_tablet | default: 0}}px;
+    }
+    #shopify-block-{{ block.id }} .compare-block__vs{
+      --margin-vertical: 24px;
+      --font-size: 24px;
+    }
+  }
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-block-{{ block.id }}{
+      --width: 100%;
+      {% if block.settings.max_width_desktop and block.settings.max_width_desktop != 0 %}
+      --max-width: {{block.settings.max_width_desktop | default: 0}}px;
+      {% else %}
+      --max-width: 100%;
+      {% endif %}
+      --margin-bottom: {{block.settings.margin_bottom_desktop | default: 0}}px;
+    }
+    #shopify-block-{{ block.id }} .compare-block__vs{
+      --margin-vertical: 24px;
+      --font-size: 24px;
+    }
+  }
+{% endstyle %}
+<div id="shopify-block-{{ block.id }}" class="compare-block">
+  {% assign block_index = 0 %}
+  {% for block in section.blocks %}
+    {% case block.type %} 
+      {% when "card" %}
+        {% assign block_index = block_index | plus: 1 %}
+        {% if block_index == 2 %}
+          <div class="compare-block__vs">{{compare_text}}</div>
+        {% endif %}
+        <div id="shopify-block-{{ block.id }}">
+        {% render "compare-card" 
+          block: block,
+          breakpoint_desktop: breakpoint_desktop,
+          breakpoint_tablet: breakpoint_tablet
+        %}
+      </div>
+    {% endcase %}
+  {% endfor%}
+</div>

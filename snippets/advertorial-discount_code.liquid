@@ -1,0 +1,90 @@
+{% comment %}
+******************************************
+    Params:
+        code: The discount_code block of advertorial section.
+
+        Behaviour:
+            bp: To desktop breakpoint
+
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Date created: 2022-09-01
+
+******************************************
+{% endcomment %}
+
+{% if code.settings.code != "" %}
+<div class="block-{{ code.id }}__discount_code" {{ code.shopify_attributes }}>
+    <h3>{{ code.settings.title }}</h3>
+    <p class="block-{{ code.id }}__discount_code-headline">{{ code.settings.headline }}</p>
+    <p class="block-{{ code.id }}__discount_code-code" >{{ code.settings.code }}</p>
+    {{ code.settings.description | replace_first: '<p', '<p class="block-id__discount_code-description"' | replace_first: 'id', code.id }}
+</div>
+
+<style>
+    .block-{{ code.id }}__discount_code{
+        margin: {{code.settings.margin_top}}px auto 0px;
+        width: fit-content;
+    }
+    .block-{{ code.id }}__discount_code>h3:empty{
+        display: none;
+    }
+    .block-{{ code.id }}__discount_code>h3,
+    .block-{{ code.id }}__discount_code-headline,
+    .block-{{ code.id }}__discount_code-description{
+        font-family: var(--font-family);
+        font-style: normal;
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 22px;
+        text-align: center;
+        color: #2E2E30;
+        margin: 0px;
+    }
+    .block-{{ code.id }}__discount_code>h3{
+        font-weight: 900;
+    }
+    .block-{{ code.id }}__discount_code-headline{
+        margin-top: 14px;
+    }
+    .block-{{ code.id }}__discount_code-code{
+        border: 2px dashed {{ code.settings.code_color }};
+        margin: 11px auto 12px;
+        width: fit-content;
+        padding: 8px 28px;
+        font-family: var(--font-family);
+        font-style: normal;
+        font-weight: 900;
+        font-size: 24px;
+        line-height: 29px;
+        text-align: center;
+        color: {{ code.settings.code_color }};
+    }
+
+    @media screen and (min-width: {{ bp }}) {
+        .block-{{ code.id }}__discount_code{
+            margin-top: {{ code.settings.margin_top_bp }}px;
+        }
+        .block-{{ code.id }}__discount_code>h3{
+            font-weight: 900;
+            font-size: 24px;
+            line-height: 29px;
+        }
+        .block-{{ code.id }}__discount_code-headline,
+        .block-{{ code.id }}__discount_code-description{
+            font-size: 24px;
+            line-height: 29px;
+        }
+        .block-{{ code.id }}__discount_code-headline{
+            margin-top: 26px;
+        }
+        .block-{{ code.id }}__discount_code-code{
+            margin: 11px auto 13px;
+            min-width: 360px;
+            padding-left: unset;
+            padding-right: unset;
+        }
+    }
+</style>
+
+
+{% endif %}

@@ -1,0 +1,189 @@
+if (!customElements.get('slick-component')) {
+  const jqueryScript = document.createElement("script");
+  jqueryScript.src = "{{ 'jquery.js' | asset_url }}";
+  jqueryScript.defer = true;
+  const slickScript = document.createElement("script");
+  slickScript.src = "{{ 'slick.js' | asset_url }}";
+  slickScript.defer = true;
+
+  const slickCss = document.createElement("link");
+  slickCss.href = "{{ 'slick.css' | asset_url }}";
+  slickCss.rel = "stylesheet";
+  slickCss.type = "text/css";
+  slickCss.media="print"
+  slickCss.onload=slickCss.media='all'
+
+  window.addEventListener("jquery-loaded", function (e) {
+    document.body.appendChild(slickCss)
+    document.body.appendChild(slickScript)
+    window.addEventListener("slick-loaded", function (e) {
+      document.querySelectorAll("slick-component").forEach(function (slider) { if(!slider.slick) slider.initSlider() })
+      window.removeEventListener("slick-loaded", e)
+    }, { capture: true })
+    window.removeEventListener("jquery-loaded", e)
+  }, { once: true });
+
+  if ('jQuery' in window) {
+    window.dispatchEvent(new Event("jquery-loaded"))
+  } else {
+    document.body.appendChild(jqueryScript)
+  }
+
+  customElements.define('slick-component', class SlickComponent extends HTMLElement {
+    constructor() {
+      super()
+    }
+
+    connectedCallback() {
+      this.slickObj = { mobileFirst: true };
+      this.section_id = this.getAttribute("section-id");
+
+      if (this.section_id) {
+        this.shopify_section = document.getElementById(`shopify-section-${this.section_id}`);
+      } else {
+        this.shopify_section = this.closest(`[id^="shopify-section-"]`);
+      }
+
+      this.breakpoints = this.getAttribute("breakpoints").split("|").map(function (breakpoint) { return breakpoint.split("-") });
+
+      this.parsed_attributes = Object.values(this.attributes).filter(function (attribute) { return attribute.name.includes("slick-") }).map(function (attribute) {
+        attribute.slick_name = attribute.name.split("slick-")[1].replace(/(_\w)/g, function (m) { return m[1].toUpperCase() });
+        if (attribute.value.includes("|")) return attribute;
+        if (isNaN(attribute.value)) {
+          if (/^(true|false)$/i.test(attribute.value)) {
+            this.slickObj[attribute.slick_name] = attribute.value === "true"
+          } else {
+            this.slickObj[attribute.slick_name] = attribute.value
+          }
+        } else {
+          this.slickObj[attribute.slick_name] = Number(attribute.value)
+        }
+      }.bind(this)).filter(function (attribute) { return !!attribute })
+
+      this.slickObj.responsive = this.breakpoints.map(function (breakpoint, index) {
+        let settings = {}
+        if (breakpoint[1] == 'slick') {
+          settings = Object.assign({}, ...this.parsed_attributes.map(function (attribute) {
+            if (isNaN(attribute.value.split("|")[index])) {
+              if (/^(true|false)$/i.test(attribute.value.split("|")[index])) {
+                return { [attribute.slick_name]: attribute.value.split("|")[index] === "true" }
+              } else {
+                return { [attribute.slick_name]: attribute.value.split("|")[index] }
+              }
+            } else {
+              return { [attribute.slick_name]: Number(attribute.value.split("|")[index]) }
+            }
+          }))
+        } else { settings = "unslick" }
+        return { breakpoint: Number(breakpoint[0]), settings: settings }
+      }.bind(this))
+
+      if (window.design_mode && 'jQuery' in window && typeof window.jQuery.fn.slick !== "undefined") this.initSlider()
+    }
+
+    cleanStaleSliderMarkup() {
+      const track = this.querySelector(':scope > .slick-list > .slick-track');
+
+      if (track) {
+        Array.from(track.children).forEach(function (slide) {
+          if (slide.classList.contains('slick-cloned')) return;
+
+          slide.classList.remove('slick-slide', 'slick-active', 'slick-center', 'slick-visible', 'slick-current');
+          slide.removeAttribute('aria-hidden');
+          slide.removeAttribute('data-slick-index');
+          slide.removeAttribute('role');
+          slide.removeAttribute('id');
+          slide.removeAttribute('tabindex');
+          slide.style.width = '';
+          this.appendChild(slide);
+        }.bind(this));
+      }
+
+      this.querySelectorAll(':scope > .slick-list, :scope > .slick-dots, :scope > .slick-arrow').forEach(function (element) {
+        element.remove();
+      });
+
+      this.classList.remove('slick-slider', 'slick-initialized', 'slick-dotted', 'slick-loading');
+    }
+
+    initSlider() {
+      if (this.classList.contains('slick-initialized')) {
+        if (this.slick && !this.slick.unslicked) return;
+        this.cleanStaleSliderMarkup();
+      }
+
+      if(window.jQuery !== undefined && window.jQuery.fn.slick !== undefined) {
+        window.jQuery(this).slick(this.slickObj);
+      } else if(window.$ !== undefined && window.$.fn.slick !== undefined) {
+        window.$(this).slick(this.slickObj);
+      } else {
+        console.error("Slick is not loaded")
+      }
+
+      if (this.section_id) {
+        const clicksSettings = document.querySelector(`.${this.section_id}-clicks`)
+        if (clicksSettings) {
+          this.clicks = JSON.parse(clicksSettings.innerHTML)
+          this.initClickAndTouch();
+        }
+      }
+
+      if (this.breakpoints.length > 1 && this.getAttribute("breakpoints") && this.getAttribute("breakpoints").includes("unslick")) {
+        if (this.slick.unslicked) {
+          window.addEventListener('resize', debounce(function () {
+            this.reinitSlider();
+          }.bind(this), 500));
+        } else {
+          window.jQuery(this).on('destroy', function (event, slick) {
+            window.addEventListener('resize', debounce(function () {
+              this.reinitSlider();
+            }.bind(this), 500));
+          }.bind(this))
+        }
+      }
+    }
+
+    reinitSlider() {
+      const current_breakpoint = this.findBreakpoint(this.slick.breakpoints)
+      if (current_breakpoint !== undefined && current_breakpoint !== this.slick.activeBreakpoint){
+        this.slick.reinit();
+      }
+    }
+
+    moveSlider(event, area_left, area_right, offset_left, offset_right) {
+      const mouseX = event.clientX;
+      const min_clickable_point_left = offset_left;
+      const max_clickable_point_left = area_left + min_clickable_point_left;
+      const min_clickable_point_right = window.innerWidth - offset_right;
+      const max_clickable_point_right = min_clickable_point_right - area_right;
+      if (mouseX > min_clickable_point_left && mouseX < max_clickable_point_left) {
+        this.slick.slickPrev()
+      } else if (mouseX < min_clickable_point_right && mouseX > max_clickable_point_right) {
+        this.slick.slickNext()
+      }
+    }
+
+    clickAndTouch(event) {
+      const currentWidth = window.innerWidth;
+      if (this.clicks.desktop && this.clicks.desktop.enable && currentWidth >= this.clicks.desktop.breakpoint) {
+        this.moveSlider(event, this.clicks.desktop.area_left, this.clicks.desktop.area_right, this.clicks.desktop.offset_left, this.clicks.desktop.offset_right)
+      } else if (this.clicks.tablet && this.clicks.tablet.enable && currentWidth >= this.clicks.tablet.breakpoint && currentWidth < this.clicks.desktop.breakpoint) {
+        this.moveSlider(event, this.clicks.tablet.area_left, this.clicks.tablet.area_right, this.clicks.tablet.offset_left, this.clicks.tablet.offset_right)
+      } else if (this.clicks.mobile && this.clicks.mobile.enable && currentWidth < this.clicks.tablet.breakpoint) {
+        this.moveSlider(event, this.clicks.mobile.area_left, this.clicks.mobile.area_right, this.clicks.mobile.offset_left, this.clicks.mobile.offset_right)
+      }
+    }
+
+    initClickAndTouch() {
+      this.shopify_section.addEventListener('click', this.clickAndTouch.bind(this));
+    }
+
+    findBreakpoint(breakpoints) {
+      const unique_breakpoints= Array(...(new Set(breakpoints)))
+      return unique_breakpoints.find(function(breakpoint, index){
+        let next = unique_breakpoints[index + 1] || null;
+        return window.innerWidth >= breakpoint && (next === null || window.innerWidth < next);
+      });
+    }
+  })
+}

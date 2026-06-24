@@ -1,0 +1,29 @@
+{% style %}
+  #shopify-block-{{ block.id }} {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 0px;
+    margin-bottom: {{ block.settings.margin_bottom | default: 8 }}px;
+    padding: {{ block.settings.padding_vertical | default: 10 }}px {{ block.settings.padding_horizontal | default: 12 }}px;
+    background-color: {{ block.settings.background_color | default: '#EDF7E9' }};
+    color: {{ block.settings.text_color | default: '#176B2C' }};
+    font-size: {{ block.settings.font_size | default: 13 }}px;
+    font-weight: {{ block.settings.font_weight | default: 400 }};
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  #shopify-block-{{ block.id }} * {
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  #shopify-block-{{ block.id }} p {
+    margin: 0;
+  }
+{% endstyle %}
+
+<div id="shopify-block-{{ block.id }}" class="cart-drawer__discount-ribbon" {{ block.shopify_attributes }}>
+  {{ block.settings.text | default: 'Discount has been applied' }}
+</div>

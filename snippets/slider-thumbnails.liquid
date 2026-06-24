@@ -1,0 +1,393 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+
+    Params:
+      breakpoint_tablet: (int): breakpoint for tablet devices
+      breakpoint_desktop: (int): breakpoint for desktop devices
+      snippet_settings: {object} settings
+      as_for_nav: related main slider selector
+      images: [array] array of images
+      image_id: the id of the image in the snippet_settings
+
+******************************************
+{% endcomment %}
+
+{% if snippet_settings.thumbnail_mobile or snippet_settings.thumbnail_tablet or snippet_settings.thumbnail_desktop %}
+  {% style %}
+    #shopify-section-{{section.id}} slick-component.thumbnails {
+      --display: {% if snippet_settings.thumbnail_mobile  %}flex{% else %}none{% endif %};
+      --max-width: {% if snippet_settings.thumbnail_max_width_mobile and snippet_settings.thumbnail_max_width_mobile != 0 %}{{snippet_settings.thumbnail_max_width_mobile}}px {% else %}unset{% endif %};
+      --margin-top: {{ snippet_settings.thumbnail_margin_top_mobile | default: 0 }}px;
+
+      max-width: var(--max-width);
+      width: 100%;
+      margin-top: var(--margin-top);
+      display: var(--display);
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      margin-right: auto;
+      margin-left: auto;
+    }
+    #shopify-section-{{section.id}} .slick-dots{
+      display: none !important;
+    }
+
+    #shopify-section-{{section.id}} slick-component.thumbnails .thumbnails__single{
+      --border-radius: {{snippet_settings.thumbnail_border_radius | default: 0 }}px;
+      --border: {{snippet_settings.thumbnail_border_width_mobile | default: 0}}px {{snippet_settings.thumbnail_border_style}} transparent;
+      --gap: {{snippet_settings.thumbnail_gap_mobile | default: 0}}px;
+      --display: none;
+
+      display: var(--display);
+      border-radius: var(--border-radius);
+      border: var(--border);
+      margin-right: calc( var(--gap) / 2 );
+      margin-left: calc( var(--gap) / 2 );
+      cursor: pointer;
+    }
+
+    #shopify-section-{{section.id}} slick-component.thumbnails .thumbnails__single.slick-current{
+      --border: {{snippet_settings.thumbnail_border_width_mobile | default: 0}}px {{snippet_settings.thumbnail_border_style}} {{snippet_settings.thumbnail_border_color_mobile}};
+
+      border: var(--border);
+    }
+    #shopify-section-{{section.id}} slick-component.thumbnails .thumbnails__single:nth-of-type(-n+{{snippet_settings.thumbnail_slides_to_show_mobile}}){
+      display: block;
+    }
+    #shopify-section-{{section.id}} slick-component.thumbnails.slick-initialized .thumbnails__single{
+      --display: block;
+
+      display: var(--display);
+    }
+    #shopify-section-{{section.id}} slick-component.thumbnails .thumbnails__single img{
+      width: 100%;
+      height: 100%;
+      border-radius: var(--border-radius);
+    }
+    @media all and (min-width:{{breakpoint_tablet}}px){
+      #shopify-section-{{section.id}} slick-component.thumbnails {
+        --display: {% if snippet_settings.thumbnail_tablet %}flex{% else %}none{% endif %};
+        --max-width: {% if snippet_settings.thumbnail_max_width_tablet and snippet_settings.thumbnail_max_width_tablet != 0 %}{{snippet_settings.thumbnail_max_width_tablet}}px {% else %}unset{% endif %};
+        --margin-top: {{ snippet_settings.thumbnail_margin_top_tablet | default: 0 }}px;
+      }
+      #shopify-section-{{section.id}} slick-component.thumbnails .thumbnails__single{
+        --border: {{snippet_settings.thumbnail_border_width_tablet | default: 0}}px {{snippet_settings.thumbnail_border_style}} transparent;
+        --gap: {{snippet_settings.thumbnail_gap_tablet | default: 0}}px;
+        --display: none;
+      }
+
+      #shopify-section-{{section.id}} slick-component.thumbnails .thumbnails__single.slick-current{
+        --border: {{snippet_settings.thumbnail_border_width_tablet | default: 0}}px {{snippet_settings.thumbnail_border_style}} {{snippet_settings.thumbnail_border_color_tablet}};
+      }
+      #shopify-section-{{section.id}} slick-component.thumbnails .thumbnails__single:nth-of-type(-n+{{snippet_settings.thumbnail_slides_to_show_tablet}}){
+        display: block;
+      }
+      #shopify-section-{{section.id}} slick-component.thumbnails.slick-initialized .thumbnails__single{
+        --display: block;
+
+        display: var(--display);
+      }
+      #shopify-section-{{section.id}} slick-component.thumbnails .thumbnails__single img{
+        border-radius: var(--border-radius);
+      }
+    }
+    @media all and (min-width:{{breakpoint_desktop}}px){
+      #shopify-section-{{section.id}} slick-component.thumbnails {
+        --display: {% if snippet_settings.thumbnail_desktop %}flex{% else %}none{% endif %};
+        --max-width: {% if snippet_settings.thumbnail_max_width_desktop and snippet_settings.thumbnail_max_width_desktop != 0 %}{{snippet_settings.thumbnail_max_width_desktop}}px {% else %}unset{% endif %};
+        --margin-top: {{ snippet_settings.thumbnail_margin_top_desktop | default: 0 }}px;
+      }
+      #shopify-section-{{section.id}} slick-component.thumbnails .thumbnails__single{
+        --border: {{snippet_settings.thumbnail_border_width_desktop | default: 0}}px {{snippet_settings.thumbnail_border_style}} transparent;
+        --gap: {{snippet_settings.thumbnail_gap_desktop | default: 0}}px;
+        --display: none;
+      }
+
+      #shopify-section-{{section.id}} slick-component.thumbnails .thumbnails__single.slick-current{
+        --border: {{snippet_settings.thumbnail_border_width_desktop | default: 0}}px {{snippet_settings.thumbnail_border_style}} {{snippet_settings.thumbnail_border_color_desktop}};
+      }
+      #shopify-section-{{section.id}} slick-component.thumbnails .thumbnails__single:nth-of-type(-n+{{snippet_settings.thumbnail_slides_to_show_desktop}}){
+        display: block;
+      }
+      #shopify-section-{{section.id}} slick-component.thumbnails.slick-initialized .thumbnails__single{
+        --display: block;
+
+        display: var(--display);
+      }
+      #shopify-section-{{section.id}} slick-component.thumbnails .thumbnails__single img{
+        border-radius: var(--border-radius);
+      }
+    }
+  {% endstyle %}
+
+  <slick-component
+    class="thumbnails"
+    breakpoints = "0-{{ snippet_settings.structure_mobile }}|{{ breakpoint_tablet }}-{{ snippet_settings.structure_tablet | split: '-' | first }}|{{ breakpoint_desktop }}-{{ snippet_settings.structure_desktop | split: '-' | first }}"
+    slick-dots="false"
+    slick-arrows="{{ section.settings.slider_enable_arrows }}"
+    slick-slides_to_scroll="{{ snippet_settings.thumbnail_slides_to_show_mobile }}|{{ snippet_settings.thumbnail_slides_to_show_tablet }}|{{ snippet_settings.thumbnail_slides_to_show_desktop }}"
+    slick-slides_to_show="{{ snippet_settings.thumbnail_slides_to_show_mobile }}|{{ snippet_settings.thumbnail_slides_to_show_tablet }}|{{ snippet_settings.thumbnail_slides_to_show_desktop }}"
+    slick-as_nav_for="{{as_for_nav}}"
+    slick-focus_on_select= "true"
+    slick-infinite= "false"
+  >
+    {% for image in images %}
+      <div class="thumbnails__single">
+        {{ image.settings[image_id] | image_url: width: 120 | image_tag: widths: "80,100,120" , loading: 'lazy' }}
+      </div>
+    {% endfor %}
+  </slick-component>
+{% endif %}
+
+{%- comment -%}
+  .
+  .
+  .
+  {
+    "type": "header",
+    "content": "Thumbnails settings"
+  },
+  {
+    "type": "checkbox",
+    "id": "thumbnail_mobile",
+    "label": "Activate Thumbnail mobile ",
+    "default": false
+  },
+  {
+    "type": "checkbox",
+    "id": "thumbnail_tablet",
+    "label": "Activate Thumbnail tablet ",
+    "default": false
+  },
+  {
+    "type": "checkbox",
+    "id": "thumbnail_desktop",
+    "label": "Activate Thumbnail desktop ",
+    "default": false
+  },
+  {
+    "type": "number",
+    "id": "thumbnail_slides_to_show_mobile",
+    "label": "Slides to Show mobile",
+    "default": 0
+  },
+  {
+    "type": "number",
+    "id": "thumbnail_slides_to_show_tablet",
+    "label": "Slides to Show tablet",
+    "default": 0
+  },
+  {
+    "type": "number",
+    "id": "thumbnail_slides_to_show_desktop",
+    "label": "Slides to Show desktop",
+    "default": 0
+  },
+  {
+    "type": "paragraph",
+    "content": "Thumbnails margin"
+  },
+  {
+    "type": "range",
+    "id": "thumbnail_margin_top_mobile",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "margin top mobile",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "thumbnail_margin_top_tablet",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "margin top tablet",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "thumbnail_margin_top_desktop",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "margin top desktop",
+    "default": 0
+  },
+  {
+    "type": "paragraph",
+    "content": "Thumbnails border radius"
+  },
+  {
+    "type": "range",
+    "id": "thumbnail_border_radius",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Thumbnail border radius",
+    "default": 0
+  },
+  {
+    "type": "header",
+    "content": "Thumbnails border when selected"
+  },
+  {
+    "type": "paragraph",
+    "content": "border color"
+  },
+  {
+    "type": "color",
+    "id": "thumbnail_border_color_mobile",
+    "label": "mobile"
+  },
+  {
+    "type": "color",
+    "id": "thumbnail_border_color_tablet",
+    "label": "tablet"
+  },
+  {
+    "type": "color",
+    "id": "thumbnail_border_color_desktop",
+    "label": "desktop"
+  },
+  {
+    "type": "paragraph",
+    "content": "border width"
+  },
+  {
+    "type": "range",
+    "id": "thumbnail_border_width_mobile",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "mobile",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "thumbnail_border_width_tablet",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "tablet",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "thumbnail_border_width_desktop",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "desktop",
+    "default": 0
+  },
+  {
+    "type": "select",
+    "id": "thumbnail_border_style",
+    "label": "Border Style",
+    "options": [
+      {
+        "value": "solid",
+        "label": "Solid"
+      },
+      {
+        "value": "dashed",
+        "label": "Dashed"
+      },
+      {
+        "value": "dotted",
+        "label": "Dotted"
+      },
+      {
+        "value": "double",
+        "label": "Double"
+      },
+      {
+        "value": "groove",
+        "label": "Groove"
+      },
+      {
+        "value": "ridge",
+        "label": "Ridge"
+      },
+      {
+        "value": "inset",
+        "label": "Inset"
+      },
+      {
+        "value": "outset",
+        "label": "Outset"
+      },
+      {
+        "value": "none",
+        "label": "None"
+      }
+    ],
+    "default": "none"
+  },
+  {
+    "type": "header",
+    "content": "Thumbnail max width"
+  },
+  {
+    "type": "text",
+    "id": "thumbnail_max_width_mobile",
+    "label": "mobile"
+  },
+  {
+    "type": "text",
+    "id": "thumbnail_max_width_tablet",
+    "label": "tablet"
+  },
+  {
+    "type": "text",
+    "id": "thumbnail_max_width_desktop",
+    "label": "desktop"
+  },
+  {
+    "type": "header",
+    "content": "Thumbnails gap"
+  },
+  {
+    "type": "range",
+    "id": "thumbnail_gap_mobile",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "mobile",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "thumbnail_gap_tablet",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "tablet",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "thumbnail_gap_desktop",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "desktop",
+    "default": 0
+  },
+  .
+  .
+  .
+{%- endcomment -%}

@@ -1,0 +1,99 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "theme_content_only",
+  "sections": {
+    "nezuko_XUwMTd": {
+      "type": "nezuko",
+      "blocks": {
+        "button_custom_ywHCdf": {
+          "type": "button_custom",
+          "name": "Button",
+          "settings": {
+            "button_text": "Back to My Magazines",
+            "behavior": "link",
+            "button_link": "shopify://pages/all-magazines",
+            "button_publish": "",
+            "font_face": "lato_n4",
+            "google_font_face": "",
+            "text_transform": "none",
+            "text_decoration": "none",
+            "font_size_mobile": 16,
+            "line_height_mobile": 110,
+            "font_size_tablet": 16,
+            "line_height_tablet": 110,
+            "font_size_desktop": 16,
+            "line_height_desktop": 110,
+            "text_color_mobile": "#2e2e30",
+            "background_color_mobile": "#ffffff",
+            "border_color_mobile": "#ffffff",
+            "text_color_tablet": "#2e2e30",
+            "background_color_tablet": "#ffffff",
+            "border_color_tablet": "#ffffff",
+            "text_color_desktop": "#2e2e30",
+            "background_color_desktop": "#ffffff",
+            "border_color_desktop": "#ffffff",
+            "text_color_hover_mobile": "#ffffff",
+            "background_color_hover_mobile": "#2e2e30",
+            "border_color_hover_mobile": "#2e2e30",
+            "text_color_hover_tablet": "#ffffff",
+            "background_color_hover_tablet": "#2e2e30",
+            "border_color_hover_tablet": "#2e2e30",
+            "text_color_hover_desktop": "#ffffff",
+            "background_color_hover_desktop": "#2e2e30",
+            "border_color_hover_desktop": "#2e2e30",
+            "border_radius": 20,
+            "border_width": 0,
+            "border_style": "none",
+            "width": "fit-content",
+            "max_width_enabled": false,
+            "margin_bottom_mobile": 10,
+            "padding_vertical_mobile": 15,
+            "padding_horizontal_mobile": 24,
+            "margin_bottom_tablet": 10,
+            "padding_vertical_tablet": 15,
+            "padding_horizontal_tablet": 24,
+            "margin_bottom_desktop": 10,
+            "padding_vertical_desktop": 15,
+            "padding_horizontal_desktop": 24,
+            "class": "back-to-magazines"
+          },
+          "blocks": {}
+        },
+        "pdf_flipbook_UcarNJ": {
+          "type": "_pdf_flipbook",
+          "name": "PDF Viewer Flip Book",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "button_custom_ywHCdf",
+        "pdf_flipbook_UcarNJ"
+      ],
+      "name": "nezuko - Digital Magazine subscription",
+      "settings": {
+        "digital_products": "digital-magazine-test",
+        "m_m": "",
+        "m_t": "",
+        "m_d": "",
+        "p_m": "20px 0 0 0",
+        "p_t": "20px 0 0 0",
+        "p_d": "20px 15px 0 15px",
+        "bg_c_m": "#f6e8f5",
+        "bg_c_t": "#f6e8f5",
+        "bg_c_d": "#f6e8f5"
+      }
+    }
+  },
+  "order": [
+    "nezuko_XUwMTd"
+  ]
+}

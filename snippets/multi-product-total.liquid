@@ -1,0 +1,102 @@
+{% comment %}
+  Renders the multi product selector total row.
+
+  Accepts:
+  - block: Multi product total block.
+  - section: Main product section object.
+  - breakpoint_tablet, breakpoint_desktop: Responsive breakpoints.
+{% endcomment %}
+
+{% style %}
+  #shopify-block-{{ block.id }} {
+    display: block;
+    margin-bottom: {{ block.settings.margin_bottom_mobile }}px;
+  }
+
+  #shopify-block-{{ block.id }} .bundle-builder__total {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: {{ block.settings.margin_top_mobile }}px 0 {{ block.settings.margin_bottom_inner_mobile }}px;
+    color: {{ block.settings.text_color }};
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  #shopify-block-{{ block.id }} .bundle-builder__total[hidden] {
+    display: none;
+  }
+
+  #shopify-block-{{ block.id }} .bundle-builder__total-label {
+    font-size: {{ block.settings.label_font_size_mobile }}px;
+    font-weight: 700;
+  }
+
+  #shopify-block-{{ block.id }} .bundle-builder__total-original {
+    font-size: {{ block.settings.original_font_size_mobile }}px;
+    text-decoration: line-through;
+    opacity: 0.65;
+    font-weight: 400;
+  }
+
+  #shopify-block-{{ block.id }} .bundle-builder__total-discounted {
+    font-size: {{ block.settings.discounted_font_size_mobile }}px;
+    line-height: 1.15;
+    font-weight: 800;
+  }
+
+  #shopify-block-{{ block.id }} .bundle-builder__total-saved {
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: {{ block.settings.saved_background_color }};
+    color: {{ block.settings.saved_text_color }};
+    font-size: {{ block.settings.saved_font_size_mobile }}px;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  @media all and (min-width: {{ breakpoint_tablet }}px) {
+    #shopify-block-{{ block.id }} {
+      margin-bottom: {{ block.settings.margin_bottom_tablet }}px;
+    }
+
+    #shopify-block-{{ block.id }} .bundle-builder__total {
+      margin: {{ block.settings.margin_top_tablet }}px 0 {{ block.settings.margin_bottom_inner_tablet }}px;
+    }
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px) {
+    #shopify-block-{{ block.id }} {
+      margin-bottom: {{ block.settings.margin_bottom_desktop }}px;
+    }
+
+    #shopify-block-{{ block.id }} .bundle-builder__total {
+      margin: {{ block.settings.margin_top_desktop }}px 0 {{ block.settings.margin_bottom_inner_desktop }}px;
+    }
+
+    #shopify-block-{{ block.id }} .bundle-builder__total-label,
+    #shopify-block-{{ block.id }} .bundle-builder__total-original,
+    #shopify-block-{{ block.id }} .bundle-builder__total-saved {
+      font-size: {{ block.settings.label_font_size_desktop }}px;
+    }
+
+    #shopify-block-{{ block.id }} .bundle-builder__total-discounted {
+      font-size: {{ block.settings.discounted_font_size_desktop }}px;
+    }
+  }
+{% endstyle %}
+
+<div id="shopify-block-{{ block.id }}" {{ block.shopify_attributes }}>
+  <div
+    class="bundle-builder__total"
+    data-multi-product-total="{{ section.id }}"
+    {% if request.design_mode %}data-editor-preview="true"{% else %}hidden{% endif %}
+  >
+    <span class="bundle-builder__total-label">{{ block.settings.label }}</span>
+    <span class="bundle-builder__total-original" data-bundle-total-original>{% if request.design_mode %}$99.95{% endif %}</span>
+    <span class="bundle-builder__total-discounted" data-bundle-total-discounted>{% if request.design_mode %}$79.95{% endif %}</span>
+    <span class="bundle-builder__total-saved" data-bundle-total-saved>{% if request.design_mode %}Save $20.00{% endif %}</span>
+  </div>
+</div>

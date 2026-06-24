@@ -1,0 +1,58 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info: This is a refactored version of the original ReCharge theme integration for Recharge Checkout on Shopify,
+          This snippet will be re-rendered every time the card is updated thus no need to force a page reload.
+          If a subscription is detected in the cart the ReCharge Object will be populated and attached to the window
+          Otherwise, the ReCharge Object will be set to null, resulting the checkout to fallback to the default Shopify checkout.
+
+  Params:
+    subscriptions_via_selling_plan: Either working with sellings plans or not
+    subscriptions_in_cart: A list of subscriptions handles in the cart or line items
+
+******************************************
+{% endcomment %}
+
+<script data-reason="functional-scripts">
+  {% if subscriptions_in_cart.size > 0 and subscriptions_via_selling_plan == false %}
+    if (!window.ReCharge) { window.ReCharge = {}; }
+    // Run JavaScript when document has loaded
+    ReCharge.cart_options = {
+      active: {{ shop.metafields.subscriptions.subscription_active | default: 'false' }},
+      money_format: {{ shop.money_format | json }},
+      permanent_domain: {{ shop.permanent_domain | json }},
+      checkout_domain: {{ shop.metafields.subscriptions.checkout_domain | default: 'checkout.rechargeapps.com' | json }},
+      has_subscriptions: true,
+      cart_currency: {{ cart.currency.iso_code | json }},
+      disable: false,
+      cartjson: true,
+    }, ReCharge.customer =  {
+      email: {{ customer.email | default: '' | json }},
+      default_address: {
+        {% if customer.default_address %}
+          first_name: {{ customer.default_address.first_name | json }},
+          last_name: {{ customer.default_address.last_name | json }},
+          address1: {{ customer.default_address.address1 | json }},
+          address2: {{ customer.default_address.address2 | json }},
+          city: {{ customer.default_address.city | json }},
+          company: {{ customer.default_address.company | json }},
+          country: {{ customer.default_address.country | json }},
+          province: {{ customer.default_address.province | json }},
+          phone: {{ customer.default_address.phone | json }},
+          zip: {{ customer.default_address.zip | json }}
+        {% endif %}
+      }
+    }, ReCharge.cart = {{ cart | default: '' | json }}, ReCharge.subscriptions = {
+      {% for item in cart.items %}
+        {% if item.product.metafields.subscriptions.original_handle %}
+          {{ item.id }}: {
+            url: {{ item.product.url | json }},
+            original_handle: {{ item.product.metafields.subscriptions.original_handle | json }}
+          },
+        {% endif %}
+      {% endfor %}
+    };
+  {% else %}
+    window.ReCharge = null;
+  {% endif %}
+</script>

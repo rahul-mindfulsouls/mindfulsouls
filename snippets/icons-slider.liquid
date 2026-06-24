@@ -1,0 +1,90 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+
+    Info:
+      This templates is to be used with the slider utility providing all icons necessary, any new icon should be added manully here and appropriate select settings to be changed.
+      All arrow are pointing to the right, to be roteted only with CSS when needed.
+
+    Params:
+      css (boolean): if true, will output the css background-image for the icon
+      class (string): class to be added to the svg
+      color (string): color of the icon, defaulted to currentColor (ONLY FOR CSS)
+
+    Note:
+      Please describe the icon in the case statement to be easily identified in the select settings.
+******************************************
+{% endcomment %}
+
+{% capture svg %}
+  {% case icon %}
+    {% when 'arrow-v1' %}
+      {% # simple full arrow %}
+      <svg class="{{ class }}" viewBox="0 0 14 10" fill="none" aria-hidden="true" focusable="false" class="icon icon-arrow" xmlns="http://www.w3.org/2000/svg">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M8.537.808a.5.5 0 01.817-.162l4 4a.5.5 0 010 .708l-4 4a.5.5 0 11-.708-.708L11.793 5.5H1a.5.5 0 010-1h10.793L8.646 1.354a.5.5 0 01-.109-.546z" fill="currentColor" />
+      </svg>
+    {% when 'arrow-v2' %}
+      {% # simple arrowhead %}
+      <svg class="{{ class }}" width="16" height="29" viewBox="0 0 16 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 14.5166L2.59995 28.547C2.3165 28.8374 1.9357 29 1.53912 29C1.14254 29 0.761734 28.8374 0.478282 28.547C0.20092 28.2502 0.0456038 27.8514 0.0456038 27.4362C0.0456038 27.021 0.20092 26.6223 0.478282 26.3255L11.7194 14.4971L0.441059 2.68818C0.158639 2.39222 0 1.99096 0 1.57259C0 1.15421 0.158639 0.752926 0.441059 0.456956C0.723343 0.164217 1.10459 0 1.50189 0C1.8992 0 2.28045 0.164217 2.56273 0.456956L16 14.4776V14.5166Z" fill="currentColor"/>
+      </svg>
+    {% when 'arrow-v3' %}
+      {% # circled arrowhead %}
+      <svg class="{{ class }}" width="34" height="34" viewBox="0 0 34 34"  xmlns="http://www.w3.org/2000/svg">
+        <path  d="M12.984 11.8666L18.1173 17L12.984 22.1333L15.334 24.5L22.834 17L15.334 9.49996L12.984 11.8666ZM0.333985 17C0.333984 26.2 7.80065 33.6666 17.0007 33.6666C26.2007 33.6666 33.6673 26.2 33.6673 17C33.6673 7.79996 26.2007 0.33329 17.0007 0.33329C7.80065 0.33329 0.333985 7.79996 0.333985 17ZM30.334 17C30.334 24.3666 24.3673 30.3333 17.0007 30.3333C9.63398 30.3333 3.66732 24.3666 3.66732 17C3.66732 9.63329 9.63398 3.66662 17.0007 3.66662C24.3673 3.66662 30.334 9.63329 30.334 17Z" fill="currentColor"/>
+      </svg>
+    {% when 'arrow-v4' %}
+      {% # simple arrowhead v2 %}
+      <svg class="{{ class }}" width="16" height="31" viewBox="0 0 16 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0.999998 1.31934L14.6464 14.9658C14.8417 15.161 14.8417 15.4776 14.6464 15.6729L0.999998 29.3193" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    {% when 'arrow-v5' %}
+      {% # simple arrowhead v3 with padding %}
+      <svg class="{{ class }}" xmlns="http://www.w3.org/2000/svg" width="33" height="33" viewBox="0 0 33 33" fill="none">
+        <path d="M23.1667 16.1582L14.2333 25.5118C14.0444 25.7054 13.7905 25.8138 13.5261 25.8138C13.2617 25.8138 13.0078 25.7054 12.8189 25.5118C12.634 25.3139 12.5304 25.0481 12.5304 24.7713C12.5304 24.4945 12.634 24.2287 12.8189 24.0308L20.313 16.1452L12.7941 8.27259C12.6058 8.07528 12.5 7.80778 12.5 7.52886C12.5 7.24994 12.6058 6.98242 12.7941 6.78511C12.9822 6.58995 13.2364 6.48047 13.5013 6.48047C13.7662 6.48047 14.0203 6.58995 14.2085 6.78511L23.1667 16.1322V16.1582Z" fill="currentColor"/>
+      </svg>
+  {% endcase %}
+{% endcapture %}
+
+{% if svg %}
+  {% if css %}
+    {% assign color = color | url_encode %}
+    url("{{ svg | url_escape | replace: 'currentColor', color | prepend: 'data:image/svg+xml,' }}")
+  {% else %}
+    {{ svg }}
+  {% endif %}
+{% endif %}
+
+{% comment %}
+
+  {
+    "type": "select",
+    "id": "",
+    "label": "Arrow Icon",
+    "options": [
+      {
+        "value": "arrow-v1",
+        "label": "Simple"
+      },
+      {
+        "value": "arrow-v2",
+        "label": "Arrow Head"
+      },
+      {
+        "value": "arrow-v3",
+        "label": "Circled Arrow Head"
+      },
+      {
+        "value": "arrow-v4",
+        "label": "Arrow Head v2"
+      },
+      {
+        "value": "arrow-v5",
+        "label": "Arrow Head v3 with padding"
+      }
+    ],
+    "default": "arrow-v4",
+    "info": "Reachout for developers to add more icons"
+  }
+
+{% endcomment %}

@@ -1,0 +1,780 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 0,
+        "padding_right_tablet": 0,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": ""
+      }
+    },
+    "65616c27-b5c6-49d7-8b45-fbd977d5b605": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<style>nmain {\npadding-top: 0;\n}\n#shopify-section-footer > .w100.big-gutter-top {display: none;}\n</style>",
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 0,
+        "padding_right_tablet": 0,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": ""
+      }
+    },
+    "3d937525-376d-4dd8-92bb-9ca69fd247fe": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<script>\ndocument.addEventListener('DOMContentLoaded', () => {\nconst today = new Date().getDate(); \n// Get today's date (day of the month)\nconst startDay = 12; \n// Day when the calendar starts\nconst adjustedToday = today - (startDay - 1); \n// Adjust today's date based on the start day\n\nconst badges = document.querySelectorAll('.badges__single-badge');\nbadges.forEach((badge, index) => {\nconst day = Math.floor(index / 3) + 1; // Calculate the day this badge represents relative to the start day\n        badge.style.display = 'none'; \n// Hide all by default\n\nif (day === adjustedToday || (day === 12 && adjustedToday <= 15 && adjustedToday > 12)) {\n// Show actual card (assuming it's the second in each set of three)\n// Also keep the last (12th) card active for 3 days\nif (index % 3 === 1) {\nbadge.style.display = 'block';\n}\n} else if (day < adjustedToday || (day === 12 && adjustedToday > 15)) {\n// Show expired card (assuming it's the third in each set of three)\n// Mark the last (12th) card as expired after 3 days\nif (index % 3 === 2) {\nbadge.style.display = 'block';\n}\n} else {\n// Show card cover (assuming it's the first in each set of three)\nif (index % 3 === 0) {\nbadge.style.display = 'block';\n}\n}\nbadge.style.opacity = 1; \n});\n});\n</script>",
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 0,
+        "padding_right_tablet": 0,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": ""
+      }
+    },
+    "66f5f19d-baab-4439-92a1-3c6dbefc5953": {
+      "type": "athena",
+      "blocks": {
+        "css_kdBXKV": {
+          "type": "css",
+          "settings": {
+            "css": "#shopify-section-section_id {\nposition: relative;\nbackground-image: url('https://cdn.shopify.com/s/files/1/2987/3832/files/12_days_background_mobile.jpg?v=1734006408');\nbackground-repeat: no-repeat;\nbackground-size: cover;\n}\n#shopify-section-section_id::after {\nposition: absolute;\ntop: 0;\nleft: 0;\nright: 0;\ncontent: \"\";\nbackground: url(\"https://cdn.shopify.com/s/files/1/2987/3832/files/banner-mobile.png?v=1734006608\");\nbackground-size: contain;\nbackground-repeat: no-repeat;\nheight: 200px;\nz-index: -1;\n}\n@media (min-width: 768px) {\n#shopify-section-section_id {\nbackground-image: url('https://cdn.shopify.com/s/files/1/2987/3832/files/12_days_background_desktop.jpg?v=1734006409');\n}\n#shopify-section-section_id::after {\nbackground: url(\"https://cdn.shopify.com/s/files/1/2987/3832/files/12_days-banner-1920.png?v=1734006610\");\nbackground-size: contain;\nbackground-repeat: no-repeat;\nheight: 400px;\ntop: 50px;\n}\n}"
+          }
+        },
+        "text_BKLgkq": {
+          "type": "text",
+          "settings": {
+            "text": "<h1><strong>12 DAYS OF <br/>HOLIDAY STEALS</strong></h1>",
+            "font_face": "lato_n4",
+            "google_font_face": "Philosopher",
+            "font_size_mobile": 32,
+            "line_height_mobile": 100,
+            "font_size_tablet": 88,
+            "line_height_tablet": 100,
+            "font_size_desktop": 88,
+            "line_height_desktop": 100,
+            "block_alignment_mobile": "center",
+            "block_alignment_tablet": "center",
+            "block_alignment_desktop": "center",
+            "text_alignment_mobile": "center",
+            "text_alignment_tablet": "center",
+            "text_alignment_desktop": "center",
+            "text_color_mobile": "#b71d1d",
+            "text_color_tablet": "#b71d1d",
+            "text_color_desktop": "#b71d1d",
+            "link_color": "#b71d1d",
+            "link_color_hover": "#000000",
+            "link_color_visited": "#000000",
+            "link_underline": "none",
+            "border_enable": false,
+            "border_color": "",
+            "background": "",
+            "border_style": "none",
+            "border_width": 1,
+            "border_radius": 0,
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0,
+            "margin_bottom_mobile": 0,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "margin_bottom_tablet": 0,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "padding_top_tablet": 0,
+            "padding_bottom_tablet": 0,
+            "padding_left_tablet": 0,
+            "padding_right_tablet": 0,
+            "margin_bottom_desktop": 0,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "padding_top_desktop": 0,
+            "padding_bottom_desktop": 0,
+            "padding_left_desktop": 0,
+            "padding_right_desktop": 0,
+            "class": ""
+          }
+        },
+        "text_t9ijFt": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>Exclusive daily specials worth counting down for!</em></p>",
+            "font_face": "lato_n4",
+            "google_font_face": "",
+            "font_size_mobile": 16,
+            "line_height_mobile": 150,
+            "font_size_tablet": 40,
+            "line_height_tablet": 150,
+            "font_size_desktop": 40,
+            "line_height_desktop": 150,
+            "block_alignment_mobile": "center",
+            "block_alignment_tablet": "center",
+            "block_alignment_desktop": "center",
+            "text_alignment_mobile": "center",
+            "text_alignment_tablet": "center",
+            "text_alignment_desktop": "center",
+            "text_color_mobile": "#2e2e30",
+            "text_color_tablet": "#2e2e30",
+            "text_color_desktop": "#2e2e30",
+            "link_color": "#2e2e30",
+            "link_color_hover": "#000000",
+            "link_color_visited": "#000000",
+            "link_underline": "none",
+            "border_enable": false,
+            "border_color": "",
+            "background": "",
+            "border_style": "none",
+            "border_width": 1,
+            "border_radius": 0,
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0,
+            "margin_bottom_mobile": 40,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "margin_bottom_tablet": 100,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "padding_top_tablet": 0,
+            "padding_bottom_tablet": 0,
+            "padding_left_tablet": 0,
+            "padding_right_tablet": 0,
+            "margin_bottom_desktop": 100,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "padding_top_desktop": 0,
+            "padding_bottom_desktop": 0,
+            "padding_left_desktop": 0,
+            "padding_right_desktop": 0,
+            "class": ""
+          }
+        },
+        "4792d6d4-caec-4cdc-bf69-db44c05c1e63": {
+          "type": "badges_container",
+          "settings": {
+            "number_columns_mobile": 2,
+            "number_columns_tablet": 4,
+            "number_columns_desktop": 4,
+            "complex_layout_mobile": "",
+            "complex_layout_tablet": "",
+            "complex_layout_desktop": "",
+            "font_face": "lato_n4",
+            "google_font_face": "",
+            "orientation_mobile": "vertical",
+            "orientation_tablet": "vertical",
+            "orientation_desktop": "vertical",
+            "row_gap_mobile": 16,
+            "row_gap_tablet": 20,
+            "row_gap_desktop": 40,
+            "column_gap_mobile": 16,
+            "column_gap_tablet": 20,
+            "column_gap_desktop": 40,
+            "margin_top_mobile": 20,
+            "margin_bottom_mobile": 0,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "margin_top_tablet": 40,
+            "margin_bottom_tablet": 0,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "margin_top_desktop": 0,
+            "margin_bottom_desktop": 0,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "max_width_mobile": 0,
+            "max_width_tablet": 800,
+            "max_width_desktop": 1200,
+            "badge_row_gap_mobile": 0,
+            "badge_row_gap_tablet": 0,
+            "badge_row_gap_desktop": 0,
+            "badge_column_gap_mobile": 0,
+            "badge_column_gap_tablet": 0,
+            "badge_column_gap_desktop": 0,
+            "badge_font_size_mobile": 23,
+            "badge_line_height_mobile": 150,
+            "badge_font_size_tablet": 36,
+            "badge_line_height_tablet": 150,
+            "badge_font_size_desktop": 36,
+            "badge_line_height_desktop": 150,
+            "badge_text_alignment_mobile": "center",
+            "badge_text_alignment_tablet": "center",
+            "badge_text_alignment_desktop": "center",
+            "badge_text_color_mobile": "#000000",
+            "badge_text_color_tablet": "#000000",
+            "badge_text_color_desktop": "#000000",
+            "badge_bg_color_mobile": "",
+            "badge_bg_color_tablet": "",
+            "badge_bg_color_desktop": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0,
+            "badge_image_max_height_mobile": 0,
+            "badge_image_max_height_tablet": 0,
+            "badge_image_max_height_desktop": 0,
+            "badge_max_width_mobile": 0,
+            "badge_max_width_tablet": 0,
+            "badge_max_width_desktop": 0,
+            "badge_aspect_ratio": false,
+            "badge_border_radius_mobile": 0,
+            "badge_border_radius_tablet": 0,
+            "badge_border_radius_desktop": 0,
+            "badge_vertical_padding_mobile": 0,
+            "badge_horizontal_padding_mobile": 0,
+            "badge_vertical_padding_tablet": 0,
+            "badge_horizontal_padding_tablet": 0,
+            "badge_vertical_padding_desktop": 0,
+            "badge_horizontal_padding_desktop": 0
+          }
+        },
+        "996fd692-66c9-4251-81d8-371f0e4c944a": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Property_1_1_state_future.jpg",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "91bfecdf-02c6-4994-a2fb-a2882fccfe8e": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_1_state_active_e398fac0-a4d2-4d31-98ff-c8b11f971690.webp",
+            "text": "",
+            "badge_link": "shopify://collections/best-sellers",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "df1ecc9c-896f-498c-b5a9-99788d892313": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_1_state_closed.webp",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "a49539a4-7861-423b-a796-e02bb2a25c70": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Property_1_2_state_future.jpg",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "2a7ec0c2-f128-4a2b-997c-9191a6c59510": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_2_state_active_d3794a6c-3c6c-4210-ac59-213ba1c0e775.webp",
+            "text": "",
+            "badge_link": "shopify://products/crystal-mystery-bag-sapphire-limited-edition",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "4fc07572-f1ec-4c01-b47c-db6cb44ba5e9": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_2_state_closed.webp",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "e8b38f11-ea39-45a5-bc0b-a8810fe6e132": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Property_1_3_state_future.jpg",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "94e2246b-bff2-48a9-856e-9a35a074c964": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_3_state_active_dd9d0497-4071-4036-85fc-ad530d041807.webp",
+            "text": "",
+            "badge_link": "shopify://collections/mindful-souls-magic-collection",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "5b030134-db75-45b9-9678-99cc7a3bb5a8": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_3_state_closed.webp",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "adf55e5f-9190-4c6e-8323-6dad63595aa5": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Property_1_4_state_future.jpg",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "35fcd38a-d6d5-4af7-83de-66710c09b082": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_4_state_active_a899f9b9-d7db-4ea4-b2f4-a9d03531e9bb.webp",
+            "text": "",
+            "badge_link": "shopify://products/mystery-book",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "3bd69105-5906-4677-b252-8195555c3639": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_4_state_closed.webp",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "622d1a83-9ba9-494b-9b8a-7a65d70fef61": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Property_1_5_state_future.jpg",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "3db93491-0ea3-42fb-b9ad-7f728b99185c": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_5_state_active_1e6573fc-121d-497f-940a-c4a6aeebe7a0.webp",
+            "text": "",
+            "badge_link": "shopify://pages/share",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "093cb8eb-31b6-43da-a899-7086dcf745cb": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_5_state_closed.webp",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "670afaea-65d1-4f71-a4ab-4427ec3cce01": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Property_1_6_state_future.jpg",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "8c2697ca-ccca-44b2-8f5e-ff3651826560": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_6_state_active_591b431c-f2ee-458b-9476-2b63f7a2dcff.webp",
+            "text": "",
+            "badge_link": "shopify://products/aromatherapy-essentials-kit-1",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "b474cc3b-4cd1-459a-856e-ce94d3e82ec4": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_6_state_closed.webp",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "d56ff26e-ee7d-4e12-8205-4e6f4a8a0e87": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Property_1_7_state_future.jpg",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "1ccba66c-a49d-4f4a-8b78-fd7cfe11f770": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_7_state_active.webp",
+            "text": "",
+            "badge_link": "shopify://collections/up-to-60-off-warehouse-clearance-dnu",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "0740da72-8ffd-4bf4-bfd9-fa716892c3fb": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_7_state_closed.webp",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "270d3ca8-283c-46be-a419-1d1c6457441b": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Property_1_8_state_future.jpg",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "ee2fe00b-e7ef-4a98-9f86-68206e566006": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_8_state_active.webp",
+            "text": "",
+            "badge_link": "shopify://collections/books-collection",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "a663836d-98ab-41d6-bacf-40fedd30b50d": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_8_state_closed.webp",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "a62252e0-8304-4203-81c4-d24243605d4a": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Property_1_9_state_future.jpg",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "531e90d6-106e-4030-96e0-c908f565f287": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_9_state_active.webp",
+            "text": "",
+            "badge_link": "shopify://products/tarot-starter-kit",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "f34cda2a-a204-4b1a-899c-ecf9e88c317c": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_9_state_closed.webp",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "0aade13c-840f-4952-979a-06402539c953": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Property_1_10_state_future.jpg",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "a7d22fee-e824-4e5d-80d7-ca0f790a0544": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_10_state_active.webp",
+            "text": "",
+            "badge_link": "shopify://pages/rewards",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "12259547-523c-4afe-8bc7-309e6874fd11": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_11_state_closed.webp",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "30b96599-0d17-44a5-8c0a-a0342a53717f": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Property_1_11_state_future.jpg",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "1da4202e-6f4b-4b7a-b0f1-3aa852b7a155": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_11_state_active.webp",
+            "text": "",
+            "badge_link": "shopify://products/crystal-discovery-bundle",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "d13308e5-085c-4c7d-a12c-6b914bf4a185": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_11_state_closed_5e02d4a1-3ded-4e8a-993e-da360aac79e0.webp",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "47c9615f-4a2a-4660-8fc0-1e38d15052f3": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/design-mobile-US12.jpg",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "d780987b-7469-42bd-9f0d-220babdd3c87": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_12_state_active.webp",
+            "text": "",
+            "badge_link": "shopify://collections/best-sellers",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        },
+        "cc081ec0-f120-488e-b8ec-f4459e2b2ab5": {
+          "type": "badges",
+          "settings": {
+            "image": "shopify://shop_images/Day_12_state_closed.webp",
+            "text": "",
+            "badge_link": "",
+            "badge_image_max_width_mobile": 0,
+            "badge_image_max_width_tablet": 0,
+            "badge_image_max_width_desktop": 0
+          }
+        }
+      },
+      "block_order": [
+        "css_kdBXKV",
+        "text_BKLgkq",
+        "text_t9ijFt",
+        "4792d6d4-caec-4cdc-bf69-db44c05c1e63",
+        "996fd692-66c9-4251-81d8-371f0e4c944a",
+        "91bfecdf-02c6-4994-a2fb-a2882fccfe8e",
+        "df1ecc9c-896f-498c-b5a9-99788d892313",
+        "a49539a4-7861-423b-a796-e02bb2a25c70",
+        "2a7ec0c2-f128-4a2b-997c-9191a6c59510",
+        "4fc07572-f1ec-4c01-b47c-db6cb44ba5e9",
+        "e8b38f11-ea39-45a5-bc0b-a8810fe6e132",
+        "94e2246b-bff2-48a9-856e-9a35a074c964",
+        "5b030134-db75-45b9-9678-99cc7a3bb5a8",
+        "adf55e5f-9190-4c6e-8323-6dad63595aa5",
+        "35fcd38a-d6d5-4af7-83de-66710c09b082",
+        "3bd69105-5906-4677-b252-8195555c3639",
+        "622d1a83-9ba9-494b-9b8a-7a65d70fef61",
+        "3db93491-0ea3-42fb-b9ad-7f728b99185c",
+        "093cb8eb-31b6-43da-a899-7086dcf745cb",
+        "670afaea-65d1-4f71-a4ab-4427ec3cce01",
+        "8c2697ca-ccca-44b2-8f5e-ff3651826560",
+        "b474cc3b-4cd1-459a-856e-ce94d3e82ec4",
+        "d56ff26e-ee7d-4e12-8205-4e6f4a8a0e87",
+        "1ccba66c-a49d-4f4a-8b78-fd7cfe11f770",
+        "0740da72-8ffd-4bf4-bfd9-fa716892c3fb",
+        "270d3ca8-283c-46be-a419-1d1c6457441b",
+        "ee2fe00b-e7ef-4a98-9f86-68206e566006",
+        "a663836d-98ab-41d6-bacf-40fedd30b50d",
+        "a62252e0-8304-4203-81c4-d24243605d4a",
+        "531e90d6-106e-4030-96e0-c908f565f287",
+        "f34cda2a-a204-4b1a-899c-ecf9e88c317c",
+        "0aade13c-840f-4952-979a-06402539c953",
+        "a7d22fee-e824-4e5d-80d7-ca0f790a0544",
+        "12259547-523c-4afe-8bc7-309e6874fd11",
+        "30b96599-0d17-44a5-8c0a-a0342a53717f",
+        "1da4202e-6f4b-4b7a-b0f1-3aa852b7a155",
+        "d13308e5-085c-4c7d-a12c-6b914bf4a185",
+        "47c9615f-4a2a-4660-8fc0-1e38d15052f3",
+        "d780987b-7469-42bd-9f0d-220babdd3c87",
+        "cc081ec0-f120-488e-b8ec-f4459e2b2ab5"
+      ],
+      "custom_css": [
+        ".badges__single-badge {display: none; opacity: 0;}"
+      ],
+      "settings": {
+        "background_color_mobile": "#F9DBD9",
+        "background_color_tablet": "#F9DBD9",
+        "background_color_desktop": "#F9DBD9",
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_left_mobile": 0,
+        "margin_right_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_left_tablet": 0,
+        "margin_right_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "margin_left_desktop": 0,
+        "margin_right_desktop": 0,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "padding_left_mobile": 8,
+        "padding_right_mobile": 8,
+        "padding_top_tablet": 100,
+        "padding_bottom_tablet": 100,
+        "padding_left_tablet": 0,
+        "padding_right_tablet": 0,
+        "padding_top_desktop": 100,
+        "padding_bottom_desktop": 100,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "section_max_widths": "300|800|1200",
+        "product": "",
+        "before_fold": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "65616c27-b5c6-49d7-8b45-fbd977d5b605",
+    "3d937525-376d-4dd8-92bb-9ca69fd247fe",
+    "66f5f19d-baab-4439-92a1-3c6dbefc5953"
+  ]
+}

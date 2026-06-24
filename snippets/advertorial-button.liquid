@@ -1,0 +1,53 @@
+{% comment %}
+  ******************************************
+      Params:
+          button: The button block of advertorial section.
+
+          Behaviour:
+              bp: To desktop breakpoint
+
+      Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+      Date created: 2022-07-18
+      Last changes: 2022-07-22
+
+  ******************************************
+{% endcomment %}
+
+<a class="block-{{button.id}}__button" type="button" href="{{button.settings.link.url}}" {{ button.shopify_attributes }}>{{ button.settings.text }}</a>
+
+<style>
+  .block-{{button.id}}__button{
+      transition: all .2s ease-in-out;
+      display: block;
+      text-decoration: none !important;
+      color: {{button.settings.color}} !important;
+      background-color: {{button.settings.background_color}};
+      border-radius: 15px;
+      font-style: normal;
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 22px;
+      text-align: center;
+      padding: 12px 45px;
+      max-width: 418px;
+      margin-right: auto !important;
+      margin-left: auto !important;
+      margin-top: {{button.settings.margin_top}}px;
+  }
+
+  .block-{{button.id}}__button:hover{
+      color: {{button.settings.color}};
+      background-color: rgba({{button.settings.background_color.red}}, {{button.settings.background_color.green}}, {{button.settings.background_color.blue}}, 0.5);
+  }
+
+  @media screen and (max-width: 418px) {
+      .block-{{button.id}}__button{
+          margin-right: 19px !important;
+          margin-left: 19px !important;
+      }
+  }
+
+  @media screen and (min-width: {{bp}}) {
+
+  }
+</style>

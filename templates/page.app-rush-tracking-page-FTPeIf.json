@@ -1,0 +1,81 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "127772e6-364c-4365-8c86-ebbdefe3fac7": {
+      "type": "app-rush-container-grid",
+      "settings": {
+        "visibility": "all_the_time",
+        "columns_mobile": 1,
+        "columns_tablet": 1,
+        "columns_desktop": 1,
+        "columns_large": 1,
+        "columns_xlarge": 1,
+        "columns_2xlarge": 1,
+        "cssStyle": ""
+      }
+    },
+    "0b9aef99-ea80-4418-b6a2-94c32bac2b7a": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<style>\n#talkable-offer {\nmargin-top: 3em;\n}\n</style>\n<div id=\"talkable-offer\"><iframe style=\"display: none; opacity: 0; height: 808px;\" name=\"talkable-offer-iframe\"\n        allowtransparency=\"true\"\n        src=\"https://www.talkable.com/public/mindful-souls/affiliate_members/create.html?v=5.1.3&amp;matched_placement_ids%5B%5D=1503963&amp;matched_placement_ids%5B%5D=1503966&amp;ts=1689689295&amp;ii=mindful-souls&amp;cvuuid=d73270aa-0f4e-415b-b154-64719db1468b\"\n        allow=\"camera *;microphone *;web-share\" title=\"Referral program\"\n        data-style-id=\"86980db8-ce06-4754-b3bb-72e01913e5b1\" frameborder=\"0\"></iframe></div>",
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 0,
+        "padding_right_tablet": 0,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": ""
+      }
+    },
+    "448d3f00-ca9a-4365-ae20-1aa54b929e8e": {
+      "type": "app-rush-container-grid",
+      "disabled": true,
+      "settings": {
+        "visibility": "all_the_time",
+        "columns_mobile": 1,
+        "columns_tablet": 2,
+        "columns_desktop": 2,
+        "columns_large": 2,
+        "columns_xlarge": 2,
+        "columns_2xlarge": 2,
+        "cssStyle": ""
+      }
+    },
+    "a689c782-d2c5-4928-85e6-36d2694cb90a": {
+      "type": "app-rush-container-empty-space",
+      "settings": {
+        "desktop_height": 40,
+        "mobile_height": 28
+      }
+    }
+  },
+  "order": [
+    "127772e6-364c-4365-8c86-ebbdefe3fac7",
+    "0b9aef99-ea80-4418-b6a2-94c32bac2b7a",
+    "448d3f00-ca9a-4365-ae20-1aa54b929e8e",
+    "a689c782-d2c5-4928-85e6-36d2694cb90a"
+  ]
+}

@@ -1,0 +1,592 @@
+{% comment %}
+  ******************************************
+      Author: Brahim Benzarti
+  ******************************************
+  TODO refactor needed, don't use.
+{% endcomment %}
+
+{% assign media_set = section.blocks | size %}
+
+{% style %}
+  #{{ section.id }}{
+    --padding-left-right: 24px;
+    margin: auto;
+    background-color: {{ section.settings.background_color }};
+  }
+  #{{ section.id }} h1,
+  #{{ section.id }} p{
+    margin: 0 auto; padding: 0;
+    width: fit-content;
+    font-family: 'Nunito';
+    font-style: normal;
+    height: fit-content;
+  }
+  #{{ section.id }} .main{
+    --inner-max-width: 460px;
+    padding: 56px var(--padding-left-right);
+    width: 100%;
+    background-color: {{ section.settings.background_color }};
+    background-image: url({{ section.settings.background_image | image_url: width: section.settings.background_image.width }});
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-blend-mode: overlay;
+  }
+  #{{ section.id }} .main > h1{
+    color: #E84C35;
+    color: {{ section.settings.title_color}};
+    font-weight: 800;
+    font-size: 20px;
+    line-height: 110%;
+    text-align: center;
+    text-transform: uppercase;
+    max-width: 230px;
+  }
+  #{{ section.id }} .main > p{
+    max-width: var(--inner-max-width);
+    margin-top: 8px;
+    font-weight: 800;
+    font-size: 18px;
+    line-height: 25px;
+    text-align: center;
+    color: {{ section.settings.subtitle_color }};
+  }
+  #{{ section.id }} .main > button{
+    display: block;
+    width: fit-content;
+    width: 100%;
+    max-width: var(--inner-max-width);
+    text-align: center;
+    text-transform: uppercase;
+    margin: auto;
+    margin-top: 16px;
+    padding: 12px 0;
+    font-weight: 800;
+    font-size: 24px;
+    line-height: 30px;
+    color: {{ section.settings.button_color }};
+    background: {{ section.settings.button_background_color }};
+    border: {{ section.settings.button_border_size }}px solid {{ section.settings.button_border_color }};
+    border-radius: {{ section.settings.button_border_radius }}px;
+  }
+  #{{ section.id }} .main > button:hover{
+    color: {{ section.settings.button_hover_color }};
+    background: {{ section.settings.button_hover_color_background }};
+    border-color: {{ section.settings.button_hover_border_color }};
+  }
+  #{{ section.id }} .main_badge{
+    max-width: var(--inner-max-width);
+    margin: auto;
+  }
+  #{{ section.id }} .main_badge_title{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    margin: auto;
+    margin-top: 20px;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 150%;
+  }
+  #{{ section.id }} .main_badge_title::before,
+  #{{ section.id }} .main_badge_title::after{
+    content: "";
+    flex: 1 1;
+    border-bottom: 1px solid #454466;
+    margin: auto;
+  }
+  #{{ section.id }} .main_badge_title::before {
+    margin-right: 4px
+  }
+  #{{ section.id }} .main_badge_title::after {
+    margin-left: 4px
+  }
+  #{{ section.id }} .main_badge > img{
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+  #{{ section.id }} .main > img{
+    margin: auto;
+    object-fit: contain;
+    width: 100%;
+  }
+  #{{ section.id }} .secondary{
+    position: relative;
+    width: 100%;
+  }
+  #{{ section.id }} .secondary > img{
+    display: none;
+    object-fit: cover;
+    width: 100%;
+    height: auto;
+    max-height: 330px;
+    min-height: inherit;
+    object-position: center;
+  }
+  #{{ section.id }} .secondary > video{
+    display: block;
+    height: 460px;
+    object-fit: cover;
+    object-position: center;
+  }
+  #{{ section.id }} .secondary #playButton{
+    --color: #000;
+    --background-color: #fff;
+    --size: 160px;
+
+    position: absolute;
+    width: var(--size);height: var(--size);
+    top: 50%; right: 50%;
+    border-radius: 50%;
+    transform: translateX(50%) translateY(-50%);
+    background-color: var(--background-color);
+    border: unset;
+    z-index: 1;
+  }
+  #{{ section.id }} .secondary #playButton::after{
+    content: '';
+    position: absolute;
+    width: 1px;height: 1px;
+    top: 50%; right: 50%;
+    border-left: calc(var(--size) / 2.6) solid var(--color);
+    border-top: calc(var(--size) / 6) solid var(--background-color);
+    border-bottom: calc(var(--size) / 6) solid var(--background-color);
+    transform: translateX(60%) translateY(-50%);
+    background-color: var(--background-color);
+  }
+  #{{ section.id }} .secondary > img.tablet,
+  #{{ section.id }} .secondary > img.desktop{
+    display: none;
+  }
+  #{{ section.id }} .secondary > img.mobile{
+    display: unset;
+  }
+  @media all and (min-width: 834px) {
+    #{{ section.id }} .secondary > img.mobile,
+    #{{ section.id }} .secondary > img.desktop{
+      display: none;
+    }
+    #{{ section.id }} .secondary > img.tablet{
+      display: unset;
+    }
+    #{{ section.id }}{
+      padding: 0;
+      display: grid;
+      grid-auto-columns: 1fr;
+      align-items: center;
+      justify-content: center;
+    }
+    #{{ section.id }} .main > h1{
+      max-width: 300px;
+      font-weight: 800;
+      font-size: 24px;
+      line-height: 110%;
+    }
+    #{{ section.id }} .main > p,
+    #{{ section.id }} .main > button{
+      margin-top: 20px;
+    }
+    #{{ section.id }} .main > button{
+      padding: 12px 0;
+    }
+    #{{ section.id }} .main_badge{
+      max-width: calc(var(--inner-max-width) - 35px)
+    }
+    #{{ section.id }} .main > button{
+      font-size: 28px;
+    }
+    #{{ section.id }} .secondary > video{
+      height: 530px;
+    }
+  }
+
+
+  @media all and (min-width: 1440px) {
+    #{{ section.id }} .secondary > img.mobile,
+    #{{ section.id }} .secondary > img.tablet{
+        display: none;
+    }
+    #{{ section.id }} .secondary > img.desktop{
+      display: unset;
+    }
+    #{{ section.id }}{
+      grid-auto-flow: column;
+      background-color: {{ section.settings.background_color }};
+      background-image: url({{ section.settings.background_image | image_url: width: section.settings.background_image.width }});
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-blend-mode: overlay;
+    }
+    #{{ section.id }} .secondary > img,
+    #{{ section.id }} .secondary > video{
+      height: auto;
+      max-height: 450px;
+    }
+    #{{ section.id }} .secondary #playButton{
+      --size: 85px;
+    }
+    #{{ section.id }} .main{
+      background: unset;
+      {% if media_set > 0 %}
+        padding: 0;
+      {% endif %}
+    }
+  }
+{% endstyle %}
+
+<div id="{{ section.id }}">
+  <div class="main">
+    <h1>{{ section.settings.title }}</h1>
+    <p>{{ section.settings.subtitle }}</p>
+    <button class="add-cart-btn-fake" onclick="document.getElementById('addtocart').click();">
+      {{ section.settings.button_text }}
+    </button>
+    <div class="main_badge">
+      <div class="main_badge_title">{{ section.settings.badge_text }}</div>
+      {{ section.settings.badge | image_url: width: section.settings.badge.width | image_tag: widths: "450,700,1200" }}
+    </div>
+  </div>
+  {% if media_set > 0 %}
+    <div class="secondary">
+      {% assign video_language_supported = false %}
+      {% assign video_english_fallback = false %}
+      {% assign image_fallback = false %}
+      {% for block in section.blocks %}
+        {% if block.type == 'video_src' %}
+          {% if block.settings.lang == 'en' %}
+            {% assign video_english_fallback = block %}
+          {% endif %}
+          {% if block.settings.lang == request.locale.iso_code %}
+            {% assign video_language_supported = true %}
+            {% unless block.settings.play_on_intersection == true -%}
+              <button id="playButton" onclick="this.classList.add('hidden');this.nextElementSibling.play()"></button>
+            {%- endunless %}
+            <video
+              id="video-{{ block.id }}"
+              data-src="{{block.settings.xxl}}"
+              width="100%"
+              height="auto"
+              playsinline
+              muted
+              loop
+              {% if block.settings.play_on_intersection == true %}
+                visible-play
+              {% endif %}
+            >
+              <source data-src="{{block.settings.sm}}" type="video/mp4" data-mw="576">
+              <source data-src="{{block.settings.md}}" type="video/mp4" data-mw="768">
+              <source data-src="{{block.settings.lg}}" type="video/mp4" data-mw="992">
+              <source data-src="{{block.settings.xl}}" type="video/mp4" data-mw="1200">
+            </video>
+            <script>
+              new VideoResponser("#video-{{ block.id }}"{% if block.settings.custom_poster != nil and block.settings.use_custom_poster == true %},"{{ block.settings.custom_poster | image_url: width: block.settings.custom_poster.width }}"{% endif %})
+            </script>
+            {% break %}
+          {% endif %}
+        {% elsif block.type == 'cover_picture' %}
+          {% assign image_fallback = block %}
+        {% endif %}
+      {% endfor %}
+
+      {% comment %} Creating video fallback {% endcomment %}
+      {% if video_english_fallback != false and video_language_supported == false %}
+        {% unless block.settings.play_on_intersection == true -%}
+          <button id="playButton" onclick="this.classList.add('hidden');this.nextElementSibling.play()"></button>
+        {%- endunless %}
+        <video
+          id="video-{{ video_english_fallback.id }}"
+          data-src="{{block.settings.xxl}}"
+          width="100%"
+          height="auto"
+          playsinline
+          muted
+          loop
+          {% if video_english_fallback.settings.play_on_intersection == true %}
+            visible-play
+          {% endif %}
+        >
+          <source data-src="{{video_english_fallback.settings.sm}}" type="video/mp4" data-mw="576">
+          <source data-src="{{video_english_fallback.settings.md}}" type="video/mp4" data-mw="768">
+          <source data-src="{{video_english_fallback.settings.lg}}" type="video/mp4" data-mw="992">
+          <source data-src="{{video_english_fallback.settings.xl}}" type="video/mp4" data-mw="1200">
+        </video>
+        <script>
+          new VideoResponser("#video-{{ video_english_fallback.id }}"{% if block.settings.custom_poster != nil and block.settings.use_custom_poster == true %},"{{ block.settings.custom_poster | image_url: width: video_english_fallback.settings.custom_poster.width }}"{% endif %})
+        </script>
+
+        {% comment %} Creating picture fallback {% endcomment %}
+      {% elsif image_fallback.settings.picture and image_fallback %}
+        {% assign picture_class = '' %}
+        {% if image_fallback.settings.mobile %}
+          {% assign picture_class = picture_class | append: 'mobile ' %}
+        {% endif %}
+        {% if image_fallback.settings.tablet %}
+          {% assign picture_class = picture_class | append: 'tablet ' %}
+        {% endif %}
+        {% if image_fallback.settings.desktop %}
+          {% assign picture_class = picture_class | append: 'desktop' %}
+        {% endif %}
+        {{ image_fallback.settings.picture | image_url: width: image_fallback.settings.picture.width | image_tag: widths: "450,700,1200", class: picture_class }}
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Fake ATC",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "EMBARK ON YOUR JOURNEY OF FLAVORS"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "from $29.97/month"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "ORDER NOW"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "default": "GUARANTEED SAFE CHECKOUT"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge",
+      "label": "Badge"
+    },
+    {
+      "type": "header",
+      "content": "Styles"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#E84C35"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#454466"
+    },
+    {
+      "type": "color_background",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#FFF9E9"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button Text color",
+      "default": "#fff"
+    },
+    {
+      "type": "color_background",
+      "id": "button_background_color",
+      "label": "Button Background color",
+      "default": "#009B48"
+    },
+    {
+      "type": "range",
+      "id": "button_border_size",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Border size",
+      "default": 1
+    },
+    {
+      "type": "color_background",
+      "id": "button_border_color",
+      "label": "Button Border color"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Border radius",
+      "default": 10
+    },
+    {
+      "type": "color",
+      "id": "button_hover_color",
+      "label": "Button hover text color"
+    },
+    {
+      "type": "color_background",
+      "id": "button_hover_color_background",
+      "label": "Button hover background color"
+    },
+    {
+      "type": "color_background",
+      "id": "button_hover_border_color",
+      "label": "Button hover border color"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video_src",
+      "name": "Video Source",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Video versions",
+          "info": "The 'Extra Extra Large' version is required, and shall be used as a fallback."
+        },
+        {
+          "type": "url",
+          "id": "sm",
+          "label": "Small",
+          "info": "Up to 576px screens."
+        },
+        {
+          "type": "url",
+          "id": "md",
+          "label": "Medium",
+          "info": "Up to 768px screens."
+        },
+        {
+          "type": "url",
+          "id": "lg",
+          "label": "Large",
+          "info": "Up to 992px screens."
+        },
+        {
+          "type": "url",
+          "id": "xl",
+          "label": "Extra Large",
+          "info": "Up to 1200px screens."
+        },
+        {
+          "type": "url",
+          "id": "xxl",
+          "label": "Extra Extra Large",
+          "info": "Up to 1400px screens."
+        },
+        {
+          "type": "select",
+          "id": "lang",
+          "label": "Language",
+          "options": [
+            {
+              "value": "it",
+              "label": "Italian"
+            },
+            {
+              "value": "es",
+              "label": "Spanish"
+            },
+            {
+              "value": "lt",
+              "label": "Lithuanian"
+            },
+            {
+              "value": "de",
+              "label": "German"
+            },
+            {
+              "value": "fr",
+              "label": "French"
+            },
+            {
+              "value": "en",
+              "label": "English"
+            }
+          ],
+          "default": "en"
+        },
+        {
+          "type": "header",
+          "content": "Optional"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_custom_poster",
+          "label": "Use custom poster",
+          "default": true,
+          "info": "Otherwise shopify will generate one."
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_poster",
+          "label": "Custom poster"
+        },
+        {
+          "type": "checkbox",
+          "id": "play_on_intersection",
+          "label": "Play when visible",
+          "default": true,
+          "info": "Also pause when invisible again."
+        }
+      ]
+    },
+    {
+      "type": "cover_picture",
+      "name": "Cover Picture",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "General",
+          "info": "Will be used as a poster for the videos, if any set."
+        },
+        {
+          "type": "image_picker",
+          "id": "picture",
+          "label": "Picture"
+        },
+        {
+          "type": "paragraph",
+          "content": "Enable on"
+        },
+        {
+          "type": "checkbox",
+          "id": "mobile",
+          "label": "Mobile",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "tablet",
+          "label": "Tablet",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "desktop",
+          "label": "Desktop",
+          "default": false
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

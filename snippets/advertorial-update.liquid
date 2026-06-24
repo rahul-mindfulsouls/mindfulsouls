@@ -1,0 +1,48 @@
+{% comment %}
+******************************************
+    Params:
+        update: The update block of advertorial section.
+
+        Behaviour:
+            bp: To desktop breakpoint
+
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Date created: 2022-07-18
+    Last changes: 2022-07-22
+
+******************************************
+{% endcomment %}
+
+
+<div class="block-{{update.id}}__update" style="--block-margin-top: {{update.settings.margin_top}}px; --block-bg: {{update.settings.background_color}}; --block-accent: {{update.settings.accent}};" {{ update.shopify_attributes }}>
+    {% if update.settings.title != "" %}<h3>{{ update.settings.title }}</h3>{% endif %}
+    {{update.settings.update}}
+</div>
+
+<style>
+    .block-{{update.id}}__update{
+        margin-top: var(--block-margin-top);
+        background-color: var(--block-bg);
+        border-left: 24px solid var(--block-accent);
+        padding: 27px 15px 27px 19px;
+    }
+    .block-{{update.id}}__update>h3,
+    .block-{{update.id}}__update>p{
+        font-style: normal;
+        font-size: 16px;
+        line-height: 19px;
+        margin: 0px;
+    }
+    .block-{{update.id}}__update>h3{
+        font-weight: 700;
+    }
+    .block-{{update.id}}__update>h3 + *{
+        margin-top: 27px;
+    }
+    @media screen and (min-width: {{bp}}) {
+        .block-{{update.id}}__update{
+            border-left: 26px solid var(--block-accent);
+            padding: 27px 49px 27px 27px;
+        }
+    }
+</style>

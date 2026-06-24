@@ -1,0 +1,251 @@
+{% style %}
+  .{{ section.id }}-proteus{
+    --proteus-image-size: {{ section.settings.proteus_image_size_mobile }}px;
+    --proteus-border-color: {{ section.settings.proteus_border_color }};
+    --proteus-border-size: {{ section.settings.proteus_border_size }}px;
+    --proteus-background-color: {{ section.settings.proteus_background_color }};
+    --proteus-min-height: {{ section.settings.proteus_min_height_mobile }}px;
+    --proteus-shadows: {{ section.settings.proteus_shadows }};
+    --proteus-image-shadow: 20px;
+    padding: 10px 0;
+
+    display: grid;
+  }
+  .{{ section.id }}-proteus .slick-track{
+    padding-bottom: var(--padding-bottom);
+  }
+  .{{ section.id }}-proteus .slick-list{
+    height: auto !important;
+  }
+  .{{ section.id }}-slider-proteus {
+    width: 200px !important;
+    background-color: var(--proteus-background-color);
+    {% if section.settings.slider_adaptive_height_enable %}
+    min-height: var(--proteus-min-height) !important;
+    {% endif %}
+    height: 100%;
+    text-align: center;
+    text-decoration: none;
+    color: currentColor;
+  }
+
+  .{{ section.id }}-slider-proteus > p{
+    width: fit-content;
+    align-self: end;
+  }
+  
+  .{{ section.id }}-slider-proteus:hover > img {
+    opacity: .9;
+    transform: scale(1.03);
+    transition: all .3s ease;
+  }
+  
+  
+  .{{ section.id }}-slider-proteus svg.loox-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .{{ section.id }}-slider-proteus > img,
+  .{{ section.id }}-slider-proteus > svg{
+    object-fit: cover;
+    width: var(--proteus-image-size);
+    height: var(--proteus-image-size);
+    transition: all .3s ease;
+    margin-bottom: var(--proteus-image-margin-bottom);
+    --proteus-image-margin-bottom: {{ section.settings.block_image_margin_bottom_mobile }}
+  }
+  
+  .{{ section.id }}-slider-proteus .price {
+    font-size: var(--block-font-size);
+    line-height: var(--block-line-height);
+    margin: 0;
+    margin-bottom: var(--proteus-price-margin-bottom);
+    --block-font-size: {{ section.settings.block_content_font_size_mobile }}px;
+    --block-line-height: {{ section.settings.block_content_line_height }}%;
+    --proteus-price-margin-bottom: {{ section.settings.block_price_margin_bottom_mobile }} 
+  }
+
+  .{{ section.id }}-slider-proteus .loox-rating-label {
+    font-size: 12px
+  }
+
+  .{{ section.id }}-slider-proteus--title {
+    font-size: var(--block-font-size);
+    line-height: var(--block-line-height);
+    padding: 0px 6px;
+    color: #000000;
+    text-decoration: none;
+    display: block;
+    margin-bottom: var(--proteus-title-margin-bottom);
+    --block-font-size: {{ section.settings.block_content_font_size_mobile }}px;
+    --block-line-height: {{ section.settings.block_content_line_height }}%;
+    --proteus-title-margin-bottom: {{ section.settings.block_title_margin_bottom_mobile }}px;
+  }
+
+  #shopify-subsection-{{ section.id }} .slider-proteus--image img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    margin-bottom: 8px
+  } 
+
+  .{{ section.id }}-slider-proteus--price-container {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+  }
+
+  .{{ section.id }}-slider-proteus{
+      margin-left: calc(var(--block-horizontal-gap)/2);
+      margin-right: calc(var(--block-horizontal-gap)/2);
+    }
+  
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    .{{ section.id }}-proteus{
+      --proteus-image-size: {{ section.settings.proteus_image_size_tablet }}px;
+      --proteus-min-height: {{ section.settings.proteus_min_height_tablet }}px;
+
+      display: grid;
+      grid-template-columns: repeat(var(--block-slides), 1fr);
+    }
+    .{{ section.id }}-proteus > .{{ section.id }}-proteus:nth-child(n+{{ section.settings.slides_tablet | plus: 2 }}){
+      display: none !important;
+    }
+
+    .{{ section.id }}-slider-proteus > img,
+    .{{ section.id }}-slider-proteus > svg{
+      --proteus-image-margin-bottom: {{ section.settings.block_image_margin_bottom_tablet }}
+    }
+    
+    .{{ section.id }}-slider-proteus .price {
+      --block-font-size: {{ section.settings.block_content_font_size_tablet }}px;
+      --block-line-height: {{ section.settings.block_content_line_height }}%;
+      --proteus-price-margin-bottom: {{ section.settings.block_price_margin_bottom_tablet }} 
+    }
+
+    .{{ section.id }}-slider-proteus--title {
+      --proteus-block-font-size: {{ section.settings.block_content_font_size_tablet }}px;
+      --proteus-block-line-height: {{ section.settings.block_content_line_height }}%;
+      --proteus-title-margin-bottom: {{ section.settings.block_title_margin_bottom_tablet }}px;
+    }
+
+  }
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    .{{ section.id }}-proteus{
+      --proteus-image-size: {{ section.settings.proteus_image_size_desktop }}px;
+      --proteus-min-height: {{ section.settings.proteus_min_height_desktop }}px;
+    }
+    .{{ section.id }}-proteus > .{{ section.id }}-proteus:nth-child(n+{{ section.settings.slides_desktop | plus: 2 }}){
+      display: none !important;
+    }
+
+    .{{ section.id }}-slider-proteus > img,
+    .{{ section.id }}-slider-proteus > svg{
+      --proteus-image-margin-bottom: {{ section.settings.block_image_margin_bottom_desktop }}
+    }
+    
+    .{{ section.id }}-slider-proteus .price {
+      --block-font-size: {{ section.settings.block_content_font_size_desktop }}px;
+      --block-line-height: {{ section.settings.block_content_line_height }}%;
+      --proteus-price-margin-bottom: {{ section.settings.block_price_margin_bottom_desktop }} 
+    }
+
+    .{{ section.id }}-slider-proteus--title {
+      --proteus-block-font-size: {{ section.settings.block_content_font_size_desktop }}px;
+      --proteus-block-line-height: {{ section.settings.block_content_line_height }}%;
+      --proteus-title-margin-bottom: {{ section.settings.block_title_margin_bottom_desktop }}px;
+    }
+  }
+
+{% endstyle %}
+
+
+
+{% render 'utility-slick-controls' %}
+
+
+
+<slick-component
+  class="{{ section.id }}-proteus"
+  breakpoints = "0-{{ section.settings.structure_mobile }}|{{ breakpoint_tablet }}-{{ section.settings.structure_tablet | split: '-' | first }}|{{ breakpoint_desktop }}-{{ section.settings.structure_desktop | split: '-' | first }}"
+  slick-adaptive_height="{{ section.settings.slider_adaptive_height_enable }}"
+  slick-dots="{{ section.settings.slider_enable_dots }}"
+  slick-draggable="true"
+  slick-autoplay="{{ block.settings.slider_enable_autoplay }}"
+  slick-arrows="{{ block.settings.slider_enable_arrows }}"
+  slick-center_mode="{{ section.settings.slider_center_mode_enable }}"
+  slick-center-padding="100px"
+  slick-variable_width= "{{ block.settings.slider_enable_variable_width }}"
+  slick-swipe_to_slide= "{{ block.settings.slider_enable_swipe_to_slide }}"
+  slick-infinite="{{ block.settings.slider_enable_infinite }}"
+>
+  {% if items.size > 0 %}
+    {% for item in items %}
+      {% assign product = item %}
+      {% if recently_viewed %}
+        {% assign product = all_products[item] %}
+      {% endif %}
+      {% if product != blank %}
+        <div class="{{ section.id }}-slider-proteus proteus-block-{{ block.id }}" {{ block.shopify_attributes }}>
+          {% if product.featured_image %}
+            <a href="{{ product.url }}" tabindex="-1" title="View {{ product.title }}" class="slider-proteus--image">
+              {{ product.featured_image | image_url: height: product.featured_image.height | image_tag: widths: '1440, 1080, 920', loading: 'lazy' }}
+            </a>
+          {% endif %}
+          <a href="{{ product.url }}"  class="{{ section.id }}-slider-proteus--title" title="View {{ product.title }}" aria-label="View {{ product.title }}"c>{{ product.title }}</a>
+          <div class="{{ section.id }}-slider-proteus--price-container">
+            <span class="{{ section.id }}-slider-proteus--price price">{{ product.price | money }}</span>
+            {% if product.compare_at_price > product.price %}
+            <s class="{{ section.id }}-slider-proteus--compare_at_price price">{{ product.compare_at_price | money }}</s>
+            {% endif %}
+          </div>
+          {%- if section.settings.show_rating and product.metafields.reviews.rating.value != blank and product.metafields.loox.avg_rating.value == blank -%}
+            {% liquid
+              assign rating_decimal = 0
+              assign decimal = product.metafields.reviews.rating.value.rating | modulo: 1
+              if decimal >= 0.3 and decimal <= 0.7
+                assign rating_decimal = 0.5
+              elsif decimal > 0.7
+                assign rating_decimal = 1
+              endif
+            %}
+            <div
+              class="rating"
+              role="img"
+              aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: product.metafields.reviews.rating.value, rating_max: product.metafields.reviews.rating.value.scale_max }}"
+            >
+              <span
+                aria-hidden="true"
+                class="rating-star color-icon-{{ snippet_settings.accent_icons }}"
+                style="--rating: {{ product.metafields.reviews.rating.value.rating | floor }}; --rating-max: {{ product.metafields.reviews.rating.value.scale_max }}; --rating-decimal: {{ rating_decimal }};"
+              ></span>
+            </div>
+            <p class="rating-text caption">
+              <span aria-hidden="true">
+                {{- product.metafields.reviews.rating.value }} /
+                {{ product.metafields.reviews.rating.value.scale_max -}}
+              </span>
+            </p>
+            <p class="rating-count caption">
+              <span aria-hidden="true">({{ product.metafields.reviews.rating_count }})</span>
+              <span class="visually-hidden">
+                {{- product.metafields.reviews.rating_count }}
+                {{ 'accessibility.total_reviews' | t -}}
+              </span>
+            </p>
+          {%- endif -%}
+          {% if section.settings.show_rating and product.metafields.loox.avg_rating.value != blank %}
+              <div
+                class="loox-rating"
+                data-id="{{ product.id }}"
+                data-rating="{{ product.metafields.loox.avg_rating }}"
+                data-raters="{{ product.metafields.loox.num_reviews }}"
+              ></div>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+</slick-component>
+<script src="{{ 'slider-component.js' | asset_url }}" defer="defer"></script>

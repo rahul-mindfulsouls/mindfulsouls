@@ -1,0 +1,210 @@
+{% comment %}
+******************************************
+    Params:
+        discount: The discount block of advertorial section.
+
+        Behaviour:
+            bp: To desktop breakpoint
+
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Date created: 2022-07-18
+    Last changes: 2022-08-25
+
+******************************************
+{% endcomment %}
+
+<div class="block-{{ discount.id }}__discount_v2" {{ discount.shopify_attributes }}>
+    {% assign picture = false %}
+    {% if discount.settings.picture %}
+        {% assign picture = discount.settings.picture %}
+    {% elsif discount.settings.link %}
+        {% assign picture = discount.settings.link.featured_image %}
+    {% endif %}
+    <div class="block-{{ discount.id }}__discount_v2_1">
+        <h3>{{ discount.settings.heading }}</h3>
+        {% if picture %}
+            <div class="block-{{ discount.id }}__discount_v2_picture-container">
+                {% assign picture_class = discount.id | prepend: 'block-' | append: '__discount_v2_picture' %}
+                {{ picture | image_url: width: picture.width | image_tag: widths: "768,576,480,360,280", class: picture_class, loading:"lazy"  }}
+            </div>
+        {% endif %}
+        <p class="block-{{ discount.id }}__discount_v2_subheading">{{ discount.settings.subheading }}</p>
+        <p class="block-{{ discount.id }}__discount_v2_code">{{ discount.settings.code }}</p>
+        <a class="block-{{ discount.id }}__discount_v2_button" href="{{ discount.settings.link.url }}{% if section.settings.global_alternative_template != empty or discount.settings.alternative_template != empty %}?view={{ discount.settings.alternative_template | default: section.settings.global_alternative_template }}{% endif %}">{{ discount.settings.button_text }}</a>
+    </div>
+    <div class="block-{{ discount.id }}__discount_v2_2">
+        <h3>{{ discount.settings.title }}</h3>
+        <div>
+            {% assign listcheck = discount.settings.paragraph | split: '*' | size %}
+            {% if listcheck > 2 %}
+                {% assign formatted = discount.settings.paragraph | replace_first: '<p>*', '<ul><li>' | replace: '</p><p>*', '</li><li>' %}
+                {% assign paragraph_last_part = formatted | split: '</li><li>' | last %}
+                {% assign formatted_paragraph_last_part = paragraph_last_part | replace_first: '</p>', '</li></ul>' %}
+                {{ formatted | replace: paragraph_last_part, formatted_paragraph_last_part }}
+            {% else %}
+                {{discount.settings.paragraph}}
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    @media screen and (max-width: {{ bp | replace: 'px', '' | minus: 1 | append: 'px' }}) {
+        .block-{{ discount.id }}__discount_v2_1,
+        .block-{{ discount.id }}__discount_v2_2{
+            width: 100vw;
+            margin-inline-start: 50%;
+            transform: translateX(-50%)
+        }
+    }
+    .block-{{ discount.id }}__discount_v2{
+        --accent: {{ discount.settings.accent }};
+        --accent-contrast: {{ discount.settings.accent_contrast }};
+
+        margin:{{discount.settings.margin_top}}px 0 0 !important;
+    }
+    .block-{{ discount.id }}__discount_v2_1{
+        background: {{ discount.settings.first_background }};
+        padding-bottom: 32px;
+    }
+    .block-{{ discount.id }}__discount_v2_1>h3{
+        background: {{ discount.settings.first_background }};
+        font-family: var(--font-family);
+        font-style: normal;
+        font-weight: 900;
+        font-size: 24px;
+        line-height: 29px;
+        text-align: center;
+        background-color: var(--accent);
+        margin: 0;
+        padding: 12px 0px;
+    }
+    .block-{{ discount.id }}__discount_v2_1>h3>p{
+        margin: 0;
+        color: {{discount.settings.paragraph_color}};
+    }
+    .block-{{ discount.id }}__discount_v2_subheading{
+        margin: 0;
+        margin-top: 20px;
+        font-family: var(--font-family);
+        font-style: normal;
+        font-weight: 900;
+        font-size: 24px;
+        line-height: 29px;
+        text-align: center;
+    }
+    .block-{{ discount.id }}__discount_v2_code{
+        margin: 0;
+        margin-top: 8px;
+        font-family: var(--font-family);
+        font-style: normal;
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 22px;
+        text-align: center;
+    }
+    .block-{{ discount.id }}__discount_v2_button{
+        transition: all .2s ease-in-out;
+        width: fit-content;
+        margin: auto;
+        display: block;
+        text-decoration: none !important;
+        font-style: normal;
+        font-weight: 700;
+        font-size: 18px;
+        line-height: 22px;
+        text-align: center;
+        background-color: var(--accent);
+        border-radius: 15px;
+        padding: 18px 32px;
+        margin-top: 18px;
+    }
+    .block-{{ discount.id }}__discount_v2_button:hover{
+        color: var(--accent-contrast);
+        background-color: rgba({{ discount.settings.accent.red }}, {{ discount.settings.accent.green }}, {{ discount.settings.accent.blue }}, 0.5);
+    }
+    .block-{{ discount.id }}__discount_v2_picture-container{
+        position: relative;
+        overflow: hidden;
+        padding-top: 90%;
+        margin: 18px 19px 0px;
+    }
+    .block-{{ discount.id }}__discount_v2_picture{
+        position: absolute;
+        inset: 0;
+        width: 100%; height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .block-{{ discount.id }}__discount_v2_2{
+        background: {{ discount.settings.second_background }};
+        padding: 32px 28px 34px;
+    }
+    .block-{{ discount.id }}__discount_v2_2>h3{
+        margin: 0;
+        font-family: var(--font-family);
+        font-style: normal;
+        font-weight: 900;
+        font-size: 24px;
+        line-height: 29px;
+        color: var(--accent);
+    }
+    .block-{{ discount.id }}__discount_v2_2>h3{
+        margin: 0;
+        font-family: var(--font-family);
+        font-style: normal;
+        font-weight: 900;
+        font-size: 24px;
+        line-height: 29px;
+        color: var(--accent);
+    }
+    .block-{{ discount.id }}__discount_v2_2>div{
+        margin: 0;
+        font-family: var(--font-family);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 19px;
+        letter-spacing: 0em;
+        color: var(--accent);
+        margin-top: 30px;
+    }
+    .block-{{ discount.id }}__discount_v2_2>div ul{
+        padding-left: 19px;
+    }
+    .block-{{ discount.id }}__discount_v2_2>div li{
+        list-style-type: initial;
+        margin-top: 20px;
+    }
+
+
+    @media screen and (min-width: {{ bp }}) {
+        .block-{{ discount.id }}__discount_v2{
+            padding: 0;
+            display: grid;
+            grid-template-columns: auto 324px;
+        }
+        .block-{{ discount.id }}__discount_v2_2{
+            grid-area: 1/1;
+        }
+        .block-{{ discount.id }}__discount_v2_1{
+            grid-area: 1/2;
+            padding-bottom: 23px;
+        }
+        .block-{{ discount.id }}__discount_v2_picture-container{
+            position: relative;
+            overflow: hidden;
+            padding-top: 250px;
+            margin: 27px 37px;
+        }
+        .block-{{ discount.id }}__discount_v2_subheading{
+            margin-top: 17px;
+        }
+        .block-{{ discount.id }}__discount_v2_2>div{
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 22px;
+            margin-top: 47px;
+        }
+    }
+</style>

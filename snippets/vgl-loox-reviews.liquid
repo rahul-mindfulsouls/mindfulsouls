@@ -1,0 +1,108 @@
+{% comment %}
+  Lazy-loads the Loox review widget when the reviews container nears the viewport.
+{% endcomment %}
+
+{% liquid
+  assign loox_script_url = block.settings.script_url | default: 'https://loox.io/widget/4ylbCH1H2P/loox.1574765061582.js?shop=mindfulsouls.myshopify.com'
+  assign reviews_limit = block.settings.limit | default: 20
+  assign max_width = block.settings.max_width | default: 1280
+  assign root_margin = block.settings.root_margin | default: '1200px 0px'
+  assign min_height_mobile = block.settings.min_height_mobile | default: 320
+  assign min_height_desktop = block.settings.min_height_desktop | default: 520
+  assign placeholder_text = block.settings.placeholder_text | default: 'Loading reviews...'
+%}
+
+{% if product %}
+{% style %}
+  #shopify-block-{{ block.id }} {
+    max-width: {{ max_width }}px;
+    margin: 0 auto;
+    min-height: {{ min_height_mobile }}px;
+  }
+
+  #shopify-block-{{ block.id }} .vgl-loox-reviews__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: {{ min_height_mobile }}px;
+    color: {{ block.settings.placeholder_color | default: '#2e2e30' }};
+    font-size: {{ block.settings.placeholder_font_size_mobile | default: 16 }}px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  @media all and (min-width: {{ breakpoint_tablet }}px) {
+    #shopify-block-{{ block.id }} {
+      min-height: {{ min_height_desktop }}px;
+    }
+
+    #shopify-block-{{ block.id }} .vgl-loox-reviews__placeholder {
+      min-height: {{ min_height_desktop }}px;
+      font-size: {{ block.settings.placeholder_font_size_desktop | default: 18 }}px;
+    }
+  }
+{% endstyle %}
+
+<div
+  id="shopify-block-{{ block.id }}"
+  class="vgl-loox-reviews"
+  data-vgl-loox-reviews
+  data-loox-script-url="{{ loox_script_url | escape }}"
+  data-root-margin="{{ root_margin | escape }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="vgl-loox-reviews__placeholder" data-vgl-loox-placeholder>
+    {{ placeholder_text }}
+  </div>
+  <div
+    id="looxReviews"
+    class="loox-reviews-default"
+    data-product-id="{{ product.id }}"
+    data-limit="{{ reviews_limit }}"
+  ></div>
+</div>
+
+<script>
+  (function () {
+    var root = document.querySelector('#shopify-block-{{ block.id }}[data-vgl-loox-reviews]');
+    if (!root) return;
+
+    var placeholder = root.querySelector('[data-vgl-loox-placeholder]');
+    var scriptUrl = root.getAttribute('data-loox-script-url');
+    var rootMargin = root.getAttribute('data-root-margin') || '600px 0px';
+
+    function reveal() {
+      if (placeholder) placeholder.remove();
+    }
+
+    function loadLoox() {
+      reveal();
+
+      if (!scriptUrl || window.__vglLooxReviewsLoaded) return;
+      window.__vglLooxReviewsLoaded = true;
+
+      var script = document.createElement('script');
+      script.src = scriptUrl;
+      script.defer = true;
+      script.onload = function () {
+        window.dispatchEvent(new Event('vgl:loox-reviews-loaded'));
+      };
+      document.head.appendChild(script);
+    }
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          observer.disconnect();
+          loadLoox();
+        });
+      }, { rootMargin: rootMargin });
+
+      observer.observe(root);
+    } else {
+      setTimeout(loadLoox, 3000);
+    }
+  })();
+</script>
+{% endif %}

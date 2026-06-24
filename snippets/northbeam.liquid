@@ -1,0 +1,13 @@
+{% doc %}
+  Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+  @description This script implements the Northbeam tracking pixel for marketing attribution and analytics.
+  @description It tracks page views, custom events, and conversions across your Shopify store.
+  @description It must be placed in the <head> section of each page to properly track page views, custom events, and conversions across your Shopify store.
+  @example 
+  {% render 'northbeam' %}
+{% enddoc %}
+{% if settings.nb_activate %}
+<!-- Begin: Northbeam pixel -->
+<script>(function(){var t;(n=t=t||{}).A="identify",n.B="trackPageView",n.C="fireEmailCaptureEvent",n.D="fireCustomGoal",n.E="firePurchaseEvent",n.F="trackPageViewInitial",n.G="fireSlimPurchaseEvent",n.H="identifyCustomerId";var n="//j.northbeam.io/ota-sp/7c8c7551-e687-4ff0-a722-2421a0e766fb.js";function r(n){for(var e=[],t=1;t<arguments.length;t++)e[t-1]=arguments[t];i.push({fnName:n,args:e})}var e,i=[],a=((e={})[t.F]=function(n){r(t.F,n)},(a={_q:i})[t.A]=function(n,e){return r(t.A,n,e)},a[t.B]=function(){return r(t.B)},a[t.C]=function(n,e){return r(t.C,n,e)},a[t.D]=function(n,e){return r(t.D,n,e)},a[t.E]=function(n){return r(t.E,n)},a[t.G]=function(n){return r(t.G,n)},a[t.H]=function(n,e){return r(t.H,n,e)},Object.assign(function(n){for(var e=[],t=1;t<arguments.length;t++)e.push(arguments[t]);return r.apply(null,[n].concat(e))},a));window.Northbeam=a,(a=document.createElement("script")).async=!0,a.src=n,document.head.appendChild(a),e.trackPageViewInitial(window.location.href);})()</script>
+<!-- End: Northbeam pixel -->
+{% endif %}

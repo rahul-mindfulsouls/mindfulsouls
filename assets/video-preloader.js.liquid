@@ -1,0 +1,34 @@
+if (!customElements.get('video-preloader')) {
+  class VideoPreloader extends HTMLElement {
+    connectedCallback() {
+      const videoElement = this.querySelector('video');
+      const sourceElement = this.querySelector('source');
+      const videoURL = this.getAttribute('data-src');
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              if (sourceElement && videoURL) {
+                sourceElement.src = videoURL;
+                videoElement.load();
+                videoElement.play().catch(err => {
+                  console.warn('Autoplay prevented:', err);
+                });
+              }
+              obs.unobserve(this);
+            }
+          });
+        }, { threshold: 0.5 });
+        observer.observe(this);
+      } else {
+        if (sourceElement && videoURL) {
+          sourceElement.src = videoURL;
+          videoElement.load();
+        }
+      }
+    }
+  }
+
+  customElements.define('video-preloader', VideoPreloader);
+}

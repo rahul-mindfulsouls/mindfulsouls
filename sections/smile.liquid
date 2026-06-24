@@ -1,0 +1,88 @@
+{% comment %}
+  ******************************************
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+      Info:
+        Integrate the Smile app.
+  ******************************************
+{% endcomment %}
+
+
+{% liquid
+  assign channel_key = section.settings.channel_key | default: shop.metafields.smile.channel_key
+  assign api_secret = section.settings.api_secret | default: shop.metafields.smile.api_secret
+%}
+
+{% if channel_key != nil and settings.content_for_header_smile %}
+  {% liquid
+    if api_secret and customer
+      assign customer_accepts_marketing = customer.accepts_marketing
+      assign customer_email = customer.email
+      assign customer_first_name = customer.first_name
+      assign customer_id = customer.id
+      assign customer_last_name = customer.last_name
+      assign customer_orders_count = customer.orders_count
+      assign customer_tags = customer.tags | join: ","
+      assign customer_total_spent = customer.total_spent
+      assign digest = channel_key | append: customer_accepts_marketing | append: customer_email | append: customer_first_name | append: customer_id | append: customer_last_name | append: customer_orders_count | append: customer_tags | append: customer_total_spent | hmac_sha256: api_secret
+    endif
+  %}
+
+  <div class="smile-shopify-init"
+    data-channel-key="{{ channel_key }}"
+  {% if digest %}
+    data-customer-accepts-marketing="{{ customer_accepts_marketing | escape }}"
+    data-customer-email="{{ customer_email | escape }}"
+    data-customer-first-name="{{ customer_first_name | escape }}"
+    data-customer-id="{{ customer_id | escape }}"
+    data-customer-last-name="{{ customer_last_name | escape }}"
+    data-customer-orders-count="{{ customer_orders_count | escape }}"
+    data-customer-tags="{{ customer_tags | escape }}"
+    data-customer-total-spent="{{ customer_total_spent | escape }}"
+    data-digest="{{ digest }}"
+  {% endif %}
+  ></div>
+{% else %}
+  <script>
+    console.error("Smile: Channel Key is not set.");
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Smile",
+  "tag": "section",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["custom.apps"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content",
+      "info":"This section is used to integrate the Smile app."
+    },
+    {
+      "type": "header",
+      "content": "Developers",
+      "info": "Developers settings, please be advised before changing any."
+    },
+    {
+      "type": "text",
+      "id": "channel_key",
+      "label": "Channel Key"
+    },
+    {
+      "type": "text",
+      "id": "api_secret",
+      "label": "API Secret"
+    },
+    {
+      "type": "paragraph",
+      "content": "If not set, they will be taken from the shop metafields."
+    }
+  ],
+  "presets": [
+    {"name": "VGL Smile"}
+  ]
+}
+{% endschema %}

@@ -1,0 +1,70 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+******************************************
+{% endcomment %}
+
+
+{% style %}
+  {{ block.settings.price_font | font_face }}
+  {% if block.settings.google_font != null and block.settings.google_font != '' %}
+    @import url('https://fonts.googleapis.com/css2?family={{ block.settings.google_font | strip | url_encode }}&display=swap');
+  {% endif %}
+
+  #block-{{ block.id }}{
+    font-family: {{ block.settings.google_font | default: block.settings.price_font.family | default: block.settings.price_font.fallback_families }};
+    font-style: {{ block.settings.price_font.style | default: 'inherit' }};
+    font-weight: {{ block.settings.price_font.weight }};
+    font-size: {{ block.settings.font_size }}px;
+    margin-top: {{ block.settings.margin_top }}px;
+    color: {{ block.settings.color }};
+    text-align: {{ block.settings.alignment }};
+  }
+  #block-{{ block.id }} strong{
+    font-weight: {{ block.settings.price_font.weight }};
+  }
+
+  @media all and (min-width: 991px) {
+    #block-{{ block.id }}{
+      margin-top: {{ block.settings.margin_top_bp }}px;
+      font-size: {{ block.settings.font_size_bp }}px;
+    text-align: {{ block.settings.alignment_bp }};
+    }
+  }
+
+{% endstyle %}
+
+
+<div id="block-{{ block.id }}" class="no-js-hidden" role="status" {{ block.shopify_attributes }}>
+  {% liquid
+    # generating the price_format
+    case block.settings.currency
+      when 'money_with_currency'
+        assign price = product.selected_or_first_available_variant.price | money_with_currency
+      when 'money_without_currency'
+        assign price = product.selected_or_first_available_variant.price | money_without_currency
+      when 'money'
+        assign price = product.selected_or_first_available_variant.price | money
+    endcase
+    if block.settings.trailing
+      assign price = price | replace_last: '.00', '' | replace_last: ',00', ''
+    endif
+  
+    if block.settings.format != null and block.settings.format != ''
+      echo block.settings.format | replace: '[price]', price
+    else
+      echo price
+    endif
+  %}
+</div>
+
+{%- if block.settings.taxes and shop.taxes_included or shop.shipping_policy.body != blank -%}
+  <div class="product__tax caption rte">
+    {%- if shop.taxes_included -%}
+      {{ 'products.product.include_taxes' | t }}
+    {%- endif -%}
+    {%- if shop.shipping_policy.body != blank -%}
+      {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
+    {%- endif -%}
+  </div>
+{%- endif -%}

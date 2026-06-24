@@ -1,0 +1,565 @@
+{% comment %}
+  ******************************************
+
+    Author: Skaidrius Prascienis https://github.com/skaidrius
+
+    Modified solution from: https://websensepro.com/blog/how-to-add-breadcrumbs-in-shopify-without-app/
+
+    Info:
+      Shows breadcrumbs on selected page types:
+        - Single-Item Product Page
+        - Subscription Product Page
+        - Collection Page
+
+        to be added (partialy implemented): on blogs
+
+      IF no metafield is added to product, it will display links from top navigation menu to that product - works not in all cases -
+      If metafield is added to product, it will display link to collection/metafield.value
+
+  ******************************************
+{% endcomment %}
+
+{% assign special_sp_templates = section.settings.special_sp_template %}
+{%- style -%}
+
+  #shopify-section-{{ section.id }} .breadcrumbs {
+    display: none;
+  }
+
+  {% if template.name == 'product' and product.type != "subscription box" and section.settings.enable_product_page  %}
+    #shopify-section-{{ section.id }} .breadcrumbs {
+      display: block;
+    }
+  {% endif %}
+
+  {% if template.name == 'product' and product.type == "subscription box" and section.settings.enable_subox_page  %}
+    #shopify-section-{{ section.id }} .breadcrumbs {
+      display: block;
+    }
+  {% endif %}
+
+  {% if template.name == 'collection' and section.settings.enable_collection_page  %}
+    #shopify-section-{{ section.id }} .breadcrumbs {
+      display: block;
+    }
+  {% endif %}
+
+  {% if template.name == 'page' and section.settings.enable_pages_page  %}
+    #shopify-section-{{ section.id }} .breadcrumbs {
+      display: block;
+    }
+  {% endif %}
+
+  {% if template.name == 'article' and section.settings.enable_article_page  %}
+    #shopify-section-{{ section.id }} .breadcrumbs {
+      display: block;
+    }
+  {% endif %}
+
+  {% if template.name == 'default' and section.settings.enable_simple_page  %}
+    #shopify-section-{{ section.id }} .breadcrumbs {
+      display: block;
+    }
+  {% endif %}
+
+  :root {
+    --svg_fill: {{ section.settings.breadcrumb_text_color}};
+  }
+
+  .home-icon-container {
+    display: inline-block;
+    margin-right: 4px;
+    vertical-align: sub;
+  }
+
+  .breadcrumbs {
+    padding: 1rem;
+    color: {{ section.settings.breadcrumb_text_color }};
+    background-color: {{ section.settings.breadcrumb_bg_color }};
+  }
+
+  .breadcrumbs li {
+    display: inline-block;
+  }
+
+  .breadcrumbs a {
+    text-decoration: none;
+    /*Will put liquid customization here*/
+    font-size: 15px;
+    color: inherit;
+  }
+
+  {%- if section.settings.breadcrumb_accent_color_bool -%}
+    .breadcrumbs a:last-of-type {
+      color: {{ section.settings.breadcrumb_accent_color }}!important;
+    }
+  {%- endif -%}
+
+
+  .breadcrumb-delimeter:not(:last-child):after {
+
+  {%- case section.settings.breadcrumb_arrow -%}
+    {%- when "angle_right" -%}
+      content: "›";
+      font-size: 18px;
+    {%- when "slash" -%}
+      content: "/";
+      font-size: 16px;
+    {%- when "right_long" -%}
+      content: "\279E";
+      font-size: 18px;
+      transform: translateY(5%);
+    {%- when "double_right" -%}
+      content: "\00BB";
+      font-size: 20px;
+    {%- when "heavy_angle_right" -%}
+      content: "\276F";
+      font-size: 18px;
+      transform: translateY(5%);
+    {%- else -%}
+  {%- endcase -%}
+
+    display: inline-block;
+    margin-left: 0.75rem;
+    margin-right: 0.50rem;
+    speak: none;
+  }
+
+  .breadcrumbs [aria-current="page"] {
+    color: inherit;
+    font-weight: normal;
+    text-decoration: none;
+  }
+  {% if special_sp_templates contains template.suffix %}
+  #shopify-section-{{ section.id }} .breadcrumbs {
+    display: none !important;
+  }
+  {% endif %}
+    
+  .last-breadcrumb-link {
+    font-style: normal;
+    text-decoration: none;
+    pointer-events: none;
+    cursor: default;
+  }
+{%- endstyle -%}
+
+<div class="page-width breadcrumbs" aria-label="breadcrumbs">
+  {%- unless template == 'index' or template == 'cart' -%}
+
+  <a href="/" title="Home">Home</a>
+  {%- case template.name -%}
+    {%- when 'article' -%}
+      {%- for link in linklists['main-menu'].links -%}
+        {%- if link.url == blog.url -%}
+          <span class="breadcrumb-delimeter" aria-hidden="true"></span>
+          <!-- Breadcrumb Delimeter -->
+          {{ link.title | link_to: link.url }}
+          {% break %}
+        {%- endif -%}
+      {%- endfor -%}
+      <span class="breadcrumb-delimeter" aria-hidden="true"></span>
+      <a href="{{ article.url }}" aria-current="page">{{ article.title }}</a>
+    
+    {%- when 'product' -%}
+
+      {% # if product metafiefield collection value is added it will display link to collections/metafield.value %}
+      {% if product.metafields.custom.parent_collection.value != blank %}
+        {% assign parent_collection = product.metafields.custom.parent_collection.value %}
+
+        <span class="breadcrumb-delimeter" aria-hidden="true"></span>
+        {{ parent_collection.title | link_to: parent_collection.url }}
+      
+      {% else %}
+
+        {%- capture product_url_string -%}
+          {%- for collection in product.collections -%}
+          {{ collection.url }}|
+          {%- endfor -%}
+        {%- endcapture -%}
+
+        {%- assign object_url_string = product_url_string | append: product.url -%}
+        {%- assign object_urls = object_url_string | split: '|' -%}
+          {%- capture linklist_titles_str -%}
+          {%- for linklist in linklists -%}
+            {{ linklist.title | handleize }}|
+          {%- endfor -%}
+        {%- endcapture -%}
+
+        {%- assign str_size = linklist_titles_str | size | minus: 1 -%}
+        {%- assign linklist_titles_str = linklist_titles_str | slice: 0, str_size -%}
+        {%- assign linklist_titles = linklist_titles_str | split: '|' -%}
+
+        {%- assign level = 1 -%}
+        {%- for link in linklists['main-menu'].links -%}
+          {%- assign link_handle = link.title | handle -%}
+          {%- assign link_titles = link_titles | append: link.title | append: '|' -%}
+          {%- assign link_urls = link_urls | append: link.url | append: '|' -%}
+          {%- assign link_levels = link_levels | append: level | append: '|' -%}
+          {%- assign link_parents = link_parents | append: 'main-menu' | append: '|' -%}
+          {%- assign link_handles = link_handles | append: link_handle | append: '|' -%}
+
+          {%- if linklist_titles contains link_handle -%}
+            {%- for clink in linklists[link_handle].links -%}
+              {%- if forloop.first == true -%}
+                {%- assign level = level | plus: 1 -%}
+              {%- endif -%}
+              {% assign clink_handle = clink.title | handle %}
+              {%- assign link_titles = link_titles | append: clink.title | append: '|' -%}
+              {%- assign link_urls = link_urls | append: clink.url | append: '|' -%}
+              {%- assign link_levels = link_levels | append: level | append: '|' -%}
+              {%- assign link_parents = link_parents | append: link_handle | append: '|' -%}
+              {%- assign handle = link.title | handleize -%}
+              {%- assign link_handles = link_handles | append: clink_handle | append: '|' -%}
+
+              {%- if linklist_titles contains clink_handle -%}
+                {%- for gclink in linklists[clink_handle].links -%}
+                  {%- if forloop.first == true -%}
+                    {%- assign level = level | plus: 1 -%}
+                  {%- endif -%}
+
+                  {% assign gclink_handle = gclink.title | handle %}
+                  {%- assign link_titles = link_titles | append: gclink.title | append: '|' -%}
+                  {%- assign link_urls = link_urls | append: gclink.url | append: '|' -%}
+                  {%- assign link_levels = link_levels | append: level | append: '|' -%}
+                  {%- assign link_parents = link_parents | append: gclink_handle | append: '|' -%}
+                  {%- assign link_handles = link_handles | append: gclink_handle | append: '|' -%}
+
+                  {%- if forloop.last == true -%}
+                    {%- assign level = level | minus: 1 -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+              {%- if forloop.last == true -%}
+                {%- assign level = level | minus: 1 -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- comment -%} CONVERT TO ARRAYS {%- endcomment -%}
+        {%- assign str_size = link_levels | size | minus: 1 -%}
+        {%- assign llevels = link_levels | slice: 0, str_size | split: '|' -%}
+
+        {%- assign str_size = link_titles | size | minus: 1 -%}
+        {%- assign ltitles = link_titles | slice: 0, str_size | split: '|' -%}
+
+        {%- assign str_size = link_handles | size | minus: 1 -%}
+        {%- assign lhandles = link_handles | slice: 0, str_size | split: '|' -%}
+
+        {%- assign str_size = link_parents | size | minus: 1 -%}
+        {%- assign lparents = link_parents | slice: 0, str_size | split: '|' -%}
+
+        {%- assign str_size = link_urls | size | minus: 1 -%}
+        {%- assign lurls = link_urls | slice: 0, str_size | split: '|' -%}
+
+        {%- assign depth = '3' -%}
+        {%- assign bc3_parent_list_handle = '' %}
+
+        {%- for url in lurls -%}
+          {%- if object_urls contains url and llevels[forloop.index0] == depth -%}
+            {%- unless url == product.url or url == collection.url -%}
+              {%- capture bc3 -%}
+              {{ ltitles[forloop.index0] | link_to: url, ltitles[forloop.index0] }}{%- endcapture -%}
+            {%- endunless -%}
+            {%- assign bc3_parent_list_handle = lparents[forloop.index0] -%}
+            {%- assign bc3_list_handle = lhandles[forloop.index0] -%}
+            {% break %}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- assign depth = '2' -%}
+        {%- assign bc2_parent_list_handle = '' %}
+
+        {%- if bc3_parent_list_handle == '' -%}
+          {%- for url in lurls -%}
+            {%- if llevels[forloop.index0] == depth -%}
+              {%- if object_urls contains url -%}
+                {%- unless url == product.url or url == collection.url -%}
+                  {%- capture bc2 -%}
+                  {{ ltitles[forloop.index0] | link_to: url, ltitles[forloop.index0] }}{%- endcapture -%}
+                {% endunless %}
+                {%- assign bc2_parent_list_handle = lparents[forloop.index0] -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for list_handle in lhandles -%}
+            {%- if list_handle == bc3_parent_list_handle -%}
+              {% assign bc2_list_handle = list_handle %}
+              {%- assign bc2_parent_list_handle = lparents[forloop.index0] -%}
+              {%- assign bc2_list_title = ltitles[forloop.index0] -%}
+              {%- for bc2_sibling_link in linklists[bc2_parent_list_handle].links -%}
+                {%- assign bc2_sibling_title_handleized = bc2_sibling_link.title | handle -%}
+                {% if bc2_sibling_title_handleized == bc2_list_handle %}
+                  {%- capture bc2 -%}
+                  {{ bc2_sibling_link.title | link_to: bc2_sibling_link.url, bc2_sibling_link.title }}{%- endcapture -%}
+                  {% break %}
+                {%- endif -%}
+              {%- endfor -%}
+              {% break %}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+
+        {%- assign depth = depth | minus: 1 | append: '' -%}
+        {%- assign bc1_parent_list_handle = '' %}
+
+        {%- if bc2_parent_list_handle == '' -%}
+          {% for url in lurls %}
+            {%- if object_urls contains url and llevels[forloop.index0] == depth -%}
+              {%- unless url == product.url or url == collection.url -%}
+                {%- capture bc1 -%}
+                {{ ltitles[forloop.index0] | link_to: url, ltitles[forloop.index0] }}{%- endcapture -%}
+              {% endunless %}
+              {%- assign bc1_parent_list_handle = lparents[forloop.index0] -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+        {%- else -%}
+          {%- for list_handle in lhandles -%}
+            {%- if bc2_parent_list_handle == list_handle -%}
+              {% assign bc1_list_handle = list_handle %}
+              {%- assign bc1_parent_list_handle = lparents[forloop.index0] -%}
+              {%- assign bc1_title = ltitles[forloop.index0] -%}
+              {%- for bc1_sibling_link in linklists[bc1_parent_list_handle].links -%}
+                {%- assign bc1_sibling_title_handleized = bc1_sibling_link.title | handle -%}
+                {% if bc1_sibling_title_handleized == bc1_list_handle %}
+                  {%- capture bc1 -%}
+                  {{ bc1_sibling_link.title | link_to: bc1_sibling_link.url, bc1_sibling_link.title }}{%- endcapture -%}
+                  {% break %}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+
+        {%- if bc1 -%}
+          <span class="breadcrumb-delimeter" aria-hidden="true"></span>
+          <!-- Breadcrumb Delimeter -->
+          {{ bc1 }}
+        {%- endif -%}
+        {%- if bc2 -%}
+          <span class="breadcrumb-delimeter" aria-hidden="true"></span>
+          {{ bc2 }}
+        {%- endif -%}
+        {%- if bc3 -%}
+          <span class="breadcrumb-delimeter" aria-hidden="true"></span>
+          {{ bc3 }}
+        {%- endif -%}
+
+      {%- endif -%}
+
+      <span class="breadcrumb-delimeter" aria-hidden="true"></span>
+      <a href="{{ product.url }}">{{ product.title }}</a>
+
+      {% # end of product template part %}
+  
+    {%- else -%}
+      {% for link in linklists['main-menu'].links %}
+        {% if link.child_active or link.active %}
+          <span class="breadcrumb-delimeter" aria-hidden="true"></span>
+          <!-- Breadcrumb delimeter -->
+          <a href="{{ link.url }}">
+            {{ link.title | escape }}
+          </a>
+          {% for clink in link.links %}
+            {% if clink.child_active or clink.active %}
+              <span class="breadcrumb-delimeter" aria-hidden="true"></span>
+              <a href="{{ clink.url }}">
+                {{ clink.title | escape }}
+              </a>
+              {% for gclink in clink.links %}
+                {% if gclink.child_active or gclink.active %}
+                  <span class="breadcrumb-delimeter" aria-hidden="true"></span>
+                  <a href="{{ gclink.url }}">
+                    {{ gclink.title | escape }}
+                  </a>
+                {% endif %}
+              {%- endfor -%}
+            {% endif %}
+          {%- endfor -%}
+        {% endif %}
+      {%- endfor -%}
+    {%- endcase -%}
+  {%- endunless -%}
+</div>
+{% assign position_breadcrumb = 1 %}
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "BreadcrumbList",
+  "name": "Breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": {{ position_breadcrumb }},
+      "name": "Home",
+      "item": "{{ shop.url }}"
+    }
+    {%- if template.name == 'collection' -%}
+      {% assign position_breadcrumb = position_breadcrumb | plus: 1 %}
+    ,{
+      "@type": "ListItem",
+      "position": {{ position_breadcrumb }},
+      "name": "{{ collection.title }}",
+      "item": "{{ shop.url }}{{ collection.url }}"
+    }
+  {%- elsif template.name == 'product' -%}
+    {% if product.collections.size > 0 %}
+      {% assign position_breadcrumb = position_breadcrumb | plus: 1 %}
+      {% assign first_collection = product.collections | first %}
+      ,{
+        "@type": "ListItem",
+        "position": {{ position_breadcrumb }},
+        "name": "{{ first_collection.title }}",
+        "item": "{{ shop.url }}{{ first_collection.url }}"
+      }
+    {% endif %}
+    {% assign position_breadcrumb = position_breadcrumb | plus: 1 %}
+    ,{
+      "@type": "ListItem",
+      "position": {{ position_breadcrumb }},
+      "name": "{{ product.title }}",
+      "item": "{{ shop.url }}{{ product.url }}"
+    }
+    {%- elsif template.name == 'article' -%}
+    {% assign position_breadcrumb = position_breadcrumb | plus: 1 %}
+    ,{
+      "@type": "ListItem",
+      "position": {{ position_breadcrumb }},
+      "name": "{{ article.title }}",
+      "item": "{{ shop.url }}{{ article.url }}"
+    }
+    {%- elsif template.name == 'page' -%}	 
+    {% assign position_breadcrumb = position_breadcrumb | plus: 1 %} 
+    ,{
+      "@type": "ListItem",
+      "position": {{ position_breadcrumb }},
+      "name": "{{ page.title }}",
+      "item": "{{ shop.url }}{{ page.url }}"
+    }
+      {%- endif -%}
+  ]
+}
+</script>
+
+<script defer>
+  document.addEventListener("DOMContentLoaded", function () {
+    const breadCrumbLinks = document.querySelectorAll('.breadcrumbs a');
+    if (breadCrumbLinks.length > 0) {
+      const lastLink = breadCrumbLinks[breadCrumbLinks.length - 1];
+      lastLink.classList.add("last-breadcrumb-link");
+      lastLink.setAttribute('href', "#");
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Breadcrumb Navigation",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_special_product_page",
+      "label": "Enable in Special Single-Item Product Page",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "special_sp_template",
+      "label": "Excluded Templates",
+      "info": "you can divide by adding a ',' (comma) in the end of the template name"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_product_page",
+      "label": "Enable in Single-Item Product Page",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_subox_page",
+      "label": "Enable in Subscription Product Page",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_collection_page",
+      "label": "Enable in Collection Page",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_article_page",
+      "label": "Enable in Blog Articles Page",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_pages_page",
+      "label": "Enable in Pages Page",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "breadcrumb_arrow",
+      "label": "Breadcrumb Arrow / Icon",
+      "options": [
+        {
+          "value": "angle_right",
+          "label": "Angle Right"
+        },
+        {
+          "value": "slash",
+          "label": "Slash"
+        },
+        {
+          "value": "right_long",
+          "label": "Right Long"
+        },
+        {
+          "value": "double_right",
+          "label": "Double Right"
+        },
+        {
+          "value": "heavy_angle_right",
+          "label": "Heavy Angle Right"
+        }
+      ],
+      "default": "angle_right"
+    },
+    {
+      "type": "color",
+      "id": "breadcrumb_bg_color",
+      "label": "Background Color",
+      "default": "#fff"
+    },
+    {
+      "type": "color",
+      "id": "breadcrumb_text_color",
+      "label": "Breadcrumb Color",
+      "default": "#465076"
+    },
+    {
+      "type": "checkbox",
+      "id": "breadcrumb_accent_color_bool",
+      "label": "Enable visited page color link in breadcrumb",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "breadcrumb_accent_color",
+      "label": "Visited Page Link Color",
+      "default": "#4770db"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Breadcrumbs"
+    }
+  ]
+}
+{% endschema %}

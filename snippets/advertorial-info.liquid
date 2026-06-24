@@ -1,0 +1,54 @@
+{% comment %}
+******************************************
+    Params:
+        info: The info block of advertorial section.
+
+        Behaviour:
+            bp: To desktop breakpoint
+
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Date created: 2022-07-18
+    Last changes: 2022-07-22
+
+******************************************
+{% endcomment %}
+
+
+<div class="block-{{info.id}}__info" {{ info.shopify_attributes }}>
+    {% if info.settings.title != "" %}<h3>{{ info.settings.title }}</h3>{% endif %}
+    {{info.settings.text}}
+</div>
+
+<style>
+    .block-{{info.id}}__info{
+        margin-top: {{info.settings.margin_top}}px;
+        background: {{info.settings.background_color}};
+        border: 3px solid #18444A;
+        padding: 31px 16px;
+    }
+    .block-{{info.id}}__info>h3,
+    .block-{{info.id}}__info>p{
+        margin: 0;
+        color: {{info.settings.color}};
+        font-style: normal;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 19px;
+        text-align: center;
+    }
+    .block-{{info.id}}__info>p{
+        max-width: 450px;
+        font-weight: 400;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+
+    @media screen and (min-width: {{bp}}) {
+        .block-{{info.id}}__info>h3,
+        .block-{{info.id}}__info>p{
+            font-size: 18px;
+            line-height: 22px;
+        }
+    }
+</style>

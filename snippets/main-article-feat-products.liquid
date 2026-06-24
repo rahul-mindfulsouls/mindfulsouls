@@ -1,0 +1,202 @@
+{% comment %} FEAT PRODUCTS SECTION {% endcomment %}
+{% liquid
+  assign breakpoint_tablet = section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+  assign breakpoint_desktop = section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign all_feat_products = article.metafields.custom.featured_products.value
+  assign descriptions = article.metafields.custom.featured_products_descriptions.value
+%}
+{% if all_feat_products != blank %}
+  {% style %}
+    #shopify-section-{{ section.id }} .featured-products-list {
+      list-style-type: none;
+      padding-left: 0!important;
+      margin: 0;
+    }
+
+    #shopify-section-{{ section.id }} .fp-card {
+      --padding: {{ block.settings.fp_p_m }};
+      --max-width: 360px;
+      --margin-bottom: 24px;
+
+      max-width: var(--max-width);
+      padding: var(--padding);
+      background-color: {{ block.settings.fp_bg_c }}; 
+      overflow: hidden;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      row-gap: 16px;
+      margin-bottom: var(--margin-bottom);
+      {% if block.settings.fp_br_enable %}
+        border: {{ block.settings.fp_br_w }}px {{ block.settings.fp_br_style }} {{ block.settings.fp_br_c }}; 
+        border-radius: {{ block.settings.fp_br_r }}px;
+      {% endif %}
+    }
+    #shopify-section-{{ section.id }} figure{
+      margin: 0;
+    }
+    #shopify-section-{{ section.id }} figure figcaption{
+      visibility: hidden;
+      height: 0;
+      width: 0;
+    }
+    #shopify-section-{{ section.id }} .fp-card__img img,
+    #shopify-section-{{ section.id }} .fp-card__img figure svg {
+      width: 100%;
+      height: auto;
+      border-radius: {{ block.settings.fp_br_r }}px;
+      margin: 0;
+    }
+    #shopify-section-{{ section.id }} .fp-card__img img {
+      max-height: 200px;
+      object-fit: cover;
+      object-position: center;
+    }
+    #shopify-section-{{ section.id }} .fp-card__title{
+      --font-family: {{ block.settings.fp_title_google_font_face | default: block.settings.fp_title_font_face.family | default: block.settings.fp_title_font_face.fallback_families }};
+      --font-style: {{ block.settings.fp_title_font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.fp_title_font_face.weight | default: 'inherit' }};
+      --font-size: {{ block.settings.fp_title_fs_m }}px;
+      --line-height: {{ block.settings.fp_title_lh_m }}%;
+      
+      
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: {{ block.settings.fp_title_c }};
+      margin: 0;
+    }
+    #shopify-section-{{ section.id }} .fp-card__description{
+      --font-family: {{ block.settings.fp_desc_google_font_face | default: block.settings.fp_desc_font_face.family | default: block.settings.fp_desc_font_face.fallback_families }};
+      --font-style: {{ block.settings.fp_desc_font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.fp_desc_font_face.weight | default: 'inherit' }};
+      --font-size: {{ block.settings.fp_desc_fs_m }}px;
+      --line-height: {{ block.settings.fp_desc_lh_m }}%;
+      
+      
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: {{ block.settings.fp_desc_c }};
+      margin: 0;
+    }
+    #shopify-section-{{ section.id }} .fp-card__link{
+      --font-family: {{ block.settings.fp_btn_google_font_face | default: block.settings.fp_btn_font_face.family | default: block.settings.fp_btn_font_face.fallback_families }};
+      --font-style: {{ block.settings.fp_btn_font_face.style | default: 'inherit' }};
+      --font-weight: {{ block.settings.fp_btn_font_face.weight | default: 'inherit' }};
+      --font-size: {{ block.settings.fp_btn_fs_m }}px;
+      --line-height: {{ block.settings.fp_btn_lh_m }}%;
+      
+      
+      font-family: var(--font-family);
+      font-style: var(--font-style);
+      font-weight: var(--font-weight);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: {{ block.settings.fp_btn_c_t }};
+      background-color: {{ block.settings.fp_btn_c }};
+      margin: 0;
+      padding: 20px;
+      border-radius: 20px;
+      width: 100%;
+      text-decoration: none;
+      text-align: center;
+      height: fit-content;
+    }
+    #shopify-section-{{ section.id }} .fp-card__link:hover{
+      color: {{ block.settings.fp_btn_c_t_h }};
+      background-color: {{ block.settings.fp_btn_c_h }};
+    }
+
+    @media (min-width: {{ breakpoint_tablet }}px) {
+      #shopify-section-{{ section.id }} .fp-card {
+        --padding: {{ block.settings.fp_p_t }};
+        --margin-bottom: 40px;
+      }
+      #shopify-section-{{ section.id }} .fp-card__title{
+        --font-size: {{ block.settings.fp_title_fs_t }}px;
+        --line-height: {{ block.settings.fp_title_lh_t }}%;
+      }
+      #shopify-section-{{ section.id }} .fp-card__description{
+        --font-size: {{ block.settings.fp_desc_fs_t }}px;
+        --line-height: {{ block.settings.fp_desc_lh_t }}%;
+      }
+      #shopify-section-{{ section.id }} .fp-card__link {
+        --font-size: {{ block.settings.fp_btn_fs_t }}px;
+        --line-height: {{ block.settings.fp_btn_lh_t }}%;
+      }
+    }
+    @media (min-width: {{ breakpoint_desktop }}px) {
+      #shopify-section-{{ section.id }} .fp-card {
+        --padding: {{ block.settings.fp_p_d }};
+        --max-width: unset;
+        grid-template-columns: 400px 1fr;
+        column-gap: 45px;
+      }
+      #shopify-section-{{ section.id }} .fp-card__img {
+        display: flex;
+      }
+      #shopify-section-{{ section.id }} .fp-card__img img {
+        max-height: 250px;
+        margin: auto 0;
+      }
+      #shopify-section-{{ section.id }} .fp-card__img {
+        grid-column: 1;
+        grid-row: 1/4;
+      }
+      #shopify-section-{{ section.id }} .fp-card__title {
+        grid-column: 2;
+      }
+      #shopify-section-{{ section.id }} .fp-card__description {
+        grid-column: 2;
+      }
+      #shopify-section-{{ section.id }} .fp-card__link {
+        grid-column: 2;
+      }
+      #shopify-section-{{ section.id }} .fp-card__title{
+        --font-size: {{ block.settings.fp_title_fs_d }}px;
+        --line-height: {{ block.settings.fp_title_lh_d }}%;
+      }
+      #shopify-section-{{ section.id }} .fp-card__description{
+        --font-size: {{ block.settings.fp_desc_fs_d }}px;
+        --line-height: {{ block.settings.fp_desc_lh_d }}%;
+      }
+      #shopify-section-{{ section.id }} .fp-card__link {
+        --font-size: {{ block.settings.fp_btn_fs_d }}px;
+        --line-height: {{ block.settings.fp_btn_lh_d }}%;
+
+        max-width: 336px;
+      }
+
+    }
+  {% endstyle %}
+
+  <ul class="featured-products-list" role="list">
+    {% for feat_product in all_feat_products %}
+      <li class="fp-card" aria-labelledby="{{ feat_product.handle }}-title">
+        <a href="{{ feat_product.url }}" class="fp-card__img" tabindex="-1" aria-hidden="true">
+          {% assign product_image = feat_product.featured_image %}
+          {% if product_image != blank %}
+            {% assign img_alt = product_image.alt | default: feat_product.title %}
+            {{ product_image | image_url: width: product_image.width | image_tag: loading: 'lazy', alt: img_alt, widths: '100,150,200,250,300,400,500,600,700,800' }}
+          {% else %}
+            <figure>
+              {{ 'product-apparel-2' | placeholder_svg_tag }}
+              <figcaption>{{ feat_product.title | append: ' - Image placeholder' }}</figcaption>
+            </figure>
+          {% endif %}
+        </a>
+        <h3 class="fp-card__title" id="{{ feat_product.handle }}-title">{{ feat_product.title }}</h3>
+        <p class="fp-card__description">{{ descriptions[forloop.index0] | default: '' }}</p>
+        <a class="fp-card__link" href="{{ feat_product.url }}" aria-label="Shop {{ feat_product.title }}">
+          {{ block.settings.fp_btn_text }}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}
+

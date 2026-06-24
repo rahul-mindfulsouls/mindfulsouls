@@ -1,0 +1,694 @@
+<style>
+    .shopify-section-group-header-group, footer, .shopify-section-group-apps-group, #WebPixelsManagerSandboxContainer, #WebPixelsManagerSandboxContainer {
+        display: none;
+    }
+    * {
+        margin: 0;
+    }
+</style>
+
+<style>
+    #us-leading-mindful-subscription {
+        background-color: #FFFFFF;
+        padding: 16px;
+    }
+
+    #us-leading-mindful-subscription .container {
+        display: grid; 
+        grid-template-columns: 1fr; 
+        grid-template-rows: min-content min-content min-content; 
+        gap: 12px 0px; 
+        grid-template-areas: 
+            "image"
+            "title"
+            "paragraph"; 
+
+        width: 100%;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    @media all and (min-width: 768px) {
+        #us-leading-mindful-subscription .container {
+            display: grid; 
+            grid-template-columns: 5fr 4fr; 
+            grid-template-rows: min-content min-content min-content min-content; 
+            gap: 16px 40px; 
+            grid-template-areas: 
+                "spacer-1 image"
+                "title image"
+                "paragraph image"
+                "spacer-2 image"; 
+            }
+    }
+
+    #us-leading-mindful-subscription img {
+        grid-area: image; 
+        display: block;
+        width: 100%;
+    }
+    #us-leading-mindful-subscription h2 {
+        grid-area: title;
+
+        font-family: Philosopher;
+        font-size: 42px;
+        font-weight: 700;
+        line-height: 40px;
+        letter-spacing: 0em;
+        text-align: center;
+        color: #14363B;
+
+    }
+
+    @media all and (min-width: 768px) {
+        #us-leading-mindful-subscription h2 {
+            font-family: Philosopher;
+            font-size: 60px;
+            line-height: 64px;
+            text-align: left;
+        }
+    }
+    #us-leading-mindful-subscription p { 
+        grid-area: paragraph;
+        
+        font-family: Lato;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 22px;
+        letter-spacing: 0em;
+        text-align: center;
+        color: #364C4F;
+
+    }
+
+    @media all and (min-width: 768px) {
+        #us-leading-mindful-subscription p {
+            font-size: 20px;
+            line-height: 30px;
+            text-align: left;
+        }
+    }
+</style>
+
+<section id="us-leading-mindful-subscription">
+    <div class="container">
+        <img src="https://cdn.shopify.com/s/files/1/2987/3832/files/affiliate-box-2.png?v=1691482468" alt="affiliate-box">
+
+        <h2>US Leading Mindfulness Subscription</h2>
+        <p>Discover limitless earning potential with +1,000,000 boxes sold in the US! The #1 Subscription box for mindfulness & self-care.</p>
+    </div>
+</section>
+
+
+<style>
+    #why-work-with-us {
+        background-color: #FFF3F2;
+        padding: 32px 16px;
+    }
+
+    @media all and (min-width: 768px) {
+        #why-work-with-us {
+            padding: 56px 16px;
+        }
+    }
+
+    #why-work-with-us .container {
+        display: grid; 
+        grid-template-columns: 1fr; 
+        grid-template-rows: min-content min-content min-content min-content; 
+        gap: 16px 0px; 
+        grid-template-areas: 
+          "title"
+          "paragraph"
+          "cta"
+          "image";
+        max-width: 1200px;
+        width: 100%;
+        margin: auto;
+    }
+
+    @media all and (min-width: 768px) {
+        #why-work-with-us .container {
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            grid-template-rows: min-content min-content min-content min-content min-content; 
+            gap: 16px 32px; 
+            grid-template-areas: 
+                "image spacer-1"
+                "image title"
+                "image paragraph"
+                "image cta"
+                "image spacer-2"; 
+        }
+    }
+
+    #why-work-with-us h2 { 
+        grid-area: title; 
+        font-family: Philosopher;
+        font-size: 42px;
+        font-weight: 700;
+        line-height: 40px;
+        letter-spacing: 0em;
+        text-align: center;
+        color: #14363B;
+
+    }
+
+    @media all and (min-width: 768px) {
+        #why-work-with-us h2 {
+            font-family: Philosopher;
+            font-size: 60px;
+            font-weight: 700;
+            line-height: 64px;
+            letter-spacing: 0em;
+            text-align: center;
+        }
+    }
+
+    #why-work-with-us p { 
+        grid-area: paragraph;
+        font-family: Lato;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 22px;
+        letter-spacing: 0em;
+        text-align: center;
+    }
+
+    @media all and (min-width: 768px) {
+        #why-work-with-us p {
+            font-family: Lato;
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 30px;
+            letter-spacing: 0em;
+            text-align: center;
+        }
+    }
+
+    #why-work-with-us a { 
+        grid-area: cta;
+        padding: 16px 24px 16px 24px;
+        border-radius: 6px;
+        font-family: Lato;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 20px;
+        letter-spacing: 0.02em;
+        text-align: center;
+        background-color: #0C6847;
+        color: white;
+        width: 100%;
+        text-decoration: none;
+    }
+
+    @media all and (min-width: 768px) {
+        #why-work-with-us a {
+            font-family: Lato;
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 20px;
+            letter-spacing: 0.02em;
+            text-align: center;
+
+        } 
+    }
+    #why-work-with-us img { 
+        grid-area: image; 
+        display: block;
+        width: 100%;
+    }
+
+</style>
+
+
+<section id="why-work-with-us">
+    <div class="container">
+        <img src="https://cdn.shopify.com/s/files/1/2987/3832/files/affilate-box-woman.png?v=1690890108" alt="why-work-with-us">
+        <h2>Why Work With Us?</h2>
+        <p>Join forces with our Mindful Box & access an ever-growing customer base that will amplify your income!</p>
+        <a href="https://foxelli.everflowclient.io/affiliate/signup">BECOME AFFILIATE</a>
+    </div>
+</section>
+
+<style>
+    #closer-look-inside-our-box {
+        background-color: #FFFFFF;
+        padding: 32px 16px;
+    }
+
+    #closer-look-inside-our-box .container {
+        display: grid; 
+        grid-template-columns: 1fr; 
+        grid-template-rows: min-content min-content min-content; 
+        gap: 16px 0px; 
+        grid-template-areas: 
+            "title"
+            "paragraph"
+            "image"; 
+    }
+
+    @media all and (min-width: 768px) {
+        #closer-look-inside-our-box .container  {
+            gap: 32px; 0;
+        }
+    }
+
+    #closer-look-inside-our-box h2 { 
+        grid-area: title; 
+        font-family: Philosopher;
+        font-size: 42px;
+        font-weight: 700;
+        line-height: 40px;
+        letter-spacing: 0em;
+        text-align: center;
+        color: #14363B;
+    }
+
+    @media all and (min-width: 768px) {
+        #closer-look-inside-our-box h2 {
+            font-family: Philosopher;
+            font-size: 60px;
+            font-weight: 700;
+            line-height: 64px;
+            letter-spacing: 0em;
+            text-align: center;
+        }
+    }
+
+    #closer-look-inside-our-box p { 
+        grid-area: paragraph; 
+        font-family: Lato;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 22px;
+        letter-spacing: 0em;
+        text-align: center;
+        color: #364C4F;
+    }
+
+    @media all and (min-width: 768px) {
+        #closer-look-inside-our-box p {
+            font-family: Lato;
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 30px;
+            letter-spacing: 0em;
+            text-align: center;
+            max-width: 600px;
+            margin: auto;
+        }
+    }
+
+    #closer-look-inside-our-box img { 
+        grid-area: image;
+        width: 100%;
+        max-width: 800px;
+        margin: auto;
+        display: block;
+    }
+</style>
+
+<section id="closer-look-inside-our-box">
+   <div class="container">
+        <h2>A Closer Look Inside Our Box</h2>
+        <p>The Mindful Box serves the timeless self-care market & the growing natural crystals niche with a monthly delivery of 100% natural, handpicked gemstones and high-quality mindfulness tools.</p>
+        <img src="https://cdn.shopify.com/s/files/1/2987/3832/files/a-closer-look.png?v=1691483082" alt="closer-look-inside-our-box">
+   </div>
+</section>
+
+
+
+
+<style>
+    #does-not-get-any-easier {
+        padding: 32px 16px;
+    }
+
+    #does-not-get-any-easier .container {
+        display: grid; 
+        grid-template-columns: 1fr; 
+        grid-template-rows: min-content min-content min-content min-content; 
+        gap: 16px 0px; 
+        grid-template-areas: 
+          "title"
+          "paragraph-1"
+          "paragraph-2"
+          "image";
+        
+        max-width: 1200px;
+        width: 100%;
+        margin: auto;
+    }
+
+    @media all and (min-width: 768px) {
+        #does-not-get-any-easier .container {
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            grid-template-rows: min-content min-content min-content min-content min-content; 
+            gap: 16px 50px; 
+            grid-template-areas: 
+                "spacer-1 image"
+                "title image"
+                "paragraph-1 image"
+                "paragraph-2 image"
+                "spacer-2 image"; 
+            }
+
+    }
+
+
+    #does-not-get-any-easier .text-1 { grid-area: paragraph-1; }
+    #does-not-get-any-easier .text-2 { grid-area: paragraph-2; }
+
+    #does-not-get-any-easier h2 {
+        grid-area: title;
+        font-family: Philosopher;
+        font-size: 42px;
+        font-weight: 700;
+        line-height: 40px;
+        letter-spacing: 0em;
+        text-align: center;
+        color: #14363B;
+    }
+
+    @media all and (min-width: 768px) {
+        #does-not-get-any-easier h2 {
+            font-family: Philosopher;
+            font-size: 60px;
+            font-weight: 700;
+            line-height: 64px;
+            letter-spacing: 0em;
+            text-align: left;
+        }
+    }
+
+    #does-not-get-any-easier .text {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        text-align: center;
+    }
+
+    #does-not-get-any-easier .text p:first-of-type {
+        font-family: Lato;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 30px;
+        letter-spacing: 0.03em;
+        text-align: center;
+        color: #2D756A;
+        text-transform: uppercase;
+    }
+
+    @media all and (min-width: 768px) {
+        #does-not-get-any-easier .text p:first-of-type {
+            font-family: Lato;
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 30px;
+            letter-spacing: 0.03em;
+            text-align: left;
+
+        }
+    }
+
+    #does-not-get-any-easier .text p:last-of-type {
+        font-family: Lato;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 22px;
+        letter-spacing: 0em;
+        text-align: center;
+        color: #364C4F;
+    }
+
+    @media all and (min-width: 768px) {
+        #does-not-get-any-easier .text p:last-of-type {
+            font-family: Lato;
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 30px;
+            letter-spacing: 0em;
+            text-align: left;
+  
+        }
+    }
+
+    #does-not-get-any-easier img {
+        grid-area: image;
+        display: block;
+        width: 100%;
+    }
+</style>
+
+<section id="does-not-get-any-easier">
+   <div class="container">
+        <h2>
+            It doesn't get any easier than this!
+        </h2>
+        <div class="text text-1">
+            <p>Become the #1 Mindfulness & Self-Care Subscription Box Affiliate</p>
+            <p>Our incredible growth in the self-care market led us to stand tall as the #1 Mindfulness Subscription Service for tens of thousands of customers.</p>
+        </div>
+        <div class="text text-2">
+            <p>And we don't feel like stopping here!</p>
+            <p>Our monthly box appeals to both seasoned and beginner self-care enthusiasts, attracting new customers to our brand every month.</p>
+        </div>
+        <img src="https://cdn.shopify.com/s/files/1/2987/3832/files/affiliate-only-box.png?v=1690894667" alt="affiliate-only-box">
+   </div>
+</section>
+
+<style>
+
+#shopify-section-section_id [class*="-step--title"] {
+    margin-top: 16px;
+    font-family: Philosopher;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 26px;
+    letter-spacing: 0em;
+    text-align: center;
+    color: #14363B;
+
+}
+
+@media all and (min-width: 768px) {
+    #shopify-section-section_id [class*="-step--title"] {
+        font-family: Philosopher;
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 35px;
+        letter-spacing: 0em;
+        text-align: center;
+
+    }
+}
+
+#shopify-section-section_id [class*="-step--description"] {
+    margin-top: 16px;
+    font-family: Lato;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22px;
+    letter-spacing: 0em;
+    text-align: center;
+    color: #14363B;
+
+}
+
+@media all and (min-width: 768px) {
+    #shopify-section-section_id [class*="-step--description"] {
+        font-family: Lato;
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 30px;
+        letter-spacing: 0em;
+        text-align: center;
+
+    }
+}
+</style>
+
+<style>
+    #join-winners-team * {
+        margin: 0;
+    }
+    #join-winners-team {
+        padding: 32px 16px;
+    }
+
+    #join-winners-team .container {
+        display: grid; 
+        grid-template-columns: 1fr; 
+        grid-template-rows: min-content min-content min-content min-content min-content; 
+        gap: 16px 0px; 
+        grid-template-areas: 
+            "title"
+            "subtitle"
+            "image"
+            "cta"
+            "paragraph"; 
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    @media all and (min-width: 768px) {
+        #join-winners-team .container {
+            display: grid; 
+            grid-template-columns: 560px 1fr; 
+            grid-template-rows: min-content min-content min-content min-content min-content min-content; 
+            gap: 24px 32px; 
+            grid-template-areas: 
+              "spacer-1 image"
+              "title image"
+              "subtitle image"
+              "cta image"
+              "paragraph image"
+              "spacer-2 image"; 
+          }
+    }
+
+    #join-winners-team h2 { 
+        grid-area: title;
+        font-family: Philosopher;
+        font-size: 42px;
+        font-weight: 700;
+        line-height: 40px;
+        letter-spacing: 0em;
+        text-align: center;
+        color:#14363B;
+    }
+
+    @media all and (min-width: 768px) {
+        #join-winners-team h2 { 
+            font-family: Philosopher;
+            font-size: 60px;
+            font-weight: 700;
+            line-height: 64px;
+            letter-spacing: 0em;
+            text-align: left;
+
+        }
+    }
+
+    #join-winners-team h6 { 
+        grid-area: subtitle;
+
+
+
+        font-family: Lato;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 22px;
+        letter-spacing: 0em;
+        text-align: center;
+        color: #364C4F;
+
+    }
+
+    @media all and (min-width: 768px) {
+        #join-winners-team h6 { 
+            font-family: Lato;
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 30px;
+            letter-spacing: 0em;
+            text-align: left;
+        }
+    }
+
+    #join-winners-team img { 
+        grid-area: image;
+        display: block; 
+        max-width: 100%;
+        width: 100%;
+    }
+
+    @media all and (min-width: 768px) {
+        
+    }
+
+    #join-winners-team a {
+        grid-area: cta;
+        display: block;
+        width: 100%;
+        padding: 16px 24px;
+        border-radius: 6px;
+        color: white;
+        background-color: #0C6847;
+        text-decoration: none;
+
+        font-family: Lato;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 20px;
+        letter-spacing: 0.02em;
+        text-align: center;
+
+    }
+
+
+    #join-winners-team .u-text {
+        grid-area: paragraph; 
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    #join-winners-team .u-text h3 {
+        font-family: Philosopher;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 26px;
+        letter-spacing: 0em;
+        text-align: center;
+        color:#14363B;
+    }
+
+    @media all and (min-width: 768px) {
+        #join-winners-team .u-text h3 {
+            font-family: Philosopher;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 35px;
+            letter-spacing: 0em;
+            text-align: left;
+        }
+    }
+
+    #join-winners-team .u-text p {
+        font-family: Lato;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 22px;
+        letter-spacing: 0em;
+        text-align: center;
+        color: #364C4F;
+    }
+
+    @media all and (min-width: 768px) {
+        #join-winners-team .u-text p {
+            font-family: Lato;
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 30px;
+            letter-spacing: 0em;
+            text-align: left;
+        }
+    }
+</style>
+
+<section id="join-winners-team">
+    <div class="container">
+        <h2>Ready to Join a Winner's Team?</h2>
+        <h6>Becoming part of our affiliate program is as easy as filling out this 3-minute form.</h6>
+        <img src="https://cdn.shopify.com/s/files/1/2987/3832/files/join-winner-team.png?v=1690900454" alt="join-winner-team">
+        <a href="https://foxelli.everflowclient.io/affiliate/signup">BECOME AFFILIATE</a>
+        <div class="u-text">
+            <h3>Important Note:</h3>
+            <p>We use Everflow.io to manage our affiliate system, simplify our payments & track engagement & conversions.</p>
+            <p>As opposed to ClickBank, Shareasale, or other similar platforms, you can register at Everflow.io for FREE & start receiving your payments right away through its easy & intuitive navigation system.</p>
+        </div>
+    </div>
+</section>

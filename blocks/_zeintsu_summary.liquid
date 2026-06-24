@@ -1,0 +1,196 @@
+{% doc %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+  ******************************************
+  @param {number} breakpoint_desktop - The minimum width in pixels at which the desktop view should be activated.
+  @param {number} breakpoint_tablet - The minimum width in pixels at which the tablet view should be activated.
+{% enddoc %}
+
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+%}
+
+{% style %}
+  #shopify-block-{{ block.id }} {
+    --background-color: transparent;
+    --border-radius: 20px;
+    --padding: 0;
+    --margin: 0 0 24px 0;
+
+    background-color: var(--background-color);
+    border-radius: var(--border-radius);
+    padding: var(--padding);
+    margin: var(--margin);
+    width: 100%;
+  }
+  #shopify-block-{{ block.id }} .zeintsu__summary-product {
+    display: grid;
+    grid-template-columns:  70px 1fr max-content;
+    margin-bottom: 32px;
+    align-items: center;
+    gap: 16px;
+  }
+  #shopify-block-{{ block.id }} .zeintsu__summary-product img {
+    width: 100%;
+    height: "auto";
+    border-radius: 5px;
+  }
+  #shopify-block-{{ block.id }} .zeintsu__summary-product p {
+    --font-size: 16px;
+    --font-family: "Lato";
+    --line-height: 1.2;
+    --font-weight: 900;
+    --color: #2E2E30;
+
+    font-size: var(--font-size);
+    font-family: var(--font-family);
+    line-height: var(--line-height);
+    font-weight: var(--font-weight);
+    color: var(--color);
+    margin: 0;
+  }
+  #shopify-block-{{ block.id }} .summary-product__price {
+    --font-size: 16px;
+    --font-family: "Lato";
+    --line-height: 1;
+    --font-weight: 700;
+    --color: #2E2E30;
+
+    font-size: var(--font-size);
+    font-family: var(--font-family);
+    line-height: var(--line-height);
+    font-weight: var(--font-weight);
+    color: var(--color);
+  }
+  #shopify-block-{{ block.id }} .summary-product__price.is-free {
+    --color: #0F6E12;
+  }
+  #shopify-block-{{ block.id }} .summary-product__price s{
+    font-weight: 400;
+    color: #2E2E30;
+  }
+  #shopify-block-{{ block.id }} .zeintsu__summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #shopify-block-{{ block.id }} .zeintsu__summary-total {
+    border-top: 1px solid #D8CEF2;
+    padding-top: 24px;
+  }
+  #shopify-block-{{ block.id }} .zeintsu__summary-total p {
+    --font-size: 20px;
+    --font-family: "Lato";
+    --line-height: 1.3;
+    --font-weight: 700;
+    --color: #2E2E30;
+
+    font-size: var(--font-size);
+    font-family: var(--font-family);
+    line-height: var(--line-height);
+    font-weight: var(--font-weight);
+    color: var(--color);
+    margin: 0;
+  }
+  #shopify-block-{{ block.id }} .zeintsu__summary-total span {
+    --font-size: 18px;
+    --font-family: "Lato";
+    --line-height: 1.3;
+    --font-weight: 400;
+    --color: #2E2E30;
+
+    font-size: var(--font-size);
+    font-family: var(--font-family);
+    line-height: var(--line-height);
+    font-weight: var(--font-weight);
+    color: var(--color);
+  }
+
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-block-{{ block.id }} {
+      --padding: 16px;
+      --background-color: white;
+    }
+
+  }
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-block-{{ block.id }} {
+      --padding: 16px;
+    }
+    #shopify-block-{{ block.id }} .zeintsu__summary-product p {
+      --font-size: 18px;
+    }
+    #shopify-block-{{ block.id }} .summary-product__price {
+      --font-size: 18px;
+    }
+  }
+{% endstyle %}
+
+<div id="shopify-block-{{ block.id }}" class="zeintsu__summary" {{ block.shopify_attributes }}>
+  
+</div>
+{% schema %}
+  {
+    "name": "Zeintsu Summary",
+    "tag": null,
+    "blocks": [],
+    "settings": [
+      {
+        "type": "header",
+        "content": "Settings"
+      },
+      {
+        "type": "richtext",
+        "id": "header",
+        "label": "Header"
+      },
+      {
+        "type": "richtext",
+        "id": "review",
+        "label": "Review"
+      },
+      {
+        "type": "product",
+        "id": "prod",
+        "label": "Product"
+      },
+      {
+        "type": "image_picker",
+        "id": "prod_img",
+        "label": "Product Image",
+        "info": "If empty -> Selected product default image will be used"
+      },
+      {
+        "type": "richtext",
+        "id": "prod_title",
+        "label": "Product Title",
+        "info": "If empty -> Selected product title will be used"
+      },
+      {
+        "type": "richtext",
+        "id": "desc",
+        "label": "Description"
+      },
+      {
+        "type": "richtext",
+        "id": "list",
+        "label": "List Info"
+      },
+      {
+        "type": "color",
+        "id": "main_color",
+        "label": "Main Color",
+        "info": "Color will be used for border and header background color"
+      },
+      {
+        "type": "color",
+        "id": "bg_color",
+        "label": "Container Background Color"
+      },
+    ],
+    "presets": [
+      { "name": "Zeintsu Summary" }
+    ]
+  }
+{% endschema %}

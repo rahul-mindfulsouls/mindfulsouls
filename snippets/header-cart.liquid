@@ -1,0 +1,46 @@
+{% comment %}
+******************************************
+    Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+
+    Params:
+        block (block): The cart block in /sections/universal-header.liquid
+        class (string): Class string
+
+******************************************
+{% endcomment %}
+
+
+{% style %}
+    #cart-icon-bubble > svg{
+        width: var(--header-icon-size);
+        height: var(--header-icon-size);
+    }
+
+    #cart-icon-bubble .cart-count-bubble{
+        width: {{ block.settings.counter_size }}px;
+        height: {{ block.settings.counter_size }}px;
+        font-size: calc( {{ block.settings.counter_size }}px * {{ block.settings.counter_font_size }} / 100 );
+        color: {{ block.settings.counter_font_color }};
+        background: {{ block.settings.counter_background_color }};
+        border-radius: 50%;
+        transform: translateX({{ block.settings.counter_offset }}%) translateY(-{{ block.settings.counter_offset }}%);
+    }
+
+    #cart-icon-bubble:hover .cart-count-bubble{
+        color: {{ block.settings.counter_font_color_hover }};
+        background: {{ block.settings.counter_background_color_hover }};
+    }
+{% endstyle %}
+
+<a href="{{ routes.cart_url }}" class="{{ class }}" data-cart-count="{{ cart.item_count }}" href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble" {{ block.shopify_attributes }}>
+  {% render 'header-icons', icon: 'cart' %}
+  <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
+  {%- if cart != empty -%}
+    <div class="cart-count-bubble">
+      {%- if cart.item_count < 100 -%}
+        <span aria-hidden="true">{{ cart.item_count }}</span>
+      {%- endif -%}
+      <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+    </div>
+  {%- endif -%}
+</a>

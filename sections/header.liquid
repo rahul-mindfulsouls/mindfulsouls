@@ -1,0 +1,2396 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="hidden">
+  <symbol id="icon-search" viewbox="0 0 18 19" fill="none">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M11.03 11.68A5.784 5.784 0 112.85 3.5a5.784 5.784 0 018.18 8.18zm.26 1.12a6.78 6.78 0 11.72-.7l5.4 5.4a.5.5 0 11-.71.7l-5.41-5.4z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-reset" class="icon icon-close"  fill="none" viewBox="0 0 18 18" stroke="currentColor">
+    <circle r="8.5" cy="9" cx="9" stroke-opacity="0.2"/>
+    <path d="M6.82972 6.82915L1.17193 1.17097" stroke-linecap="round" stroke-linejoin="round" transform="translate(5 5)"/>
+    <path d="M1.22896 6.88502L6.77288 1.11523" stroke-linecap="round" stroke-linejoin="round" transform="translate(5 5)"/>
+  </symbol>
+
+  <symbol id="icon-close" class="icon icon-close" fill="none" viewBox="0 0 18 17">
+    <path d="M.865 15.978a.5.5 0 00.707.707l7.433-7.431 7.579 7.282a.501.501 0 00.846-.37.5.5 0 00-.153-.351L9.712 8.546l7.417-7.416a.5.5 0 10-.707-.708L8.991 7.853 1.413.573a.5.5 0 10-.693.72l7.563 7.268-7.418 7.417z" fill="currentColor">
+  </symbol>
+</svg>
+
+{%- liquid
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+  assign social_links = false
+  assign localization_forms = false
+  assign drawer_menu_items= ""
+  assign menu_items= ""
+  assign icons= ""
+
+  if settings.social_twitter_link != blank or settings.social_facebook_link != blank or settings.social_pinterest_link != blank or settings.social_instagram_link != blank or settings.social_youtube_link != blank or settings.social_vimeo_link != blank or settings.social_tiktok_link != blank or settings.social_tumblr_link != blank or settings.social_snapchat_link != blank
+    assign social_links = true
+  endif
+
+  if localization.available_countries.size > 1 and section.settings.enable_country_selector or section.settings.enable_language_selector and localization.available_languages.size > 1
+    assign localization_forms = true
+  endif
+
+  for block in section.blocks
+    case block.type
+      when 'custom'
+        capture icon
+          render 'header-custom_icon', block: block, breakpoint_desktop: breakpoint_desktop, breakpoint_tablet: breakpoint_tablet, class: "header_icon"
+        endcapture
+        assign icons= icons | append: icon
+      when 'cart'
+        capture cart_drawer
+          render 'header-cart', block: block, class: "header_cart header_icon"
+        endcapture
+      when 'account'
+        capture account
+          render 'header-account', block: block, breakpoint_desktop: breakpoint_desktop, breakpoint_tablet: breakpoint_tablet, class: 'header_account header_icon'
+        endcapture
+      when 'wishlist'
+        # TODO create aand capture wishlist.
+      when 'search'
+        capture search_mobile
+          render 'header-search', block: block, breakpoint_desktop: breakpoint_desktop, breakpoint_tablet: breakpoint_tablet, input_id: 'Search-In-Modal_Mobile', class: "header_icon search-full-trigger"
+        endcapture
+        capture search_desktop
+          render 'header-search', block: block, breakpoint_desktop: breakpoint_desktop, breakpoint_tablet: breakpoint_tablet, input_id: 'Search-In-Modal_Desktop', class: "header_icon search-full-trigger"
+        endcapture
+      when 'button'
+        capture button
+          render 'header-menu_atc', block: block
+        endcapture
+      when 'menu_item'
+        capture menu_item
+          render 'header-menu_item', block: block, breakpoint_desktop: breakpoint_desktop, class: 'menu_drawer-body-main-item'
+        endcapture
+        if block.settings.on == 'mobile' or block.settings.on == 'both'
+          assign drawer_menu_items = drawer_menu_items | append: menu_item
+        endif
+        if block.settings.on == 'desktop' or block.settings.on == 'both'
+          assign menu_items = menu_items | append: menu_item
+        endif
+      when 'localization'
+        capture localization
+          render 'header-localization', block: block
+        endcapture
+    endcase
+  endfor
+-%}
+
+{%- if section.settings.enable_country_selector or section.settings.enable_language_selector -%}
+  {{ 'component-localization-form.css' | asset_url | stylesheet_tag: preload: true }}
+{%- endif -%}
+
+{% style %}
+  :root{
+    --header-height: {{ section.settings.height }}px;
+  }
+  #shopify-section-{{ section.id }}{
+    --header-max-width: {{ section.settings.max_width | at_least: breakpoint_desktop }}px;
+    --header-top-down-padding: {{ section.settings.top_down_padding }}px;
+    --header-right-left-padding: {{ section.settings.right_left_padding }}px;
+
+    --header-logo-width: {{ section.settings.logo_width }}px;
+    --header-logo-color: {{ section.settings.logo_color }};
+    --header-logo-color-hover: {{ section.settings.logo_color_hover }};
+
+    --header-icons-size: {{ section.settings.icons_size }};
+    --header-icon-size: calc( calc(var(--header-height) - calc(var(--header-top-down-padding) * 2)) * var(--header-icons-size) / 100 );
+
+    --header-drawer-animation-time: {{ section.settings.drawer_animation_speed}}ms;
+    --header-drawer-width: {{ section.settings.drawer_width }}vw;
+
+    --header-list-items-gap: {{ section.settings.list_item_gap_desktop }}px;
+    --header-list-item-height: {{ section.settings.list_item_height }}px;
+    --header-list-item-font-size: {{ section.settings.list_item_font_size }}px;
+
+    --header-nested-list-item-height: {{ section.settings.nested_list_item_height }}px;
+    --header-nested-list-item-font-size: {{ section.settings.nested_list_item_font_size }}px;
+
+    --header-list-item-icon-width: {{ section.settings.icon_width }}%;
+    --header-list-item-icon-margin-right: {{ section.settings.icon_margin_right }}px;
+    --header-list-item-color: {{ section.settings.list_item_color }};
+
+    --header-accent-color: {{ section.settings.accent_color }};
+    --header-accent-color-hover: {{ section.settings.accent_color_hover }};
+
+    --header-dropdown-width: {{ section.settings.dropdown_width }}vw;
+    --header-dropdown-offset: {{ section.settings.dropdown_offset }}px;
+  }
+  main::before{
+    content: '';
+    transition: background-color 0.3s ease-out;
+    -o-transition: background-color 0.3s ease-out;
+    -moz-transition: background-color 0.3s ease-out;
+    -webkit-transition: background-color 0.3s ease-out;
+  }
+  .shadow::before{
+    content: '';
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    display: block;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 1;
+  }
+  .shadow.closing::before{
+    background-color: rgba(0,0,0,0);
+  }
+  .no-scroll{
+    overflow: hidden;
+    -webkit-overflow-+scrolling: touch;
+  }
+
+  #shopify-section-{{ section.id }} *::marker,
+  #shopify-section-{{ section.id }} *::-webkit-details-marker{
+    content: unset;
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }}{
+    top: var(--header-announcement-overhead,0);
+    grid-row: 2;
+    height: fit-content;
+    z-index: 999;
+    background-color: white;
+    transition: transform 0.5s ease-out;
+    -o-transition: transform 0.5s ease-out;
+    -moz-transition: transform 0.5s ease-out;
+    -webkit-transition: transform 0.5s ease-out;
+    transform: translateY(0);
+    -o-transform: translateY(0);
+    -ms-transform: translateY(0);
+    -moz-transform: translateY(0);
+    -webkit-transform: translateY(0);
+    box-shadow: 0px 0.5px 1px rgba(63, 63, 63, 0.2);
+    -webkit-box-shadow: 0px 0.5px 1px rgba(63, 63, 63, 0.2);
+  }
+
+  #shopify-section-{{ section.id }}.menu-hidden{
+    transform: translateY(calc((var(--header-height) + var(--header-announcement-overhead,0px) ) * -1));
+    -o-transform: translateY(calc((var(--header-height) + var(--header-announcement-overhead,0px) ) * -1));
+    -ms-transform: translateY(calc((var(--header-height) + var(--header-announcement-overhead,0px) ) * -1));
+    -moz-transform: translateY(calc((var(--header-height) + var(--header-announcement-overhead,0px) ) * -1));
+    -webkit-transform: translateY(calc((var(--header-height) + var(--header-announcement-overhead,0px) ) * -1));
+  }
+
+  #shopify-section-{{ section.id }} .tablet,
+  #shopify-section-{{ section.id }} .desktop,
+  #shopify-section-{{ section.id }} .desktop-flex{
+    display: none !important;
+  }
+
+  #shopify-section-{{ section.id }} sticky-header{
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    -webkit-align-items: center;
+    color: var(--header-accent-color);
+    height: var(--header-height);
+    max-width: var(--header-max-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding: var(--header-top-down-padding) var(--header-right-left-padding);
+    position: relative;
+  }
+
+  #shopify-section-{{ section.id }} a{
+    text-decoration: none;
+  }
+
+  #shopify-section-{{ section.id }} a:visited,
+  #shopify-section-{{ section.id }} a:hover,
+  #shopify-section-{{ section.id }} a:focus,
+  #shopify-section-{{ section.id }} a.activ{
+    color: unset;
+  }
+
+  #shopify-section-{{ section.id }} .left_container{
+    place-self: center start;
+    display: flex;
+    gap: 5px;
+  }
+
+  #shopify-section-{{ section.id }} .right_container{
+    place-self: center end;
+    display: flex;
+    gap: 5px;
+  }
+
+  #shopify-section-{{ section.id }} .logo_container{
+    display: block;
+    overflow: hidden;
+    max-width: var(--header-logo-width);
+    height: 100%;
+    place-self: center;
+  }
+
+  #shopify-section-{{ section.id }} a.logo_container > svg{
+    object-fit: contain;
+    width: 100%;height: 100%;
+    color: var(--header-logo-color);
+  }
+
+  #shopify-section-{{ section.id }} a.logo_container:hover > svg{
+    color: var(--header-logo-color-hover);
+  }
+
+  #shopify-section-{{ section.id }} .header_icon{
+    display: flex;
+    align-items: center;
+    -webkit-align-items: center;
+    cursor: pointer;
+    height: var(--header-icon-size);
+  }
+
+  #shopify-section-{{ section.id }} .header_icon::before{
+    transition: all .1s ease-out;
+    -o-transition: all .1s ease-out;
+    -moz-transition: all .1s ease-out;
+    -webkit-transition: all .1s ease-out;
+  }
+
+  #shopify-section-{{ section.id }} .header_icon:hover::before{
+
+  }
+
+  #shopify-section-{{ section.id }} .header_cart{
+    position: relative;
+  }
+
+  #shopify-section-{{ section.id }} .cart-count-bubble{
+    position: absolute;
+    top: 0; right: 0;
+    display: flex;
+    align-items: center;
+    -webkit-align-items: center;
+    justify-content: center;
+  }
+
+  #shopify-section-{{ section.id }} .header_cart[data-cart-count="0"]::after{
+    content: unset;
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer{
+    width: fit-content;
+    grid-area: 1/1;
+  }
+
+  #shopify-section-{{ section.id }} details-modal{
+    display: flex;
+    align-items: center;
+    -webkit-align-items: center;
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer > .menu_drawer-body,
+  #shopify-section-{{ section.id }} .account_drawer > .account_drawer-body-container{
+    position: fixed;
+    top: calc(var(--header-height));
+    left: 0;
+    transform: translate(-100%);
+    -o-transform: translate(-100%);
+    -ms-transform: translate(-100%);
+    -moz-transform: translate(-100%);
+    -webkit-transform: translate(-100%);
+    width: var(--header-drawer-width);
+    padding: var(--header-right-left-padding);
+    height: calc(var(--viewport-height, 100vh) - var(--announcement-height) - var(--header-height));
+    background-color: white;
+    z-index: 2;
+    overflow: scroll;
+    transition: transform var(--header-drawer-animation-time) ease-out;
+    -o-transition: transform var(--header-drawer-animation-time) ease-out;
+    -moz-transition: transform var(--header-drawer-animation-time) ease-out;
+    -webkit-transition: transform var(--header-drawer-animation-time) ease-out;
+  }
+
+  #shopify-section-{{ section.id }} .account_drawer > .account_drawer-body-container{
+    left: unset;
+    right: 0;
+    transform: translate(+100%);
+    -o-transform: translate(+100%);
+    -ms-transform: translate(+100%);
+    -moz-transform: translate(+100%);
+    -webkit-transform: translate(+100%);
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer[open=""] > .menu_drawer-body,
+  #shopify-section-{{ section.id }} .account_drawer[open=""] > .account_drawer-body-container{
+    transform: translate(0);
+    -o-transform: translate(0);
+    -ms-transform: translate(0);
+    -moz-transform: translate(0);
+    -webkit-transform: translate(0);
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer[open="closing"] > .menu_drawer-body{
+    transform: translate(-100%);
+    -o-transform: translate(-100%);
+    -ms-transform: translate(-100%);
+    -moz-transform: translate(-100%);
+    -webkit-transform: translate(-100%);
+  }
+
+  #shopify-section-{{ section.id }} .account_drawer[open="closing"] > .account_drawer-body-container{
+    transform: translate(+100%);
+    -o-transform: translate(+100%);
+    -ms-transform: translate(+100%);
+    -moz-transform: translate(+100%);
+    -webkit-transform: translate(+100%);
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item{
+    border-top: dashed 1px rgba(0, 0, 0, 0.1);
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item:first-child{
+    border-top: unset;
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item,
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item > summary{
+    display: flex;
+    align-items: center;
+    -webkit-align-items: center;
+    min-height: var(--header-list-item-height);
+    font-size: var(--header-list-item-font-size);
+    cursor: pointer;
+  }
+
+  #shopify-section-{{ section.id }} details.menu_drawer-body-main-item {
+    flex-direction: column;
+    align-items: unset;
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item > summary{
+    height: calc(var(--header-height) - calc(var(--header-top-down-padding) * 2));
+    align-items: center;
+    -webkit-align-items: center;
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item > summary > svg:last-child{
+    color: var(--header-accent-color);
+    width: var(--header-list-item-font-size);
+    height: var(--header-list-item-font-size);
+    margin-left: auto;
+    transform: rotate(90deg);
+    -o-transform: rotate(90deg);
+    -ms-transform: rotate(90deg);
+    -moz-transform: rotate(90deg);
+    -webkit-transform: rotate(90deg);
+    transition: transform 0.3s ease-in-out;
+    -o-transition: transform 0.3s ease-in-out;
+    -moz-transition: transform 0.3s ease-in-out;
+    -webkit-transition: transform 0.3s ease-in-out;
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item > summary:hover > svg:last-child{
+    color: var(--header-accent-color-hover);
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item[open] > summary > svg:last-child{
+    transform: rotate(270deg);
+    -o-transform: rotate(270deg);
+    -ms-transform: rotate(270deg);
+    -moz-transform: rotate(270deg);
+    -webkit-transform: rotate(270deg);
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item-body{
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+    -o-transition: opacity 0.3s ease-out;
+    -moz-transition: opacity 0.3s ease-out;
+    -webkit-transition: opacity 0.3s ease-out;
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item[open] .menu_drawer-body-main-item-body{
+    opacity: 1;
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item-body-main{
+    padding: 15px 0;
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item-body-main > h3{
+    margin-bottom: 20px;
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item-body-main > *{
+    display: block;
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item > svg:first-child,
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item summary > svg:first-child{
+    color: var(--header-accent-color);
+    margin-right: var(--header-list-item-icon-margin-right);
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item:hover > svg:first-child,
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item summary:hover > svg:first-child{
+    color: var(--header-accent-color-hover);
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item-sub>summary,
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item-sub{
+    min-height: var(--header-nested-list-item-height);
+    display: flex;
+    align-items: center;
+    -webkit-align-items: center;
+  }
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item-sub-special{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 6px
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item-body > *{
+    font-size: var(--header-nested-list-item-font-size);
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item-sub ul > li{
+    min-height: var(--header-nested-list-item-height);
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    -webkit-align-items: center;
+  }
+
+  #shopify-section-{{ section.id }} a,
+  #shopify-section-{{ section.id }} details > summary,
+  #shopify-section-{{ section.id }} li{
+    transition: color .1s ease-out;
+    -o-transition: color .1s ease-out;
+    -moz-transition: color .1s ease-out;
+    -webkit-transition: color .1s ease-out;
+    color: var(--header-accent-color)
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item summary {
+    justify-content: space-between
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item details summary svg {
+    width: 16px;
+  }
+
+  #shopify-section-{{ section.id }} a:hover,
+  #shopify-section-{{ section.id }} details > summary:hover,
+  #shopify-section-{{ section.id }} details > summary:hover > a,
+  #shopify-section-{{ section.id }} li:hover{
+    color: var(--header-accent-color-hover);
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item-preview{
+    display: block;
+    max-width: 100%;
+    position: relative;
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item-preview > img{
+    margin-top: 20px;
+    width: 100%; height: unset;
+    object-fit: cover;
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer-body-main-item-preview::after{
+    content: attr(data-title);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: fit-content;
+    padding: 5px;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer > .header_icon > svg{
+    width: var(--header-icon-size);
+    height: var(--header-icon-size);
+  }
+
+  .no-scroll{
+    padding-right: var(--scroll-bar-width);
+  }
+
+  #shopify-section-{{ section.id }} .menu_drawer > .header_icon > svg:last-of-type,
+  #shopify-section-{{ section.id }} .menu_drawer[open] > .header_icon > svg:first-of-type{
+    display: none;
+  }
+  #shopify-section-{{ section.id }} .menu_drawer[open] > .header_icon > svg:last-of-type{
+    display: block;
+  }
+
+  @media all and (min-width: {{ breakpoint_tablet }}px) {
+    :root{
+      --header-height: {{ section.settings.height_tablet }}px;
+    }
+    #shopify-section-{{ section.id }}{
+      --header-top-down-padding: {{ section.settings.top_down_padding_tablet }}px;
+      --header-right-left-padding: {{ section.settings.right_left_padding_tablet }}px;
+      --header-icons-size: {{ section.settings.icons_size_tablet }};
+
+      --header-logo-width: {{ section.settings.logo_width_tablet }}px;
+    }
+
+    #shopify-section-{{ section.id }} .tablet{
+      display: block !important;
+    }
+
+    #shopify-section-{{ section.id }} .menu > a,
+    #shopify-section-{{ section.id }} .menu > details > summary{
+      line-height: 100%;
+      text-align: center;
+      font-weight: bold;
+    }
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px) {
+    :root{
+      --header-height: {{ section.settings.height_desktop }}px;
+    }
+    #shopify-section-{{ section.id }}{
+      --header-top-down-padding: {{ section.settings.top_down_padding_desktop }}px;
+      --header-right-left-padding: {{ section.settings.right_left_padding_desktop }}px;
+
+      --header-list-item-height: {{ section.settings.list_item_font_size_desktop }}px;
+      --header-list-item-font-size: {{ section.settings.nested_list_item_font_size_desktop }}px;
+      --header-nested-list-item-height: {{ section.settings.nested_list_item_height_desktop }}px;
+      --header-nested-list-item-font-size: {{ section.settings.list_item_titles_font_size_desktop }}px;
+
+      --header-logo-width: {{ section.settings.logo_width_desktop }}px;
+
+      --header-icons-size: {{ section.settings.icons_size_desktop }};
+    }
+
+
+    #shopify-section-{{ section.id }} .desktop{
+      display: block !important;
+    }
+
+    #shopify-section-{{ section.id }} .desktop-flex{
+      display: flex !important;
+    }
+
+    #shopify-section-{{ section.id }} .mobile,
+    #shopify-section-{{ section.id }} .tablet,
+    #shopify-section-{{ section.id }} .menu_drawer,
+    #shopify-section-{{ section.id }} .left_container{
+      display: none !important;
+    }
+
+    #shopify-section-{{ section.id }} .logo_container{
+      place-self: center start;
+    }
+
+    #shopify-section-{{ section.id }} .menu{
+      display: flex !important;
+      gap: var(--header-list-items-gap);
+      position: relative;
+    }
+
+    #shopify-section-{{ section.id }} .menu_drawer-body-main-item > svg:first-child:not(.arrowhead),
+    #shopify-section-{{ section.id }} .menu_drawer-body-main-item > summary > svg:first-child:not(.arrowhead){
+      display: none;
+    }
+
+    #shopify-section-{{ section.id }} .menu_drawer-body-main-item > summary > svg:last-child{
+      margin-left: 5px;
+      width: calc(var(--header-list-item-font-size) / 2);
+      height: calc(var(--header-list-item-font-size) / 2);
+    }
+
+    #shopify-section-{{ section.id }} details.menu_drawer-body-main-item{
+      cursor: unset;
+    }
+
+    #shopify-section-{{ section.id }} .menu_drawer-body-main-item{
+      border-top: unset;
+    }
+
+    #shopify-section-{{ section.id }} .menu_drawer-body-main-item-body-container{
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      width: var(--header-dropdown-width);
+      transform: translateX(-50%);
+      -o-transform: translateX(-50%);
+      -ms-transform: translateX(-50%);
+      -moz-transform: translateX(-50%);
+      -webkit-transform: translateX(-50%);
+      padding-top: var(--header-dropdown-offset);
+    }
+
+    #shopify-section-{{ section.id }} .menu_drawer-body-main-item-body{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(10%, 1fr));
+      height: 100%;
+      background-color: white;
+      padding: 20px 30px;
+      column-gap: 30px;
+    }
+
+    #shopify-section-{{ section.id }} .menu_drawer-body-main-item-body > *{
+      background-color: white;
+      height: 100%;
+      width: fit-content;
+    }
+
+    #shopify-section-{{ section.id }} .menu_drawer-body-main-item-body > a::after {
+      content: unset !important;
+    }
+
+    #shopify-section-{{ section.id }} .menu_drawer-body-main-item-body-main > p,
+    #shopify-section-{{ section.id }} .menu_drawer-body-main-item-body > a::before{
+      margin-top: 0;
+      font-size: var(--header-list-item-titles-font-size-desktop);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    #shopify-section-{{ section.id }} .menu_drawer-body-main-item-body > a::before {
+      content: attr(data-title);
+      width: 100%;
+      height: fit-content;
+      display: block;
+    }
+
+    #shopify-section-{{ section.id }} .menu_drawer-body-main-item-body > a{
+      overflow: hidden;
+      justify-self: center;
+      align-self: center
+    }
+
+    #shopify-section-{{ section.id }} .menu_drawer-body-main-item-body > a > img{
+      height: auto;
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: center;
+      margin: 20px 0px;
+    }
+
+    #shopify-section-{{ section.id }} details.menu_drawer-body-main-item-sub{
+      position: relative;
+    }
+
+    #shopify-section-{{ section.id }} .menu_drawer-body-main-item-sub > summary > svg{
+      color: var(--header-accent-color);
+      height: calc(var(--header-nested-list-item-font-size) / 1.5) ;
+      width: calc(var(--header-nested-list-item-font-size) / 1.5) ;
+      transition: transform .7s ease-out;
+      -o-transition: transform .7s ease-out;
+      -moz-transition: transform .7s ease-out;
+      -webkit-transition: transform .7s ease-out;
+      margin: 0 5px;
+    }
+
+    #shopify-section-{{ section.id }} .menu_drawer-body-main-item-sub > summary:hover > svg{
+      color: var(--header-accent-color-hover);
+    }
+
+    #shopify-section-{{ section.id }} .menu_drawer-body-main-item-sub[open] > summary > svg{
+      transform: rotate(90deg);
+    }
+
+    #shopify-section-{{ section.id }} .menu_drawer-body-main-item-sub > ul{
+      margin: 0;
+      position: absolute;
+      left: 100%;
+      top: 0;
+      transform: translateY(50%);
+      -o-transform: translateY(50%);
+      -ms-transform: translateY(50%);
+      -moz-transform: translateY(50%);
+      -webkit-transform: translateY(50%);
+      width: max-content;
+      white-space: nowrap;
+      border: solid 1px gray;
+      background-color: white;
+      padding: 8px 30px;
+      transition: opacity .2s ease-out, transform .1s ease-out;
+      -o-transition: opacity .2s ease-out, transform .1s ease-out;
+      -moz-transition: opacity .2s ease-out, transform .1s ease-out;
+      -webkit-transition: opacity .2s ease-out, transform .1s ease-out;
+      opacity: 0;
+    }
+
+    #shopify-section-{{ section.id }} .menu_drawer-body-main-item-sub[open] > ul{
+      transform: translateY(-10%);
+      -o-transform: translateY(-10%);
+      -ms-transform: translateY(-10%);
+      -moz-transform: translateY(-10%);
+      -webkit-transform: translateY(-10%);
+      opacity: 1;
+    }
+
+    #shopify-section-{{ section.id }} .menu_drawer-body-main-item-body-main{
+      padding: unset;
+      width: max-content;
+    }
+
+    #shopify-section-{{ section.id }} .menu_drawer-body-main-item > summary > svg{
+      margin-left: 5px;
+    }
+  }
+
+  {% if section.settings.sticky %}
+      #shopify-section-{{ section.id }}{
+        position: -webkit-sticky;
+        position: sticky;
+      }
+  {% endif %}
+
+  {%- if section.settings.sticky_header_type == 'reduce-logo-size' -%}
+    .scrolled-past-header .header__heading-logo-wrapper {
+      width: 75%;
+    }
+  {%- endif -%}
+
+  {%- if section.settings.menu_type_desktop != "drawer" -%}
+    @media screen and (min-width: 990px) {
+      header-drawer {
+        display: none;
+      }
+    }
+  {%- endif -%}
+
+  .menu-drawer-container {
+    display: flex;
+  }
+
+  .list-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .list-menu--inline {
+    display: inline-flex;
+    flex-wrap: wrap;
+  }
+
+  summary.list-menu__item {
+    padding-right: 2.7rem;
+  }
+
+  .list-menu__item {
+    display: flex;
+    align-items: center;
+    -webkit-align-items: center;
+    line-height: calc(1 + 0.3 / var(--font-body-scale));
+  }
+
+  .list-menu__item--link {
+    text-decoration: none;
+    padding-bottom: 1rem;
+    padding-top: 1rem;
+    line-height: calc(1 + 0.8 / var(--font-body-scale));
+  }
+
+  @media screen and (min-width: 750px) {
+    .list-menu__item--link {
+      padding-bottom: 0.5rem;
+      padding-top: 0.5rem;
+    }
+  }
+
+  .header {
+    padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
+  }
+
+  .section-header {
+    position: sticky; /* This is for fixing a Safari z-index issue. PR #2147 */
+    margin-bottom: {{ section.settings.margin_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-header {
+      margin-bottom: {{ section.settings.margin_bottom }}px;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .header {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  @media screen and (min-width: 600px) {
+    #shopify-section-{{ section.id }}{
+       --header-drawer-width: {{ section.settings.drawer_tablet_width }}vw;
+    }
+  }
+{% endstyle %}
+{% render "utility-css" %}
+
+<sticky-header {% if section.settings.enable_sticky %} sticky {% endif %}>
+  <div class="left_container">
+    {% render 'header-drawer', menu_items: drawer_menu_items %}
+    {{ icons }}
+    {{ search_mobile }}
+  </div>
+
+  <a href="{% if request.page_type != 'index' %}{{ routes.root_url }}{% else %}#{% endif %}" title="{{ page_title }}" class="logo_container">{% render 'logo' %}</a>
+
+  {% render 'header-menu', menu_items: menu_items %}
+
+  <div class="right_container">
+    {{ icons }}
+    {{ search_desktop }}
+    {{ account }}
+    {{ cart_drawer }}
+  </div>
+</sticky-header>
+
+<script src="{{ 'sticky-header.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'details-disclosure.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'details-modal.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'cart-notification.js' | asset_url }}" defer="defer"></script>
+{%- if section.settings.enable_country_selector or section.settings.enable_language_selector -%}
+  <script src="{{ 'localization-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Mindful Souls",
+    "alternateName": "Mindful Souls Subscription Box",
+    "url": "https://mindfulsouls.com/",
+    "logo": "https://mindfulsouls.com/cdn/shop/files/logo.png",
+    "description": "Mindful Souls is a wellness brand offering ethically sourced crystals, spiritual tools, and self-care products, along with curated monthly subscription boxes to support mindfulness, rituals, and personal growth.",
+    "email": "support@mindfulsouls.com",
+    "foundingDate": "2018",
+    "legalName": "Mindful Souls BV",
+    "brand": {
+      "@type": "Brand",
+      "name": "Mindful Souls"
+    },
+    "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "100 Michael Angelo Way Ste 400D",
+        "addressLocality": "Austin",
+        "addressRegion": "TX",
+        "postalCode": "78728-1281",
+        "addressCountry": "US"
+    },
+    "areaServed": {
+        "@type": "Country",
+        "name": "US"
+    },
+    "sameAs": [
+      "https://facebook.com/mindfulsoulscom",
+      "https://facebook.com/groups/mindfulplus",
+      "https://pinterest.com/mindfulsouls",
+      "https://tiktok.com/@mindfulsoulscom",
+      "https://www.instagram.com/mindfulsouls",
+      "https://www.youtube.com/@mindfulsouls"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "support@mindfulsouls.com",
+      "areaServed": "US",
+      "availableLanguage": "English"
+    },
+    "makesOffer": {
+      "@type": "Offer",
+      "priceCurrency": "USD",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "priceCurrency": "USD",
+        "price": "35% off"
+      }
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Mindful Souls Products and Subscription Boxes"
+    },
+    "publishingPrinciples": "https://mindfulsouls.com/policies/privacy-policy",
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "url": "https://mindfulsouls.com/policies/refund-policy",
+      "applicableCountry": "US",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 30,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/FreeReturn",
+      "refundType": "https://schema.org/FullRefund",
+      "returnLabelSource": "https://schema.org/ReturnLabelDownloadAndPrint"
+    }
+  }
+</script>
+
+{%- if request.page_type == 'index' -%}
+  {% assign potential_action_target = request.origin | append: routes.search_url | append: "?q={search_term_string}" %}
+  <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {{ potential_action_target | json }},
+        "query-input": "required name=search_term_string"
+      },
+      "url": {{ request.origin | append: page.url | json }}
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "class": "section-header",
+  "tag": "section",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "General",
+      "info": "Refer to the theme settings below for more options."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky",
+      "label": "Enable Sticky header",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_country_selector",
+      "default": false,
+      "label": "Enable country selector"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_language_selector",
+      "default": false,
+      "label": "Enable language selector"
+    },
+    {
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "id": "dropdown_width",
+      "default": 80,
+      "unit": "vw",
+      "label": "Menu list dropdown width",
+      "info": "On desktop."
+    },
+    {
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "id": "dropdown_offset",
+      "default": 40,
+      "unit": "px",
+      "label": "Menu list dropdown offset",
+      "info": "On desktop."
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "default": "#000",
+      "label": "Accent color"
+    },
+    {
+      "type": "color",
+      "id": "accent_color_hover",
+      "label": "Accent color hover"
+    },
+    {
+      "type": "paragraph",
+      "content": "For Mobile"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "min": 40,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Height",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "top_down_padding",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Top Bottom padding",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "right_left_padding",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Right Left padding",
+      "default": 15
+    },
+    {
+      "type": "paragraph",
+      "content": "For Tablet"
+    },
+    {
+      "type": "range",
+      "id": "height_tablet",
+      "min": 40,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Height",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "top_down_padding_tablet",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Top Bottom padding",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "right_left_padding_tablet",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Right Left padding",
+      "default": 15
+    },
+    {
+      "type": "paragraph",
+      "content": "For Desktop"
+    },
+    {
+      "type": "range",
+      "id": "height_desktop",
+      "min": 40,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Height",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "top_down_padding_desktop",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Top Bottom padding",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "right_left_padding_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Right Left padding",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Icons"
+    },
+    {
+      "type": "range",
+      "id": "icons_size",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Size for Mobile",
+      "default": 90,
+      "info": "Of header height."
+    },
+    {
+      "type": "range",
+      "id": "icons_size_tablet",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Size for Tablet",
+      "default": 90,
+      "info": "Of header height."
+    },
+    {
+      "type": "range",
+      "id": "icons_size_desktop",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Size for Desktop",
+      "default": 100,
+      "info": "Of header height."
+    },
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 100,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "label": "Width (Mobile)",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "logo_width_tablet",
+      "min": 200,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "label": "Width (Tablet)",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "logo_width_desktop",
+      "min": 200,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "label": "Width (Dekstop)",
+      "default": 200
+    },
+    {
+      "type": "color",
+      "id": "logo_color",
+      "label": "Color"
+    },
+    {
+      "type": "color",
+      "id": "logo_color_hover",
+      "label": "Hover Color"
+    },
+    {
+      "type": "paragraph",
+      "content": "Color has no effect on multicolor logos."
+    },
+    {
+      "type": "header",
+      "content": "List items"
+    },
+    {
+      "type": "paragraph",
+      "content": "For Mobile"
+    },
+    {
+      "type": "range",
+      "id": "list_item_height",
+      "min": 20,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Main Item Height",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "list_item_font_size",
+      "min": 10,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Main Item Font size",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "nested_list_item_height",
+      "min": 20,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Nested Item Height",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "nested_list_item_font_size",
+      "min": 5,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Nested Item Font size",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "icon_width",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Icon width",
+      "default": 100,
+      "info": "Of Main item height."
+    },
+    {
+      "type": "range",
+      "id": "icon_margin_right",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Icon right margin",
+      "default": 10
+    },
+    {
+      "type": "paragraph",
+      "content": "For Desktop"
+    },
+    {
+      "type": "range",
+      "id": "list_item_gap_desktop",
+      "min": 10,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Main Items gap",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "list_item_font_size_desktop",
+      "min": 10,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Main Item Font size",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "list_item_titles_font_size_desktop",
+      "min": 10,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Main Item Title Font size",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "nested_list_item_height_desktop",
+      "min": 20,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Nested Item Height",
+      "default": 35
+    },
+    {
+      "type": "range",
+      "id": "nested_list_item_font_size_desktop",
+      "min": 5,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Nested Item Font size",
+      "default": 13
+    },
+    {
+      "type": "header",
+      "content": "Drawer"
+    },
+    {
+      "type": "range",
+      "id": "drawer_animation_speed",
+      "min": 0,
+      "max": 1000,
+      "step": 100,
+      "unit": "ms",
+      "label": "Drawer open animation speed",
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "drawer_tablet_width",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "vw",
+      "label": "Drawer width (tablet)",
+      "default": 35
+    },
+    {
+      "type": "range",
+      "id": "drawer_width",
+      "min": 50,
+      "max": 100,
+      "step": 1,
+      "unit": "vw",
+      "label": "Drawer width (mobile)",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Cart"
+    },
+    {
+      "type": "text",
+      "id": "cart_counter_hook",
+      "default": ".add-cart-btn ",
+      "label": "Buy button selector",
+      "info": "Use css selectors."
+    },
+    {
+      "type": "header",
+      "content": "Breakpoints"
+    },
+    {
+      "type": "number",
+      "id": "breakpoint_desktop",
+      "label": "Desktop Breakpoint (px)"
+    },
+    {
+      "type": "number",
+      "id": "breakpoint_tablet",
+      "label": "Tablet Breakpoint (px)"
+    },
+    {
+      "type": "number",
+      "id": "max_width",
+      "label": "Max width",
+      "info": "Can't be less than the Desktop breakpoint"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "custom",
+      "name": "Custom Icon",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Behavior"
+        },
+        {
+          "type": "url",
+          "id": "destination",
+          "label": "Destination"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt",
+          "info": "Text show on hover."
+        },
+        {
+          "type": "header",
+          "content": "Position"
+        },
+        {
+          "type": "select",
+          "id": "on_mobile",
+          "label": "On mobile",
+          "options": [
+            {
+              "value": "nil",
+              "label": "Not set"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "right"
+        },
+        {
+          "type": "select",
+          "id": "on_tablet",
+          "label": "On tablet",
+          "options": [
+            {
+              "value": "nil",
+              "label": "Not set"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "right"
+        },
+        {
+          "type": "select",
+          "id": "on_desktop",
+          "label": "On desktop",
+          "options": [
+            {
+              "value": "nil",
+              "label": "Not set"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "right"
+        },
+        {
+          "type": "header",
+          "content": "Style"
+        },
+        {
+          "type": "url",
+          "id": "url_icon",
+          "label": "Custom Icon"
+        }
+      ]
+    },
+    {
+      "type": "cart",
+      "name": "Cart",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Counter"
+        },
+        {
+          "type": "range",
+          "id": "counter_size",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Size",
+          "default": 15
+        },
+        {
+          "type": "range",
+          "id": "counter_offset",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Counter position offset",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "counter_font_size",
+          "min": 50,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Font size",
+          "default": 80,
+          "info": "Relative to the counter size."
+        },
+        {
+          "type": "color",
+          "id": "counter_font_color",
+          "label": "Font color"
+        },
+        {
+          "type": "color_background",
+          "id": "counter_background_color",
+          "label": "Background color"
+        },
+        {
+          "type": "color",
+          "id": "counter_font_color_hover",
+          "label": "Hover Font color"
+        },
+        {
+          "type": "color_background",
+          "id": "counter_background_color_hover",
+          "label": "Hover Background color"
+        }
+      ]
+    },
+    {
+      "type": "account",
+      "name": "Account",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enable_drawer",
+          "label": "Enable drawer",
+          "default": true
+        },
+        {
+          "type": "header",
+          "content": "Greetings"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_greeting",
+          "label": "Enable greeting",
+          "default": false,
+          "info": "Show a greeting message to the logged in customer. Type [subject] to show the customer's name."
+        },
+        {
+          "type": "text",
+          "id": "greeting_text_header",
+          "label": "Greeting text (header)",
+          "default": "Hi [subject]!"
+        },
+        {
+          "type": "text",
+          "id": "greeting_text_drawer",
+          "label": "Greeting text (drawer)",
+          "default": "Hello [subject]! 👋"
+        },
+        {
+          "type": "select",
+          "id": "greeting_subject",
+          "label": "Greeting subject",
+          "options": [
+            {
+              "value": "first_name",
+              "label": "First name"
+            },
+            {
+              "value": "last_name",
+              "label": "Last name"
+            },
+            {
+              "value": "name",
+              "label": "Full name"
+            }
+          ],
+          "default": "first_name"
+        },
+        {
+          "type": "header",
+          "content": "Style"
+        },
+        {
+          "type": "range",
+          "id": "dropdown_width",
+          "min": 200,
+          "max": 400,
+          "step": 20,
+          "unit": "px",
+          "label": "Drop down width",
+          "default": 340
+        },
+        {
+          "type": "header",
+          "content": "Logged out"
+        },
+        {
+          "type": "paragraph",
+          "content": "Form"
+        },
+        {
+          "type": "text",
+          "id": "email_placeholder_text",
+          "label": "Email placeholder",
+          "default": "Email"
+        },
+        {
+          "type": "text",
+          "id": "password_placeholder_text",
+          "label": "Password placeholder",
+          "default": "Password"
+        },
+        {
+          "type": "range",
+          "id": "input_height",
+          "min": 10,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Input height",
+          "default": 38
+        },
+        {
+          "type": "color",
+          "id": "input_text_color",
+          "label": "Input Text color"
+        },
+        {
+          "type": "color_background",
+          "id": "input_background_color",
+          "label": "Input Background color"
+        },
+        {
+          "type": "color_background",
+          "id": "input_border_color",
+          "label": "Input Border color"
+        },
+        {
+          "type": "range",
+          "id": "input_border_size",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "unit": "px",
+          "label": "Border size",
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "input_border_radius",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Border radius",
+          "default": 0
+        },
+        {
+          "type": "paragraph",
+          "content": "Log in button"
+        },
+        {
+          "type": "text",
+          "id": "login_button_text",
+          "label": "Text",
+          "default": "Sign in"
+        },
+        {
+          "type": "range",
+          "id": "login_button_font_size",
+          "min": 10,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 14
+        },
+        {
+          "type": "color",
+          "id": "login_button_text_color",
+          "label": "Text color"
+        },
+        {
+          "type": "color_background",
+          "id": "login_button_background_color",
+          "label": "Background color"
+        },
+        {
+          "type": "range",
+          "id": "login_button_border_size",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "unit": "px",
+          "label": "Border size",
+          "default": 1
+        },
+        {
+          "type": "color_background",
+          "id": "login_button_border_color",
+          "label": "Border color"
+        },
+        {
+          "type": "range",
+          "id": "login_button_border_radius",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Border radius",
+          "default": 10
+        },
+        {
+          "type": "color",
+          "id": "login_button_hover_color",
+          "label": "Hover Text color"
+        },
+        {
+          "type": "color_background",
+          "id": "login_button_hover_color_background",
+          "label": "Hover Background color"
+        },
+        {
+          "type": "color_background",
+          "id": "login_button_hover_border_color",
+          "label": "Hover Border color"
+        },
+        {
+          "type": "paragraph",
+          "content": "ATCs"
+        },
+        {
+          "type": "text",
+          "id": "sign_up_text",
+          "label": "Sign up text",
+          "default": "Not a member? Join Us."
+        },
+        {
+          "type": "text",
+          "id": "forgot_password_text",
+          "label": "Forgot password text",
+          "default": "Forgot your password?"
+        },
+        {
+          "type": "header",
+          "content": "Logged in"
+        },
+        {
+          "type": "url",
+          "id": "account_url_icon",
+          "label": "Account icon",
+          "info": "Upload to shopify files and paste url here."
+        },
+        {
+          "type": "url",
+          "id": "log_out_url_icon",
+          "label": "Log out icon",
+          "info": "Upload to shopify files and paste url here."
+        }
+      ]
+    },
+    {
+      "type": "wishlist",
+      "name": "Wish List",
+      "limit": 1,
+      "settings": [
+
+      ]
+    },
+    {
+      "type": "search",
+      "name": "Search",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Position"
+        },
+        {
+          "type": "select",
+          "id": "on_mobile",
+          "label": "On mobile",
+          "options": [
+            {
+              "value": "nil",
+              "label": "Not set"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "right"
+        },
+        {
+          "type": "select",
+          "id": "on_tablet",
+          "label": "On tablet",
+          "options": [
+            {
+              "value": "nil",
+              "label": "Not set"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "right"
+        },
+        {
+          "type": "select",
+          "id": "on_desktop",
+          "label": "On desktop",
+          "options": [
+            {
+              "value": "nil",
+              "label": "Not set"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "right"
+        }
+      ]
+    },
+    {
+      "type": "menu_item",
+      "name": "Menu Item",
+      "settings": [
+        {
+          "type": "header",
+          "content": "General"
+        },
+        {
+          "type": "select",
+          "id": "on",
+          "label": "Visible",
+          "options": [
+            {
+              "value": "both",
+              "label": "Both"
+            },
+            {
+              "value": "desktop",
+              "label": "Desktop"
+            },
+            {
+              "value": "mobile",
+              "label": "Mobile"
+            }
+          ],
+          "default": "both"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "group": "Static",
+              "value": "gift-box",
+              "label": "Gift Box"
+            },
+            {
+              "group": "Static",
+              "value": "diamond",
+              "label": "Diamond"
+            },
+            {
+              "group": "Static",
+              "value": "jewelry",
+              "label": "Jewelry"
+            },
+            {
+              "group": "Static",
+              "value": "flower",
+              "label": "Flower"
+            },
+            {
+              "group": "Static",
+              "value": "aroma",
+              "label": "Aroma"
+            },
+            {
+              "group": "Static",
+              "value": "intention",
+              "label": "Intention"
+            },
+            {
+              "group": "Static",
+              "value": "thumbs-up",
+              "label": "Thumbs Up"
+            },
+            {
+              "group": "Static",
+              "value": "loud-speaker",
+              "label": "Loud Speaker"
+            },
+            {
+              "group": "Static",
+              "value": "beauty-products",
+              "label": "Beauty Products"
+            },
+            {
+              "group": "Static",
+              "value": "meditation",
+              "label": "Meditation"
+            },
+            {
+              "group": "Static",
+              "value": "yin-yang",
+              "label": "Yin Yang"
+            },
+            {
+              "group": "Static",
+              "value": "piggy-bank",
+              "label": "Piggy Bank"
+            },
+            {
+              "group": "Static",
+              "value": "medal",
+              "label": "Medal"
+            },
+            {
+              "group": "Static",
+              "value": "blog",
+              "label": "Blog"
+            },
+            {
+              "group": "Static",
+              "value": "paper-windmill",
+              "label": "Paper Windmill"
+            },
+            {
+              "group": "Static",
+              "value": "circled-dollar-sign",
+              "label": "Circled Dollar Sign"
+            },
+            {
+              "group": "Static",
+              "value": "spider-sign",
+              "label": "Spider Sign"
+            },
+            {
+              "group": "Static",
+              "value": "discount",
+              "label": "Discount"
+            },
+            {
+              "group": "Static",
+              "value": "discount-star",
+              "label": "Discount with Star BG"
+            },
+            {
+              "group": "Static",
+              "value": "gifts",
+              "label": "Gifts"
+            },
+            {
+              "group": "Static",
+              "value": "sale",
+              "label": "Sale"
+            },
+            {
+              "group": "Static",
+              "value": "christmas-candy",
+              "label": "Christmas Candy"
+            },
+            {
+              "group": "Static",
+              "value": "zodiac",
+              "label": "Zodiac"
+            },
+            {
+              "group": "Static",
+              "value": "mystery",
+              "label": "Mystery"
+            },
+            {
+              "group": "Static",
+              "value": "cog",
+              "label": "Cog"
+            },
+            {
+              "group": "Static",
+              "value": "faq",
+              "label": "FAQ"
+            },
+            {
+              "group": "Static",
+              "value": "info",
+              "label": "Info"
+            },
+            {
+              "group": "Static",
+              "value": "review",
+              "label": "Review"
+            }
+          ],
+          "default": "none",
+          "info": "Contact developers to add desired icons."
+        },
+        {
+          "type": "select",
+          "id": "type",
+          "label": "Type",
+          "options": [
+            {
+              "value": "url",
+              "label": "Link"
+            },
+            {
+              "value": "list",
+              "label": "Link List"
+            }
+          ],
+          "default": "url"
+        },
+        {
+          "type": "header",
+          "content": "Link",
+          "info": "If type of menu item is Link"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Destination"
+        },
+        {
+          "type": "header",
+          "content": "Link List",
+          "info": "If type of menu item is Link List"
+        },
+        {
+          "type": "link_list",
+          "id": "list",
+          "label": "List"
+        },
+        {
+          "type": "checkbox",
+          "id": "expanded",
+          "label": "Open list by default",
+          "default": false,
+          "info": "Only on mobile."
+        },
+        {
+          "type": "checkbox",
+          "id": "devided_list",
+          "label": "Show link list in two columns",
+          "default": false,
+          "info": "Only on mobile."
+        },
+        {
+          "type": "select",
+          "id": "extra_icon",
+          "label": "Extra icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "group": "Static",
+              "value": "new",
+              "label": "New"
+            }
+          ],
+          "default": "new",
+          "info": "Contact developers to add desired icons."
+        },
+        {
+          "type": "text",
+          "id": "selected_handles",
+          "label": "List of handles with icon",
+          "default": "ethereal-elegance-jewelry",
+          "info": "Enter the handle of the link you want to add an icon to. Separate handles with comma."
+        },
+        {
+          "type": "text",
+          "id": "list_title",
+          "label": "List title",
+          "info": "Only on Desktop"
+        },
+        {
+          "type": "header",
+          "content": "Preview Picture",
+          "info": "Only on Mobile"
+        },
+        {
+          "type": "checkbox",
+          "id": "url_preview",
+          "label": "Use preview",
+          "default": false,
+          "info": "Will preview the target page associated image for a selected Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "url_preview_image",
+          "label": "Preview image"
+        },
+        {
+          "type": "text",
+          "id": "link_title",
+          "label": "Image preview subtitle"
+        },
+        {
+          "type": "range",
+          "id": "link_title_font_size",
+          "min": 10,
+          "max": 25,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 12
+        },
+        {
+          "type": "color",
+          "id": "link_title_color",
+          "label": "Text color",
+          "default": "#fff"
+        },
+        {
+          "type": "color_background",
+          "id": "link_title_background_color",
+          "label": "Background color",
+          "default": "rgba(0,0,0,0.5)"
+        },
+        {
+          "type": "header",
+          "content": "Secondary list",
+          "info": "Only on Desktop"
+        },
+        {
+          "type": "product_list",
+          "id": "product_list",
+          "label": "Products"
+        },
+        {
+          "type": "collection_list",
+          "id": "collection_list",
+          "label": "Collections"
+        },
+        {
+          "type": "link_list",
+          "id": "link_list",
+          "label": "Link list"
+        },
+      {
+        "type": "header",
+        "content": "For developers"
+      },
+      {
+        "type": "text",
+        "id": "custom_classname",
+        "label": "Class"
+      }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "ATC",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shown only in the drawer."
+        },
+        {
+          "type": "header",
+          "content": "Behavior"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Destination"
+        },
+        {
+          "type": "header",
+          "content": "Style"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "min": 10,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Font size",
+          "default": 14
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Text color"
+        },
+        {
+          "type": "color_background",
+          "id": "text_color",
+          "label": "Background color"
+        },
+        {
+          "type": "paragraph",
+          "content": "Border"
+        },
+        {
+          "type": "range",
+          "id": "border_size",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "unit": "px",
+          "label": "Border size",
+          "default": 1
+        },
+        {
+          "type": "color_background",
+          "id": "border_color",
+          "label": "Border color"
+        },
+        {
+          "type": "range",
+          "id": "border_radius",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Border radius",
+          "default": 10
+        },
+        {
+          "type": "paragraph",
+          "content": "Hover"
+        },
+        {
+          "type": "color",
+          "id": "hover_color",
+          "label": "Text color"
+        },
+        {
+          "type": "color_background",
+          "id": "hover_color_background",
+          "label": "Background color"
+        },
+        {
+          "type": "color_background",
+          "id": "hover_border_color",
+          "label": "Border color"
+        },
+        {
+          "type": "paragraph",
+          "content": "Padding (Inner Spacing)"
+        },
+        {
+          "type": "range",
+          "id": "top_bottom",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Top & Bottom",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "left_right",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Left & Right",
+          "default": 70
+        },
+        {
+          "type": "paragraph",
+          "content": "Position"
+        },
+        {
+          "type": "select",
+          "id": "position",
+          "label": "Position",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Center"
+            },
+            {
+              "value": "0",
+              "label": "Max"
+            }
+          ],
+          "default": "auto"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Top Spacing",
+          "default": 20
+        }
+      ]
+    },
+    {
+      "type": "css",
+      "name": "Custom CSS",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Custom CSS",
+          "info": "Block made for developers for fast and unique implementations."
+        },
+        {
+          "type": "paragraph",
+          "content": "Please hide the block and do not delete."
+        },
+        {
+          "type": "textarea",
+          "id": "css",
+          "label": "CSS"
+        },
+        {
+          "type": "paragraph",
+          "content": "Type 'section_id'for the actual section id."
+        },
+        {
+          "type": "paragraph",
+          "content": "Type 'block_id' for the block id placed after this block."
+        },
+        {
+          "type": "paragraph",
+          "content": "Type 'breakpoint_desktop' for the desktop breakpoint."
+        },
+        {
+          "type": "paragraph",
+          "content": "Type 'breakpoint_tablet' for the tablet breakpoint."
+        },
+        {
+          "type": "paragraph",
+          "content": "All the values are replaced literally, thus more flexibility and control. Check the snippet utility-css for more info."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "category": "Dawn",
+      "name": "Dawn Header"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,684 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "844276cf-21b5-4e0a-ae7f-dfbf5dd9f709": {
+      "type": "collapsible-content",
+      "blocks": {
+        "ccec0bf6-03cd-4c6e-ba31-8d10ec25a292": {
+          "type": "text",
+          "settings": {
+            "text": "<h1><strong>FREQUENTLY ASKED QUESTIONS</strong></h1>",
+            "font_face": "lato_n4",
+            "google_font_face": "",
+            "font_size_mobile": 23,
+            "line_height_mobile": 150,
+            "font_size_tablet": 36,
+            "line_height_tablet": 150,
+            "font_size_desktop": 36,
+            "line_height_desktop": 150,
+            "block_alignment_mobile": "center",
+            "block_alignment_tablet": "center",
+            "block_alignment_desktop": "center",
+            "text_alignment_mobile": "center",
+            "text_alignment_tablet": "center",
+            "text_alignment_desktop": "center",
+            "text_color_mobile": "#18444a",
+            "text_color_tablet": "#18444a",
+            "text_color_desktop": "#18444a",
+            "link_color": "#000000",
+            "link_color_hover": "#000000",
+            "link_color_visited": "#000000",
+            "link_underline": "none",
+            "border_enable": false,
+            "border_color": "",
+            "background": "",
+            "border_style": "none",
+            "border_width": 1,
+            "border_radius": 0,
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0,
+            "margin_bottom_mobile": 19,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "margin_bottom_tablet": 20,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "padding_top_tablet": 0,
+            "padding_bottom_tablet": 0,
+            "padding_left_tablet": 0,
+            "padding_right_tablet": 0,
+            "margin_bottom_desktop": 20,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "padding_top_desktop": 0,
+            "padding_bottom_desktop": 0,
+            "padding_left_desktop": 0,
+            "padding_right_desktop": 0,
+            "class": ""
+          }
+        },
+        "91c2321f-78ef-4763-83db-1c11df45a6a0": {
+          "type": "rows_container",
+          "settings": {
+            "heading": "<strong>GENERAL</strong>",
+            "subheading": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "139b6718-2504-4382-a98b-5dfca56abefe": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>What is Mindful Box?</strong>",
+            "row_content": "<p>Mindful Box is a subscription service that delivers a curated selection of self-care and spiritual tools to your doorstep every month. Each box contains 6-8 genuine, handpicked items, worth over $100, including:</p><ul><li>2 authentic crystals</li><li>2 gem jewelry pieces</li><li>1 aromatherapy item</li><li>mystery items & gifts</li></ul><p><br/>Our subscriptions are entirely risk-free, backed by our happiness guarantee and effortless returns.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "37d2ddf3-74b7-4494-8512-0618f706fd61": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How does Mindful Box work?</strong>",
+            "row_content": "<p>Once you subscribe, we send you a box of authentic, mindful treasures each month. While the subscription is on a monthly billing cycle, you are free to adjust the frequency or cancel any time, no string attached.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "75f037bc-7b46-412d-8175-621ae06ad172": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Why choose Mindful Box over in-store purchases or other services?</strong>",
+            "row_content": "<p>The Mindful Box subscription means more than just buying items - it's a journey into mindfulness. Experience effortless self-care as curated gems and mindful practices arrive at your doorstep, eliminating the need for time-consuming searches.<br/><br/>Each of our boxes brings you a monthly selection of 100% natural, ethically sourced gems and mindfulness tools, handpicked by professionals to meet your needs.<br/><br/>We also make sure that each crystal is cleansed and charged for your benefit. It's our commitment to authenticity, coupled with convenience and the thrill of unboxing, that makes Mindful Box an experience unlike any other.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "53ada480-5d1e-4d67-86da-554c5b3ac70c": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Can I customize my box?</strong>",
+            "row_content": "<p>At this time, the content of our boxes is pre-set to ensure a premium selection process. This allows us to surprise you each month, enhancing the unboxing experience.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "74252b10-d9af-4547-b907-60c3e9d8bf07": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>What if something in my box is broken?</strong>",
+            "row_content": "<p>Should you receive a damaged item, simply email a photo to <a href=\"mailto:support@mindfulsouls.com\"><span style=\"text-decoration:underline\">support@mindfulsouls.com</span></a>.<br/><br/>We'll take care of sending a replacement as your satisfaction is paramount.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "9022ff4c-769f-4d85-8755-947165ab4905": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Are the crystals in my box real?</strong>",
+            "row_content": "<p>Yes! We take great pride in ethically sourcing 100% authentic crystals from their native regions. Each stone in your box is a unique fusion of color, form, mineral content, and perfect imperfections. Delight in the hand-selected, unique treasures designed to enhance your self-care rituals for years ahead.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "1ff6ef54-c179-4ac5-9bcb-5d9a66751f04": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Can I cancel my subscription? If so, how?</strong>",
+            "row_content": "<p>If you have any questions or need assistance, please reach out to our friendly customer service team at <a href=\"mailto:support@mindfulsouls.com\"><span style=\"text-decoration:underline\">support@mindfulsouls.com</span></a>.<br/>Our usual response time is within a few hours, though during peak periods, it may take up to one working day to receive a reply. Be assured, your satisfaction remains our foremost concern.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "41f862f7-e61d-4330-a842-4e1c9083dcd9": {
+          "type": "rows_container",
+          "settings": {
+            "heading": "<strong>SUBSCRIPTION MANAGEMENT</strong>",
+            "subheading": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "750d9e5e-8548-49f8-be88-7d973ee643d7": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>When will my box be shipped?</strong>",
+            "row_content": "<p>Your first box will be prepared and shipped in 48 hours post-subscription, typically arriving within 4-7 Business days. Future boxes are sent out on the 7th of each month.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "f1396293-675c-4a06-b4de-b2e8aef80e95": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Can I change my delivery frequency?</strong>",
+            "row_content": "<p>Yes! You have the option to adjust the frequency of your boxes, receiving them bi-monthly, quarterly, or at other intervals. </p><p>Simply: </p><ol><li>Log into your account</li><li>Navigate to \"Manage My Subscription\"</li><li>Adjust to your preference.</li></ol>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "a863062a-ab3c-4911-a914-f84e8ac910f1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Can I offer the Mindful Box to a loved one as a gift?</strong>",
+            "row_content": "<p>Absolutely! The gift of self-love is one of the most touching gifts you could give someone or even to yourself. And whichever the case may be, you can cancel anytime. You're always in full control of your subscription, even when it’s a gift. </p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "dd26876c-fa45-45e9-9d5c-9f8c5a525ee3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>What happens if I resubscribe after canceling my subscription?</strong>",
+            "row_content": "<p>On resubscribing, we continue the sequence from your last box, ensuring you don't receive repeat boxes.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "83114c43-8a68-4639-b92d-5b34fcefc570": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How do I manage my account details?</strong>",
+            "row_content": "<p>Any changes to your shipping address, payment info, or other account details can be made by logging into your account. Please remember to set any new shipping address as the default.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "d4a83a3f-1f74-42cc-a405-f84a22c3c862": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>I'm having trouble managing my account; it says my email is invalid, but I'm already subscribed.</strong>",
+            "row_content": "<p>No worries. Simply create a profile using the same email you used to subscribe. This will link your subscription and store accounts. Use these links based on your location:</p><ul><li>US: <a href=\"https://mindfulsouls.com/account/register\"><span style=\"text-decoration:underline\">https://mindfulsouls.com/account/register</span></a></li><li>EU: <a href=\"https://eu.mindfulsouls.com/account/register\"><span style=\"text-decoration:underline\">https://eu.mindfulsouls.com/account/register</span></a></li><li>AU: <a href=\"https://au.mindfulsouls.com/account/register\"><span style=\"text-decoration:underline\">https://au.mindfulsouls.com/account/register</span></a></li><li>CA: <a href=\"https://ca.mindfulsouls.com/account/register\"><span style=\"text-decoration:underline\">https://ca.mindfulsouls.com/account/register</span></a></li></ul>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "65fd181c-5b05-43c4-9359-da5f30c88f94": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How do I cancel my subscription?</strong>",
+            "row_content": "<p>If you decide to cancel your subscription, you can easily do so by:</p><ol><li>Log into your account.</li><li>Navigate to \"Manage My Subscription.\"</li><li>There, you'll find a simple and hassle-free cancellation option.</li></ol><p>We understand that circumstances may change, and we're here to support you every step of the way.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "cec939dd-3bd1-4260-8f17-53f8dfe30a5a": {
+          "type": "rows_container",
+          "settings": {
+            "heading": "<strong>PAYMENTS & SHIPPING</strong>",
+            "subheading": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "23595b0f-53a0-48eb-9a16-271c43765627": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How does the payment work?</strong>",
+            "row_content": "<p>Accepted payment methods include Visa, MasterCard, Maestro, and PayPal. The first charge occurs at the time of subscription, while future charges happen on the 7th of each month. </p><p>Please note, the price of your first box is what you'll pay for all future boxes. Discount codes apply only to the first box.</p><p>Rest assured, your billing is automatic, ensuring a seamless and worry-free experience throughout your subscription.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "853f8df0-7b16-4abe-a206-c3bc77f3915f": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>What happens if my credit card is declined?</strong>",
+            "row_content": "<p>As we're based in the Netherlands, some banks might classify our charges as international, even though we bill in USD. You may need to authorize international payments with your bank.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "a9e7d7fb-758d-4683-80f4-aa7702ce144f": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>How much is shipping?</strong>",
+            "row_content": "<p>All Mindful Boxes are shipped free of charge! Shipping from the US, your first box will reach you in 4-7 days, with future boxes being shipped on the 7th of each month with no shipping costs on your part.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "edfed021-3568-4e71-b9bc-ce707f0ed1ca": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>I've moved and need to change my delivery address.</strong>",
+            "row_content": "<p>No problem at all! Log in and update your shipping address in your account, and don't forget to set it as your default address. That's it, all set for your next Mindful Box!</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        },
+        "7510b1cd-7bce-4e83-8cc6-ae41dae96496": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "<strong>Can I get a refund if I'm unhappy with my box?</strong>",
+            "row_content": "<p>Ensuring your happiness and satisfaction is the heart of our purpose. If the Mindful Box doesn't meet your expectations, please reach out to us at <a href=\"mailto:support@mindfulsouls.com\"><span style=\"text-decoration:underline\">support@mindfulsouls.com</span></a>. We promise to make things right with an easy return policy in place.</p>",
+            "page": "",
+            "use_faq_metafield": false
+          }
+        }
+      },
+      "block_order": [
+        "ccec0bf6-03cd-4c6e-ba31-8d10ec25a292",
+        "91c2321f-78ef-4763-83db-1c11df45a6a0",
+        "139b6718-2504-4382-a98b-5dfca56abefe",
+        "37d2ddf3-74b7-4494-8512-0618f706fd61",
+        "75f037bc-7b46-412d-8175-621ae06ad172",
+        "53ada480-5d1e-4d67-86da-554c5b3ac70c",
+        "74252b10-d9af-4547-b907-60c3e9d8bf07",
+        "9022ff4c-769f-4d85-8755-947165ab4905",
+        "1ff6ef54-c179-4ac5-9bcb-5d9a66751f04",
+        "41f862f7-e61d-4330-a842-4e1c9083dcd9",
+        "750d9e5e-8548-49f8-be88-7d973ee643d7",
+        "f1396293-675c-4a06-b4de-b2e8aef80e95",
+        "a863062a-ab3c-4911-a914-f84e8ac910f1",
+        "dd26876c-fa45-45e9-9d5c-9f8c5a525ee3",
+        "83114c43-8a68-4639-b92d-5b34fcefc570",
+        "d4a83a3f-1f74-42cc-a405-f84a22c3c862",
+        "65fd181c-5b05-43c4-9359-da5f30c88f94",
+        "cec939dd-3bd1-4260-8f17-53f8dfe30a5a",
+        "23595b0f-53a0-48eb-9a16-271c43765627",
+        "853f8df0-7b16-4abe-a206-c3bc77f3915f",
+        "a9e7d7fb-758d-4683-80f4-aa7702ce144f",
+        "edfed021-3568-4e71-b9bc-ce707f0ed1ca",
+        "7510b1cd-7bce-4e83-8cc6-ae41dae96496"
+      ],
+      "custom_css": [
+        "summary svg {width: 18px; height: 18px;}"
+      ],
+      "settings": {
+        "above_fold": false,
+        "container_font_face": "lato_n5",
+        "container_title_font_size_mobile": 18,
+        "container_title_font_size_tablet": 18,
+        "container_title_font_size_desktop": 18,
+        "container_subtitle_font_size_mobile": 18,
+        "container_subtitle_font_size_tablet": 18,
+        "container_tsubitle_font_size_desktop": 18,
+        "row_title_font_face": "lato_n4",
+        "row_title_font_size_mobile": 15,
+        "row_title_font_size_tablet": 15,
+        "row_title_font_size_desktop": 15,
+        "row_content_font_face": "lato_n4",
+        "row_content_font_size_mobile": 15,
+        "row_content_font_size_tablet": 15,
+        "row_content_font_size_desktop": 15,
+        "container_title_color": "#000000",
+        "container_title_background_color": "",
+        "row_title_color": "#000000",
+        "row_title_background_color": "#ffffff",
+        "container_expended_title_color": "#000000",
+        "container_expended_title_background_color": "",
+        "row_expended_title_color": "#ffffff",
+        "row_expended_title_background_color": "#769e8b",
+        "icons-responsive-container_icon": "plus",
+        "icons-responsive-row_icon": "plus",
+        "container_drawer_padding_mobile": 10,
+        "container_drawer_padding_tablet": 15,
+        "container_drawer_padding_desktop": 15,
+        "container_padding_inline_mobile": 5,
+        "container_padding_inline_tablet": 10,
+        "container_padding_inline_desktop": 10,
+        "row_drawer_padding_mobile": 11,
+        "row_drawer_padding_tablet": 16,
+        "row_drawer_padding_desktop": 16,
+        "row_padding_inline_mobile": 10,
+        "row_padding_inline_tablet": 10,
+        "row_padding_inline_desktop": 15,
+        "containers_gap_mobile": 10,
+        "containers_gap_tablet": 10,
+        "containers_gap_desktop": 10,
+        "open_first_collapsible_row": false,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 56,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 20,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 20,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 15,
+        "padding_right_mobile": 15,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 25,
+        "padding_right_tablet": 25,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": "1200"
+      },
+      "name": "FAQ"
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "above_fold": false,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 0,
+        "padding_right_tablet": 0,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": ""
+      }
+    },
+    "700f5c0b-5732-4e16-81e5-25016bf8466c": {
+      "type": "contact-form",
+      "blocks": {
+        "template--19130522009925__700f5c0b-5732-4e16-81e5-25016bf8466c-1687430814a91b96ce-0": {
+          "type": "address_container",
+          "settings": {
+            "bg_color_mobile": "#f7f7f7",
+            "bg_color_tablet": "#f7f7f7",
+            "bg_color_desktop": "#f7f7f7",
+            "margin_top_mobile": 25,
+            "margin_bottom_mobile": 0,
+            "margin_right_mobile": 15,
+            "margin_left_mobile": 15,
+            "margin_top_tablet": 0,
+            "margin_bottom_tablet": 0,
+            "margin_right_tablet": 30,
+            "margin_left_tablet": 30,
+            "margin_top_desktop": 0,
+            "margin_bottom_desktop": 0,
+            "margin_right_desktop": 0,
+            "margin_left_desktop": 30,
+            "padding_top_mobile": 25,
+            "padding_bottom_mobile": 25,
+            "padding_right_mobile": 25,
+            "padding_left_mobile": 25,
+            "padding_top_tablet": 35,
+            "padding_bottom_tablet": 35,
+            "padding_right_tablet": 35,
+            "padding_left_tablet": 35,
+            "padding_top_desktop": 35,
+            "padding_bottom_desktop": 35,
+            "padding_right_desktop": 35,
+            "padding_left_desktop": 35
+          }
+        },
+        "template--19130522009925__700f5c0b-5732-4e16-81e5-25016bf8466c-1687430814a91b96ce-1": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>OUR ADDRESS</h2>",
+            "font_face": "lato_n4",
+            "google_font": "",
+            "font_size_mobile": 18,
+            "line_height_mobile": 150,
+            "font_size_tablet": 18,
+            "line_height_tablet": 150,
+            "font_size_desktop": 18,
+            "line_height_desktop": 150,
+            "text_alignment_mobile": "left",
+            "text_alignment_tablet": "left",
+            "text_alignment_desktop": "left",
+            "text_color_mobile": "#000000",
+            "text_color_tablet": "#000000",
+            "text_color_desktop": "#000000",
+            "link_color": "#000000",
+            "link_color_hover": "#000000",
+            "link_color_visited": "#000000",
+            "link_underline": "none",
+            "border_enable": false,
+            "border_color": "",
+            "background": "",
+            "border_style": "none",
+            "border_width": 1,
+            "border_radius": 0,
+            "margin_bottom_desktop": 50,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "margin_bottom_tablet": 50,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "margin_bottom_mobile": 30,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "block_alignment_mobile": "flex-start",
+            "block_alignment_tablet": "flex-start",
+            "block_alignment_desktop": "flex-start",
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0
+          }
+        },
+        "template--19130522009925__700f5c0b-5732-4e16-81e5-25016bf8466c-1687430814a91b96ce-2": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Mindful Souls Returns:</strong></p>",
+            "font_face": "lato_n4",
+            "google_font": "",
+            "font_size_mobile": 16,
+            "line_height_mobile": 150,
+            "font_size_tablet": 16,
+            "line_height_tablet": 150,
+            "font_size_desktop": 16,
+            "line_height_desktop": 150,
+            "text_alignment_mobile": "left",
+            "text_alignment_tablet": "left",
+            "text_alignment_desktop": "left",
+            "text_color_mobile": "#000000",
+            "text_color_tablet": "#000000",
+            "text_color_desktop": "#000000",
+            "link_color": "#000000",
+            "link_color_hover": "#000000",
+            "link_color_visited": "#000000",
+            "link_underline": "none",
+            "border_enable": false,
+            "border_color": "",
+            "background": "",
+            "border_style": "none",
+            "border_width": 1,
+            "border_radius": 0,
+            "margin_bottom_desktop": 20,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "margin_bottom_tablet": 20,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "margin_bottom_mobile": 10,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "block_alignment_mobile": "flex-start",
+            "block_alignment_tablet": "flex-start",
+            "block_alignment_desktop": "flex-start",
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0
+          }
+        },
+        "template--19130522009925__700f5c0b-5732-4e16-81e5-25016bf8466c-1687430814a91b96ce-3": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>1-888-307-1295</strong></p>",
+            "font_face": "lato_n4",
+            "google_font": "",
+            "font_size_mobile": 13,
+            "line_height_mobile": 150,
+            "font_size_tablet": 13,
+            "line_height_tablet": 150,
+            "font_size_desktop": 13,
+            "line_height_desktop": 150,
+            "text_alignment_mobile": "left",
+            "text_alignment_tablet": "left",
+            "text_alignment_desktop": "left",
+            "text_color_mobile": "#000000",
+            "text_color_tablet": "#000000",
+            "text_color_desktop": "#000000",
+            "link_color": "#000000",
+            "link_color_hover": "#000000",
+            "link_color_visited": "#000000",
+            "link_underline": "none",
+            "border_enable": false,
+            "border_color": "",
+            "background": "",
+            "border_style": "none",
+            "border_width": 1,
+            "border_radius": 0,
+            "margin_bottom_desktop": 5,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "margin_bottom_tablet": 5,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "margin_bottom_mobile": 5,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "block_alignment_mobile": "flex-start",
+            "block_alignment_tablet": "flex-start",
+            "block_alignment_desktop": "flex-start",
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0
+          }
+        },
+        "template--19130522009925__700f5c0b-5732-4e16-81e5-25016bf8466c-1687430814a91b96ce-4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Corridore Park, Building ‘D’ Suit #400<br/>100 Michael Angelo Way<br/>Austin, TX 78728, USA</p>",
+            "font_face": "lato_n4",
+            "google_font": "",
+            "font_size_mobile": 13,
+            "line_height_mobile": 150,
+            "font_size_tablet": 13,
+            "line_height_tablet": 150,
+            "font_size_desktop": 13,
+            "line_height_desktop": 150,
+            "text_alignment_mobile": "left",
+            "text_alignment_tablet": "left",
+            "text_alignment_desktop": "left",
+            "text_color_mobile": "#000000",
+            "text_color_tablet": "#000000",
+            "text_color_desktop": "#000000",
+            "link_color": "#000000",
+            "link_color_hover": "#000000",
+            "link_color_visited": "#000000",
+            "link_underline": "none",
+            "border_enable": false,
+            "border_color": "",
+            "background": "",
+            "border_style": "none",
+            "border_width": 1,
+            "border_radius": 0,
+            "margin_bottom_desktop": 5,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "margin_bottom_tablet": 5,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "margin_bottom_mobile": 5,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "block_alignment_mobile": "flex-start",
+            "block_alignment_tablet": "flex-start",
+            "block_alignment_desktop": "flex-start",
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0
+          }
+        },
+        "template--19130522009925__700f5c0b-5732-4e16-81e5-25016bf8466c-1687430814a91b96ce-5": {
+          "type": "text",
+          "settings": {
+            "text": "<p>support@mindfulsouls.com</p>",
+            "font_face": "lato_n4",
+            "google_font": "",
+            "font_size_mobile": 13,
+            "line_height_mobile": 150,
+            "font_size_tablet": 13,
+            "line_height_tablet": 150,
+            "font_size_desktop": 13,
+            "line_height_desktop": 150,
+            "text_alignment_mobile": "left",
+            "text_alignment_tablet": "left",
+            "text_alignment_desktop": "left",
+            "text_color_mobile": "#18444a",
+            "text_color_tablet": "#18444a",
+            "text_color_desktop": "#18444a",
+            "link_color": "#000000",
+            "link_color_hover": "#000000",
+            "link_color_visited": "#000000",
+            "link_underline": "none",
+            "border_enable": false,
+            "border_color": "",
+            "background": "",
+            "border_style": "none",
+            "border_width": 1,
+            "border_radius": 0,
+            "margin_bottom_desktop": 5,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "margin_bottom_tablet": 5,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "margin_bottom_mobile": 5,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "block_alignment_mobile": "flex-start",
+            "block_alignment_tablet": "flex-start",
+            "block_alignment_desktop": "flex-start",
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0
+          }
+        }
+      },
+      "block_order": [
+        "template--19130522009925__700f5c0b-5732-4e16-81e5-25016bf8466c-1687430814a91b96ce-0",
+        "template--19130522009925__700f5c0b-5732-4e16-81e5-25016bf8466c-1687430814a91b96ce-1",
+        "template--19130522009925__700f5c0b-5732-4e16-81e5-25016bf8466c-1687430814a91b96ce-2",
+        "template--19130522009925__700f5c0b-5732-4e16-81e5-25016bf8466c-1687430814a91b96ce-3",
+        "template--19130522009925__700f5c0b-5732-4e16-81e5-25016bf8466c-1687430814a91b96ce-4",
+        "template--19130522009925__700f5c0b-5732-4e16-81e5-25016bf8466c-1687430814a91b96ce-5"
+      ],
+      "custom_css": [
+        "h2.title {color: #18444a;}"
+      ],
+      "settings": {
+        "heading": "<strong>CONTACT US</strong>",
+        "heading_size": "h1",
+        "color_scheme": "background-1",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "breakpoint_desktop": 990
+      }
+    }
+  },
+  "order": [
+    "844276cf-21b5-4e0a-ae7f-dfbf5dd9f709",
+    "main",
+    "700f5c0b-5732-4e16-81e5-25016bf8466c"
+  ]
+}

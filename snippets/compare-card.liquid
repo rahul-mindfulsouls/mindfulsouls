@@ -1,0 +1,900 @@
+{% comment %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+      Info:
+        Renders compare card snippet
+      Accept:
+        - block: {object} block object.
+        - breakpoint_desktop: {number} break point desktop.
+        - breakpoint_tablet: {number} break point tablet.
+      Usage:
+      {% render "compare-card" 
+        block: block,
+        breakpoint_desktop: breakpoint_desktop,
+        breakpoint_tablet: breakpoint_tablet
+      %}
+  ******************************************
+{% endcomment %}
+{% style %}
+  #shopify-block-{{ block.id }}{
+    --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: section.settings.font_face.fallback_families }};
+    --font-style: {{ block.settings.font_face.style | default: 'inherit' }}; 
+    --font-weight: {{ block.settings.font_face.weight | default: 'inherit' }};
+    --border-width: {{block.settings.card_border_width_mobile | default: 0}}px;
+    --border-radius: {{block.settings.card_border_radius_mobile | default: 0}}px;
+    --border-style: {{block.settings.card_border_style_mobile}};
+    --border-color: {{block.settings.card_border_color_mobile}};
+    --background-color: {{block.settings.card_bg_color_mobile}};
+
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    border-radius: var(--border-radius);
+    border: var(--border-width) var(--border-style) var(--border-color);
+    background-color: var(--background-color);
+
+  }
+  #shopify-block-{{ block.id }} img,#shopify-block-{{ block.id }} svg{
+    {% if block.settings.image_max_width_mobile and block.settings.image_max_width_mobile != 0 %}
+    --max-width: {{block.settings.image_max_width_mobile}}px;
+    {% else %}
+    --max-width: 100%;
+    {% endif %}
+    width: 100%;
+    object-fit: contain;
+    height: auto;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    margin-bottom: 10px;
+  }
+  #shopify-block-{{ block.id }} .compare-block__product{
+    display: flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content:center;
+  }
+  #shopify-block-{{ block.id }} .compare-block__product-title{
+    --font-size: {{block.settings.title_font_size_mobile | default: 0}}px;
+    --line-height: {{block.settings.title_line_height_mobile | default: 0}}%;
+    --color: {{block.settings.title_color_mobile}};
+    --margin-bottom: {{block.settings.title_margin_bottom_mobile | default: 0}}px;
+    --text-align: center;
+
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    color: var(--color);
+    margin-bottom: var(--margin-bottom);
+    text-align: var(--text-align);
+    width: 100%;
+  }
+  #shopify-block-{{ block.id }} .compare-block__product-title *{
+    margin: 0;
+  }
+  #shopify-block-{{ block.id }} .compare-block__product-price{
+    --font-size: {{block.settings.price_font_size_mobile | default: 0}}px;
+    --line-height: {{block.settings.price_line_height_mobile | default: 0}}%;
+    --color: {{block.settings.price_color_mobile}};
+    --margin-bottom: {{block.settings.price_margin_bottom_mobile | default: 0}}px;
+    --text-align: center;
+
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    color: var(--color);
+    margin-bottom: var(--margin-bottom);
+    text-align: var(--text-align);
+    width: 100%;
+  }
+  #shopify-block-{{ block.id }} .compare-block__product-price *{
+    margin: 0;
+  }
+  #shopify-block-{{ block.id }} .compare-block__product-description{
+    --font-size: {{block.settings.description_font_size_mobile | default: 0}}px;
+    --line-height: {{block.settings.description_line_height_mobile | default: 0}}%;
+    --color: {{block.settings.description_color_mobile}};
+    --background-color: {{block.settings.description_bg_color_mobile}};
+    --padding-vertical: {{block.settings.description_padding_vertical_mobile | default: 0}}px;
+    --text-align: center;
+
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    color: var(--color);
+    background-color: var(--background-color);
+    padding-top: var(--padding-vertical);
+    padding-bottom: var(--padding-vertical);
+    padding-left:5px;
+    padding-right : 5px;
+    text-align: var(--text-align);
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    width: 100%;
+  }
+  #shopify-block-{{ block.id }} .compare-block__product-description *{
+    margin: 0;
+  }
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    #shopify-block-{{ block.id }}{
+      --border-width: {{block.settings.card_border_width_tablet | default: 0}}px;
+      --border-radius: {{block.settings.card_border_radius_tablet | default: 0}}px;
+      --border-style: {{block.settings.card_border_style_tablet}};
+      --border-color: {{block.settings.card_border_color_tablet}};
+      --background-color: {{block.settings.card_bg_color_mobile}};
+    }
+    #shopify-block-{{ block.id }} img,#shopify-block-{{ block.id }} svg{
+      {% if block.settings.image_max_width_tablet and block.settings.image_max_width_tablet != 0 %}
+      --max-width: {{block.settings.image_max_width_tablet}}px;
+      {% else %}
+      --max-width: 100%;
+      {% endif %}
+    }
+    #shopify-block-{{ block.id }} .compare-block__product-title{
+      --font-size: {{block.settings.title_font_size_tablet | default: 0}}px;
+      --line-height: {{block.settings.title_line_height_tablet | default: 0}}%;
+      --color: {{block.settings.title_color_tablet}};
+      --margin-bottom: {{block.settings.title_margin_bottom_tablet | default: 0}}px;
+      --text-align: center;
+    }
+    #shopify-block-{{ block.id }} .compare-block__product-price{
+      --font-size: {{block.settings.price_font_size_tablet | default: 0}}px;
+      --line-height: {{block.settings.price_line_height_tablet | default: 0}}%;
+      --color: {{block.settings.price_color_tablet}};
+      --margin-bottom: {{block.settings.price_margin_bottom_tablet | default: 0}}px;
+      --text-align: center;
+    }
+    #shopify-block-{{ block.id }} .compare-block__product-description{
+      --font-size: {{block.settings.description_font_size_tablet | default: 0}}px;
+      --line-height: {{block.settings.description_line_height_tablet | default: 0}}%;
+      --color: {{block.settings.description_color_tablet}};
+      --background-color: {{block.settings.description_bg_color_tablet}};
+      --padding-vertical: {{block.settings.description_padding_vertical_tablet | default: 0}}px;
+      --text-align: center;
+    }
+  }
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+    #shopify-block-{{ block.id }}{
+      --border-width: {{block.settings.card_border_width_desktop | default: 0}}px;
+      --border-radius: {{block.settings.card_border_radius_desktop | default: 0}}px;
+      --border-style: {{block.settings.card_border_style_desktop}};
+      --border-color: {{block.settings.card_border_color_desktop}};
+      --background-color: {{block.settings.card_bg_color_mobile}};
+    }
+    #shopify-block-{{ block.id }} img,#shopify-block-{{ block.id }} svg{
+      {% if block.settings.image_max_width_desktop and block.settings.image_max_width_desktop != 0 %}
+      --max-width: {{block.settings.image_max_width_desktop}}px;
+      {% else %}
+      --max-width: 100%;
+      {% endif %}
+    }
+    #shopify-block-{{ block.id }} .compare-block__product-title{
+      --font-size: {{block.settings.title_font_size_desktop | default: 0}}px;
+      --line-height: {{block.settings.title_line_height_desktop | default: 0}}%;
+      --color: {{block.settings.title_color_desktop}};
+      --margin-bottom: {{block.settings.title_margin_bottom_desktop | default: 0}}px;
+      --text-align: center;
+    }
+    #shopify-block-{{ block.id }} .compare-block__product-price{
+      --font-size: {{block.settings.price_font_size_desktop | default: 0}}px;
+      --line-height: {{block.settings.price_line_height_desktop | default: 0}}%;
+      --color: {{block.settings.price_color_desktop}};
+      --margin-bottom: {{block.settings.price_margin_bottom_desktop | default: 0}}px;
+      --text-align: center;
+    }
+    #shopify-block-{{ block.id }} .compare-block__product-description{
+      --font-size: {{block.settings.description_font_size_desktop | default: 0}}px;
+      --line-height: {{block.settings.description_line_height_desktop | default: 0}}%;
+      --color: {{block.settings.description_color_desktop}};
+      --background-color: {{block.settings.description_bg_color_desktop}};
+      --padding-vertical: {{block.settings.description_padding_vertical_desktop | default: 0}}px;
+      --text-align: center;
+    }
+  }
+{% endstyle %}
+
+<div id="product-{{product.id}}" class="compare-block__product" {{ block.shopify_attributes }}>
+  {% assign image = block.settings.product_image | default: block.settings.product.featured_image %}
+  {% if image %}
+    {{ image | image_url: width: image.width | image_tag: widths: "450,700,1200", loadig:"lazy"}}
+  {% else %}
+    {{ 'image' | placeholder_svg_tag }}
+  {% endif %}
+  <div class="compare-block__product-title">
+    {{block.settings.title | default: block.settings.product.title}}
+  </div>
+  <div class="compare-block__product-price">
+    {% assign money_price = block.settings.product.price | money %}
+    {% if settings.currency_code_enabled %}
+      {% assign money_price = block.settings.product.price | money_with_currency %}
+    {% endif %}
+    {{block.settings.price | replace: "[price]", money_price}}
+  </div>
+  <div class="compare-block__product-description">
+    {{block.settings.description}}
+  </div>
+</div>
+
+
+{%- comment -%}
+"settings": [
+  {
+    "type": "header",
+    "content": "Content"
+  },
+  {
+    "type": "product",
+    "id": "product",
+    "label": "Product"
+  },        
+  {
+    "type": "image_picker",
+    "id": "product_image",
+    "label": "Product Image"
+  },       
+  {
+    "type": "header",
+    "content": "General"
+  },
+  {
+    "type": "header",
+    "content": "Typography"
+  },
+  {
+    "type": "font_picker",
+    "id": "font_face",
+    "label": "Font",
+    "default": "sans-serif"
+  },
+  {
+    "type": "text",
+    "id": "google_font_face",
+    "label": "Google font",
+    "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)"
+  },
+  {
+    "type": "header",
+    "content": "Product Title Settings"
+  },
+  {
+    "type": "richtext",
+    "id": "title",
+    "label": "Title"
+  },       
+  {
+    "type": "header",
+    "content": "Font size & Line height Mobile"
+  },
+  {
+    "type": "range",
+    "id": "title_font_size_mobile",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Font size",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "title_line_height_mobile",
+    "min": 90,
+    "max": 190,
+    "step": 1,
+    "unit": "%",
+    "label": "Line height",
+    "default": 150
+  },
+  {
+    "type": "header",
+    "content": "Font size & Line height Tablet"
+  },
+  {
+    "type": "range",
+    "id": "title_font_size_tablet",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Font size",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "title_line_height_tablet",
+    "min": 90,
+    "max": 190,
+    "step": 1,
+    "unit": "%",
+    "label": "Line height",
+    "default": 150
+  },
+  {
+    "type": "header",
+    "content": "Font size & Line height Desktop"
+  },
+  {
+    "type": "range",
+    "id": "title_font_size_desktop",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Font size",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "title_line_height_desktop",
+    "min": 90,
+    "max": 190,
+    "step": 1,
+    "unit": "%",
+    "label": "Line height",
+    "default": 150
+  },
+  {
+    "type": "header",
+    "content": "Color"
+  },
+  {
+      "type": "color",
+      "id": "title_color_mobile",
+      "label": "Title Color Mobile",
+      "default": "#000000"
+  },
+  {
+    "type": "color",
+    "id": "title_color_tablet",
+    "label": "Title Color Tablet",
+    "default": "#000000"
+  },
+  {
+    "type": "color",
+    "id": "title_color_desktop",
+    "label": "Title Color Desktop",
+    "default": "#000000"
+  },
+  {
+    "type": "header",
+    "content": "Spacing Mobile"
+  },
+  {
+    "type": "range",
+    "id": "title_margin_bottom",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Spacing Bottom",
+    "default": 0
+  },
+  {
+    "type": "header",
+    "content": "Spacing Tablet"
+  },
+  {
+    "type": "range",
+    "id": "title_margin_bottom_tablet",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Spacing Bottom",
+    "default": 0
+  },
+  {
+    "type": "header",
+    "content": "Spacing Desktop"
+  },
+  {
+    "type": "range",
+    "id": "title_margin_bottom_desktop",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Spacing Bottom",
+    "default": 0
+  },
+  {
+    "type": "header",
+    "content": "Product Price Settings"
+  },
+  {
+    "type": "richtext",
+    "id": "price",
+    "label": "Product Price",
+    "info": "add [price] for the price. for the frequency you can add [price]/Month."
+  }, 
+  {
+    "type": "header",
+    "content": "Font size & Line height Mobile"
+  },
+  {
+    "type": "range",
+    "id": "price_font_size_mobile",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Font size",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "price_line_height_mobile",
+    "min": 90,
+    "max": 190,
+    "step": 1,
+    "unit": "%",
+    "label": "Line height",
+    "default": 150
+  },
+  {
+    "type": "header",
+    "content": "Font size & Line height Tablet"
+  },
+  {
+    "type": "range",
+    "id": "price_font_size_tablet",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Font size",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "price_line_height_tablet",
+    "min": 90,
+    "max": 190,
+    "step": 1,
+    "unit": "%",
+    "label": "Line height",
+    "default": 150
+  },
+  {
+    "type": "header",
+    "content": "Font size & Line height Desktop"
+  },
+  {
+    "type": "range",
+    "id": "price_font_size_desktop",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Font size",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "price_line_height_desktop",
+    "min": 90,
+    "max": 190,
+    "step": 1,
+    "unit": "%",
+    "label": "Line height",
+    "default": 150
+  },
+  {
+    "type": "header",
+    "content": "Color"
+  },
+  {
+      "type": "color",
+      "id": "price_color_mobile",
+      "label": "Price Color Mobile",
+      "default": "#000000"
+  },
+  {
+    "type": "color",
+    "id": "price_color_tablet",
+    "label": "Price Color Tablet",
+    "default": "#000000"
+  },
+  {
+    "type": "color",
+    "id": "price_color_desktop",
+    "label": "Price Color Desktop",
+    "default": "#000000"
+  },
+  {
+    "type": "header",
+    "content": "Spacing Mobile"
+  },
+  {
+    "type": "range",
+    "id": "price_margin_bottom",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Spacing Bottom",
+    "default": 0
+  },
+  {
+    "type": "header",
+    "content": "Spacing Tablet"
+  },
+  {
+    "type": "range",
+    "id": "price_margin_bottom_tablet",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Spacing Bottom",
+    "default": 0
+  },
+  {
+    "type": "header",
+    "content": "Spacing Desktop"
+  },
+  {
+    "type": "range",
+    "id": "price_margin_bottom_desktop",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Spacing Bottom",
+    "default": 0
+  },
+  {
+    "type": "header",
+    "content": "Product Price Settings"
+  },
+  {
+    "type": "richtext",
+    "id": "description",
+    "label": "Description"
+  }, 
+  {
+    "type": "header",
+    "content": "Font size & Line height Mobile"
+  },
+  {
+    "type": "range",
+    "id": "description_font_size_mobile",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Font size",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "description_line_height_mobile",
+    "min": 90,
+    "max": 190,
+    "step": 1,
+    "unit": "%",
+    "label": "Line height",
+    "default": 150
+  },
+  {
+    "type": "header",
+    "content": "Font size & Line height Tablet"
+  },
+  {
+    "type": "range",
+    "id": "description_font_size_tablet",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Font size",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "description_line_height_tablet",
+    "min": 90,
+    "max": 190,
+    "step": 1,
+    "unit": "%",
+    "label": "Line height",
+    "default": 150
+  },
+  {
+    "type": "header",
+    "content": "Font size & Line height Desktop"
+  },
+  {
+    "type": "range",
+    "id": "description_font_size_desktop",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Font size",
+    "default": 10
+  },
+  {
+    "type": "range",
+    "id": "description_line_height_desktop",
+    "min": 90,
+    "max": 190,
+    "step": 1,
+    "unit": "%",
+    "label": "Line height",
+    "default": 150
+  },
+  {
+    "type": "header",
+    "content": "Color"
+  },
+  {
+      "type": "color",
+      "id": "description_color_mobile",
+      "label": "Description Color Mobile",
+      "default": "#000000"
+  },
+  {
+    "type": "color",
+    "id": "description_color_tablet",
+    "label": "Description Color Tablet",
+    "default": "#000000"
+  },
+  {
+    "type": "color",
+    "id": "description_color_desktop",
+    "label": "Description Color Desktop",
+    "default": "#000000"
+  },
+  {
+    "type": "header",
+    "content": "Background Color"
+  },
+  {
+      "type": "color",
+      "id": "description_bg_color_mobile",
+      "label": "Description Background Color Mobile",
+      "default": "#000000"
+  },
+  {
+    "type": "color",
+    "id": "description_bg_color_tablet",
+    "label": "Description Background Color Tablet",
+    "default": "#000000"
+  },
+  {
+    "type": "color",
+    "id": "description_bg_color_desktop",
+    "label": "Description Background Color Desktop",
+    "default": "#000000"
+  },
+  {
+    "type": "header",
+    "content": "Padding Mobile"
+  },
+  {
+    "type": "range",
+    "id": "description_padding_vertical_mobile",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Vertical Padding",
+    "default": 0
+  },
+  {
+    "type": "header",
+    "content": "Padding Tablet"
+  },
+  {
+    "type": "range",
+    "id": "description_padding_vertical_tablet",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Vertical Padding",
+    "default": 0
+  },
+  {
+    "type": "header",
+    "content": "Padding Desktop"
+  },
+  {
+    "type": "range",
+    "id": "description_padding_vertical_desktop",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Vertical Padding",
+    "default": 0
+  },
+  {
+    "type": "paragraph",
+    "content": "Background Color"
+  },
+  {
+    "type": "color",
+    "id": "card_bg_color_mobile",
+    "label": "Card Background Color Mobile"
+  },
+  {
+    "type": "color",
+    "id": "card_bg_color_tablet",
+    "label": "Card Background Color Tablet"
+  },
+  {
+    "type": "color",
+    "id": "card_bg_color_Desktop",
+    "label": "Card Background Color Desktop"
+  }, 
+  {
+    "type": "header",
+    "content": "Card Border settings"
+  },
+  {
+    "type": "paragraph",
+    "content": "Border width"
+  },
+  {
+    "type": "range",
+    "id": "card_border_width_mobile",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Card Border width Mobile",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "card_border_width_tablet",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Card Border width Tablet",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "card_border_width_desktop",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Card Border width Desktop",
+    "default": 0
+  },
+  {
+    "type": "paragraph",
+    "content": "Border radius"
+  },
+  {
+    "type": "range",
+    "id": "card_border_radius_mobile",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Card Border Radius Mobile",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "card_border_radius_tablet",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Card Border Radius Tablet",
+    "default": 0
+  },
+  {
+    "type": "range",
+    "id": "card_border_radius_desktop",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "px",
+    "label": "Card Border Radius Desktop",
+    "default": 0
+  },
+  {
+    "type": "paragraph",
+    "content": "Border style"
+  },
+  {
+    "type": "select",
+    "id": "card_border_style_mobile",
+    "label": "Card Border Style Mobile",
+    "options": [
+      {
+        "value": "none",
+        "label": "None"
+      },
+      {
+        "value": "solid",
+        "label": "Dolid"
+      },
+      {
+        "value": "dotted",
+        "label": "Dotted"
+      },
+      {
+        "value": "dashed",
+        "label": "Dashed"
+      }
+    ],
+    "default": "none"
+  },
+  {
+    "type": "select",
+    "id": "card_border_style_tablet",
+    "label": "Card Border Style Tablet",
+    "options": [
+      {
+        "value": "none",
+        "label": "None"
+      },
+      {
+        "value": "solid",
+        "label": "Dolid"
+      },
+      {
+        "value": "dotted",
+        "label": "Dotted"
+      },
+      {
+        "value": "dashed",
+        "label": "Dashed"
+      }
+    ],
+    "default": "none"
+  },
+  {
+    "type": "select",
+    "id": "card_border_style_desktop",
+    "label": "Card Border Style Desktop",
+    "options": [
+      {
+        "value": "none",
+        "label": "None"
+      },
+      {
+        "value": "solid",
+        "label": "Dolid"
+      },
+      {
+        "value": "dotted",
+        "label": "Dotted"
+      },
+      {
+        "value": "dashed",
+        "label": "Dashed"
+      }
+    ],
+    "default": "none"
+  },
+  {
+    "type": "paragraph",
+    "content": "Border Color"
+  },
+  {
+    "type": "color",
+    "id": "card_border_color_mobile",
+    "label": "Card Border Color Mobile"
+  },
+  {
+    "type": "color",
+    "id": "card_border_color_tablet",
+    "label": "Card Border Color Tablet"
+  },
+  {
+    "type": "color",
+    "id": "card_border_color_Desktop",
+    "label": "Card Border Color Desktop"
+  }
+]
+{%- endcomment -%}

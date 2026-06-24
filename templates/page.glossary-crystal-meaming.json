@@ -1,0 +1,148 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "image_with_text_H43thV": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_fynCgd": {
+          "type": "heading",
+          "settings": {
+            "heading": "All Crystals & Their Meanings",
+            "heading_size": "h1"
+          }
+        },
+        "text_VNDpzd": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Forged deep within the Earth, crystals hold the wisdom of millions of years of transformation. In fact, ancient civilizations valued these gemstones not just for their beauty but for their remarkable ability to heal and bring harmony to the body, mind, and soul.<br/><br/>Each crystal, shaped by its unique journey, carries a story all its own. Whether it's Clear Quartz, Smoky Quartz, Fluorite, Rose Quartz, or Amethyst, each <a href=\"/collections/healing-crystals\" target=\"_blank\" title=\"Crystals & Energy Stones\">healing crystal & gemstone</a> emits its distinct energy. In this article, you'll uncover which of these energies better suits your needs.<br/><br/>Explore our extensive collection featuring more than <strong>40+ crystals and their meanings with pictures</strong>, each showcasing their magnificent beauty and reflecting their core purpose and properties to enhance your well-being and daily routine. <br/><br/>Delve into the world of crystals to find the perfect match for your spiritual and physical harmony, with this <strong>list of crystals</strong>.</p>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "heading_fynCgd",
+        "text_VNDpzd"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Banner_2.jpg",
+        "height": "adapt",
+        "desktop_image_width": "small",
+        "layout": "text_first",
+        "desktop_content_position": "top",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "color_scheme": "background-1",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "2739d39c-ee67-4a93-a833-7de40e8ce605": {
+      "type": "main-page",
+      "blocks": {
+        "text_YKAPbX": {
+          "type": "text",
+          "settings": {
+            "text": "",
+            "font_face": "lato_n4",
+            "google_font_face": "",
+            "font_size_mobile": 10,
+            "line_height_mobile": 150,
+            "font_size_tablet": 10,
+            "line_height_tablet": 150,
+            "font_size_desktop": 10,
+            "line_height_desktop": 150,
+            "block_alignment_mobile": "center",
+            "block_alignment_tablet": "center",
+            "block_alignment_desktop": "center",
+            "text_alignment_mobile": "center",
+            "text_alignment_tablet": "center",
+            "text_alignment_desktop": "center",
+            "text_color_mobile": "#000000",
+            "text_color_tablet": "#000000",
+            "text_color_desktop": "#000000",
+            "link_color": "#000000",
+            "link_color_hover": "#000000",
+            "link_color_visited": "#000000",
+            "link_underline": "none",
+            "border_enable": false,
+            "border_color": "",
+            "background": "",
+            "border_style": "none",
+            "border_width": 1,
+            "border_radius": 0,
+            "list_gap_mobile": 0,
+            "list_gap_tablet": 0,
+            "list_gap_desktop": 0,
+            "margin_bottom_mobile": 0,
+            "margin_left_mobile": 0,
+            "margin_right_mobile": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "margin_bottom_tablet": 0,
+            "margin_left_tablet": 0,
+            "margin_right_tablet": 0,
+            "padding_top_tablet": 0,
+            "padding_bottom_tablet": 0,
+            "padding_left_tablet": 0,
+            "padding_right_tablet": 0,
+            "margin_bottom_desktop": 0,
+            "margin_left_desktop": 0,
+            "margin_right_desktop": 0,
+            "padding_top_desktop": 0,
+            "padding_bottom_desktop": 0,
+            "padding_left_desktop": 0,
+            "padding_right_desktop": 0,
+            "class": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_YKAPbX"
+      ],
+      "custom_css": [
+        ".text-block:first-of-type {text-transform: uppercase;}",
+        "@media (max-width: 767px) {img {max-width: 100% !important; height: auto !important; margin: 0 auto !important; }}"
+      ],
+      "settings": {
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_tablet": 0,
+        "margin_bottom_tablet": 0,
+        "margin_top_desktop": 10,
+        "margin_bottom_desktop": 10,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 15,
+        "padding_right_mobile": 15,
+        "padding_top_tablet": 0,
+        "padding_bottom_tablet": 0,
+        "padding_left_tablet": 15,
+        "padding_right_tablet": 15,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_left_desktop": 15,
+        "padding_right_desktop": 15,
+        "background_color_mobile": "",
+        "background_color_tablet": "",
+        "background_color_desktop": "",
+        "section_max_widths": "1200"
+      }
+    }
+  },
+  "order": [
+    "image_with_text_H43thV",
+    "2739d39c-ee67-4a93-a833-7de40e8ce605"
+  ]
+}

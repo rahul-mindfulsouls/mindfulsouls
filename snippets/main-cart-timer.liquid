@@ -1,0 +1,107 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+
+******************************************
+{% endcomment %}
+
+{% liquid
+  assign force_render = force_render | default: false
+  assign render_timer= false
+
+  if force_render
+    assign render_timer = true
+  endif
+
+  if cart.items.size > 0 and block.settings.product_list.count > 0
+    if subscriptions_via_selling_plan
+      assign subscriptions_in_cart_ids= subscriptions_in_cart | map: 'product_id' | uniq
+      for trigger_product in block.settings.product_list
+        if subscriptions_in_cart_ids contains trigger_product.id
+          assign render_timer= true
+          break
+        endif
+      endfor
+    else
+      assign cart_products_ids = cart.items | map: 'product_id' | uniq
+      for trigger_product in block.settings.product_list
+        assign trigger_subscription_id= trigger_product.metafields.subscriptions.discount_product_id | plus: 0
+        if cart_products_ids contains trigger_subscription_id
+          assign render_timer= true
+          break
+        endif
+      endfor
+    endif
+  endif
+
+  if render_timer
+    assign timer_content = block.settings.text
+    assign has_timer_tokens = false
+    assign block_radius = block.settings.border_radius | default: 0
+
+    if timer_content contains '[DD]' or timer_content contains '[HH]' or timer_content contains '[MM]' or timer_content contains '[SS]'
+      assign has_timer_tokens = true
+    endif
+
+    if timer_content == blank
+      assign timer_content = '[MM]:[SS]'
+    elsif has_timer_tokens == false
+      assign timer_content = timer_content | append: ' [MM]:[SS]'
+    endif
+  endif
+%}
+
+{% if render_timer %}
+  {% render 'text-custom', block: block, type: 'timer', class: 'cart-drawer__timer', content: timer_content, breakpoint_desktop: breakpoint_desktop, breakpoint_tablet: breakpoint_tablet %}
+
+  {% style %}
+    #shopify-block-{{ block.id }}.cart-drawer__timer {
+      width: auto;
+      margin: {{ block.settings.margin_top_mobile | default: 0 }}px {{ block.settings.margin_right_mobile | default: 0 }}px {{ block.settings.margin_bottom_mobile | default: 0 }}px {{ block.settings.margin_left_mobile | default: 0 }}px;
+      --border-radius: {{ block_radius }}px;
+      border-radius: {{ block_radius }}px !important;
+    }
+
+    #shopify-block-{{ block.id }}.cart-drawer__timer .text-subblock {
+      border-radius: inherit;
+    }
+
+    #shopify-block-{{ block.id }}.cart-drawer__timer countdown-timer.countdown-timer--calendar {
+      gap: {{ block.settings.timer_tile_gap | default: 4 | divided_by: 10.0 }}rem;
+    }
+
+    #shopify-block-{{ block.id }}.cart-drawer__timer countdown-timer.countdown-timer--calendar .countdown-timer-segment {
+      background: {{ block.settings.timer_tile_background | default: '#000000' }};
+      color: {{ block.settings.timer_tile_text_color | default: '#ffffff' }};
+      border-color: {{ block.settings.timer_tile_border_color | default: 'rgba(255, 255, 255, 0.16)' }};
+      border-width: {{ block.settings.timer_tile_border_width | default: 1 }}px;
+      border-radius: {{ block.settings.timer_tile_radius | default: 4 | divided_by: 10.0 }}rem;
+      font-weight: 700;
+    }
+
+    #shopify-block-{{ block.id }}.cart-drawer__timer countdown-timer:not(.countdown-timer--calendar) .countdown-timer-days,
+    #shopify-block-{{ block.id }}.cart-drawer__timer countdown-timer:not(.countdown-timer--calendar) .countdown-timer-hours,
+    #shopify-block-{{ block.id }}.cart-drawer__timer countdown-timer:not(.countdown-timer--calendar) .countdown-timer-minutes,
+    #shopify-block-{{ block.id }}.cart-drawer__timer countdown-timer:not(.countdown-timer--calendar) .countdown-timer-seconds {
+      color: {{ block.settings.timer_tile_text_color | default: '#ffffff' }};
+    }
+
+    {% if block.settings.timer_tile_show_labels == false %}
+      #shopify-block-{{ block.id }}.cart-drawer__timer countdown-timer.countdown-timer--calendar .countdown-timer-label {
+        display: none;
+      }
+    {% endif %}
+
+    @media all and (min-width: {{ breakpoint_tablet }}px) {
+      #shopify-block-{{ block.id }}.cart-drawer__timer {
+        margin: {{ block.settings.margin_top_tablet | default: block.settings.margin_top_mobile | default: 0 }}px {{ block.settings.margin_right_tablet | default: block.settings.margin_right_mobile | default: 0 }}px {{ block.settings.margin_bottom_tablet | default: block.settings.margin_bottom_mobile | default: 0 }}px {{ block.settings.margin_left_tablet | default: block.settings.margin_left_mobile | default: 0 }}px;
+      }
+    }
+
+    @media all and (min-width: {{ breakpoint_desktop }}px) {
+      #shopify-block-{{ block.id }}.cart-drawer__timer {
+        margin: {{ block.settings.margin_top_desktop | default: block.settings.margin_top_tablet | default: block.settings.margin_top_mobile | default: 0 }}px {{ block.settings.margin_right_desktop | default: block.settings.margin_right_tablet | default: block.settings.margin_right_mobile | default: 0 }}px {{ block.settings.margin_bottom_desktop | default: block.settings.margin_bottom_tablet | default: block.settings.margin_bottom_mobile | default: 0 }}px {{ block.settings.margin_left_desktop | default: block.settings.margin_left_tablet | default: block.settings.margin_left_mobile | default: 0 }}px;
+      }
+    }
+  {% endstyle %}
+{% endif %}

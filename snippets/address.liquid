@@ -1,0 +1,386 @@
+{% comment %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+      Info:
+        Renders address block
+      Accept: 
+        - block: {Object} block object.
+        - breakpoint_tablet: {Number} tablet breakpoint.
+        - breakpoint_desktop: {Number} desktop breakpoint.
+      Usage:
+      {% render "address" 
+        block:block,
+        breakpoint_tablet: breakpoint_tablet,
+        breakpoint_desktop: breakpoint_desktop
+      %}
+  ******************************************
+{% endcomment %}
+{% style %}
+  #shopify-block-{{ block.id }}{
+    --background-color: {{block.settings.bg_color_mobile}};
+    --margin-top: {{block.settings.margin_top_mobile | default: 0}}px;
+    --margin-bottom: {{block.settings.margin_bottom_mobile | default: 0}}px;
+    --margin-right: {{block.settings.margin_right_mobile | default: 0}}px;
+    --margin-left: {{block.settings.margin_left_mobile | default: 0}}px;
+    --padding-top: {{block.settings.padding_top_mobile | default: 0}}px;
+    --padding-bottom: {{block.settings.padding_bottom_mobile | default: 0}}px;
+    --padding-right: {{block.settings.padding_right_mobile | default: 0}}px;
+    --padding-left: {{block.settings.padding_left_mobile | default: 0}}px;
+    --width: auto;
+
+    background-color: var(--background-color);
+    margin-top: var(--margin-top);
+    margin-bottom: var(--margin-bottom);
+    margin-right: var(--margin-right);
+    margin-left: var(--margin-left);
+    padding-top: var(--padding-top);
+    padding-bottom: var(--padding-bottom);
+    padding-right: var(--padding-right);
+    padding-left: var(--padding-left);
+    width: var(--width);
+    height: max-content;
+
+  }
+  @media all and (min-width:{{breakpoint_tablet}}px){
+    #shopify-block-{{ block.id }}{
+      --background-color: {{block.settings.bg_color_tablet}};
+      --margin-top: {{block.settings.margin_top_tablet | default: 0}}px;
+      --margin-bottom: {{block.settings.margin_bottom_tablet | default: 0}}px;
+      --margin-right: {{block.settings.margin_right_tablet | default: 0}}px;
+      --margin-left: {{block.settings.margin_left_tablet | default: 0}}px;
+      --padding-top: {{block.settings.padding_top_tablet | default: 0}}px;
+      --padding-bottom: {{block.settings.padding_bottom_tablet | default: 0}}px;
+      --padding-right: {{block.settings.padding_right_tablet | default: 0}}px;
+      --padding-left: {{block.settings.padding_left_tablet | default: 0}}px;
+      --width: auto;
+    }
+  }
+  @media all and (min-width:{{breakpoint_desktop}}px){
+    #shopify-block-{{ block.id }}{
+      --background-color: {{block.settings.bg_color_desktop}};
+      --margin-top: {{block.settings.margin_top_desktop | default: 0}}px;
+      --margin-bottom: {{block.settings.margin_bottom_desktop | default: 0}}px;
+      --margin-right: {{block.settings.margin_right_desktop | default: 0}}px;
+      --margin-left: {{block.settings.margin_left_desktop | default: 0}}px;
+      --padding-top: {{block.settings.padding_top_desktop | default: 0}}px;
+      --padding-bottom: {{block.settings.padding_bottom_desktop | default: 0}}px;
+      --padding-right: {{block.settings.padding_right_desktop | default: 0}}px;
+      --padding-left: {{block.settings.padding_left_desktop | default: 0}}px;
+      --width: auto;
+    }
+  }
+{% endstyle %}
+
+<div id="shopify-block-{{ block.id }}">
+  {% for block in section.blocks %}
+    {% case block.type %}
+      {% when "text" %}
+        {% render "text-custom",
+          block:block,
+          breakpoint_tablet: breakpoint_tablet,
+          breakpoint_desktop: breakpoint_desktop
+        %}
+    {% endcase %}
+    
+  {% endfor %}
+</div>
+
+
+{%- comment -%}
+.
+.
+.
+{
+  "type": "address_container",
+  "name": "Address Container",
+  "limit":1,
+  "settings":[
+    {
+      "type": "header",
+      "content": "General Settings"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_mobile",
+      "label": "Background Color Mobile"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_mobile",
+      "label": "Background Color Tablet"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_mobile",
+      "label": "Background Color Tablet"
+    },
+    {
+      "type": "header",
+      "content": "Spacing Mobile"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_right_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_left_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing Bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Spacing Tablet"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_right_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_left_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing Bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Spacing Desktop"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_right_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_left_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing Bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Padding Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_right_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Padding Tablet"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_right_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_left_tablet",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Padding Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_right_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_left_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    }
+  ]
+}
+.
+.
+.
+{%- endcomment -%}

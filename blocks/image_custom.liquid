@@ -1,0 +1,333 @@
+{% doc %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+  ******************************************
+  @param {number} breakpoint_desktop - The minimum width in pixels at which the desktop view should be activated.
+  @param {number} breakpoint_tablet - The minimum width in pixels at which the tablet view should be activated.
+{% enddoc %}
+
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+%}
+
+{% style %}
+  #shopify-block-{{ block.id }}{
+    --max-width: {% if block.settings.m_w_i_m != "" %} {{ block.settings.m_w_i_m }}{% else %}unset{% endif %};
+    --min-height: {% if block.settings.min_h_i_m != "" %}{{ block.settings.min_h_i_m }}{% else %}unset{% endif %};
+    --max-height: {% if block.settings.max_h_i_m != "" %}{{ block.settings.max_h_i_m }}{% else %}unset{% endif %};
+    --margin-bottom: {{ block.settings.mb_m }}px;
+    --border-radius: {{ block.settings.br_m }}px;
+    --display: {% if block.settings.im_m_hide == true %}none{% else %}block{% endif %};
+
+    max-width: var(--max-width);
+    min-height: var(--min-height);
+    max-height: var(--max-height);
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: var(--margin-bottom);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    display: var(--display);
+
+  }
+  #shopify-block-{{ block.id }} img{
+    width: 100%;
+    height: 100%;
+    min-height: var(--min-height);
+    max-height: var(--max-height);
+    border-radius: var(--border-radius);
+    object-fit: cover;
+  }
+  #shopify-block-{{ block.id }} .image_mobile{
+    --display: block;
+
+    display: var(--display);
+  }
+  #shopify-block-{{ block.id }} .image_tablet{
+    --display: none;
+    
+    display: var(--display);
+  }
+  #shopify-block-{{ block.id }} .image_desktop{
+    --display: none;
+    
+    display: var(--display);
+  }
+
+  @media (min-width: {{breakpoint_tablet }}px){
+
+    #shopify-block-{{ block.id }}{
+      --max-width: {% if block.settings.m_w_i_t != "" %} {{ block.settings.m_w_i_t }}{% else %}unset{% endif %};
+      --min-height: {% if block.settings.min_h_i_t != "" %}{{ block.settings.min_h_i_t }}{% else %}unset{% endif %};
+      --max-height: {% if block.settings.max_h_i_t != "" %}{{ block.settings.max_h_i_t }}{% else %}unset{% endif %};
+      --margin-bottom: {{ block.settings.mb_t }}px;
+      --border-radius: {{ block.settings.br_t }}px;
+      --display: {% if block.settings.im_t_hide == true %}none{% else %}block{% endif %};
+    }
+    #shopify-block-{{ block.id }} .image_mobile{
+      --display: none;
+    }
+    #shopify-block-{{ block.id }} .image_tablet{
+      --display: block;
+    }
+    #shopify-block-{{ block.id }} .image_desktop{
+      --display: none;
+    }
+  }
+  @media (min-width: {{breakpoint_desktop }}px){
+    #shopify-block-{{ block.id }}{
+      --max-width: {% if block.settings.m_w_i_d != "" %} {{ block.settings.m_w_i_d }}{% else %}unset{% endif %};
+      --min-height: {% if block.settings.min_h_i_d != "" %}{{ block.settings.min_h_i_d }}{% else %}unset{% endif %};
+      --max-height: {% if block.settings.max_h_i_d != "" %}{{ block.settings.max_h_i_d }}{% else %}unset{% endif %};
+      --margin-bottom: {{ block.settings.mb_d }}px;
+      --border-radius: {{ block.settings.br_d }}px;
+      --display: {% if block.settings.im_d_hide == true %}none{% else %}block{% endif %};
+    }
+    #shopify-block-{{ block.id }} .image_mobile{
+      --display: none;
+    }
+    #shopify-block-{{ block.id }} .image_tablet{
+      --display: none;
+    }
+    #shopify-block-{{ block.id }} .image_desktop{
+      --display: block;
+    }
+  }
+{% endstyle %}
+<div id="shopify-block-{{ block.id }}" {{ block.shopify_attributes }}> 
+  {% liquid
+    if block.settings.im_m
+      assign alt = block.settings.im_m.alt | default: shop.name | escape
+      echo block.settings.im_m | image_url: width: block.settings.im_m.width | image_tag: widths:"100,150,200,250,300,400,500,600,700,800", class:"image_mobile", alt: alt
+    else
+      echo 'hero-apparel-1' | placeholder_svg_tag: 'image_mobile'
+    endif
+    if block.settings.im_t
+      assign alt = block.settings.im_t.alt | default: shop.name | escape
+      echo block.settings.im_t | image_url: width: block.settings.im_t.width | image_tag: widths:"800,900,1000,1100,1200,1300", class:"image_tablet", alt: alt
+    else
+      echo 'hero-apparel-1' | placeholder_svg_tag: 'image_tablet'
+    endif
+    if block.settings.im_d
+      assign alt = block.settings.im_d.alt | default: shop.name | escape
+      echo block.settings.im_d | image_url: width: block.settings.im_d.width | image_tag: widths:"900,1000,1200,1300,1400,1500,1600,1900,2000", class:"image_desktop", alt: alt
+    else
+      echo 'hero-apparel-1' | placeholder_svg_tag: 'image_desktop'
+    endif
+  %}
+</div>
+
+
+{% schema %}
+  {
+    "name": "Text",
+    "tag": null,
+    "blocks": [],
+    "settings": [
+     
+      {
+        "type": "header",
+        "content": "Content"
+      },
+      {
+        "type": "paragraph",
+        "content": "Image Mobile"
+      },
+      {
+        "type": "checkbox",
+        "id": "im_m_hide",
+        "label": "Hide",
+        "default": false
+      },
+      {
+        "type": "image_picker",
+        "id": "im_m",
+        "label": "Image",
+        "visible_if": "{{ block.settings.im_m_hide == false }}"
+      },
+      {
+        "type": "paragraph",
+        "content": "Image Tablet"
+      },
+      {
+        "type": "checkbox",
+        "id": "im_t_hide",
+        "label": "Hide",
+        "default": false
+      },
+      {
+        "type": "image_picker",
+        "id": "im_t",
+        "label": "Image",
+        "visible_if": "{{ block.settings.im_t_hide == false }}"
+      },  
+      {
+        "type": "paragraph",
+        "content": "Image Desktop"
+      },
+      {
+        "type": "checkbox",
+        "id": "im_d_hide",
+        "label": "Hide",
+        "default": false
+      },
+      {
+        "type": "image_picker",
+        "id": "im_d",
+        "label": "Image",
+        "visible_if": "{{ block.settings.im_d_hide == false }}"
+      },
+      {
+        "type": "header",
+        "content": "Max Width"
+      },
+      {
+        "type": "text",
+        "id": "m_w_i_m",
+        "label": "max Width Mobile",
+        "info": "example: 400px"
+      },
+      {
+        "type": "text",
+        "id": "m_w_i_t",
+        "label": "max Width Tablet",
+        "info": "example: 1000px"
+      },
+      {
+        "type": "text",
+        "id": "m_w_i_d",
+        "label": "max Width Desktop",
+        "info": "example: 1200px"
+      },
+      {
+        "type": "header",
+        "content": "Min Height"
+      },
+      {
+        "type": "text",
+        "id": "min_h_i_m",
+        "label": "Min Height Mobile",
+        "info": "example: 400px"
+      },
+      {
+        "type": "text",
+        "id": "min_h_i_t",
+        "label": "Min Height Tablet",
+        "info": "example: 1000px"
+      },
+      {
+        "type": "text",
+        "id": "min_h_i_d",
+        "label": "Min Height Desktop",
+        "info": "example: 1200px"
+      },
+      {
+        "type": "header",
+        "content": "Min Height"
+      },
+      {
+        "type": "text",
+        "id": "max_h_i_m",
+        "label": "Max Height Mobile",
+        "info": "example: 400px"
+      },
+      {
+        "type": "text",
+        "id": "max_h_i_t",
+        "label": "Max Height Tablet",
+        "info": "example: 1000px"
+      },
+      {
+        "type": "text",
+        "id": "max_h_i_d",
+        "label": "Max Height Desktop",
+        "info": "example: 1200px"
+      },
+      {
+        "type": "header",
+        "content": "spaces"
+      },
+      {
+        "type": "paragraph",
+        "content": "Mobile"
+      },
+      {
+        "type": "range",
+        "id": "mb_m",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Bottom",
+        "default": 0
+      },  
+      {
+        "type": "paragraph",
+        "content": "Tablet"
+      },
+      {
+        "type": "range",
+        "id": "mb_t",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Bottom",
+        "default": 0
+      },   
+      {
+        "type": "paragraph",
+        "content": "Desktop"
+      },
+      {
+        "type": "range",
+        "id": "mb_d",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Bottom",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Border Radius"
+      },
+      {
+        "type": "range",
+        "id": "br_m",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Mobile",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "br_t",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Tablet",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "br_d",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Desktop",
+        "default": 0
+      }
+    ],
+    "presets": [
+      { "name": "Image" }
+    ]
+  }
+{% endschema %}

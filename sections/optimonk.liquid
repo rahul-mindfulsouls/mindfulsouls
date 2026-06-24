@@ -1,0 +1,56 @@
+{% comment %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+      Info:
+        Integrate the optimonk app.
+  ******************************************
+{% endcomment %}
+
+{% if section.settings.id != empty and request.design_mode == false and theme.role == 'main' %}
+  <script>
+    const load = (link) => {
+      const script = document.createElement('script');
+      script.src = link;
+      script.type = 'text/javascript';
+      script.innerText;
+      script.defer = true;
+      document.getElementsByTagName('head')[0].appendChild(script);
+    }
+    load("https://onsite.optimonk.com/script.js?account={{section.settings.id}}")
+  </script>
+{% else %}
+  <script>
+    console.debug('Optimonk: ID not set or in development mode.');
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Optimonk",
+  "tag": "section",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["custom.apps", "custom.content_only_apps"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content",
+      "info":"This section is used to integrate the optimonk app."
+    },
+    {
+      "type": "header",
+      "content": "Developers",
+      "info": "Developers settings, please be advised before changing any."
+    },
+    {
+      "type": "text",
+      "id": "id",
+      "label": "Optimonk account ID"
+    }
+  ],
+  "presets": [
+    {"name": "VGL Optimonk"}
+  ]
+}
+{% endschema %}

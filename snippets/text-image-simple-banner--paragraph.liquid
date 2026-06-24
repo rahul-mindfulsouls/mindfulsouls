@@ -1,0 +1,69 @@
+{% comment %}
+******************************************
+Author: Brahim Benzarti
+******************************************
+{% endcomment %}
+
+
+{% style %}
+  {{ block.settings.font | font_face }}
+  {% if block.settings.google_font != nil and block.settings.google_font != '' %}
+      @import url('https://fonts.googleapis.com/css2?family={{ block.settings.google_font | strip | url_encode }}&display=swap');
+  {% endif %}
+
+  #block_{{ block.id }}{
+    font-family: {{ block.settings.google_font | default: block.settings.font.family | default: block.settings.font.fallback_families }};
+    font-style: {{ block.settings.font.style | default: 'inherit' }};
+    font-weight: {{ block.settings.font.weight }};
+    font-size: {{ block.settings.font_size }}px;
+    line-height: {{ block.settings.line_height }}%;
+    color: {{ block.settings.color }};
+    margin: {{ block.settings.margin_top }}px auto {{ block.settings.margin_bottom }}px;
+    text-align: {{ block.settings.alignment }};
+    width: 100%;
+  }
+  #block_{{ block.id }} > p{
+    margin: {{ block.settings.sentence_gap }}px 0 0;
+  }
+  #block_{{ block.id }} > ul{
+    margin: 0 auto;
+    width: fit-content;
+  }
+  #block_{{ block.id }} > ul > li{
+    text-align: left;
+    width: fit-content;
+    margin-top: {{ block.settings.list_gap }}px;
+    list-style: outside url({{ block.settings.icon | image_url: width: 10 }});
+  }
+  @media all and (max-width: 990px){
+    #block_{{ block.id }}{
+      padding-left: {{ block.settings.padding_inline }}px;
+      padding-right: {{ block.settings.padding_inline }}px;
+    }
+  }
+  @media all and (min-width: 991px){
+    #block_{{ block.id }}{
+      font-size: {{ block.settings.font_size_bp }}px;
+      line-height: {{ block.settings.line_height_bp }}%;
+      margin: {{ block.settings.margin_top_bp }}px auto {{ block.settings.margin_bottom_bp }}px;
+      max-width: {{ block.settings.max_width }}px;
+      text-align: {{ block.settings.alignment_bp }};
+    }
+    #block_{{ block.id }} > p{
+      margin: {{ block.settings.sentence_gap_bp }}px 0 0;
+    }
+    #block_{{ block.id }} > ul > li{
+      margin-top: {{ block.settings.list_gap_bp }}px;
+    }
+  }
+{% endstyle %}
+
+
+{% liquid
+  assign target= section.blocks | where: 'type', 'button' | first
+  if target.settings.url.object.first_available_variant
+    assign price= target.settings.url.object.first_available_variant.price | money_with_currency
+  endif
+%}
+
+<div id="block_{{ block.id }}">{{ block.settings.header | replace: '[price]', price }}</div>

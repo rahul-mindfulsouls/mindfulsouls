@@ -1,0 +1,48 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+    Info:
+      Enables the buy button only when the selling plan is available, to avoid the classic product cannot be added without a selling plan error.
+      This section was meant to work only with the recharge widget, and the shopify checkout with recharge integration.
+
+******************************************
+{% endcomment %}
+
+
+{% style %}
+  form[action$="{{ routes.cart_add_url }}"] [type="submit"][disabled]{
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  {% if block.settings.placeholder != empty %}
+    form[action$="{{ routes.cart_add_url }}"] [type="submit"][disabled] span::before{
+      content: "{{ block.settings.placeholder | default: 'Loading...' }}";
+    }
+    form[action$="{{ routes.cart_add_url }}"] [type="submit"][disabled] span > *{
+      display: none !important;
+    }
+  {% endif %}
+  {% if block.settings.hide_widget %}
+    .recharge-subscription-widget, .rc-container-wrapper, .rc_container_wrapper{
+      display: none !important;
+    }
+  {% endif %}
+{% endstyle %}
+
+<script>
+  (function(){
+    if('Recharge' in window || document.location.href.includes("selling_plan")) return;
+    const targetNode = document.querySelector('[action$="{{ routes.cart_add_url }}"]');
+    targetNode.querySelector('[type="submit"]').setAttribute("disabled","")
+    const callback = (mutationList, observer) => {
+      for (const mutation of mutationList) {
+        if(mutation.target.getAttribute('name') == "selling_plan"){
+          targetNode.querySelector('[type="submit"]').removeAttribute("disabled");
+          observer.disconnect();
+        }
+      }
+    };
+    const observer = new MutationObserver(callback);
+    observer.observe(targetNode, { attributes: true, subtree: true });
+  })()
+</script>

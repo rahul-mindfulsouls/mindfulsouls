@@ -1,0 +1,263 @@
+{% comment %}
+******************************************
+  Author: Brahim Benzarti https://github.com/Brahim-Benzarti
+******************************************
+{% endcomment %}
+
+
+{% style %}
+  .{{ section.id }}-steps{
+    --step-text-max-width: {{ section.settings.steps_text_max_width }}px;
+    --step-heading-max-width: {{ section.settings.steps_heading_max_width }}px;
+    --step-image-max-height: {{ section.settings.step_image_height }}px;
+
+    display: grid;
+    gap: var(--block-horizontal-gap) 16px;
+    margin: 16px auto 0px;
+  }
+  .{{ section.id }}-step{
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    justify-items: center;
+  }
+  .{{ section.id }}-step > img,
+  .{{ section.id }}-step > svg{
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    max-height: var(--step-image-max-height);
+    margin-bottom: var(--block-image-margin-bottom);
+  }
+  .{{ section.id }}-step--title:empty + .{{ section.id }}-step--description{
+    grid-row: span 2;
+    align-self: center;
+  }
+  {% case section.settings.steps_preset %}
+    {% when '2' %}
+      @media all and (max-width: {{ breakpoint_tablet | minus: 1 }}px) {
+        .{{ section.id }}-step--title{
+          grid-row: 1;
+        }
+      }
+    {% when '3' %}
+      .{{ section.id }}-steps.slick-initialized .{{ section.id }}-step{
+        display: grid;
+      }
+      .{{ section.id }}-step--title-container{
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+      }
+      .{{ section.id }}-step--description{
+	      grid-row: 1;
+      }
+  {% endcase %}
+  @media all and (min-width: {{ breakpoint_tablet }}px){
+    .{{ section.id }}-step > img,
+    .{{ section.id }}-step > svg{
+      margin-top: {{ section.settings.block_image_margin_top_bp }}px !important;
+    }
+
+    {% if section.settings.flow_desktop == 'horizontal' %}
+      .{{ section.id }}-steps{
+        grid-template-columns: repeat(auto-fill, minmax(30% ,1fr));
+      }
+      .{{ section.id }}-step--title{
+        width: fit-content;
+      }
+    {% endif %}
+
+    {% if section.settings.steps_max_width %}
+      .{{ section.id }}-step--title{
+        max-width: var(--step-heading-max-width);
+      }
+      .{{ section.id }}-step--description{
+        max-width: var(--step-text-max-width);
+      }
+    {% endif %}
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px){
+  }
+
+  {% # Handling structure %}
+  {% if section.settings.structure_desktop == 'slider' or section.settings.structure_mobile == 'slider' %}
+    .{{ section.id }}-step > img,
+    .{{ section.id }}-step > svg{
+      width: 80%;
+      margin: auto;
+    }
+    @media all and (min-width: {{ breakpoint_tablet }}px){
+      .{{ section.id }}-step{
+        width: 100%;
+      }
+    }
+    @media all and (min-width: {{ breakpoint_desktop }}px){
+    }
+  {% endif %}
+
+  {% if section.settings.structure_desktop != "slick" and section.settings.structure_desktop != 'unslick' %} {% # Handling lr and rl %}
+    @media all and (min-width: {{ breakpoint_tablet }}px){
+      .{{ section.id }}-steps{
+        --steps-content-column: {{ section.settings.step_image_width | minus: 100 | times: -1 | at_most: 76 | append: '%' | replace: '76%', 'auto' }};
+        --steps-image-column: {{ section.settings.step_image_width | at_least: 24 | append: '%' | replace: '24%', 'auto' }};
+      }
+      .{{ section.id }}-step{
+        grid-template-rows: repeat(2, auto);
+        grid-template-columns: var(--steps-image-column) var(--steps-content-column);
+        grid-auto-flow: dense;
+      }
+      .{{ section.id }}-step:nth-of-type(2n+{{ section.settings.structure_desktop | split: '-' | last }}){
+        grid-template-columns: var(--steps-content-column) var(--steps-image-column);
+      }
+      .{{ section.id }}-step > img,
+      .{{ section.id }}-step > svg{
+        align-self: center;
+        grid-row: span 2;
+      }
+      .{{ section.id }}-step--title{
+        align-self: end;
+      }
+      .{{ section.id }}-step--description{
+        align-self: start;
+      }
+      .{{ section.id }}-step:nth-of-type(2n+{{ section.settings.structure_desktop | split: '-' | last }}) > img{
+        grid-column: 2;
+      }
+      {% if section.settings.squizz %}
+        .{{ section.id }}-step:nth-of-type(n+2){
+          margin-top: -{{ section.settings.squizz }}%;
+        }
+      {% endif %}
+    }
+    @media all and (min-width: {{ breakpoint_desktop }}px){
+    }
+  {% endif %}
+{% endstyle %}
+
+{% render 'utility-slick-controls' %}
+
+{% assign steps = section.blocks | where: 'type', 'step' %}
+{% assign steps_number = steps | size %}
+{% assign steps_number_to_compare = section.settings.slides_desktop | plus: 0 %}
+
+{% if section.settings.steps_preset == '3' %}
+  <div class="{{ section.id }}-step--title-container">
+  {% for step in steps %}
+    {% assign selector = '.' | append: section.id | append: "-steps [aria-label='" | append: forloop.index | append: ' of ' | append: steps.size | append: "']" %}
+    <h3 class="{{ section.id }}-step--title" data-index='{{forloop.index0}}'>
+      {{ step.settings.headline }}
+    </h3>
+  {% endfor %}
+  </div>
+
+  <script re>
+    (function(){
+      document.querySelector(".{{ section.id }}-step--title").classList.add("slick-current")
+      const target = document.querySelector(".{{ section.id }}-step--title-container");
+
+      function initSliderEvents (){
+        $(".{{ section.id }}-steps").on("init", function(){
+          if (target) target.addEventListener("click", (event)=>{
+            if (event.target.classList.contains("{{ section.id }}-step--title")){
+              $(".{{section.id}}-steps").slick("slickGoTo",event.target.dataset.index)
+            }
+          })
+          $(".{{ section.id }}-steps").on("beforeChange",function(slick, currentSlide,currentSlideIndex,nextSlideIndex){
+            const allTitle = document.querySelectorAll(".{{ section.id }}-step--title")
+            allTitle.forEach(el=>el.classList.remove("slick-current"))
+            allTitle[nextSlideIndex].classList.add("slick-current")
+          })
+        })
+      }
+
+      if(window.jQuery){
+        initSliderEvents()
+      }else{
+        window.addEventListener("jquery-loaded", initSliderEvents)
+      }
+    })()
+  </script>
+{% endif %}
+
+<slick-component
+  class="{{ section.id }}-steps"
+  breakpoints= "0-{{ section.settings.structure_mobile }}|{{ breakpoint_tablet }}-{{ section.settings.structure_tablet | split: '-' | first }}|{{ breakpoint_desktop }}-{{ section.settings.structure_desktop | split: '-' | first }}"
+  slick-adaptive_height= "{{ section.settings.adaptive_height_enable }}"
+  slick-dots="{{ section.settings.slider_enable_dots }}"
+  slick-arrows="{{ section.settings.slider_enable_arrows }}"
+  slick-slides_to_scroll= "1"
+  slick-center_mode="{{ section.settings.slider_center_mode_enable }}"
+  slick-slides_to_show= "{{ section.settings.slides_mobile }}|{{ section.settings.slides_tablet }}|{{ section.settings.slides_desktop }}"
+  {% if section.settings.thumbnail_mobile or section.settings.thumbnail_tablet or section.settings.thumbnail_desktop %}
+    slick-as_nav_for= "#shopify-section-{{section.id}} slick-component.thumbnails"
+    slick-infinite= "false"
+  {% endif %}
+>
+  {% for step in steps %}
+    <div id="shopify-block-{{ step.id }}" class="{{ section.id }}-step" {{ step.shopify_attributes }}>
+      {% if step.settings.picture %}
+        {{ step.settings.picture | image_url: width: 720 | image_tag: widths: "720, 1200", loading: 'lazy' }}
+      {% else %}
+        {{ 'image' | placeholder_svg_tag }}
+      {% endif %}
+      {% unless section.settings.steps_preset == '3' %}
+        <h3 class="{{ section.id }}-step--title">{{ step.settings.headline }}</h3>
+      {% endunless %}
+      <div class="{{ section.id }}-step--description">{{ step.settings.description }}</div>
+    </div>
+  {% endfor %}
+</slick-component>
+{% assign as_for_nav = '.' | append: section.id | append: '-steps' %}
+{% render 'slider-thumbnails'
+  breakpoint_tablet: breakpoint_tablet,
+  breakpoint_desktop: breakpoint_desktop,
+  as_for_nav: as_for_nav,
+  snippet_settings: section.settings,
+  images: steps;
+  image_id: 'picture'
+%}
+
+{% if section.settings.structure_desktop == 'slick' or section.settings.structure_tablet == 'slick' or section.settings.structure_mobile == 'slick' %}
+  <script src="{{ 'slider-component.js' | asset_url }}" defer="defer"></script>
+{% endif %}
+
+{% if section.settings.structure_desktop == 'slick' or section.settings.structure_mobile == 'slick' %}
+  {% if section.settings.structure_desktop == 'slick' and steps_number > steps_number_to_compare %}
+    {% style %}
+      @media all and (min-width: {{ breakpoint_tablet }}px){
+        .{{ section.id }}-steps{
+          grid-template-columns: unset;
+        }
+      }
+    {% endstyle %}
+  {% endif %}
+{% endif %}
+
+{% # Handling signature block %}
+{% assign signature = section.blocks | where: 'type', 'signature' | first %}
+{% if signature and signature.settings.image != nil %}
+  {% style %}
+    .{{ section.id }}-step:last-of-type > div{
+      align-self: end;
+    }
+    .{{ section.id }}-step:last-of-type > div:after{
+      content: '';
+      display: block;
+      width: {{ signature.settings.width }}px;
+      height: {{ signature.settings.height }}px;
+      margin: {{ signature.settings.margin_top }}px auto 0px;
+      background: url({{ signature.settings.image | image_url: width: 205 }}) center/contain no-repeat;
+    }
+    @media all and (min-width: {{ breakpoint_tablet }}px){
+      .{{ section.id }}-step:last-of-type > div:after{
+        margin: {{ signature.settings.margin_top_bp }}px 0px 0px;
+      }
+    }
+    @media all and (min-width: {{ breakpoint_desktop }}px){
+    }
+  {% endstyle %}
+{% endif %}

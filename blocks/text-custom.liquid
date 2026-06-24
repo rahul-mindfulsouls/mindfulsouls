@@ -1,0 +1,851 @@
+{% doc %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+  ******************************************
+  @param {number} breakpoint_desktop - The minimum width in pixels at which the desktop view should be activated.
+  @param {number} breakpoint_tablet - The minimum width in pixels at which the tablet view should be activated.
+{% enddoc %}
+
+{% liquid 
+  assign breakpoint_desktop= section.settings.breakpoint_desktop | default: settings.breakpoint_desktop | default: 1280
+  assign breakpoint_tablet= section.settings.breakpoint_tablet | default: settings.breakpoint_tablet | default: 768
+%}
+
+{%  if block.settings.text != empty %}
+  {% style %}
+      #shopify-block-{{ block.id }}{
+        --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+        --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+        --font-weight: {{ block.settings.font_face.weight | default: 'inherit' }};
+        --font-size: {{ block.settings.fs_m }}px;
+        --line-height: {{ block.settings.lh_m }}%;
+        --color: {{ block.settings.t_c_m }};
+        --text-align: {{ block.settings.t_align_m }};
+        --margin: 0 {{ block.settings.mr_m }}px {{ block.settings.mb_m }}px {{ block.settings.ml_m }}px;
+        --padding: {{ block.settings.pt_m }}px {{ block.settings.pr_m }}px {{ block.settings.pb_m }}px {{ block.settings.pl_m }}px;
+        --align-items: {{ block.settings.b_align_m }};
+        --content-max-width: {% if block.settings.max_w_m >= 100 %}{{ block.settings.max_w_m | at_most: breakpoint_tablet }}px{% else %}100%{% endif %};
+        --list-gap: {{ block.settings.li_gap_m }}px;
+        --list-icon: url({{ block.settings.li_icon | image_url: width: block.settings.li_icon_size }});
+        --link-color: {{ block.settings.link_color }};
+        --link-hover-color: {{ block.settings.link_color_hover }};
+        --link-visited-color: {{ block.settings.link_color_visited }};
+        --link-underline: {{ block.settings.link_underline }};
+        --background: transparent;
+      }
+      @media all and (min-width: {{ breakpoint_tablet }}px){
+        #shopify-block-{{ block.id }}{
+          --font-size: {{ block.settings.fs_t }}px;
+          --line-height: {{ block.settings.lh_t }}%;
+          --color: {{ block.settings.t_c_t }};
+          --text-align: {{ block.settings.t_align_t }};
+          --margin: 0 {{ block.settings.mr_t }}px {{ block.settings.mb_t }}px {{ block.settings.ml_t }}px;
+          --padding: {{ block.settings.pt_t }}px {{ block.settings.pr_t }}px {{ block.settings.pb_t }}px {{ block.settings.pl_t }}px;
+          --align-items:{{ block.settings.b_align_t }};
+          --content-max-width: {% if block.settings.max_w_t >= 100 %}{{ block.settings.max_w_t | at_most: breakpoint_desktop }}px{% else %}100%{% endif %};
+          --list-gap: {{ block.settings.li_gap_t }}px;
+        }
+      }
+
+      @media all and (min-width: {{ breakpoint_desktop }}px){
+        #shopify-block-{{ block.id }}{
+          --font-size: {{ block.settings.fs_d }}px;
+          --line-height: {{ block.settings.lh_d }}%;
+          --color: {{ block.settings.t_c_d }};
+          --text-align: {{ block.settings.t_align_d }};
+          --margin: 0 {{ block.settings.mr_d }}px {{ block.settings.mb_d }}px {{ block.settings.ml_d }}px;
+          --padding: {{ block.settings.pt_d }}px {{ block.settings.pr_d }}px {{ block.settings.pb_d }}px {{ block.settings.pl_d }}px;
+          --align-items:{{ block.settings.b_align_d }};
+          --content-max-width: {% if block.settings.max_w_d >= 100 %}{{ block.settings.max_w_d }}px{% else %}100%{% endif %};
+          --list-gap: {{ block.settings.li_gap_d }}px;
+        }
+      }
+  {% endstyle %}
+
+  <div id="shopify-subblock-{{ block.id }}" class="text-subblock">
+    {% render 'utility-text-formatter', block: block %}
+  </div>
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Text",
+    "blocks": [],
+    "class": "text-block",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Content"
+      },
+      {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text"
+      },
+      {
+        "type": "header",
+        "content": "General"
+      },
+      {
+        "type": "header",
+        "content": "Typography"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_face",
+        "label": "Font",
+        "default": "lato_n4"
+      },
+      {
+        "type": "text",
+        "id": "google_font_face",
+        "label": "Google font",
+        "info": "Just copy the name (case sensitive) from [Google Fonts](https://fonts.google.com)"
+      },
+      {
+        "type": "header",
+        "content": "Font size & Line height Mobile"
+      },
+      {
+        "type": "range",
+        "id": "fs_m",
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font size",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "lh_m",
+        "min": 90,
+        "max": 190,
+        "step": 1,
+        "unit": "%",
+        "label": "Line height",
+        "default": 150
+      },
+      {
+        "type": "header",
+        "content": "Font size & Line height Tablet"
+      },
+      {
+        "type": "range",
+        "id": "fs_t",
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font size",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "lh_t",
+        "min": 90,
+        "max": 190,
+        "step": 1,
+        "unit": "%",
+        "label": "Line height",
+        "default": 150
+      },
+      {
+        "type": "header",
+        "content": "Font size & Line height Desktop"
+      },
+      {
+        "type": "range",
+        "id": "fs_d",
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font size",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "lh_d",
+        "min": 90,
+        "max": 190,
+        "step": 1,
+        "unit": "%",
+        "label": "Line height",
+        "default": 150
+      },
+      {
+        "type": "header",
+        "content": "block alignment"
+      },
+      {
+        "type": "select",
+        "id": "b_align_m",
+        "label": "Block Alignment Mobile",
+        "options": [
+          {
+            "value": "flex-start",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "flex-end",
+            "label": "Right"
+          }
+        ],
+        "default": "center"
+      },
+      {
+        "type": "select",
+        "id": "b_align_t",
+        "label": "Block Alignment Tablet",
+        "options": [
+          {
+            "value": "flex-start",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "flex-end",
+            "label": "Right"
+          }
+        ],
+        "default": "center"
+      },
+      {
+        "type": "select",
+        "id": "b_align_d",
+        "label": "Block Alignment Desktop",
+        "options": [
+          {
+            "value": "flex-start",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "flex-end",
+            "label": "Right"
+          }
+        ],
+        "default": "center"
+      },
+      {
+        "type": "header",
+        "content": "Text Align"
+      },
+      {
+        "type": "select",
+        "id": "t_align_m",
+        "label": "Text Alignment Mobile",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "center"
+      },
+      {
+        "type": "select",
+        "id": "t_align_t",
+        "label": "Text Alignment Tablet",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "center"
+      },
+      {
+        "type": "select",
+        "id": "t_align_d",
+        "label": "Text Alignment Desktop",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "center"
+      },
+      {
+        "type": "header",
+        "content": "Design"
+      },
+      {
+        "type": "color",
+        "id": "t_c_m",
+        "label": "Text Color Mobile",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "t_c_t",
+        "label": "Text Color Tablet",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "t_c_d",
+        "label": "Text Color Desktop",
+        "default": "#000000"
+      },
+      {
+        "type": "header",
+        "content": "Links"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_links",
+        "label": "Show Links Settings",
+        "default": false
+      },
+      {
+        "type": "color",
+        "id": "link_color",
+        "label": "Link Color",
+        "default": "#000000",
+        "visible_if": "{{ block.settings.show_links }}"
+      },
+      {
+        "type": "color",
+        "id": "link_color_hover",
+        "label": "Link Color Hover",
+        "default": "#000000",
+        "visible_if": "{{ block.settings.show_links }}"
+      },
+      {
+        "type": "color",
+        "id": "link_color_visited",
+        "label": "Link Color Visited",
+        "default": "#000000",
+        "visible_if": "{{ block.settings.show_links }}"
+      },
+      {
+        "type": "select",
+        "id": "link_underline",
+        "label": "Link Underline",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "underline",
+            "label": "Underline"
+          },
+          {
+            "value": "overline",
+            "label": "Overline"
+          },
+          {
+            "value": "line-through",
+            "label": "Line Through"
+          }
+        ],
+        "default": "none",
+        "visible_if": "{{ block.settings.show_links }}"
+      },
+      {
+        "type": "header",
+        "content": "Border"
+      },
+      {
+        "type": "checkbox",
+        "id": "border_enable",
+        "label": "Enable Border",
+        "default": false
+      },
+      {
+        "type": "color",
+        "id": "border_color",
+        "label": "Border Color",
+        "visible_if": "{{ block.settings.border_enable }}"
+      },
+      {
+        "type": "color_background",
+        "id": "bg_c",
+        "label": "Background Color"
+      },
+      {
+        "type": "select",
+        "id": "br_style",
+        "label": "Border Style",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "dashed",
+            "label": "Dashed"
+          },
+          {
+            "value": "dotted",
+            "label": "Dotted"
+          },
+          {
+            "value": "double",
+            "label": "Double"
+          },
+          {
+            "value": "groove",
+            "label": "Groove"
+          },
+          {
+            "value": "ridge",
+            "label": "Ridge"
+          },
+          {
+            "value": "inset",
+            "label": "Inset"
+          },
+          {
+            "value": "outset",
+            "label": "Outset"
+          },
+          {
+            "value": "none",
+            "label": "None"
+          }
+        ],
+        "default": "none",
+        "visible_if": "{{ block.settings.border_enable }}"
+      },
+      {
+        "type": "range",
+        "id": "br_w",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "unit": "px",
+        "label": "Border Width",
+        "default": 1,
+        "visible_if": "{{ block.settings.border_enable }}"
+      },
+      {
+        "type": "range",
+        "id": "br_r",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Border Radius",
+        "default": 0,
+      },
+      {
+        "type": "header",
+        "content": "List Settings",
+        "info":"those settings will only be applied if we have a list in the richtext"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_list",
+        "label": "Show List Settings",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "li_gap_m",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "List Gap Mobile",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_list }}"
+      },
+      {
+        "type": "range",
+        "id": "li_gap_t",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "List Gap Tablet",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_list }}"
+      },
+      {
+        "type": "range",
+        "id": "li_gap_d",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "List Gap Desktop",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_list }}"
+      },
+      {
+        "type": "image_picker",
+        "id": "li_icon",
+        "label": "List Icon",
+        "visible_if": "{{ block.settings.enable_list }}"
+      },
+      {
+        "type": "range",
+        "id": "li_icon_size",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "List Icon Size",
+        "default": 15,
+        "visible_if": "{{ block.settings.enable_list }}"
+      },
+      {
+        "type": "header",
+        "content": "Spacing Settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_spacing",
+        "label": "Show Spacing Settings",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Spacing Mobile",
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "paragraph",
+        "content": "Margins",
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "range",
+        "id": "mb_m",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Margin Bottom",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "range",
+        "id": "ml_m",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Margin Left",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "range",
+        "id": "mr_m",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Margin Right",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "paragraph",
+        "content": "Padding",
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "range",
+        "id": "pt_m",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Padding Top",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "range",
+        "id": "pb_m",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Padding Bottom",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "range",
+        "id": "pl_m",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Padding Left",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "range",
+        "id": "pr_m",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Padding Right",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "header",
+        "content": "Spacing Tablet",
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "paragraph",
+        "content": "Margins",
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "range",
+        "id": "mb_t",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Margin Bottom",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "range",
+        "id": "ml_t",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Margin Left",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+        
+      },
+      {
+        "type": "range",
+        "id": "mr_t",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Margin Right",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "paragraph",
+        "content": "Padding",
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "range",
+        "id": "pt_t",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Padding Top",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "range",
+        "id": "pb_t",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Padding Bottom",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "range",
+        "id": "pl_t",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Padding Left",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "range",
+        "id": "pr_t",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Padding Right",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "header",
+        "content": "Spacing Desktop",
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "paragraph",
+        "content": "Margins",
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "range",
+        "id": "mb_d",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Margin Bottom",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "range",
+        "id": "ml_d",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Margin Left",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "range",
+        "id": "mr_d",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Margin Right",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "paragraph",
+        "content": "Padding",
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "range",
+        "id": "pt_d",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Padding Top",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "range",
+        "id": "pb_d",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Padding Bottom",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "range",
+        "id": "pl_d",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Padding Left",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "range",
+        "id": "pr_d",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Padding Right",
+        "default": 0,
+        "visible_if": "{{ block.settings.enable_spacing }}"
+      },
+      {
+        "type": "header",
+        "content": "Max Width"
+      },
+      {
+        "type": "number",
+        "id": "max_w_m",
+        "label": "Max Width Mobile (px)"
+      },
+      {
+        "type": "number",
+        "id": "max_w_t",
+        "label": "Max Width Tablet (px)"
+      },
+      {
+        "type": "number",
+        "id": "max_w_d",
+        "label": "Max Width Desktop (px)"
+      },
+      {
+        "type": "header",
+        "content": "Developers"
+      },
+      {
+        "type": "text",
+        "id": "class",
+        "label": "Class"
+      }
+    ],
+    "presets": [
+      { "name": "Text" }
+    ]
+  }
+{% endschema %}

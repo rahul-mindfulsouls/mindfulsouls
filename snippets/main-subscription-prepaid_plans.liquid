@@ -1,0 +1,572 @@
+{% doc %}
+  ******************************************
+    Author: Ahmed Ben Mahmoud https://github.com/ahmedbm27
+  ******************************************
+  @description Renders subscription prepaid plans.
+  @param {number} breakpoint_desktop - The minimum width in pixels at which the desktop view should be activated.
+  @param {number} breakpoint_tablet - The minimum width in pixels at which the tablet view should be activated.
+  @param {object} block - Shopify block
+  @example
+  {% render 'main-subscription-prepaid-plans', block: block,breakpoint_desktop: breakpoint_desktop, breakpoint_tablet: breakpoint_tablet %}
+
+{% enddoc %}
+{% liquid
+  for group in product.selling_plan_groups
+    if group.name contains "[prepaid]"
+      assign selling_plan_group = group
+      break
+    endif
+  endfor
+%}
+
+{% style %}
+  #shopify-block-{{ block.id }} > h4 {
+    --font-family: {{ block.settings.google_font_face | default: block.settings.font_face.family | default: block.settings.font_face.fallback_families }};
+    --font-style: {{ block.settings.font_face.style | default: 'inherit' }};
+    --font-weight: {{ block.settings.font_face.weight | default: 'inherit' }};
+    --font-size: {{ block.settings.t_fs_m }}px;
+    --line-height: {{ block.settings.t_lh_m }}%;
+    --color: {{ block.settings.t_c }};
+    --margin: {{ block.settings.t_m_m }};
+
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-size: var(--font-size);
+    font-weight: var(--font-weight);
+    line-height: var(--line-height);
+    color: var(--color);
+    margin: var(--margin);
+    text-align: center;
+    width: 100%;
+  }
+  #shopify-block-{{ block.id }} [name="prepaid-plans"]{
+    display: none;
+  }
+  #shopify-block-{{ block.id }} label {
+    --gap: {{ block.settings.lab_gap_m }}px;
+    --padding: {{ block.settings.lab_p_m }};
+    --border-color: {{ block.settings.lab_b_c }};
+    --border-color-active: {{ block.settings.lab_b_c }};
+    --border: {{ block.settings.lab_b_w }}px solid var(--border-color);
+    --border-radius: {{ block.settings.lab_br }}px;
+    --background: #ffffff;
+    --background-active: #ffffff;
+    --max-width: {% if block.settings.lab_max_w_m > 0 %} {{ block.settings.lab_max_w_m }}px {% else %} unset {% endif %};
+    --margin: var(--gap) auto 0 auto;
+
+    margin: var(--margin);
+    padding: var(--padding);
+    outline: var(--border);
+    border-radius: var(--border-radius);
+    background: var(--background);
+    max-width: var(--max-width);
+    width: 100%;
+    display: grid;
+    position: relative;
+    grid-template-columns: 1fr max-content;
+    cursor: pointer;
+  }
+  #shopify-block-{{ block.id }} [name="prepaid-plans"]:checked + label{
+    --border: {{ block.settings.lab_b_w_a }}px solid var(--border-color-active);  
+    --background: var(--background-active);
+  }
+  #shopify-block-{{ block.id }} label.pp__badge-active{
+    --badge-padding: 6px;
+    --badge-font-size: {{ block.settings.bd_fs_m }}px;
+    --badge-line-height: {{ block.settings.bd_lh_m | divided_by: 100.0}};
+
+    margin-top: calc(((var(--badge-font-size) * var(--badge-line-height) ) + var(--badge-padding) ) / 2  + var(--gap));
+  }
+  #shopify-block-{{ block.id }} label:first-of-type {
+    margin-top: 0;
+  }
+  #shopify-block-{{ block.id }} label .pp__selector{
+    --color: {{ block.settings.lab_b_c }};
+    --width: 12px;
+
+    width: var(--width);
+    height: var(--width);
+    background-color: white;
+    border: 1px solid var(--color);
+    display: none;
+    border-radius: 50%;
+    position: relative;
+    align-self: center;
+    margin: 0 16px;
+  }
+  #shopify-block-{{ block.id }} label .pp__selector:after{
+    --size: calc(var(--width) - 4px);
+    width: var(--size);
+    height: var(--size);
+    content:"";
+    display: none;
+    position: absolute;
+    top:0;
+    bottom:0;
+    right: 0;
+    left: 0;
+    margin: auto;
+    border-radius: 50%;
+    background-color: var(--color);
+  }
+  #shopify-block-{{ block.id }} [name="prepaid-plans"]:checked + label .pp__selector {
+    --color: #000000;
+  }
+  #shopify-block-{{ block.id }} [name="prepaid-plans"]:checked + label .pp__selector:after {
+    display: block;
+  }
+  #shopify-block-{{ block.id }} label .pp__price {
+    grid-column: 3/4;
+    grid-row: 1/2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  #shopify-block-{{ block.id }} label .pp__price-curent {
+    --font-family: {{ block.settings.google_font_face_p | default: block.settings.font_face_p.family | default: block.settings.font_face_p.fallback_families }};
+    --font-style: {{ block.settings.font_face_p.style | default: 'inherit' }};
+    --line-height: {{ block.settings.p_lh_m }}%;
+    --font-weight: 400;
+    --font-size: {{ block.settings.p_fs_m | divided_by: 2 }}px;
+    --color: {{ block.settings.pt_c }};
+
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-size: var(--font-size);
+    font-weight: var(--font-weight);
+    line-height: var(--line-height);
+    color: var(--color);
+    margin: 0;
+    text-align: right;
+  }
+  #shopify-block-{{ block.id }} label .pp__price-curent span {
+    --font-size: {{ block.settings.p_fs_m }}px;
+    --font-weight: {{ block.settings.font_face_p.weight | default: 'inherit' }};
+    --color: {{ block.settings.p_c }};
+
+    color: var(--color);
+    font-size: var(--font-size);
+    font-weight: var(--font-weight);
+    line-height: var(--line-height);
+  }
+  #shopify-block-{{ block.id }} [name="prepaid-plans"]:checked + label .pp__price-curent span {
+    --color: {{ block.settings.p_c_a }};
+  }
+  #shopify-block-{{ block.id }} label .pp__price-cap {
+    --font-family: {{ block.settings.google_font_face_cap | default: block.settings.font_face_cap.family | default: block.settings.font_face_cap.fallback_families }};
+    --font-style: {{ block.settings.font_face_cap.style | default: 'inherit' }};
+    --font-weight: {{ block.settings.font_face_cap.weight | default: 'inherit' }};
+    --font-size: {{ block.settings.cap_fs_m }}px;
+    --line-height: {{ block.settings.cap_lh_m }}%;
+    --color: {{ block.settings.cap_c }};
+
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-size: var(--font-size);
+    font-weight: var(--font-weight);
+    line-height: var(--line-height);
+    color: var(--color);
+    text-align: right;
+  }
+  #shopify-block-{{ block.id }} [name="prepaid-plans"]:checked + label .pp__price-cap {
+    --color: {{ block.settings.cap_c_a }};
+    color: var(--color);
+  }
+  #shopify-block-{{ block.id }} label .pp__plan-info {
+    grid-column: 1/3;
+    --grid-row: 1;
+
+    grid-row: var(--grid-row);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #shopify-block-{{ block.id }} label .pp__plan-title {
+    --font-family: {{ block.settings.google_font_face_pt | default: block.settings.font_face_pt.family | default: block.settings.font_face_pt.fallback_families }};
+    --font-style: {{ block.settings.font_face_pt.style | default: 'inherit' }};
+    --font-weight: {{ block.settings.font_face_pt.weight | default: 'inherit' }};
+    --font-size: {{ block.settings.pt_fs_m }}px;
+    --line-height: {{ block.settings.pt_lh_m }}%;
+    --color: {{ block.settings.pt_c }};
+
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-size: var(--font-size);
+    font-weight: var(--font-weight);
+    line-height: var(--line-height);
+    color: var(--color);
+    margin: 0;
+    margin-bottom: 6px;
+  }
+  #shopify-block-{{ block.id }} label .pp__plan-description {
+    --font-family: {{ block.settings.google_font_face_pd | default: block.settings.font_face_pd.family | default: block.settings.font_face_pd.fallback_families }};
+    --font-style: {{ block.settings.font_face_pd.style | default: 'inherit' }};
+    --font-weight: {{ block.settings.font_face_pd.weight | default: 'inherit' }};
+    --font-size: {{ block.settings.pd_fs_m }}px;
+    --line-height: {{ block.settings.pd_lh_m }}%;
+    --color: {{ block.settings.pd_c }};
+
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-size: var(--font-size);
+    font-weight: var(--font-weight);
+    line-height: var(--line-height);
+    color: var(--color);
+    margin: 0;
+    margin-bottom: 6px;
+  }
+  #shopify-block-{{ block.id }} label .pp__badge {
+    --font-family: {{ block.settings.google_font_face_bd | default: block.settings.font_face_bd.family | default: block.settings.font_face_bd.fallback_families }};
+    --font-style: {{ block.settings.font_face_bd.style | default: 'inherit' }};
+    --font-weight: {{ block.settings.font_face_bd.weight | default: 'inherit' }};
+    --max-width: {% if block.settings.bd_max_w_m > 0 %}{{ block.settings.bd_max_w_m }}px{% else %}unset{% endif %};
+    --font-size: var(--badge-font-size);
+    --line-height: var(--badge-line-height);
+    --padding: var(--badge-padding);
+    --color: white;
+    --background-color: #000000;
+
+    font-size: var(--font-size);
+    font-weight: var(--font-weight);
+    line-height: var(--line-height);
+    color: var(--color);
+    background-color: var(--background-color);
+    padding: var(--padding);
+    position: absolute;
+    top: calc(((var(--font-size) * var(--line-height)) + (var(--padding) * 2) ) * -0.5);
+    left: 0;
+    right: 0;
+    margin: auto;
+    border-radius: 10px;
+    width: max-content;
+    min-width: var(--max-width);
+    text-align: center;
+
+  }
+  #shopify-block-{{ block.id }} label .pp__plan-free_gifts {
+    --grid-column:1/4;
+    --grid-row: 2;
+
+    grid-column: var(--grid-column);
+    grid-row: var(--grid-row);
+    display: flex;
+    flex-direction: column;
+  }
+  #shopify-block-{{ block.id }} label .pp__plan-free_gifts span {
+    --font-family: {{ block.settings.google_font_face_fg | default: block.settings.font_face_fg.family | default: block.settings.font_face_fg.fallback_families }};
+    --font-style: {{ block.settings.font_face_fg.style | default: 'inherit' }};
+    --font-weight: {{ block.settings.font_face_fg.weight | default: 'inherit' }};
+    --font-size: {{ block.settings.fg_fs_m }}px;
+    --line-height: {{ block.settings.fg_lh_m | divided_by: 100.0}};
+    --color: {{ block.settings.fg_c }};
+
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    color: var(--color);
+  }
+  #shopify-block-{{ block.id }} label .pp__giftsIcon {
+    --grid-column: 1/4;
+    --grid-row: 3;
+
+    grid-column: var(--grid-column);
+    grid-row: var(--grid-row);
+    margin-top: var(--margin-top); /* from element style*/
+    margin-bottom: var(--margin-bottom); /* from element style*/
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  #shopify-block-{{ block.id }} label .pp__giftsIcon .pp__giftsIcon-text{
+    --font-family: {{ block.settings.google_font_face_pd | default: block.settings.font_face_pd.family | default: block.settings.font_face_pd.fallback_families }};
+    --font-style: {{ block.settings.font_face_pd.style | default: 'inherit' }};
+
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    background-color: white;
+    border: 2.5px dashed #5B8E7D;
+    color: #18444A;
+    border-radius: 5px;
+    padding: 10px 11px;
+    text-align: center;
+  }
+  #shopify-block-{{ block.id }} label .pp__giftsIcon img {
+    position: absolute;
+    transform: translateX(var(--translate-icon-percentage));
+    left: 0;
+  }
+  #shopify-block-{{ block.id }} .pp__total {
+    display: grid;
+    grid-template-columns: 1fr max-content;
+    row-gap: 8px;
+    column-gap: 12px;
+    margin: 16px 0 0 0;
+  }
+  #shopify-block-{{ block.id }} .pp__total > p {
+    --font-size: 20px;
+    --font-weight: 700;
+    --line-height: 1;
+    --color: #646464;
+
+    font-size: var(--font-size);
+    font-weight: var(--font-weight);
+    line-height: var(--line-height);
+    color: var(--color);
+    margin: 0;
+    margin-left: auto;
+    margin-top: auto;
+  }
+  #shopify-block-{{ block.id }} .pp__total-price {
+    display: flex;
+    margin: 0;
+  }
+  #shopify-block-{{ block.id }} .pp__total-price span {
+    --font-family: {{ block.settings.google_font_face_p | default: block.settings.font_face_p.family | default: block.settings.font_face_p.fallback_families }};
+    --font-style: {{ block.settings.font_face_p.style | default: 'inherit' }};
+    --font-weight: {{ block.settings.font_face_p.weight | default: 'inherit' }};
+    --font-size: {{ block.settings.p_fs_m }}px;
+    --line-height: {{ block.settings.p_lh_m }}%;
+    --color: {{ block.settings.p_c_a }};
+
+    font-size: var(--font-size);
+    font-weight: var(--font-weight);
+    line-height: var(--line-height);
+    color: var(--color);
+    margin: 0;
+    margin-left: 8px;
+  }
+  #shopify-block-{{ block.id }} .pp__total-price s {
+    --font-family: {{ block.settings.google_font_face_cap | default: block.settings.font_face_cap.family | default: block.settings.font_face_cap.fallback_families }};
+    --font-style: {{ block.settings.font_face_cap.style | default: 'inherit' }};
+    --font-weight: {{ block.settings.font_face_cap.weight | default: 'inherit' }};
+    --font-size: {{ block.settings.cap_fs_m }}px;
+    --line-height: {{ block.settings.cap_lh_m }}%;
+    --color: {{ block.settings.cap_c }};
+
+    font-size: var(--font-size);
+    font-weight: var(--font-weight);
+    line-height: var(--line-height);
+    color: var(--color);
+    margin-top: auto;
+  }
+
+  #shopify-block-{{ block.id }} .pp__frequency {
+    --font-size: 16px;
+    --font-weight: 700;
+    --line-height: 1.6;
+    --color: #646464;
+
+    font-size: var(--font-size);
+    font-weight: var(--font-weight);
+    line-height: var(--line-height);
+    color: var(--color);
+    grid-column: 1/3;
+    margin-left: auto;
+  }
+  #shopify-block-{{ block.id }} .pp__total-price,
+  #shopify-block-{{ block.id }} .pp__frequency {
+    display: none;
+  }
+  #shopify-block-{{ block.id }} .pp__frequency.is-active {
+    display: block;
+  }
+  #shopify-block-{{ block.id }} .pp__total-price.is-active {
+    display: flex;
+  }
+  @media all and (min-width: {{ breakpoint_tablet }}px) {
+    #shopify-block-{{ block.id }} > h4 {
+      --font-size: {{ block.settings.t_fs_t }}px;
+      --line-height: {{ block.settings.t_lh_t }}%;
+      --margin: {{ block.settings.t_m_t }};
+    }
+    #shopify-block-{{ block.id }} label {
+      --gap: {{ block.settings.lab_gap_t }}px;
+      --padding: {{ block.settings.lab_p_t }};
+      --max-width: {% if block.settings.lab_max_w_t > 0 %} {{ block.settings.lab_max_w_t }}px {% else %} unset {% endif %};
+    }
+    #shopify-block-{{ block.id }} label.pp__badge-active{
+      --badge-padding: 6px;
+      --badge-font-size: {{ block.settings.bd_fs_t }}px;
+      --badge-line-height: {{ block.settings.bd_lh_t | divided_by: 100.0}};
+    }
+    #shopify-block-{{ block.id }} label .pp__price-curent {
+      --font-size: {{ block.settings.p_fs_t | divided_by: 2 }}px;
+      --line-height: {{ block.settings.p_lh_t }}%;
+    }
+    #shopify-block-{{ block.id }} label .pp__price-curent span {
+      --font-size: {{ block.settings.p_fs_t }}px;
+    }
+    #shopify-block-{{ block.id }} label .pp__price-cap {
+      --font-size: {{ block.settings.cap_fs_t }}px;
+      --line-height: {{ block.settings.cap_lh_t }}%;
+    }
+    #shopify-block-{{ block.id }} label .pp__plan-title {
+      --font-size: {{ block.settings.pt_fs_t }}px;
+      --line-height: {{ block.settings.pt_lh_t }}%;
+    }
+    #shopify-block-{{ block.id }} label .pp__plan-description {
+      --font-size: {{ block.settings.pd_fs_t }}px;
+      --line-height: {{ block.settings.pd_lh_t }}%;
+    }
+    #shopify-block-{{ block.id }} label .pp__badge {
+      --max-width: {% if block.settings.bd_max_w_t > 0 %}{{ block.settings.bd_max_w_t }}px{% else %}unset{% endif %};
+    }
+    #shopify-block-{{ block.id }} label .pp__plan-free_gifts span {
+      --font-size: {{ block.settings.fg_fs_t }}px;
+      --line-height: {{ block.settings.fg_lh_t | divided_by: 100.0}};
+    }
+    #shopify-block-{{ block.id }} .pp__total-price span {
+      --font-size: {{ block.settings.p_fs_t }}px;
+      --line-height: {{ block.settings.p_lh_t }}%;
+    }
+    #shopify-block-{{ block.id }} .pp__total-price s {
+      --font-size: {{ block.settings.cap_fs_t }}px;
+      --line-height: {{ block.settings.cap_lh_t }}%;
+    }
+  }
+
+  @media all and (min-width: {{ breakpoint_desktop }}px) {
+    #shopify-block-{{ block.id }} > h4 {
+      --font-size: {{ block.settings.t_fs_d }}px;
+      --line-height: {{ block.settings.t_lh_d }}%;
+      --margin: {{ block.settings.t_m_d }};
+    }
+    #shopify-block-{{ block.id }} label {
+      --gap: {{ block.settings.lab_gap_d }}px;
+      --padding: {{ block.settings.lab_p_d }};
+      --max-width: {% if block.settings.lab_max_w_d > 0 %} {{ block.settings.lab_max_w_d }}px {% else %} unset {% endif %};
+    }
+    #shopify-block-{{ block.id }} label.pp__badge-active{
+      --badge-padding: 6px;
+      --badge-font-size: {{ block.settings.bd_fs_d }}px;
+      --badge-line-height: {{ block.settings.bd_lh_d | divided_by: 100.0}};
+    }
+    #shopify-block-{{ block.id }} label .pp__price-curent {
+      --font-size: {{ block.settings.p_fs_d | divided_by: 2 }}px;
+      --line-height: {{ block.settings.p_lh_d }}%;
+    }
+    #shopify-block-{{ block.id }} label .pp__price-curent span {
+      --font-size: {{ block.settings.p_fs_d }}px;
+    }
+    #shopify-block-{{ block.id }} label .pp__price-cap {
+      --font-size: {{ block.settings.cap_fs_d }}px;
+      --line-height: {{ block.settings.cap_lh_d }}%;
+    }
+    #shopify-block-{{ block.id }} label .pp__plan-title {
+      --font-size: {{ block.settings.pt_fs_d }}px;
+      --line-height: {{ block.settings.pt_lh_d }}%;
+    }
+    #shopify-block-{{ block.id }} label .pp__plan-description {
+      --font-size: {{ block.settings.pd_fs_d }}px;
+      --line-height: {{ block.settings.pd_lh_d }}%;
+    }
+    #shopify-block-{{ block.id }} label .pp__badge {
+      --max-width: {% if block.settings.bd_max_w_d > 0 %}{{ block.settings.bd_max_w_d }}px{% else %}unset{% endif %};
+    }
+    #shopify-block-{{ block.id }} label .pp__plan-info {
+      --grid-row: 1/3;
+    }
+    #shopify-block-{{ block.id }} label .pp__plan-free_gifts{
+      --grid-column: 1/3;
+      --grid-row: 3/4;
+    }
+    #shopify-block-{{ block.id }} label .pp__giftsIcon{
+      --grid-column: 3/4;
+      --grid-row: 2/5;
+    }
+    #shopify-block-{{ block.id }} label .pp__plan-free_gifts span {
+      --font-size: {{ block.settings.fg_fs_d }}px;
+      --line-height: {{ block.settings.fg_lh_d | divided_by: 100.0}};
+    }
+    #shopify-block-{{ block.id }} .pp__total-price span {
+      --font-size: {{ block.settings.p_fs_d }}px;
+      --line-height: {{ block.settings.p_lh_d }}%;
+    }
+    #shopify-block-{{ block.id }} .pp__total-price s {
+      --font-size: {{ block.settings.cap_fs_d }}px;
+      --line-height: {{ block.settings.cap_lh_d }}%;
+    }
+  }
+{% endstyle %}
+
+
+<div id="shopify-block-{{ block.id }}" {{ block.shopify_attributes }}>
+  {%  if block.settings.text != empty %}
+    <h4>{{ block.settings.text }}</h4>
+  {% endif %}
+  {% if block.settings.show_main_plan %}
+  {% render 'main-subscription-prepaid_plans_label', plan: product.selected_or_first_available_selling_plan_allocation.selling_plan, block: block, forloop_index0: 0 %}
+  {% endif %}
+  {% if selling_plan_group %}
+    {% for plan in selling_plan_group.selling_plans %}
+      {% render 'main-subscription-prepaid_plans_label', plan: plan, block: block, forloop_index0: forloop.index %}
+    {% endfor %}
+    <div class="pp__total">
+      <p>Total:</p>
+      {% render 'main-subscription-prepaid_plans_total_price', plan: product.selected_or_first_available_selling_plan_allocation.selling_plan, block: block, forloop_index0: 0 %}
+      {% for plan in selling_plan_group.selling_plans %}
+        {% render 'main-subscription-prepaid_plans_total_price', plan: plan, block: block, forloop_index0: forloop.index %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+
+<script>
+  (()=>{
+    let submitButton = document.querySelector('#ProductSubmitButton-{{ section.id }}')
+    const blockEl = document.querySelector('#shopify-block-{{ block.id }}');
+    if (!blockEl ) return;
+    const allPlans = document.querySelectorAll('#shopify-block-{{ block.id }} [name="prepaid-plans"]')
+    const checkedPlan = document.querySelector('#shopify-block-{{ block.id }} [name="prepaid-plans"]:checked')
+    const disableAllPlans = () => {
+      allPlans.forEach(plan => {
+        plan.checked = false
+        plan.nextElementSibling?.querySelectorAll('input[type="hidden"]').forEach(input => input.disabled = true)
+        plan.parentElement?.querySelector(`[data-plan="${plan.id}"].pp__total-price`).classList.remove('is-active')
+        plan.parentElement?.querySelector(`[data-plan="${plan.id}"].pp__frequency`).classList.remove('is-active')
+      })
+    }
+
+    const allowPlan = (plan) => {
+      plan.checked = true
+      plan.nextElementSibling?.querySelectorAll("input[type='hidden']").forEach(input => input.disabled = false)
+      plan.parentElement?.querySelector(`[data-plan="${plan.id}"].pp__total-price`).classList.add('is-active')
+      plan.parentElement?.querySelector(`[data-plan="${plan.id}"].pp__frequency`).classList.add('is-active')
+      if(submitButton){
+        updateSubmitButtonPrice(plan)
+      }
+      
+    }
+
+    const updateSubmitButtonPrice = (plan) => {
+      const price = plan.parentElement.querySelector(`[data-plan="${plan.id}"] span`)?.innerText;
+      if(!price) return
+      const labelSpan = submitButton.querySelector('span span');
+      if(!labelSpan) return
+      labelSpan.innerText = price;
+    }
+
+    if (!checkedPlan && allPlans.length > 0) {
+      disableAllPlans();
+      allowPlan(allPlans[0]);
+    }else{
+      allowPlan(checkedPlan);
+    }
+
+    allPlans.forEach(plan => {
+      plan.addEventListener('change', event => {
+        disableAllPlans();
+        allowPlan(event.currentTarget);
+      });
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+      submitButton = document.querySelector('#ProductSubmitButton-{{ section.id }}')
+      submitButton.disabled = false;
+    })
+  })()
+</script>
